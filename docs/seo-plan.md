@@ -93,6 +93,8 @@ Re-run `node tools/structured-data.js` (before `tools/sitemap.js`) whenever a pa
 
 Opportunities spotted: "alaska state size comparison" gets 1,900 a month on its own, so a page per state (`numbers/state-vs-country-size/<state>/`) could each rank for its state. The chart pages draw their example charts with scripts; **done Nov 11, 2026:** each chart's takeaway, readout and data table are now written into the HTML (Indiana, the default state) by `misc-analytics/analysis/chart_guide/prerender.py`, and every guide page shows "Published Nov 11, 2026 · Data through 2025", which `tools/structured-data.js` now reads as the page's dates (the hub is a `CollectionPage`).
 
+NBA trivia (`trivia/nba/`, Nov 23, 2026): title "Daily NBA Trivia, From Real Stats". nba trivia 8,100 (difficulty 25) · nba basketball trivia 8,100 (28) · basketball trivia 2,900 (18) · nba trivia questions 1,900 (22) · nba trivia games 1,600 (23) · nba trivia questions and answers 590 (25) · nba trivia hard 480 (25). Ten sample Q&As are in the HTML and kept out of the daily sets. The trivia home page `trivia/` ("Daily Trivia Games From Real Data") is indexable since Nov 24.
+
 Weather trivia (`trivia/weather/`, Nov 16, 2026): title "Daily Weather Trivia, From Real Records". weather trivia 590 (difficulty 24) · weather trivia questions 140 (26) · weather trivia questions and answers 140 (23) · daily trivia game 1,900 (63, out of reach). The page carries ten sample questions with answers in the HTML for the "questions and answers" searches; they're kept out of the daily sets.
 
 ## Keyword strategy: long tail first
@@ -197,3 +199,7 @@ AI search leans heavily on what other sites say about you, more than on your own
 - **Search Console:** impressions, clicks and the queries behind them, per page.
 - **GoatCounter referrers:** watch for chatgpt.com, perplexity.ai, gemini.google.com, copilot.microsoft.com and bing.com.
 - **Monthly spot check:** ask ChatGPT, Perplexity and Google a handful of the target questions and note whether the site is cited.
+
+## Decided: `noindex` on the Saved page (Nov 24, 2026)
+
+`saved/` (readers' saved stories and charts, kept in their own browser) carries `noindex`. To a search engine it's an empty page, the same as search results, which the standards already exclude. `tools/sitemap.js`, `structured-data.js` and `indexnow.js` skip it because of the tag. Shawn approved it on Nov 24, 2026, as `docs/seo-standards.md` §2 requires. The Save buttons add no text a crawler reads as content: the page buttons are short labels beside Share, and the "Save chart" buttons are added by script.

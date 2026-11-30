@@ -5,7 +5,8 @@ Learned on "A year of daylight" (Nov 16, 2026) and extended by the aurora, moon,
 A showpiece is one big interactive picture that rewards exploring, with a short story around it. It is visual first: search demand is a bonus, not the reason. Backlog and ranking: `docs/showpiece-backlog.md` (also the "Showpieces" tab of the Story Pipeline sheet).
 
 ## Rules that still apply
-- This repo is the source of truth. Read `CLAUDE.md` (the "Showpieces" paragraph), `docs/brand-decisions.md` → Showpieces and `docs/seo-standards.md` before starting.
+- This repo is the source of truth. Read `CLAUDE.md` (the "Showpieces" paragraph), `docs/brand-decisions.md` → Showpieces, `docs/plain-language-standard.md` and `docs/seo-standards.md` before starting.
+- **Plain language (Nov 30, 2026):** a free look doesn't mean free wording. The headline or subtitle states the finding with a number (a question headline is fine when the page answers it for the reader's place right away), headings are questions a reader would ask, and every acronym and unit is explained. Run the standard's four checks and report them before showing Shawn a preview.
 - Look and type are free (Shawn: "no rules beyond data-viz best practice"), but the page keeps the site shell: header (`tools/apply-header.py`), share row and subscribe card (`tools/apply-subscribe.py`), analytics block, copyright footer, data credit (NOAA, USGS and so on), structured data, sitemap.
 - Address: `<topic>/<slug>/`, slug = name + one or two plain keywords. Card goes on the topic page with `data-series="showpiece"`.
 - Every claim honest: sample sizes, ranges, and a methods note when the data has known biases.
@@ -45,6 +46,7 @@ A showpiece is one big interactive picture that rewards exploring, with a short 
 - Check desktop and phone widths, every step, the extreme places, no script errors, labels not clipped or overlapping.
 - **Test tooltips both ways:** `mouse.move` at desktop width, and `touchscreen.tap` in a `has_touch`, `is_mobile` context at phone width. Scroll the element into view first, because events outside the viewport don't fire. Include points near the right and bottom edges.
 - Cross-check computed numbers against an independent source (daylight: the Astral library and the published solstice time; aurora: magnetic latitudes against aacgmv2, MLT within about 0.2 h; hurricanes: "within 50 miles" counts against a geodesic calculation for four cities).
+- Run the plain-language checks (`docs/plain-language-standard.md` §6, `node tools/fk.js`) and put the results in the preview message and the PR description.
 - Publish a private artifact preview for Shawn before the PR. The artifact sandbox blocks fetches to other sites, so a live-feed page needs a frozen snapshot and a banner saying so. The preview can't load the site's own `assets/vendor/` D3, so publish a preview copy whose script tag points at cdnjs (allowed there); the PR keeps the vendor path.
 
 ## Shipping
