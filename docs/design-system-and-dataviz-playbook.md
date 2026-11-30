@@ -224,7 +224,7 @@ They work **in sequence**, each one narrowing what the next has to explain. Use 
 
 ## 6. Page and dashboard standards
 
-1. **Lead with the answer**: titles state the finding ("Phoenix nights stopped cooling off"), not the topic ("Temperature by year").
+1. **Lead with the answer**: titles state the finding ("Phoenix nights stopped cooling off"), not the topic ("Temperature by year"). The finding goes in the headline or subtitle, in plain words a reader with a high-school education would use, with no acronyms or analysis terms (`docs/plain-language-standard.md`, Nov 30, 2026).
 2. **Every number has context:** the normal or league average, the record, the rank with its count, and an *as of* time.
 3. **Final / so far / forecast** are always labeled differently, in text and in style (forecast marks are hollow or dashed).
 4. **Phone first:** single column, no sideways scrolling, large tap targets. Power BI embeds get an image version on phones.
