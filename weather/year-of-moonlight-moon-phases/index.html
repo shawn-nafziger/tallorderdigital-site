@@ -6,22 +6,22 @@
 <script>try{if(!sessionStorage.getItem("tod-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("tod-intro");setTimeout(function(){if(!window.todIntroStarted)document.documentElement.classList.remove("tod-intro")},2000)}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Moon Phase Calendar 2027, With Moonrise and Moonset · Tall Order Digital</title>
-<meta name="description" content="Every night of 2027 as a moon at its real phase, with moonrise and moonset for any place: 12 full moons, a Jan. 22 supermoon and an Aug. 2 total solar eclipse.">
+<meta name="description" content="Moon phases for every night of 2027, with moonrise and moonset for your town. The moon rises about 50 minutes later each night, except near the Harvest Moon.">
 <link rel="canonical" href="https://tallorderdigital.com/weather/year-of-moonlight-moon-phases/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Tall Order Digital">
 <meta property="og:title" content="A year of moonlight, night by night">
-<meta property="og:description" content="Every night of 2027 as a moon at its real phase, with moonrise and moonset for any place: 12 full moons, a Jan. 22 supermoon and an Aug. 2 total solar eclipse.">
+<meta property="og:description" content="Moon phases for every night of 2027, with moonrise and moonset for your town. The moon rises about 50 minutes later each night, except near the Harvest Moon.">
 <meta property="og:url" content="https://tallorderdigital.com/weather/year-of-moonlight-moon-phases/">
 <meta property="og:image" content="https://tallorderdigital.com/weather/year-of-moonlight-moon-phases/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A year of moons for South Bend, Indiana, in 2027: 365 moons in a grid of months and days, each at its phase, with the 12 full moons running in a diagonal. The Jan. 22 supermoon glows, gold rings mark the Feb. 6 and Aug. 2 solar eclipses, and red rings mark three penumbral lunar eclipses.">
+<meta property="og:image:alt" content="A year of moons for South Bend, Indiana, in 2027: 365 moons in a grid of months and days, each at its phase, with the 12 full moons running in a diagonal. The Jan. 22 supermoon glows, gold rings mark the Feb. 6 and Aug. 2 solar eclipses, and red rings mark three faint lunar eclipses.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="A year of moonlight, night by night">
-<meta name="twitter:description" content="Every night of 2027 as a moon at its real phase, with moonrise and moonset for any place: 12 full moons, a Jan. 22 supermoon and an Aug. 2 total solar eclipse.">
+<meta name="twitter:description" content="Moon phases for every night of 2027, with moonrise and moonset for your town. The moon rises about 50 minutes later each night, except near the Harvest Moon.">
 <meta name="twitter:image" content="https://tallorderdigital.com/weather/year-of-moonlight-moon-phases/share.png">
-<meta name="twitter:image:alt" content="A year of moons for South Bend, Indiana, in 2027: 365 moons in a grid of months and days, each at its phase, with the 12 full moons running in a diagonal. The Jan. 22 supermoon glows, gold rings mark the Feb. 6 and Aug. 2 solar eclipses, and red rings mark three penumbral lunar eclipses.">
+<meta name="twitter:image:alt" content="A year of moons for South Bend, Indiana, in 2027: 365 moons in a grid of months and days, each at its phase, with the 12 full moons running in a diagonal. The Jan. 22 supermoon glows, gold rings mark the Feb. 6 and Aug. 2 solar eclipses, and red rings mark three faint lunar eclipses.">
 <meta name="theme-color" content="#05070f">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,6 +47,7 @@ a{color:var(--sky)}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(92,242,160,.55)}70%{box-shadow:0 0 0 8px rgba(92,242,160,0)}100%{box-shadow:0 0 0 0 rgba(92,242,160,0)}}
 h1{font:700 clamp(36px,5.6vw,66px)/1.02 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:22px 0 18px;max-width:1100px}
 h1 span{background:linear-gradient(90deg,#f7f3e6,#c9d3ff 50%,#9aa6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font:500 clamp(19px,2.4vw,23px)/1.4 Inter,system-ui,sans-serif;color:var(--ink);max-width:760px;margin:0 0 18px}
 .deck{font-size:clamp(17px,2.1vw,20px);color:var(--ink2);max-width:720px;margin:0 0 26px}
 .controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 14px}
 .ctl-label{font:500 11px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
@@ -132,6 +133,7 @@ th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;white
 th{font:500 11px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
 td{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--ink2)}
 td:first-child{color:var(--ink)}
+#phases td:first-child{color:var(--ink2)}
 .ecl-tag{display:inline-block;margin-left:6px;font:500 10.5px "JetBrains Mono",monospace;letter-spacing:.03em;padding:1px 6px;border-radius:4px;border:1px solid var(--red);color:var(--red)}
 .tw{overflow-x:auto}
 .controls,.stepnav,.livegrid,.legend,.sweep{display:none}.js .controls,.js .stepnav,.js .legend,.js .sweep{display:flex}.js .sweep{display:inline-flex}.js .livegrid{display:grid}
@@ -233,11 +235,12 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   .site-nav .nav-about { margin-left: 8px; }
   .site-nav .nav-about::before { left: -11px; height: 14px; margin-top: -7px; }
 }
-/* Narrowest phones (360px and under): tighter menu so everything fits on one row with the divider. */
+/* Narrowest phones (360px and under): tighter menu so everything fits on one row with the divider
+   (Nov 23, 2026: tightened again after "Stories / Weather / NBA" ran 18px off a 320px screen). */
 @media (max-width: 360px) {
-  .site-bar .site-nav { gap: 8px; letter-spacing: .04em; }
-  .site-bar .site-nav .nav-about { margin-left: 6px; }
-  .site-bar .site-nav .nav-about::before { left: -8px; }
+  .site-bar .site-nav { gap: 6px; letter-spacing: 0; }
+  .site-bar .site-nav .nav-about { margin-left: 4px; }
+  .site-bar .site-nav .nav-about::before { left: -6px; }
 }
 /* Animated logo intro: hide the static logo until assets/site-header.js takes over (home: the hero; elsewhere: the header logo). */
 .tod-intro .hero-logo .mark rect, .tod-intro .hero-logo .wm,
@@ -304,11 +307,36 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 .share-top .share-btn:hover { color: var(--ink); }
 .share-top .share-msg:not([hidden]) { display: block; margin-top: 2px; font: 400 12px/1.5 var(--font-data); color: var(--ink-2); overflow-wrap: anywhere; }
 /* share:end */
+/* saved:start */
+/* Save buttons (Nov 24, 2026; script assets/saved.js). Under the intro, "Save" sits beside "Share" and reads the same way
+   (mono, secondary ink, underlined). At the end, "Save this story" is an outlined button beside "Share this story".
+   Under each chart's title, a small "Save chart" line like the "How to read" links. The bookmark icon fills in once saved.
+   Ink, never orange, except on hover and focus as with the other buttons. */
+.save-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 0; border: 0; border-radius: 0;
+  background: transparent; cursor: pointer; font: 400 13px/1.4 var(--font-data); color: var(--ink-3);
+  text-decoration: underline; text-underline-offset: 3px; }
+.save-btn svg { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.save-btn[aria-pressed="true"] svg { fill: currentColor; }
+.save-btn[aria-pressed="true"] { color: var(--ink-2); }
+.save-btn:hover { color: var(--ink); }
+.save-btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.share-top .save-btn { margin-left: 20px; }
+.share-row .save-btn { gap: 8px; min-height: 44px; padding: 10px 18px; font: 600 15px/1 var(--font-body); color: var(--ink);
+  text-decoration: none; border: 1.5px solid var(--ink); border-radius: 6px; }
+.share-row .save-btn svg { width: 18px; height: 18px; }
+.share-row .save-btn:hover { border-color: var(--amber); color: var(--amber); }
+.save-chart { margin: 2px 0 0; font: 400 13px/1.4 var(--font-data); }
+.save-chart .save-btn { min-height: 28px; padding: 2px 0; font-size: 12px; }
+.save-chart .save-btn svg { width: 13px; height: 13px; }
+.save-msg:not([hidden]) { display: block; margin: 2px 0 0; font: 400 12px/1.5 var(--font-data); color: var(--ink-2); overflow-wrap: anywhere; }
+.share-row .save-msg { flex-basis: 100%; margin: 0; font-size: 13px; }
+.save-msg a { color: var(--ink); text-underline-offset: 3px; }
+/* saved:end */
 </style>
 <!-- seo:start -->
-<meta property="article:published_time" content="2026-11-16">
+<meta property="article:published_time" content="2026-11-30">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tallorderdigital.com/weather/year-of-moonlight-moon-phases/#article","headline":"A year of moonlight, night by night","description":"Every night of 2027 as a moon at its real phase, with moonrise and moonset for any place: 12 full moons, a Jan. 22 supermoon and an Aug. 2 total solar eclipse.","image":["https://tallorderdigital.com/weather/year-of-moonlight-moon-phases/share.png"],"datePublished":"2026-11-16","dateModified":"2026-11-16","author":{"@id":"https://tallorderdigital.com/#shawn-nafziger"},"publisher":{"@id":"https://tallorderdigital.com/#organization"},"copyrightHolder":{"@id":"https://tallorderdigital.com/#organization"},"isAccessibleForFree":true,"inLanguage":"en-US","mainEntityOfPage":{"@id":"https://tallorderdigital.com/weather/year-of-moonlight-moon-phases/#webpage"}},{"@type":"WebPage","@id":"https://tallorderdigital.com/weather/year-of-moonlight-moon-phases/#webpage","url":"https://tallorderdigital.com/weather/year-of-moonlight-moon-phases/","name":"A year of moonlight, night by night","description":"Every night of 2027 as a moon at its real phase, with moonrise and moonset for any place: 12 full moons, a Jan. 22 supermoon and an Aug. 2 total solar eclipse.","inLanguage":"en-US","isPartOf":{"@id":"https://tallorderdigital.com/#website"},"breadcrumb":{"@id":"https://tallorderdigital.com/weather/year-of-moonlight-moon-phases/#breadcrumb"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tallorderdigital.com/"},{"@type":"ListItem","position":2,"name":"Weather","item":"https://tallorderdigital.com/weather/"},{"@type":"ListItem","position":3,"name":"A year of moonlight, night by night","item":"https://tallorderdigital.com/weather/year-of-moonlight-moon-phases/"}],"@id":"https://tallorderdigital.com/weather/year-of-moonlight-moon-phases/#breadcrumb"},{"@type":"Organization","@id":"https://tallorderdigital.com/#organization","name":"Tall Order Digital","legalName":"Tall Order Digital LLC","url":"https://tallorderdigital.com/","logo":{"@type":"ImageObject","url":"https://tallorderdigital.com/assets/brand/tod-app-icon-512.png","width":512,"height":512}},{"@type":"Person","@id":"https://tallorderdigital.com/#shawn-nafziger","name":"Shawn Nafziger"}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tallorderdigital.com/weather/year-of-moonlight-moon-phases/#article","headline":"A year of moonlight, night by night","description":"Moon phases for every night of 2027, with moonrise and moonset for your town. The moon rises about 50 minutes later each night, except near the Harvest Moon.","image":["https://tallorderdigital.com/weather/year-of-moonlight-moon-phases/share.png"],"datePublished":"2026-11-30","dateModified":"2026-11-30","author":{"@id":"https://tallorderdigital.com/#shawn-nafziger"},"publisher":{"@id":"https://tallorderdigital.com/#organization"},"copyrightHolder":{"@id":"https://tallorderdigital.com/#organization"},"isAccessibleForFree":true,"inLanguage":"en-US","mainEntityOfPage":{"@id":"https://tallorderdigital.com/weather/year-of-moonlight-moon-phases/#webpage"}},{"@type":"WebPage","@id":"https://tallorderdigital.com/weather/year-of-moonlight-moon-phases/#webpage","url":"https://tallorderdigital.com/weather/year-of-moonlight-moon-phases/","name":"A year of moonlight, night by night","description":"Moon phases for every night of 2027, with moonrise and moonset for your town. The moon rises about 50 minutes later each night, except near the Harvest Moon.","inLanguage":"en-US","isPartOf":{"@id":"https://tallorderdigital.com/#website"},"breadcrumb":{"@id":"https://tallorderdigital.com/weather/year-of-moonlight-moon-phases/#breadcrumb"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tallorderdigital.com/"},{"@type":"ListItem","position":2,"name":"Weather","item":"https://tallorderdigital.com/weather/"},{"@type":"ListItem","position":3,"name":"A year of moonlight, night by night","item":"https://tallorderdigital.com/weather/year-of-moonlight-moon-phases/"}],"@id":"https://tallorderdigital.com/weather/year-of-moonlight-moon-phases/#breadcrumb"},{"@type":"Organization","@id":"https://tallorderdigital.com/#organization","name":"Tall Order Digital","legalName":"Tall Order Digital LLC","url":"https://tallorderdigital.com/","logo":{"@type":"ImageObject","url":"https://tallorderdigital.com/assets/brand/tod-app-icon-512.png","width":512,"height":512}},{"@type":"Person","@id":"https://tallorderdigital.com/#shawn-nafziger","name":"Shawn Nafziger"}]}
 </script>
 <!-- seo:end -->
 </head>
@@ -322,10 +350,12 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 
   <div class="crumbrow"><nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> › <a href="../">Weather</a> › A year of moonlight</nav><span class="live-pill"><i></i><span id="clockPill">Live</span></span></div>
   <h1>A year of moonlight, <span>night by night</span></h1>
-  <p class="answer">In 2027 the moon is full 12 times and new 13 times, and it rises about 50 minutes later each night on average, but not evenly. Around the Harvest Moon of Sept. 15, moonrise in Chicago comes only <b>20 to 26 minutes</b> later each night, against 71 to 78 minutes around the March full moon. Winter full moons stay up longest: the Cold Moon of Dec. 13 is above Chicago for <b>16h 09m</b> and the Strawberry Moon of June 18 for 8h 41m, while in Fairbanks, Alaska, the first stays up for 73 hours straight and the second never rises. The closest full moon, the Wolf Moon of Jan. 22 at 357,644 km, is 2027’s only supermoon.</p>
-  <p class="deck">Below, every night of the year is a moon, drawn at its real phase. Under each moon is a line showing when it’s up between 6 p.m. and 6 a.m. Switch to <b>Night sky</b> to see every moonrise and moonset of the year as streaks of light. Pick any of 65 places, from Utqiaġvik, Alaska, to Singapore, or any latitude, and any year from 1900 to 2100. It’s all calculated live in your browser.</p>
-  <p class="byline">By Shawn Nafziger · Published <time datetime="2026-11-16">Nov. 16, 2026</time> · Figures for 2027, from Jean Meeus’s lunar equations, checked against the US Naval Observatory</p>
-  <!-- share-top:start --><p class="share-top"><button type="button" class="share-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share</button><span class="share-msg" role="status" hidden></span></p><!-- share-top:end -->
+  <p class="sub">Every night of 2027 as a moon, with moonrise and moonset for your town. The moon rises about 50 minutes later each night, except around September’s Harvest Moon, when it can rise just 20 minutes later night after night.</p>
+  <p class="answer">In 2027 the moon rises about <b>50 minutes</b> later each night on average. But around the Harvest Moon on Sept. 15, it rises only <b>20 to 26 minutes</b> later each night in Chicago, so a bright, nearly full moon comes up near sunset several evenings in a row. That’s worth knowing if you want to watch a full moon rise, photograph one or plan a night outside. The calendar below shows when the moon is up where you live, every night of the year.</p>
+  <p class="answer">Winter full moons stay up the longest. The full moon of Dec. 13 is up for about 16 hours over Chicago, almost twice as long as the one in June. In Fairbanks, Alaska, the December full moon stays up for 73 hours straight, and the June full moon never rises at all. The biggest full moon of the year comes on Jan. 22. It’s the year’s only supermoon, when the full moon is at its closest.</p>
+  <p class="deck">Each moon below is one night, drawn the way it will look. The line under it shows when the moon is up between 6 p.m. and 6 a.m. Tap any moon for its moonrise and moonset times, or switch to <b>Night sky</b> to see every moonrise of the year as streaks of light. Choose your town from 65 places, or any spot on Earth, and any year from 1900 to 2100.</p>
+  <p class="byline">By Shawn Nafziger · Published <time datetime="2026-11-30">Nov. 30, 2026</time> · Calculated in your browser from the moon’s orbit, and checked against the US Naval Observatory</p>
+  <!-- share-top:start --><p class="share-top"><button type="button" class="share-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share</button><button type="button" class="save-btn" data-save="page" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.6-6.5 4.6v-16a1 1 0 0 1 1-1z"/></svg><span class="save-t">Save</span></button><span class="share-msg" role="status" hidden></span><span class="save-msg" role="status" hidden></span></p><!-- share-top:end -->
 
   <div class="controls">
     <label class="ctl-label" id="cityLbl" for="city">Place</label>
@@ -346,30 +376,30 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
       <article class="step on">
         <div class="n">1 of 5</div>
         <h2>What does a year of moons look like?</h2>
-        <p>In <span data-k="year">2027</span> the moon is full <b data-k="nFull">12</b> times and new <b data-k="nNew">13</b> times. Each moon here is one night in <span data-k="place">South Bend, IN</span>, drawn as it looks at 9 p.m. A lunar month is 29.5 days, so each full moon comes about a day earlier in the month than the last, and the full moons run in a diagonal down the field. The line under each moon is the night from 6 p.m. to 6 a.m., bright while the moon is up after dark. The longest moonlit night of the year starts on <b data-k="bright">Dec. 12</b>: <span data-k="brightLen">14h 50m</span> of moonlight between sunset and sunrise. Hover or tap any moon for its moonrise and moonset.</p>
+        <p>A field of moons, with the full moons running in a diagonal: <b data-k="nFull">12</b> of them in <span data-k="year">2027</span>, each about a day earlier in the month than the last. That’s because the moon takes 29½ days to go from full to full, a little less than a month. Each moon here is one night in <span data-k="place">South Bend, IN</span>, drawn as it looks at 9 p.m. The line under it runs from 6 p.m. to 6 a.m. and is bright while the moon is up after dark. The most moonlight comes on the night of <b data-k="bright">Dec. 12</b>: <span data-k="brightLen">14 hours 50 minutes</span> between sunset and sunrise.</p>
       </article>
       <article class="step">
         <div class="n">2 of 5</div>
         <h2>Why does the moon rise later every night?</h2>
-        <p class="reg">Because the moon travels east along its orbit, about 13° a day, so Earth has to turn a little farther each day to bring it back over the horizon. In <span data-k="place">South Bend, IN</span>, moonrise comes on average <b data-k="avg">50 minutes</b> later each night, but anywhere from <span data-k="dmin">20 minutes</span> to <span data-k="dmax">83 minutes</span> later. In this view each column is one night, noon to noon. The moon’s time above the horizon is a silver streak, brightest near full moon, and the streaks slant because each moonrise is later than the last.</p>
-        <p class="irr" hidden>Here the moon breaks the usual rhythm. This close to the pole it can stay up for days at a time, or stay below the horizon for days, so many nights have no moonrise at all. The silver streaks show when it’s up.</p>
+        <p class="reg">Because the moon keeps moving along its path around Earth, so each day Earth has to turn a little farther to bring it back into view. In <span data-k="place">South Bend, IN</span>, that makes moonrise about <b data-k="avg">50 minutes</b> later each night on average, and anywhere from <span data-k="dmin">20 minutes</span> to <span data-k="dmax">83 minutes</span> later. In this view, each column is one night, from noon at the top to noon the next day at the bottom. Silver shows when the moon is up, brightest near full moon. The streaks slant because each moonrise comes later than the last.</p>
+        <p class="irr" hidden>Here it doesn’t follow that rule. This close to the pole, the moon can stay up for days at a time or stay out of sight for days, so many nights have no moonrise at all. The silver streaks show when it’s up.</p>
       </article>
       <article class="step">
         <div class="n">3 of 5</div>
         <h2>Why does the Harvest Moon seem to linger?</h2>
-        <p class="hv">Around the <span data-k="hName">Harvest Moon</span> of <b data-k="hDate">Sept. 15</b>, moonrise in <span data-k="place">South Bend, IN</span> comes <b data-k="hDelay">20–26 min later each night</b><span class="hvc">, so a nearly full moon rises close to sunset several evenings in a row</span>. Around the <span data-k="sName">Snow Moon</span> of <span data-k="sDate">Feb. 20</span> it comes <b data-k="sDelay">72–81 min later each night</b>. The difference is the angle of the moon’s path to the horizon. On autumn evenings in the Northern Hemisphere that path lies low along the horizon, so a day’s travel barely delays the rise; in spring it climbs steeply. South of the equator it’s the other way around.</p>
-        <p class="hv-irr" hidden>Near the poles the rule breaks down. Around the <span data-k="hName">Harvest Moon</span> of <span data-k="hDate">Sept. 15</span>, moonrise in <span data-k="place">South Bend, IN</span> comes <b data-k="hDelay">20–26 min later each night</b>, and on other nights the moon doesn’t rise at all, because its path can run almost level with the horizon. Pick a place in the mid-latitudes, such as Chicago or London, to see the Harvest Moon linger.</p>
+        <p class="hv">Because around the <span data-k="hName">Harvest Moon</span> of <b data-k="hDate">Sept. 15</b>, moonrise comes only <b data-k="hDelay">20 to 26 minutes later each night</b> in <span data-k="place">South Bend, IN</span>, not the usual 50 or so<span class="hvc">. So a nearly full moon comes up close to sunset several evenings in a row</span>. Around the <span data-k="sName">Snow Moon</span> of <span data-k="sDate">Feb. 20</span>, it comes <b data-k="sDelay">72 to 81 minutes later each night</b>. The difference is the angle of the moon’s path. On fall evenings in the Northern Hemisphere, that path runs low along the horizon, so a day’s travel barely delays the rise. In spring it climbs steeply. South of the equator, it’s the other way around.</p>
+        <p class="hv-irr" hidden>It doesn’t, this close to the pole. Around the <span data-k="hName">Harvest Moon</span> of <span data-k="hDate">Sept. 15</span>, moonrise comes <b data-k="hDelay">20 to 26 minutes later each night</b> in <span data-k="place">South Bend, IN</span>, and on some nights the moon doesn’t rise at all, because its path can run almost level with the horizon. Pick a place farther south, such as Chicago or London, to see the Harvest Moon linger.</p>
       </article>
       <article class="step">
         <div class="n">4 of 5</div>
         <h2>When does the full moon stay up longest?</h2>
-        <p>In winter. The full moon sits opposite the sun, so in winter it rides as high and as long as the summer sun. In <span data-k="place">South Bend, IN</span>, the longest is the <span data-k="longName">Cold Moon</span> of <b data-k="longDate">Dec. 13</b> (<span data-k="longSpan">up 16h 07m, 4:09 p.m. to 8:16 a.m.</span>), and the shortest is the <span data-k="shortName">Strawberry Moon</span> of <b data-k="shortDate">June 18</b> (<span data-k="shortSpan">up 8h 42m, 9:36 p.m. to 6:19 a.m.</span>). Far enough north, the winter full moon never sets and the summer one never rises: in Fairbanks, Alaska, the Cold Moon stays up for 73 hours straight.</p>
-        <button class="sweep" id="sweepBtn" type="button">Sweep north, 20° to 72° ▸</button>
+        <p>In winter. In <span data-k="place">South Bend, IN</span>, the longest is the <span data-k="longName">Cold Moon</span> of <b data-k="longDate">Dec. 13</b>: <span data-k="longSpan">up for 16 hours 7 minutes, from 4:09 p.m. to 8:16 a.m.</span> The shortest is the <span data-k="shortName">Strawberry Moon</span> of <b data-k="shortDate">June 18</b>: <span data-k="shortSpan">up for 8 hours 42 minutes, from 9:36 p.m. to 6:19 a.m.</span> A full moon sits opposite the sun, so in winter it rides high and long across the night sky, the way the sun does on a summer day. Far enough north, the winter full moon never sets and the summer one never rises: in Fairbanks, Alaska, the December full moon stays up for 73 hours straight.</p>
+        <button class="sweep" id="sweepBtn" type="button">Travel north, 20° to 72° ▸</button>
       </article>
       <article class="step">
         <div class="n">5 of 5</div>
         <h2>Which moons are super, and which go dark?</h2>
-        <p>The closest full moon of <span data-k="year">2027</span> is the <b data-k="closest">Wolf Moon of Jan. 22</b>, <span data-k="closestKm">357,644 km</span> away, and <span data-k="supers">it’s the year’s only supermoon, a full moon closer than 360,000 km</span>. The farthest is the <span data-k="far">Buck Moon of July 18</span>, at <span data-k="farKm">405,973 km</span>; the closest looks about <span data-k="sizePct">14%</span> wider. Eclipses: <span data-k="eclipses">Feb. 6 (annular solar), Feb. 20 (penumbral lunar), July 18 (penumbral lunar), Aug. 2 (total solar) and Aug. 17 (penumbral lunar)</span>. A gold ring marks a solar eclipse at a new moon, and a red ring a lunar eclipse at a full moon (dashed when it’s penumbral, only a faint dimming).</p>
+        <p><span data-k="super1">Only one full moon in 2027 is a supermoon: the Wolf Moon of Jan. 22, the closest of the year at 222,230 miles.</span> A supermoon is a full moon that comes unusually close to Earth, closer than 360,000 kilometers (about 224,000 miles), a common cutoff. It looks about <span data-k="sizePct">14%</span> wider than the year’s farthest full moon, the <span data-k="far">Buck Moon of July 18</span>, at <span data-k="farMi">252,260 miles</span>: about the difference between a nickel and a quarter. Eclipses in <span data-k="year">2027</span>: <span data-k="eclipses">Feb. 6 (“ring of fire” solar eclipse), Feb. 20 (faint lunar eclipse), July 18 (faint lunar eclipse), Aug. 2 (total solar eclipse) and Aug. 17 (faint lunar eclipse)</span>. A solar eclipse comes at a new moon, when the moon passes in front of the sun. In a “ring of fire” eclipse, the moon is too far away to cover the sun completely, so a bright ring stays visible. A lunar eclipse comes at a full moon, when Earth’s shadow falls on it; a faint one only grazes the edge of the shadow, so the moon dims a little. On the chart, a gold ring marks a solar eclipse and a red ring a lunar one, dashed when it’s faint.</p>
       </article>
     </div>
     <div class="stepnav">
@@ -380,19 +410,19 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   </section>
 
   <div class="stage" id="stage" data-view="moons">
-    <img id="still" src="moons-south-bend-2027.webp" width="1136" height="605" fetchpriority="high" alt="A year of moons for South Bend, Indiana, in 2027: 365 moons in a grid of months and days, each at its phase, with the 12 full moons running in a diagonal. The Jan. 22 supermoon glows, gold rings mark the Feb. 6 and Aug. 2 solar eclipses, and red rings mark three penumbral lunar eclipses.">
+    <img id="still" src="moons-south-bend-2027.webp" width="1136" height="605" fetchpriority="high" alt="A year of moons for South Bend, Indiana, in 2027: 365 moons in a grid of months and days, each at its phase, with the 12 full moons running in a diagonal. The Jan. 22 supermoon glows, gold rings mark the Feb. 6 and Aug. 2 solar eclipses, and red rings mark three faint lunar eclipses.">
     <canvas id="field" aria-hidden="true"></canvas>
     <svg id="ov" role="img" aria-labelledby="ovDesc"><desc id="ovDesc">Every night of the chosen year as a moon at its phase, in a grid of months and days, with a line under each moon showing when it is above the horizon between 6 p.m. and 6 a.m. In the Night sky view, days run left to right and the night runs top to bottom from noon to noon, with the moon’s time above the horizon drawn as silver streaks and moonrise and moonset as white lines.</desc></svg>
     <div class="tip" id="tip"></div>
   </div>
   <div class="legend">
     <span class="lg-moons"><i class="bar"></i>Moon up between 6 p.m. and 6 a.m.</span>
-    <span class="lg-moons">✦ supermoon</span>
+    <span class="lg-moons">✦ supermoon (closest full moon)</span>
     <span class="lg-moons"><i class="ring"></i>solar eclipse</span>
-    <span class="lg-moons"><i class="ring red"></i>lunar eclipse</span>
+    <span class="lg-moons"><i class="ring red"></i>lunar eclipse (dashed: faint)</span>
     <span class="lg-sky"><i class="silver"></i>Moon above the horizon, brighter when fuller</span>
     <span class="lg-sky">White lines: moonrise (solid) and moonset (dashed)</span>
-    <span style="color:#5cf2a0">Green: today</span>
+    <span id="lgToday" style="color:#5cf2a0">Green ring: today</span>
   </div>
 
   <div class="livegrid" aria-live="polite">
@@ -402,20 +432,20 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     <div class="cell"><div class="k">Next new moon</div><div class="v" id="lvNew">—</div><div class="s" id="lvNewS"></div></div>
   </div>
 
-  <h2 class="sec">Moon phases 2027: every new moon, quarter and full moon</h2>
-  <p class="prose">There are 12 full moons and 13 new moons in 2027, with two new moons in August (Aug. 2 and Aug. 31). The new moon of Aug. 2 brings the year’s total solar eclipse, which crosses southern Spain, North Africa and Egypt with up to 6 minutes 23 seconds of totality near Luxor. Times below are Eastern time; pick a place above for local dates and times.</p>
+  <h2 class="sec">When are the moon phases in 2027?</h2>
+  <p class="prose">The moon is new 13 times and full 12 times in 2027; the table below gives every date and time, in Eastern time. A new moon is the dark one, when the moon sits between Earth and the sun. At first quarter the right half is lit, at full moon the whole face, and at last quarter the left half. August has two new moons, on Aug. 2 and Aug. 31. The first brings the year’s total solar eclipse, which crosses southern Spain, North Africa and Egypt, with up to 6 minutes 23 seconds of darkness near Luxor. Pick a place above for your local times.</p>
   <div class="tw"><table id="phases">
-    <caption>Moon phases in 2027, Eastern time (EST, or EDT from March 14 to Nov. 7). Each row is one lunar month, starting at a new moon.</caption>
-    <thead><tr><th>New moon</th><th>First quarter</th><th>Full moon</th><th>Last quarter</th></tr></thead>
+    <caption>Moon phases in 2027, Eastern time (standard time, or daylight saving time from March 14 to Nov. 7). Each row is one cycle of the moon, starting at a new moon.</caption>
+    <thead><tr><th>New moon (dark)</th><th>First quarter (right half lit)</th><th>Full moon</th><th>Last quarter (left half lit)</th></tr></thead>
     <tbody>
 <tr><td>Jan. 7, 3:24 p.m.</td><td>Jan. 15, 3:34 p.m.</td><td>Jan. 22, 7:17 a.m.</td><td>Jan. 29, 5:55 a.m.</td></tr>
-<tr><td>Feb. 6, 10:56 a.m. <span class="ecl-tag">annular solar eclipse</span></td><td>Feb. 14, 2:58 a.m.</td><td>Feb. 20, 6:24 p.m. <span class="ecl-tag">penumbral lunar eclipse</span></td><td>Feb. 28, 12:16 a.m.</td></tr>
+<tr><td>Feb. 6, 10:56 a.m. <span class="ecl-tag">“ring of fire” solar eclipse</span></td><td>Feb. 14, 2:58 a.m.</td><td>Feb. 20, 6:24 p.m. <span class="ecl-tag">faint lunar eclipse</span></td><td>Feb. 28, 12:16 a.m.</td></tr>
 <tr><td>March 8, 4:29 a.m.</td><td>March 15, 12:25 p.m.</td><td>March 22, 6:44 a.m.</td><td>March 29, 8:54 p.m.</td></tr>
 <tr><td>April 6, 7:51 p.m.</td><td>April 13, 6:56 p.m.</td><td>April 20, 6:27 p.m.</td><td>April 28, 4:18 p.m.</td></tr>
 <tr><td>May 6, 6:59 a.m.</td><td>May 13, 12:44 a.m.</td><td>May 20, 6:59 a.m.</td><td>May 28, 9:58 a.m.</td></tr>
 <tr><td>June 4, 3:40 p.m.</td><td>June 11, 6:56 a.m.</td><td>June 18, 8:44 p.m.</td><td>June 27, 12:54 a.m.</td></tr>
-<tr><td>July 3, 11:02 p.m.</td><td>July 10, 2:39 p.m.</td><td>July 18, 11:45 a.m. <span class="ecl-tag">penumbral lunar eclipse</span></td><td>July 26, 12:55 p.m.</td></tr>
-<tr><td>Aug. 2, 6:05 a.m. <span class="ecl-tag">total solar eclipse</span></td><td>Aug. 9, 12:54 a.m.</td><td>Aug. 17, 3:29 a.m. <span class="ecl-tag">penumbral lunar eclipse</span></td><td>Aug. 24, 10:27 p.m.</td></tr>
+<tr><td>July 3, 11:02 p.m.</td><td>July 10, 2:39 p.m.</td><td>July 18, 11:45 a.m. <span class="ecl-tag">faint lunar eclipse</span></td><td>July 26, 12:55 p.m.</td></tr>
+<tr><td>Aug. 2, 6:05 a.m. <span class="ecl-tag">total solar eclipse</span></td><td>Aug. 9, 12:54 a.m.</td><td>Aug. 17, 3:29 a.m. <span class="ecl-tag">faint lunar eclipse</span></td><td>Aug. 24, 10:27 p.m.</td></tr>
 <tr><td>Aug. 31, 1:41 p.m.</td><td>Sept. 7, 2:31 p.m.</td><td>Sept. 15, 7:04 p.m.</td><td>Sept. 23, 6:20 a.m.</td></tr>
 <tr><td>Sept. 29, 10:36 p.m.</td><td>Oct. 7, 7:47 a.m.</td><td>Oct. 15, 9:47 a.m.</td><td>Oct. 22, 1:29 p.m.</td></tr>
 <tr><td>Oct. 29, 9:37 a.m.</td><td>Nov. 6, 4:00 a.m.</td><td>Nov. 13, 10:26 p.m.</td><td>Nov. 20, 7:48 p.m.</td></tr>
@@ -424,30 +454,30 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     </tbody></table></div>
 
   <h2 class="sec">When are the full moons in 2027, and what are they called?</h2>
-  <p class="prose">The first full moon of 2027 is the Wolf Moon on Jan. 22, which is also the closest of the year at 357,644 km (222,230 miles): the only full moon of 2027 closer than 360,000 km, the usual cutoff for a supermoon. The farthest is the Buck Moon of July 18, at 405,973 km. The Harvest Moon, the full moon nearest the September equinox, falls on Sept. 15. Three full moons graze Earth’s outer shadow in penumbral lunar eclipses: Feb. 20, July 18 and Aug. 17.</p>
+  <p class="prose">The 12 full moons of 2027 run from the Wolf Moon on Jan. 22 to the Cold Moon on Dec. 13. Their names are old North American names for that time of year. The Wolf Moon is also the closest of the year, 222,230 miles away, and the only supermoon. The farthest is the Buck Moon of July 18, at 252,260 miles. The Harvest Moon, the full moon nearest the first day of fall, comes on Sept. 15. Three full moons pass through the faint outer edge of Earth’s shadow and dim slightly: Feb. 20, July 18 and Aug. 17.</p>
   <div class="tw"><table id="fulls">
-    <caption>Full moons of 2027 with their traditional North American names, Eastern time; distance is center to center.</caption>
+    <caption>Full moons of 2027 with their traditional North American names, Eastern time. Distance is from the center of Earth to the center of the moon.</caption>
     <thead><tr><th>Name</th><th>Full moon</th><th>Distance</th><th>Note</th></tr></thead>
     <tbody>
-<tr><td>Wolf Moon</td><td>Jan. 22, 7:17 a.m.</td><td>357,644 km (222,230 mi)</td><td>Supermoon; closest of the year</td></tr>
-<tr><td>Snow Moon</td><td>Feb. 20, 6:24 p.m.</td><td>363,306 km (225,748 mi)</td><td>Penumbral lunar eclipse</td></tr>
-<tr><td>Worm Moon</td><td>March 22, 6:44 a.m.</td><td>372,525 km (231,476 mi)</td><td></td></tr>
-<tr><td>Pink Moon</td><td>April 20, 6:27 p.m.</td><td>383,426 km (238,250 mi)</td><td></td></tr>
-<tr><td>Flower Moon</td><td>May 20, 6:59 a.m.</td><td>393,901 km (244,759 mi)</td><td>Seasonal blue moon (third of four in spring)</td></tr>
-<tr><td>Strawberry Moon</td><td>June 18, 8:44 p.m.</td><td>401,951 km (249,761 mi)</td><td></td></tr>
-<tr><td>Buck Moon</td><td>July 18, 11:45 a.m.</td><td>405,973 km (252,260 mi)</td><td>Farthest of the year; Penumbral lunar eclipse</td></tr>
-<tr><td>Sturgeon Moon</td><td>Aug. 17, 3:29 a.m.</td><td>405,078 km (251,704 mi)</td><td>Penumbral lunar eclipse</td></tr>
-<tr><td>Harvest Moon</td><td>Sept. 15, 7:04 p.m.</td><td>399,356 km (248,148 mi)</td><td></td></tr>
-<tr><td>Hunter’s Moon</td><td>Oct. 15, 9:47 a.m.</td><td>389,937 km (242,296 mi)</td><td></td></tr>
-<tr><td>Beaver Moon</td><td>Nov. 13, 10:26 p.m.</td><td>378,761 km (235,351 mi)</td><td></td></tr>
-<tr><td>Cold Moon</td><td>Dec. 13, 11:09 a.m.</td><td>368,139 km (228,751 mi)</td><td></td></tr>
+<tr><td>Wolf Moon</td><td>Jan. 22, 7:17 a.m.</td><td>222,230 miles (357,644 km)</td><td>Supermoon; closest of the year</td></tr>
+<tr><td>Snow Moon</td><td>Feb. 20, 6:24 p.m.</td><td>225,748 miles (363,306 km)</td><td>Faint lunar eclipse</td></tr>
+<tr><td>Worm Moon</td><td>March 22, 6:44 a.m.</td><td>231,476 miles (372,525 km)</td><td></td></tr>
+<tr><td>Pink Moon</td><td>April 20, 6:27 p.m.</td><td>238,250 miles (383,426 km)</td><td></td></tr>
+<tr><td>Flower Moon</td><td>May 20, 6:59 a.m.</td><td>244,759 miles (393,901 km)</td><td>Seasonal blue moon (the third of four full moons in spring)</td></tr>
+<tr><td>Strawberry Moon</td><td>June 18, 8:44 p.m.</td><td>249,761 miles (401,951 km)</td><td></td></tr>
+<tr><td>Buck Moon</td><td>July 18, 11:45 a.m.</td><td>252,260 miles (405,973 km)</td><td>Farthest of the year; faint lunar eclipse</td></tr>
+<tr><td>Sturgeon Moon</td><td>Aug. 17, 3:29 a.m.</td><td>251,704 miles (405,078 km)</td><td>Faint lunar eclipse</td></tr>
+<tr><td>Harvest Moon</td><td>Sept. 15, 7:04 p.m.</td><td>248,148 miles (399,356 km)</td><td></td></tr>
+<tr><td>Hunter’s Moon</td><td>Oct. 15, 9:47 a.m.</td><td>242,296 miles (389,937 km)</td><td></td></tr>
+<tr><td>Beaver Moon</td><td>Nov. 13, 10:26 p.m.</td><td>235,351 miles (378,761 km)</td><td></td></tr>
+<tr><td>Cold Moon</td><td>Dec. 13, 11:09 a.m.</td><td>228,751 miles (368,139 km)</td><td></td></tr>
     </tbody></table></div>
 
   <h2 class="sec">How much later does the moon rise each night?</h2>
-  <p class="prose">About 50 minutes on average, but it depends on the season and on how far you are from the equator. Around the Harvest Moon of Sept. 15, 2027, moonrise comes only 20 to 26 minutes later each night in Chicago and 12 to 18 minutes later in London; in Fairbanks, Alaska, it comes earlier each night. Around the March full moon it slips 71 to 78 minutes a night in Chicago. In Sydney, Australia, where March is autumn, the pattern reverses. The farther north, the longer the winter full moon stays up and the shorter the summer one.</p>
+  <p class="prose">About 50 minutes on average, but it changes with the season and with how far north you live. Around the Harvest Moon of Sept. 15, 2027, moonrise comes only 20 to 26 minutes later each night in Chicago, and 12 to 18 minutes later in London. In Fairbanks, Alaska, it comes earlier each night. Around the March full moon, it comes 71 to 78 minutes later each night in Chicago. In Sydney, Australia, where March is autumn, the pattern flips. And the farther north you go, the longer the winter full moon stays up and the shorter the summer one.</p>
   <div class="tw"><table id="places">
-    <caption>Change in moonrise time from one night to the next in the week around each full moon, and how long the December and June full moons stay above the horizon, 2027. Local time.</caption>
-    <thead><tr><th>Place</th><th>Harvest Moon week (Sept. 15)</th><th>March full moon week (Mar. 22)</th><th>Cold Moon (Dec. 13) up</th><th>Strawberry Moon (June 18) up</th></tr></thead>
+    <caption>How much later the moon rises each night in the week around two full moons, and how long the December and June full moons stay up, 2027. Local time.</caption>
+    <thead><tr><th>Place</th><th>Harvest Moon week (Sept. 15)</th><th>March full moon week (March 22)</th><th>Dec. 13 full moon: time up</th><th>June 18 full moon: time up</th></tr></thead>
     <tbody>
 <tr><td>Fairbanks, AK</td><td>8–11 min earlier</td><td>110–126 min later</td><td>73 hours straight</td><td>Doesn’t rise</td></tr>
 <tr><td>Anchorage, AK</td><td>under 1 min</td><td>100–116 min later</td><td>21h 22m</td><td>Doesn’t rise</td></tr>
@@ -466,10 +496,11 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 <tr><td>Sydney, Australia</td><td>56–60 min later</td><td>29–39 min later</td><td>9h 46m</td><td>15h 12m</td></tr>
     </tbody></table></div>
 
-  <h2 class="sec">How to read the chart</h2>
+  <h2 class="sec">How do I read the chart?</h2>
   <div class="prose">
-    <p><b>Moons</b>: one moon per night, months down the side and days across (on a phone, months across and days down). Each is drawn at its phase at 9 p.m. local time, tilted the way its sunlit edge points, and sized by its real distance, so the January supermoon is visibly larger than the July full moon. The thin line under each moon runs from 6 p.m. on the left to 6 a.m. on the right; it’s bright where the moon is up after sunset, faint where it’s up in daylight, and empty where it’s below the horizon. Full moons carry their traditional names in the right margin.</p>
-    <p><b>Night sky</b>: each column is one night, from noon at the top through midnight to noon the next day at the bottom. Silver means the moon is above the horizon, brighter the fuller it is; the background shows the sun’s height, from daylight to full night. The white lines are moonrise (solid) and moonset (dashed). The strip above traces how much of the moon is lit, night by night.</p>
+    <p>Each moon is one night: months run down the side and days across (on a phone, months across and days down). Each moon is drawn the way it looks at 9 p.m. and sized by its real distance, so the January supermoon is a little bigger than the July full moon. The thin line under each moon runs from 6 p.m. on the left to 6 a.m. on the right. It’s bright where the moon is up after dark, faint where it’s up in daylight, and empty where it’s below the horizon.</p>
+    <p>In <b>Night sky</b>, each column is one night, from noon at the top, through midnight, to noon the next day at the bottom. Silver means the moon is up, brighter the fuller it is. The background shows the sun: blue for daylight, black for full night. The white lines are moonrise (solid) and moonset (dashed), and the strip on top shows how much of the moon is lit each night.</p>
+    <p>Phase names: waxing means growing toward full, and waning means shrinking. A crescent is less than half lit, and gibbous means more than half. The Anywhere slider picks a spot by latitude, how far north or south of the equator it is. Times there follow the sun, with noon when the sun is highest.</p>
   </div>
 
   <details>
@@ -494,7 +525,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     <div class="prose">
       <p>Everything is computed in your browser from Jean Meeus’s <i>Astronomical Algorithms</i>: the moon’s position from the main terms of the ELP-2000/82 lunar theory (accurate to about 10 arcseconds), the sun’s from a shortened VSOP87 series, and the phase, sunlit-edge and eclipse geometry from the book’s chapters on them. Phases are the moments the moon’s longitude is 0°, 90°, 180° and 270° from the sun’s. Moonrise and moonset are when the top of the moon meets a flat horizon, allowing for refraction and parallax, the US Naval Observatory’s definition; hills and buildings change what you see.</p>
       <p><b>Checked against the US Naval Observatory:</b> 47 of 2027’s 49 phase times match its table to the minute, and the other two are one minute later; 121 of 122 moonrise and moonset times for Los Angeles in January and September 2027 match its times (published by Griffith Observatory) to the minute, and the last is a minute off. <b>Checked against the independent astronomy-engine library</b> for 2026–2028: every phase within a minute, the same 14 eclipses, and moonrise and moonset within 2 seconds in mid-latitude cities (26 seconds in Fairbanks, where the moon grazes the horizon).</p>
-      <p><b>Supermoon</b> here means a full moon closer than 360,000 km, center to center. Definitions vary; a looser one, a full moon within 90% of the year’s closest approach, also counts the Feb. 20 Snow Moon. <b>Full moon names</b> are the traditional North American names popularized by the Old Farmer’s Almanac; the Harvest Moon is the full moon nearest the September equinox, the Hunter’s Moon the one after it, and a blue moon the second full moon in a calendar month (a seasonal blue moon is the third of four in one season). Eclipses are found from the geometry of the moon and Earth’s shadow at each new and full moon; the chart marks the type, not where it can be seen. Moons are drawn as seen from the Northern Hemisphere; for places south of the equator the drawing flips, as the moon looks upside down there. Clock times use each place’s official time-zone rules from your browser. Nothing is stored or sent anywhere, and the page needs no data feed, so it never goes out of date.</p>
+      <p><b>Coin comparison:</b> a quarter is 24.26 mm across and a nickel 21.21 mm (US Mint), a 14% difference, about the same as between the closest and farthest full moons of 2027 (13.5%). <b>Supermoon</b> here means a full moon closer than 360,000 km, center to center. Definitions vary; a looser one, a full moon within 90% of the year’s closest approach, also counts the Feb. 20 Snow Moon. <b>Full moon names</b> are the traditional North American names popularized by the Old Farmer’s Almanac; the Harvest Moon is the full moon nearest the September equinox, the Hunter’s Moon the one after it, and a blue moon the second full moon in a calendar month (a seasonal blue moon is the third of four in one season). Eclipses are found from the geometry of the moon and Earth’s shadow at each new and full moon; the chart marks the type, not where it can be seen. Moons are drawn as seen from the Northern Hemisphere; for places south of the equator the drawing flips, as the moon looks upside down there. Clock times use each place’s official time-zone rules from your browser. Nothing is stored or sent anywhere, and the page needs no data feed, so it never goes out of date.</p>
     </div>
   </details>
   <h2 class="sec">Related</h2>
@@ -507,7 +538,9 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   <div class="share-row">
     <p class="share-ask">Know someone who'd like this?</p>
     <button type="button" class="share-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share this story</button>
+    <button type="button" class="save-btn" data-save="page" data-off="Save this story" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.6-6.5 4.6v-16a1 1 0 0 1 1-1z"/></svg><span class="save-t">Save this story</span></button>
     <p class="share-msg" role="status" hidden></p>
+    <p class="save-msg" role="status" hidden></p>
   </div>
   <!-- share:end -->
   <!-- subscribe:start -->
@@ -885,11 +918,19 @@ const localYMD = (L, ms) => { const o = offAt(L, ms), x = new Date(ms + o*6e4); 
 const fClock = (L, ms) => ms == null ? '—' : fClockMin(localMin(L, ms));
 const fDur = m => { const t = Math.round(m); return Math.floor(t/60) + 'h ' + String(t % 60).padStart(2,'0') + 'm'; };
 const fKm = km => Math.round(km).toLocaleString('en-US');
+const fMi = km => Math.round(km/1.609344).toLocaleString('en-US') + ' miles';
+const fDurW = m => { const t = Math.round(m), h = Math.floor(t/60), mi = t % 60;
+  return (h ? h + (h === 1 ? ' hour' : ' hours') : '') + (h && mi ? ' ' : '') + (mi || !h ? mi + (mi === 1 ? ' minute' : ' minutes') : ''); };
+function eclName(e){ if (!e) return '';
+  if (e.kind === 'solar') return e.type === 'annular' ? '“ring of fire” solar eclipse' : e.type + ' solar eclipse';
+  return e.type === 'penumbral' ? 'faint lunar eclipse' : e.type + ' lunar eclipse'; }
+const cap = x => x[0].toUpperCase() + x.slice(1);
 const pct = k => Math.round(k*100) + '%';
 function phaseName(day){ // principal phase if its exact moment falls on this local date
   if (day.ev != null) return ['New moon','First quarter','Full moon','Last quarter'][day.ev.q];
   const e = day.elong; if (e < 180) return e < 90 ? 'Waxing crescent' : 'Waxing gibbous'; return e < 270 ? 'Waning gibbous' : 'Waning crescent'; }
 function fmtLat(l){ return Math.abs(l).toFixed(1) + '°' + (l >= 0 ? 'N' : 'S'); }
+function latWords(l){ return Math.round(l) === 0 ? 'a spot on the equator' : 'a spot ' + Math.abs(Math.round(l)) + '° ' + (l > 0 ? 'north' : 'south') + ' of the equator'; }
 const short = n => n.split(',')[0];
 
 // ---------------- state ----------------
@@ -993,7 +1034,7 @@ function overlayMoons(){
   const Lr = svg.append('g').attr('class', 'layer');
   Lr.append('text').attr('class','lbl lbl-b').attr('x', g.narrow ? 6 : g.mL - 4).attr('y', 20).style('font-size','14px').text(M.L.name + ' · ' + M.Y);
   if (!g.narrow) Lr.append('text').attr('class','lbl-s').attr('x', g.W - 14).attr('y', 20).attr('text-anchor','end')
-    .text(M.L.lat < 0 ? 'Moons drawn as seen from the Southern Hemisphere' : 'Each moon as it looks at 9 p.m.; the line under it is 6 p.m. to 6 a.m.');
+    .text(M.L.lat < 0 ? 'Drawn as seen south of the equator, where the moon looks upside down' : 'The full moons run in a diagonal, each about a day earlier in the month');
   if (g.rows === 'months'){
     Lr.append('g').selectAll('text').data(d3.range(12)).join('text').attr('x', g.mL - 10).attr('y', m => cellXY(g, m, 1)[1] + 4).attr('text-anchor','end').text(m => MON3[m]);
     Lr.append('g').selectAll('text').data([1,5,10,15,20,25,31]).join('text').attr('x', d => cellXY(g, 0, d)[0]).attr('y', g.mT - 12).attr('text-anchor','middle').text(d => d);
@@ -1010,10 +1051,10 @@ function overlayMoons(){
   // step 5 callouts: supermoon, eclipses
   if (state.step === 4){
     const notes = [];
-    M.fulls.filter(f => f.closest).forEach(f => notes.push([f, 'Closest full moon' + (f.super ? ', a supermoon' : '') + ' · ' + fKm(f.dist) + ' km']));
-    M.fulls.filter(f => f.micro).forEach(f => notes.push([f, 'Farthest · ' + fKm(f.dist) + ' km']));
-    M.events.filter(e => e.ecl).forEach(e => notes.push([e, e.ecl.type[0].toUpperCase() + e.ecl.type.slice(1) + ' ' + e.ecl.kind + ' eclipse']));
-    const merged = new Map(); notes.forEach(([e, t]) => { const k = e.mo + '-' + e.d; merged.set(k, merged.has(k) ? [e, merged.get(k)[1] + ' · ' + t.toLowerCase()] : [e, t]); });
+    M.fulls.filter(f => f.closest).forEach(f => notes.push([f, 'Closest full moon' + (f.super ? ', a supermoon' : '') + ' · ' + fMi(f.dist)]));
+    M.fulls.filter(f => f.micro).forEach(f => notes.push([f, 'Farthest · ' + fMi(f.dist)]));
+    M.events.filter(e => e.ecl).forEach(e => notes.push([e, cap(eclName(e.ecl))]));
+    const merged = new Map(); notes.forEach(([e, t]) => { const k = e.mo + '-' + e.d; merged.set(k, merged.has(k) ? [e, merged.get(k)[1] + ' · ' + t[0].toLowerCase() + t.slice(1)] : [e, t]); });
     [...merged.values()].forEach(([e, t]) => { const [x, y] = cellXY(g, e.mo, e.d), right = x < g.W*0.6;
       if (g.narrow) return;
       Lr.append('text').attr('class','lbl lbl-c').attr('x', x + (right ? g.r + 8 : -g.r - 8)).attr('y', y - g.r - 4).attr('text-anchor', right ? 'start' : 'end').text(t); });
@@ -1090,7 +1131,7 @@ function overlaySky(){
   const ly = d3.scaleLinear([0, 1], [g.mT - 14, g.mT - 14 - g.lenH]);
   Lr.append('path').attr('class','illarea').attr('d', d3.area().x((d,i) => SX(i)).y0(ly(0)).y1(d => ly(d.k)).curve(d3.curveMonotoneX)(M.days));
   Lr.append('path').attr('class','illline').attr('d', d3.line().x((d,i) => SX(i)).y(d => ly(d.k)).curve(d3.curveMonotoneX)(M.days));
-  Lr.append('text').attr('x', g.mL - 8).attr('y', ly(0.5) + 4).attr('text-anchor','end').text(g.narrow ? 'lit' : '% lit');
+  Lr.append('text').attr('x', g.mL - 8).attr('y', ly(0.5) + 4).attr('text-anchor','end').text(g.narrow ? 'lit' : 'how lit');
   // full moon names over the strip
   if (!g.narrow) M.fulls.forEach((f, k) => { Lr.append('text').attr('class','fmn-s').attr('x', SX(f.i)).attr('y', ly(1) - 8 - (k % 2)*12).attr('text-anchor','middle').text(f.name.replace(' Moon','')); });
   // rise and set lines
@@ -1135,8 +1176,8 @@ function overlaySky(){
       Lr.append('circle').attr('cx', SX(ti)).attr('cy', SY(nm)).attr('r', 3).attr('fill','#04060e');
       Lr.append('text').attr('class','lbl-s').attr('x', SX(ti) + 10).attr('y', SY(nm) + 4).text('now'); }
   }
-  Lr.append('text').attr('class','lbl lbl-b').attr('x', g.mL).attr('y', 20).style('font-size','14px').text(M.L.name + ' · ' + M.Y + (M.L.tz ? '' : ' · sun time'));
-  if (!g.narrow) Lr.append('text').attr('class','lbl-s').attr('x', g.W - g.mR).attr('y', 20).attr('text-anchor','end').text('Each column is one night, noon to noon. Silver: the moon is up.');
+  Lr.append('text').attr('class','lbl lbl-b').attr('x', g.mL).attr('y', 20).style('font-size','14px').text(M.L.name + ' · ' + M.Y + (M.L.tz ? '' : ' · sun’s time'));
+  if (!g.narrow) Lr.append('text').attr('class','lbl-s').attr('x', g.W - g.mR).attr('y', 20).attr('text-anchor','end').text('Moonrise comes later each night, so the streaks of moonlight slant');
 }
 
 // ---------------- numbers for the story ----------------
@@ -1158,10 +1199,19 @@ function stats(Mx = M){
 }
 const mins = g => { const a = Math.round(Math.abs(g)); return a + ' min'; };
 function delayText(h, shortForm){
-  const p = shortForm ? 'rises ' : '';
-  if (h.hi < 0) return p + Math.round(-h.hi) + '–' + Math.round(-h.lo) + ' min earlier each night';
-  if (h.lo < 0) return p + 'less than ' + Math.max(1, Math.round(Math.max(-h.lo, h.hi))) + ' min earlier or later each night';
-  return p + Math.round(h.lo) + '–' + Math.round(h.hi) + ' min later each night';
+  if (shortForm){
+    if (h.hi < 0) return 'rises ' + Math.round(-h.hi) + '–' + Math.round(-h.lo) + ' min earlier each night';
+    if (h.lo < 0) return 'rises less than ' + Math.max(1, Math.round(Math.max(-h.lo, h.hi))) + ' min earlier or later';
+    return 'rises ' + Math.round(h.lo) + '–' + Math.round(h.hi) + ' min later each night'; }
+  if (h.hi < 0) return Math.round(-h.hi) + ' to ' + Math.round(-h.lo) + ' minutes earlier each night';
+  if (h.lo < 0) return 'less than ' + Math.max(1, Math.round(Math.max(-h.lo, h.hi))) + ' minutes earlier or later each night';
+  return Math.round(h.lo) + ' to ' + Math.round(h.hi) + ' minutes later each night';
+}
+function spanWords(f, L){
+  if (f.span.down) return 'it never comes up that night.';
+  if (f.span.min == null) return 'it doesn’t set for days.';
+  if (f.span.min > 1440) return 'up for ' + Math.round(f.span.min/60) + ' hours straight.';
+  return 'up for ' + fDurW(f.span.min) + ', from ' + fClock(L, f.span.rise) + ' to ' + fClock(L, f.span.set) + (fClock(L, f.span.set).endsWith('.') ? '' : '.');
 }
 function spanText(f, L = M.L){
   if (f.span.down) return 'never rises that night';
@@ -1185,18 +1235,20 @@ function renderStepText(){
   const L = T.L, nm = short(L.name);
   const fd = f => fDate(f.mo, f.d);
   const supers = T.fulls.filter(f => f.super), closest = T.fulls.find(f => f.closest), far = T.fulls.find(f => f.micro);
-  const eclT = T.events.filter(e => e.ecl).map(e => fDate(e.mo, e.d) + ' (' + e.ecl.type + ' ' + e.ecl.kind + ')');
+  const eclT = T.events.filter(e => e.ecl).map(e => fDate(e.mo, e.d) + ' (' + eclName(e.ecl) + ')');
   const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
   const vals = {
-    place: state.latMode ? 'a place at ' + L.name : L.name, year: String(T.Y), nFull: String(T.fulls.length), nNew: String(T.events.filter(e => e.q === 0).length),
+    place: state.latMode ? latWords(state.lat) : L.name, year: String(T.Y), nFull: String(T.fulls.length), nNew: String(T.events.filter(e => e.q === 0).length),
     firstFull: T.fulls[0].name + ' of ' + fd(T.fulls[0]),
-    bright: S.bright ? fDate(S.bright.mo, S.bright.d) : '', brightLen: S.bright ? fDur(S.bright.litMin) : '',
+    bright: S.bright ? fDate(S.bright.mo, S.bright.d) : '', brightLen: S.bright ? fDurW(S.bright.litMin) : '',
     avg: S.avg != null ? Math.round(S.avg) + ' minutes' : '', dmin: S.min ? Math.round(S.min.g) + ' minutes' : '', dmax: S.max ? Math.round(S.max.g) + ' minutes' : '',
     hName: S.harvest ? S.harvest.f.name : '', hDate: S.harvest ? fd(S.harvest.f) : '', hDelay: S.harvest ? delayText(S.harvest) : '',
     sName: S.slow ? S.slow.f.name : '', sDate: S.slow ? fd(S.slow.f) : '', sDelay: S.slow ? delayText(S.slow) : '',
-    longName: S.longF.name, longDate: fd(S.longF), longSpan: spanText(S.longF, L), shortName: S.shortF.name, shortDate: fd(S.shortF), shortSpan: spanText(S.shortF, L),
-    closest: closest.name + ' of ' + fd(closest), closestKm: fKm(closest.dist) + ' km',
-    far: far.name + ' of ' + fd(far), farKm: fKm(far.dist) + ' km', sizePct: Math.round((far.dist/closest.dist - 1)*100) + '%',
+    longName: S.longF.name, longDate: fd(S.longF), longSpan: spanWords(S.longF, L), shortName: S.shortF.name, shortDate: fd(S.shortF), shortSpan: spanWords(S.shortF, L),
+    super1: supers.length === 1 ? 'Only one full moon in ' + T.Y + ' is a supermoon: the ' + closest.name + ' of ' + fd(closest) + ', the closest of the year at ' + fMi(closest.dist) + '.'
+      : supers.length > 1 ? supers.length + ' full moons in ' + T.Y + ' are supermoons. The closest is the ' + closest.name + ' of ' + fd(closest) + ', at ' + fMi(closest.dist) + '.'
+      : 'No full moon in ' + T.Y + ' is a supermoon. The closest is the ' + closest.name + ' of ' + fd(closest) + ', at ' + fMi(closest.dist) + ', just outside the cutoff.',
+    far: far.name + ' of ' + fd(far), farMi: fMi(far.dist), sizePct: Math.round((far.dist/closest.dist - 1)*100) + '%',
     supers: supers.length === 0 ? 'no full moon comes closer than 360,000 km, so there’s no supermoon by the usual rule' :
       supers.length === 1 ? 'it’s the year’s only supermoon, a full moon closer than 360,000 km' : 'it’s one of ' + supers.length + ' supermoons, full moons closer than 360,000 km',
     eclipses: eclT.length ? list(eclT) : 'none',
@@ -1251,15 +1303,15 @@ function showTip(ev){
   const day = M.days[hit.i], L = M.L, e = day.ev;
   let extra = '';
   if (e && e.q === 2){ const f = M.fulls.find(f => f.i === hit.i);
-    extra = `<div class="t2">${f.name}${f.super ? ' · supermoon' : ''}${f.seasonalBlue ? ' · seasonal blue moon' : ''}</div><div class="m">Full at ${fClock(L, e.ms)} · ${fKm(e.dist)} km away</div>`; }
+    extra = `<div class="t2">${f.name}${f.super ? ' · supermoon' : ''}${f.seasonalBlue ? ' · seasonal blue moon' : ''}</div><div class="m">Full at ${fClock(L, e.ms)} · ${fMi(e.dist)} away</div>`; }
   else if (e) extra = `<div class="m">${['New moon','First quarter','Full moon','Last quarter'][e.q]} at ${fClock(L, e.ms)}</div>`;
-  if (e && e.ecl) extra += `<div class="m ecl">${e.ecl.type[0].toUpperCase() + e.ecl.type.slice(1)} ${e.ecl.kind} eclipse${e.ecl.kind === 'lunar' ? (moonH(M.E, e.ecl.ms, L) > 0 ? ', moon up here' : ', moon below the horizon here') : ''}</div>`;
+  if (e && e.ecl) extra += `<div class="m ecl">${cap(eclName(e.ecl))}${e.ecl.kind === 'lunar' ? (moonH(M.E, e.ecl.ms, L) > 0 ? ', moon up here' : ', moon below the horizon here') : ''}</div>`;
   let skyLine = '';
   if (hit.m != null){ const n0 = localToUTC(L, day.y, day.mo, day.d, 720), t = n0 + hit.m*6e4, en = M.E.at(t);
     const a = altOf(en.mra, en.mdec, t, L.lat, L.lon); skyLine = `<div class="m">${fClockMin(720 + hit.m)}${hit.m >= 720 ? ' (next morning)' : ''}: moon ${a >= 0 ? a.toFixed(0) + '° up' : (-a).toFixed(0) + '° below the horizon'}</div>`; }
   tip.innerHTML = `<div class="t">${fDate(day.mo, day.d)}, ${day.y}</div>
     <span class="ph">${phaseName(day)} · ${pct(day.k)} lit</span>${extra}${skyLine}
-    <div class="m" style="margin-top:6px">${day.rise == null && day.set == null ? (day.upMin > 600 || (day.bits && day.bits.every(b => b & 1)) ? 'Moon up all day' : 'No moonrise or moonset') : 'Moonrise ' + fClock(L, day.rise) + ' · Moonset ' + fClock(L, day.set)}${L.tz ? '' : ' (sun time)'}</div>`;
+    <div class="m" style="margin-top:6px">${day.rise == null && day.set == null ? (day.upMin > 600 || (day.bits && day.bits.every(b => b & 1)) ? 'Moon up all day' : 'No moonrise or moonset') : 'Moonrise ' + fClock(L, day.rise) + ' · Moonset ' + fClock(L, day.set)}${L.tz ? '' : ' (sun’s time)'}</div>`;
   tip.style.opacity = 1;
   const w = tip.offsetWidth, h = tip.offsetHeight, g = geo;
   tip.style.left = Math.max(4, x + 16 + w > g.W ? x - w - 16 : x + 16) + 'px';
@@ -1281,7 +1333,7 @@ function liveNumbers(){
   const x = localYMD(L, t), a0 = localToUTC(L, x.y, x.mo, x.d, 0), cr = crossings(Ex, L, a0, a0 + DAY, moonH);
   const r = cr.find(c => c.dir > 0), st = cr.find(c => c.dir < 0);
   document.getElementById('lvRise').textContent = r ? fClock(L, r.ms) : '—';
-  document.getElementById('lvRiseS').textContent = (r ? '' : 'No moonrise today · ') + (st ? 'Moonset ' + fClock(L, st.ms) : 'No moonset today') + (L.tz ? '' : ' (sun time)');
+  document.getElementById('lvRiseS').textContent = (r ? '' : 'No moonrise today · ') + (st ? 'Moonset ' + fClock(L, st.ms) : 'No moonset today') + (L.tz ? '' : ' (sun’s time)');
   const ph = phasesBetween(t, t + 32*DAY), fn = ph.find(p => p.q === 2), nn = ph.find(p => p.q === 0);
   const fy = localYMD(L, fn.ms), My = modelFor(L, fy.y, true), named = My.fulls.find(f => Math.abs(f.ms - fn.ms) < 6e4);
   const dd = ms => Math.max(0, Math.round((Date.UTC(localYMD(L, ms).y, localYMD(L, ms).mo, localYMD(L, ms).d) - Date.UTC(x.y, x.mo, x.d))/DAY));
@@ -1289,13 +1341,13 @@ function liveNumbers(){
   document.getElementById('lvFullS').textContent = (named ? named.name : 'Full moon') + ', ' + fDate(fy.mo, fy.d) + ' at ' + fClock(L, fn.ms);
   const ny = localYMD(L, nn.ms), next = yearCore(ny.y).ph.concat(yearCore(ny.y + 1).ph).find(p => p.ecl && p.ms > t);
   document.getElementById('lvNew').textContent = dd(nn.ms) === 0 ? 'Today' : dd(nn.ms) + (dd(nn.ms) === 1 ? ' day' : ' days');
-  document.getElementById('lvNewS').textContent = 'New moon ' + fDate(ny.mo, ny.d) + (next ? ' · next eclipse: ' + next.ecl.type + ' ' + next.ecl.kind + ', ' + fDate(localYMD(L, next.ms).mo, localYMD(L, next.ms).d) + ', ' + localYMD(L, next.ms).y : '');
+  document.getElementById('lvNewS').textContent = 'New moon ' + fDate(ny.mo, ny.d) + (next ? ' · next eclipse: ' + eclName(next.ecl) + ', ' + fDate(localYMD(L, next.ms).mo, localYMD(L, next.ms).d) + ', ' + localYMD(L, next.ms).y : '');
   document.getElementById('clockPill').textContent = innerWidth < 520 ? 'Live' : 'Live · ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 }
 
 // ---------------- table for the chosen place ----------------
 function table(){
-  const L = M.L; document.getElementById('tblCity').textContent = L.name + ', ' + M.Y + (L.tz ? '' : ' (sun time)');
+  const L = M.L; document.getElementById('tblCity').textContent = (state.latMode ? latWords(state.lat) : L.name) + ', ' + M.Y + (L.tz ? '' : ' (sun’s time)');
   document.querySelector('#tbl tbody').innerHTML = M.fulls.map(f => {
     const sp = f.span, r = sp.down ? 'doesn’t rise' : sp.rise == null ? 'up for days' : fDate(localYMD(L, sp.rise).mo, localYMD(L, sp.rise).d) + ', ' + fClock(L, sp.rise);
     const s = sp.down ? '—' : sp.set == null ? 'up for days' : fDate(localYMD(L, sp.set).mo, localYMD(L, sp.set).d) + ', ' + fClock(L, sp.set);
@@ -1370,6 +1422,7 @@ function refresh(){
   else { geo = layoutMoons(); drawMoons(); overlayMoons(); }
   stage.style.height = geo.H + 'px';
   liveNumbers(); table();
+  const lt = document.getElementById('lgToday'); if (lt) lt.hidden = todayIdx() < 0;
 }
 if (!svg.select('defs').size()){
   const gl = svg.append('defs').append('filter').attr('id','glow').attr('x','-200%').attr('y','-200%').attr('width','500%').attr('height','500%');
@@ -1641,6 +1694,216 @@ syncControls(); refresh(); renderStepText();
   });
 })();
 /* share:end */
+</script>
+<script>
+/* saved:start */
+/* Saved stories and charts (Nov 24, 2026). A reader can save a whole page (the Save button next to Share under the
+   intro, and "Save this story" next to Share at the end) or one chart (a small "Save chart" button under each chart's
+   title, added by this script). The list lives only in the reader's browser (localStorage "tod-saved"): no login, no
+   server, nothing sent anywhere. It's shown on saved/, which can also turn the list into a link to open on another
+   device. A save counts in GoatCounter as save/<page> or save/<page>/<chart> (title says top, end or chart); the
+   reader isn't identified.
+   Charts are found by markup, so new stories get the button with no setup: each <figure>, class="figure",
+   <section class="chart"> or element marked data-save-chart inside <main> that has a title (data-save-title,
+   aria-labelledby, .fig-title, figcaption, h2 or h3 inside it, or else the heading of the block just before it, as in
+   the interactive "prose, then figure" pages). A chart with no id gets one from its title ("chart-" + slug), so links to it stay stable while
+   the title does. data-no-save on an element leaves it out.
+   Master copy: tallorderdigital-site/assets/saved.js. Site pages link it; story pages carry an inline copy written by
+   tools/apply-subscribe.py (with the Save buttons themselves). Styles: "saved:start" / "saved:end" in assets/site.css. */
+(function () {
+  var KEY = "tod-saved", MAX = 300;
+  var NS = "http://www.w3.org/2000/svg";
+
+  // The site root: the logo links home ("../../", or the main site's address on Almanac pages).
+  var brand = document.querySelector(".site-bar .brand");
+  var root;
+  try { root = new URL(brand ? brand.getAttribute("href") : "/", location.href); } catch (e) { root = new URL("/", location.href); }
+  // This page's path from the site root, e.g. "nba/role-call-minutes-usage/".
+  function rel(u) {
+    var p = u.pathname.replace(/index\.html$/, "");
+    if (u.origin === root.origin && p.indexOf(root.pathname) === 0) return p.slice(root.pathname.length);
+    return p.replace(/^\//, "");
+  }
+  var here = rel(location);
+  var pageName = (here.split("/").filter(Boolean).pop() || "home");
+
+  function read() {
+    try {
+      var v = JSON.parse(localStorage.getItem(KEY) || "[]");
+      return Array.isArray(v) ? v.filter(function (x) { return x && typeof x.k === "string" && typeof x.p === "string"; }) : [];
+    } catch (e) { return []; }
+  }
+  function write(list) {
+    try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, MAX))); return true; } catch (e) { return false; }
+  }
+  function keyOf(p, c) { return p + (c ? "#" + c : ""); }
+  function has(k) { return read().some(function (x) { return x.k === k; }); }
+  function add(item) {
+    var list = read().filter(function (x) { return x.k !== item.k; });
+    list.unshift(item);
+    return write(list);
+  }
+  function remove(k) { return write(read().filter(function (x) { return x.k !== k; })); }
+  function count(path, title) {
+    var gc = window.goatcounter;
+    if (gc && gc.count) gc.count({ path: path, title: title || path, event: true });
+  }
+
+  var clean = function (s) { return (s || "").replace(/\s+/g, " ").trim(); };
+  function slug(s) {
+    return clean(s).toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48).replace(/-+$/, "") || "chart";
+  }
+  function metaOf(doc, sel) { var m = doc.querySelector(sel); return m ? clean(m.getAttribute("content")) : ""; }
+  // A page's title, picture and summary (from its link-preview tags).
+  function pageInfo(doc) {
+    var h1 = doc.querySelector("main h1, h1");
+    var t = metaOf(doc, 'meta[property="og:title"]').replace(/\s*·\s*Tall Order Digital$/, "") ||
+            (h1 ? clean(h1.textContent) : "") || clean(doc.title).replace(/\s*·\s*Tall Order Digital$/, "");
+    return { t: t, img: metaOf(doc, 'meta[property="og:image"]'), d: metaOf(doc, 'meta[name="description"]') };
+  }
+
+  // The charts on a page (this one, or one fetched for an imported list), in page order.
+  function findCharts(doc) {
+    var main = doc.querySelector("main") || doc.body;
+    if (!main) return [];
+    var out = [], ids = {};
+    main.querySelectorAll("figure, .figure, section.chart, [data-save-chart]").forEach(function (el) {
+      if (el.closest("[data-no-save], .subscribe, .share-row")) return;
+      for (var i = 0; i < out.length; i++) if (out[i].el.contains(el)) return; // a chart inside a chart counts once
+      var titleEl = null, title = el.getAttribute("data-save-title") || "";
+      var lab = el.getAttribute("aria-labelledby");
+      if (!title && lab && doc.getElementById(lab.split(" ")[0])) titleEl = doc.getElementById(lab.split(" ")[0]);
+      if (!title && !titleEl) titleEl = el.querySelector(".fig-title, figcaption, h2, h3");
+      if (!title && titleEl) title = titleEl.textContent;
+      if (!title) {
+        // No title of its own: the heading just before it ("<div class=prose><h2>…<\/h2><p>…<\/p><\/div>", then the figure).
+        var prev = el.previousElementSibling;
+        var h = prev && (prev.matches("h2, h3") ? prev : prev.querySelector("h2, h3"));
+        if (h && !prev.matches("figure, .figure, section.chart")) title = h.textContent;
+      }
+      title = clean(title);
+      if (!title) return;
+      var id = el.id || "chart-" + slug(title);
+      if (ids[id]) { var n = 2; while (ids[id + "-" + n]) n++; id = id + "-" + n; }
+      ids[id] = true;
+      var sub = el.querySelector(".fig-sub, .sub");
+      out.push({ el: el, id: id, title: title, titleEl: titleEl, sub: sub ? clean(sub.textContent).slice(0, 220) : "" });
+    });
+    return out;
+  }
+
+  function icon() {
+    var s = document.createElementNS(NS, "svg");
+    s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true");
+    var p = document.createElementNS(NS, "path");
+    p.setAttribute("d", "M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.6-6.5 4.6v-16a1 1 0 0 1 1-1z");
+    s.appendChild(p);
+    return s;
+  }
+  // "Saved. See your list" with a link to saved/.
+  function say(msg, text, link) {
+    if (!msg) return;
+    msg.textContent = text;
+    if (link) {
+      msg.appendChild(document.createTextNode(" "));
+      var a = document.createElement("a");
+      a.href = new URL("saved/", root).href;
+      a.textContent = "See your saved list";
+      msg.appendChild(a);
+    }
+    msg.hidden = false;
+  }
+
+  // Every Save button on the page, so they all show the same state (the top and end buttons save the same page).
+  var buttons = [];
+  function label(b, on) {
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    var t = b.querySelector(".save-t");
+    if (t) t.textContent = on ? (b.getAttribute("data-on") || "Saved") : (b.getAttribute("data-off") || "Save");
+  }
+  function refresh() { buttons.forEach(function (b) { label(b.el, has(b.k)); }); }
+
+  function wire(btn, msg, makeItem, where) {
+    if (!btn.querySelector("svg")) btn.insertBefore(icon(), btn.firstChild);
+    var item = makeItem();
+    buttons.push({ el: btn, k: item.k });
+    label(btn, has(item.k));
+    btn.addEventListener("click", function () {
+      if (has(item.k)) {
+        remove(item.k);
+        say(msg, "Removed from your saved list.");
+      } else {
+        var it = makeItem();
+        it.at = Date.now();
+        if (add(it)) {
+          say(msg, it.c ? "Chart saved on this device." : "Saved on this device.", true);
+          count("save/" + pageName + (it.c ? "/" + it.c : ""), "save/" + pageName + (it.c ? "/" + it.c : "") + " (" + where + ")");
+        } else {
+          say(msg, "This browser isn't letting the site save anything (private browsing can do that).");
+        }
+      }
+      refresh();
+    });
+  }
+
+  function init() {
+    var info = pageInfo(document);
+    function pageItem() { return { k: keyOf(here, ""), p: here, c: "", t: info.t, s: "", d: info.d, img: info.img }; }
+
+    // 1. Whole-page buttons, written into the page by tools/apply-subscribe.py.
+    document.querySelectorAll("button.save-btn[data-save='page']").forEach(function (b) {
+      var box = b.closest(".share-top, .share-row");
+      wire(b, box && box.querySelector(".save-msg"), pageItem, b.closest(".share-top") ? "top" : "end");
+    });
+
+    // 2. A "Save chart" button under each chart's title. Only on pages that carry the page buttons (stories), so
+    //    site pages that load this file just for saved/ or the home link don't sprout chart buttons.
+    if (document.querySelector("button.save-btn[data-save='page']")) {
+      var hadHash = location.hash && !document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      findCharts(document).forEach(function (ch) {
+        if (!ch.el.id) ch.el.id = ch.id;
+        var line = document.createElement("p");
+        line.className = "save-chart";
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "save-btn";
+        b.setAttribute("data-off", "Save chart");
+        b.setAttribute("aria-label", "Save chart: " + ch.title);
+        var t = document.createElement("span");
+        t.className = "save-t";
+        b.appendChild(t);
+        var msg = document.createElement("span");
+        msg.className = "save-msg"; msg.setAttribute("role", "status"); msg.hidden = true;
+        line.appendChild(b); line.appendChild(msg);
+        // Right under the title and the lines that belong to it (subtitle, "How to read" link), or at the top of the chart.
+        var after = ch.titleEl && ch.el.contains(ch.titleEl) ? ch.titleEl : null;
+        if (after) {
+          var n = after.nextElementSibling;
+          while (n && n.matches(".fig-sub, .sub, .chart-howto, .fig-dek")) { after = n; n = n.nextElementSibling; }
+          after.parentNode.insertBefore(line, after.nextSibling);
+        } else {
+          ch.el.insertBefore(line, ch.el.firstChild);
+        }
+        wire(b, msg, function () {
+          return { k: keyOf(here, ch.id), p: here, c: ch.id, t: ch.title, s: info.t, d: ch.sub, img: info.img };
+        }, "chart");
+      });
+      // A link to a chart whose id was just given out: go to it now that it exists.
+      if (hadHash) {
+        var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (target) target.scrollIntoView();
+      }
+    }
+
+    // 3. Saving in another tab updates these buttons too.
+    window.addEventListener("storage", function (e) { if (e.key === KEY) refresh(); });
+  }
+
+  window.todSaved = { read: read, write: write, add: add, remove: remove, has: has, keyOf: keyOf, rel: rel, root: root,
+                      findCharts: findCharts, pageInfo: pageInfo, count: count };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+/* saved:end */
 </script>
 <!-- Analytics (both cookie-free): GoatCounter counts visits and reader actions; Cloudflare Web Analytics measures page speed. Same block on every page. -->
 <script data-goatcounter="https://tallorderdigital.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
