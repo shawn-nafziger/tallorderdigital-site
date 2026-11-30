@@ -93,7 +93,7 @@
     </ol>
 
     <h2>Where do the answers come from?</h2>
-    <p>Every answer is worked out from data before it reaches the page, and a question is only asked when the gap between the choices is big enough to matter: at least 40 points, 15 assists, 20 rebounds, 8 threes, 6 blocks or 6 steals, or 2 wins.</p>
+    <p>From NBA.com, the league's official stats. Every answer is worked out from that data before it reaches the page. A question is only asked when the choices are far enough apart to matter. That means a gap of at least 40 points, 15 assists, 20 rebounds, 8 threes, 6 blocks, 6 steals or 2 wins.</p>
     <table class="facts">
       <thead><tr><th scope="col">Questions about</th><th scope="col">Source</th><th scope="col">How it's measured</th></tr></thead>
       <tbody>
@@ -161,9 +161,15 @@
     raw.pool.forEach(function (q) { q.thru = raw.thru; b.q.push(q); b.endless.push(b.q.length - 1); });
     return b;
   }
-  function vsWords(m) {   // "DEN vs. LAL" -> "at home against LAL"; "DEN @ LAL" -> "at LAL"
-    var at = m.indexOf("@") >= 0, other = m.split(/ vs\. | @ /)[1] || "";
-    return at ? "at " + other : "against " + other;
+  // Team names, not codes, in sentences (plain-language standard, Nov 30, 2026).
+  var TEAM = { ATL: "Atlanta", BOS: "Boston", BKN: "Brooklyn", CHA: "Charlotte", CHI: "Chicago", CLE: "Cleveland", DAL: "Dallas",
+    DEN: "Denver", DET: "Detroit", GSW: "Golden State", HOU: "Houston", IND: "Indiana", LAC: "the Clippers", LAL: "the Lakers",
+    MEM: "Memphis", MIA: "Miami", MIL: "Milwaukee", MIN: "Minnesota", NOP: "New Orleans", NYK: "the Knicks", OKC: "Oklahoma City",
+    ORL: "Orlando", PHI: "Philadelphia", PHX: "Phoenix", POR: "Portland", SAC: "Sacramento", SAS: "San Antonio", TOR: "Toronto",
+    UTA: "Utah", WAS: "Washington" };
+  function vsWords(m) {   // "DEN vs. LAL" -> "against the Lakers"; "DEN @ LAL" -> "at the Lakers"
+    var at = m.indexOf("@") >= 0, other = (m.split(/ vs\. | @ /)[1] || "").trim();
+    return (at ? "at " : "against ") + (TEAM[other] || other);
   }
   function renderLive(b, qi, base) {
     var q = b.q[qi], k = q.k, x = q.x;
@@ -187,14 +193,14 @@
     } else if (k === "ln") {
       out.ask = "Who scored more points on " + shortDate(q.night) + "?";
       out.sub = "Box scores from " + longDate(q.night);
-      out.options = q.p.map(function (pl, j) { return { label: pl[0], value: q.v[j], shown: q.v[j] + " pts" }; });
+      out.options = q.p.map(function (pl, j) { return { label: pl[0], value: q.v[j], shown: q.v[j] + " points" }; });
       out.explain = list(q.p.map(function (pl, j) { return pl[0] + " scored " + q.v[j] + " " + vsWords(q.vs[j]); })) + ".";
       out.more = { href: base + "nba/dashboards/game-overview/", label: "See last night's games" };
     } else if (k === "hi") {
-      out.ask = "Whose best scoring game " + so + " is the highest?";
+      out.ask = "Who has scored the most points in one game " + so + "?";
       out.sub = "Most points in one game, through " + thru;
-      out.options = q.p.map(function (pl, j) { return { label: pl[0], value: q.v[j], shown: q.v[j] + " pts" }; });
-      out.explain = q.p[x][0] + " scored " + q.v[x] + " on " + shortDate(q.when[x]) + " " + vsWords(q.vs[x]) + ". " +
+      out.options = q.p.map(function (pl, j) { return { label: pl[0], value: q.v[j], shown: q.v[j] + " points" }; });
+      out.explain = q.p[x][0] + " scored " + q.v[x] + " points on " + shortDate(q.when[x]) + " " + vsWords(q.vs[x]) + ". " +
         list(q.p.map(function (pl, j) { return j === x ? null : pl[0] + " " + q.v[j] + " (" + shortDate(q.when[j]) + ")"; }).filter(Boolean)) + ".";
       out.more = prof(q.p[x]);
     }
@@ -243,7 +249,7 @@
     } else if (k === "dp") {
       var dp = ids.map(P);
       out.ask = "Who was picked earlier in the " + e.y + " NBA draft?";
-      out.sub = "Overall pick number";
+      out.sub = "Where each player was picked: 1st, 2nd, 3rd and so on";
       out.viz = "none";
       out.options = dp.map(function (p) { return { label: p.name }; });
       out.explain = dp[x].name + " went " + ord(e.v[x]) + " overall; " + dp[1 - x].name + " went " + ord(e.v[1 - x]) + ".";
@@ -252,7 +258,7 @@
       var pl = P(ids[0]);
       var intl = /\(/.test(e.o[x]);
       out.ask = "Where did " + pl.name + " play before the NBA?";
-      out.sub = intl ? "Last team before the draft" : "Last team before the draft (college, G League or overseas)";
+      out.sub = intl ? "His last team before the NBA draft" : "His last team before the NBA draft: a college, a high school, a team overseas or the G League (the NBA's minor league)";
       out.viz = "none";
       out.options = e.o.map(function (o) { return { label: o }; });
       out.explain = pl.name + " came to the NBA from " + e.o[x] + ".";
