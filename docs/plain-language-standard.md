@@ -1,10 +1,12 @@
 # Tall Order Digital — Plain-Language Standard
 
-Adopted November 30, 2026. Owner: Shawn Nafziger. **This file is the master copy** (from the Tall Order Digital project, Nov 30, 2026); copies in Claude Projects are reference only.
+Adopted November 30, 2026. Owner: Shawn Nafziger.
+
+**Master copy: `docs/plain-language-standard.md` in the `tallorderdigital-site` repo.** Every repo that builds pages for tallorderdigital.com points here from its `CLAUDE.md`, and the Claude Projects keep a reference copy. If a copy disagrees with this file, this file wins. Change it by PR.
 
 **Read this before writing or changing any words a reader will see:** a story, a showpiece, a dashboard, a data page, a chart, a share card or the weekly email. It applies to every thread and every repo that publishes to tallorderdigital.com, whoever does the writing, person or Claude.
 
-**Where it ranks:** this standard decides how the words read. `docs/seo-standards.md` decides what goes on the page and where. `docs/design-system-and-dataviz-playbook.md` decides how it looks. If they conflict on wording, this standard wins. An SEO title can still match what people search for, as long as it's written in plain words.
+**Where it ranks:** this standard decides how the words read. `seo-standards.md` decides what goes on the page and where. `design-system-and-dataviz-playbook.md` decides how it looks. If they conflict on wording, this standard wins. An SEO title can still match what people search for, as long as it's written in plain words.
 
 **Why it exists:** on Nov 28–29, 2026 Shawn read through the site and found stories written for people who already work in the field. "Heat or growth? What set this summer's power records" uses the names ERCOT, PJM, MISO, CAISO, ISO-NE and NYISO without ever saying what or where they are. It gives gigawatts with nothing to compare them to. It says "population-weighted high" about ten times, and its first paragraph explains the method. Shawn: *"Normal PEOPLE should not need to spend 10 minutes on a page trying to understand WTH it means."*
 
@@ -37,10 +39,10 @@ This is the rule the rest of the standard serves. Shawn decided it as the direct
 
 ### Plain language and search
 The two rarely conflict: people search in plain words ("why did Texas break its power record"), not in our terms ("ERCOT weather-normalized peak demand"). When they do pull apart:
-- **Each element has a job.** The `<title>` carries the phrase people search for, the `<h1>` and subtitle carry the finding, and section headings are the questions people ask. All of them are plain words (`docs/seo-standards.md` §3).
+- **Each element has a job.** The `<title>` carries the phrase people search for, the `<h1>` and subtitle carry the finding, and section headings are the questions people ask. All of them are plain words (`seo-standards.md` §3).
 - **If the search term is jargon, explain it rather than drop it.** People do search "ERCOT", so use it once, explained ("ERCOT, the Texas power grid"), in the title or description and on first mention. Then use the plain name.
 - **Never make a sentence harder to read to fit a keyword in.** A page that readers leave quickly loses rankings anyway. When the two really conflict, clarity wins, and the keyword moves to the `<title>`, the meta description or a heading.
-- Write the search phrases from keyword checks (`docs/seo-plan.md`) into the headings as questions. That is where SEO and plain language help each other most.
+- Write the search phrases from keyword checks (`seo-plan.md`) into the headings as questions. That is where SEO and plain language help each other most.
 
 ### Headlines
 - Say what we found, in words people use: **"Texas now needs a fifth more electricity on a hot day than it did in 2019"**, not "Heat or growth? What set this summer's power records".
@@ -64,7 +66,7 @@ The two rarely conflict: people search in plain words ("why did Texas break its 
 - One idea per sentence. Aim for about 20 words or fewer per sentence on average, and break up anything over 30.
 - Most paragraphs should be 2–4 sentences long.
 - Use the active voice and everyday verbs: "uses", "needs", "went up", not "exhibited", "was observed to increase".
-- Put the subject and the number in the same sentence, so the sentence still makes sense if someone quotes it on its own (this rule is also in `docs/seo-standards.md`).
+- Put the subject and the number in the same sentence, so the sentence still makes sense if someone quotes it on its own (this rule is also in `seo-standards.md`).
 
 ### Names, acronyms and places
 - **Spell out the full name the first time and say where it is:** "ERCOT, which runs the power grid for most of Texas", "PJM, the grid that serves 13 states from New Jersey to Illinois". After that, a short name people can follow ("the Texas grid") beats the acronym.
@@ -76,6 +78,9 @@ The two rarely conflict: people search in plain words ("why did Texas break its 
 - Round the numbers in the story text: "about a fifth more", "23%", "91 GW". Exact figures go in tables and tooltips.
 - Use one way of saying a change per story. Don't mix "+23%", "a fifth more" and "1.23×" for the same thing.
 - Write temperatures as "100 degrees" in sentences. "100°F" is fine in charts and tables.
+
+### Glossary pop-ups are a backup
+Stats, explained (`explained/`) and the glossary pop-ups that link to it stay. But a pop-up doesn't excuse a hard sentence: the sentence has to make sense to someone who never taps it. Write "could still be luck", and let the pop-up on "luck" explain how we measure it.
 
 ### Words from our analysis stay in the method note
 Labels we invent while doing the analysis stay out of the story text and chart titles. Say what they mean instead.
@@ -123,7 +128,7 @@ Measure the headline, dek, headings, story paragraphs and chart titles together 
 - **Target: grade 8–9.** Grade 10 is the most a story should reach. Anything higher gets rewritten before publishing.
 - The score is a smoke alarm, not the goal. A page can score grade 8 and still be full of acronyms, so the two tests in §2 decide. The power-demand story scored grade 8.2 before its rewrite, even with six grid acronyms nobody outside the industry knows. Formulas only count word and sentence length.
 - So also count **unexplained acronyms and analysis terms** in the story text. The target is zero unexplained, and no more than three acronyms in total.
-- `tools/fk.js` computes the grade, the average sentence length and the number of sentences over 30 words: `node tools/fk.js story-text.txt`.
+- `tools/fk.js` computes the grade, the average sentence length and the number of sentences over 30 words: `node tools/fk.js story-text.txt` (the text file holds the story text only, without the method note, tables or footer).
 
 ## 5. Before-and-after example
 
@@ -137,7 +142,7 @@ From `weather/power-demand-heat-records/` (Nov 24, 2026):
 > **Texas now needs a fifth more electricity on a hot day than it did in 2019**
 > On a 100-degree summer day, Texas now uses about 23% more electricity than it did on an equally hot day in 2019. That growth, more than the heat, is why the Texas power grid set a record this summer. The record day was only about 1 degree hotter than the old record day.
 
-The full rewrite is in the Tall Order Digital project, `claude/plain-language-rewrites/power-demand-heat-records.md`.
+The full rewrite is in the Tall Order Digital project, `claude/plain-language-rewrites/power-demand-heat-records.md`. The page itself is generated in the "Multi-source data viz" project (`claude/power-demand-heat-records/09_page.py`), so the rewrite is applied there and then re-copied here.
 
 ## 6. Checklist before publishing
 
@@ -154,4 +159,4 @@ The full rewrite is in the Tall Order Digital project, `claude/plain-language-re
 
 ## 7. Existing pages
 
-Every page published before Nov 30, 2026 gets checked against this standard. The audit and the order of fixes are in the Tall Order Digital project, `claude/plain-language-audit-2026-11-30.md`. Fixing a page means rewriting its words only. Its address, data and charts stay the same, so links and search rankings carry over.
+Every page published before Nov 30, 2026 gets checked against this standard. The audit and the order of fixes are in `docs/plain-language-audit-2026-11-30.md`. Each page is fixed in the template or generator that builds it (see `CLAUDE.md` for which repo), never in the copy here. Fixing a page means rewriting its words only. Its address, data and charts stay the same, so links and search rankings carry over.
