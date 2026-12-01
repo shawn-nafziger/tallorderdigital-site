@@ -31,8 +31,10 @@ This repo is public. Attach or clone `shawn-nafziger/tallorderdigital-site` if y
 - The page's address (`<topic>/<slug>/`) and one or two search phrases to check.
 
 ### 2. Build
+- For multi-source stories, keep the idea's Status and Notes current on the Multi-source tab of the Story Pipeline sheet.
 - Pull the data, check it (match rates for joins, sample sizes, the data repo's methods rules), then do the analysis.
 - Every claim in the text is checked by the build script, which stops if a refresh breaks one.
+- Layout follows the playbook's "Story layout" (section 6): one 860px frame, reading text 680px wide starting at the charts' left edge, every chart on a card. Start the page from an existing story template so it inherits this.
 - Fixed `id` on every chart; site header, share row and Save buttons from `tools/apply-header.py` and `tools/apply-subscribe.py`.
 
 ### 3. Before showing Shawn a draft
@@ -42,6 +44,7 @@ Run and report, in a few lines at the top of your message:
 - **Acronyms and units:** every one explained on first use, three acronyms at most, an everyday comparison for unfamiliar units.
 - **Reading level** of the story text: `node tools/fk.js story-text.txt` (grade 10 or lower, aim for 8–9).
 - **SEO checklist** (`docs/seo-standards.md` §7).
+- **Layout:** `node tools/check-layout.js <the page's folder>` reports no problems (the tool arrives with PR #149; until then, check by eye at desktop width that the text and every chart card start at the same left edge).
 - What you couldn't test.
 
 ### 4. Ship
