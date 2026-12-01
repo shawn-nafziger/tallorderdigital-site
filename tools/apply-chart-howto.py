@@ -5,8 +5,9 @@
     python3 tools/apply-chart-howto.py           (write the links on every page listed below)
     python3 tools/apply-chart-howto.py --check   (exit 1 if any page is out of date; changes nothing)
 
-Each link goes on its own line right under a chart's subtitle, between <!-- chart-howto:start --> / <!-- chart-howto:end -->
-markers, and points at that chart type's page in the guide (explained/charts/<slug>/). Story pages are generated in the
+Each link goes on its own line at the bottom of the chart's card (the <figure>, class="figure" or <section class="chart">
+holding the title), after the chart and its notes (Nov 30, 2026; it sat under the subtitle before, which put too much
+between a chart's title and the chart), between <!-- chart-howto:start --> / <!-- chart-howto:end --> markers, and points at that chart type's page in the guide (explained/charts/<slug>/). Story pages are generated in the
 data repos, so a story re-copied from its repo loses its links: re-run this in the same PR (before structured-data.js
 and sitemap.js), as with apply-subscribe.py. A chart whose title can't be found is reported and skipped, so a story that
 was rebuilt with new chart titles never gets a link in the wrong place; update LINKS when that happens.
@@ -62,13 +63,35 @@ LINKS = {
                                          ("Daylight gained since the solstice", "line-chart")],
 }
 BLOCK = re.compile(r"<!-- chart-howto:start -->.*?<!-- chart-howto:end -->\n?", re.S)
-SUB = re.compile(r'<p class="(?:fig-sub|sub)"[^>]*>.*?</p>', re.S)
+OPEN = re.compile(r'<(figure|section|div)\b([^>]*)>', re.I)
+
+
+def card(html, i):
+    """Start and end (the index of its closing tag) of the innermost chart card around position i, or None."""
+    best = None
+    for m in OPEN.finditer(html, 0, i):
+        tag, attrs = m.group(1).lower(), m.group(2)
+        cls = (re.search(r'class="([^"]*)"', attrs) or [None, ""])[1].split()
+        if not (tag == "figure" or "figure" in cls or (tag == "section" and "chart" in cls)):
+            continue
+        depth, pos = 1, m.end()
+        tags = re.compile(rf'<(/?){tag}\b[^>]*>', re.I)
+        while depth:
+            t = tags.search(html, pos)
+            if not t:
+                break
+            depth += -1 if t.group(1) else 1
+            pos = t.end()
+        close = t.start() if t and not depth else -1
+        if close > i:
+            best = (m.start(), close)  # later starts are nested deeper, so the last match is the innermost
+    return best
 
 
 def link(page, slug):
     depth = page.count("/") + 1
     href = "../" * depth + f"explained/charts/{slug}/"
-    return ('<!-- chart-howto:start --><p class="chart-howto" style="margin:4px 0 0;font:500 13px/1.4 var(--font-data, monospace)">'
+    return ('<!-- chart-howto:start --><p class="chart-howto" style="margin:14px 0 0;font:500 13px/1.4 var(--font-data, monospace)">'
             f'<a href="{href}" style="color:var(--ink-2, inherit);text-underline-offset:2px">How to read a {NAMES[slug]} →</a></p><!-- chart-howto:end -->\n')
 
 
@@ -78,11 +101,11 @@ def apply(page, html, problems):
         i = html.find(title, html.find("<main"))
         if i < 0:
             problems.append(f"{page}: chart not found: {title!r}"); continue
-        m = SUB.search(html, i)
-        nxt = html.find("<h2", i + len(title))
-        if not m or (0 <= nxt < m.start()):
-            problems.append(f"{page}: no subtitle under {title!r}"); continue
-        html = html[:m.end()] + "\n" + link(page, slug) + html[m.end():].lstrip("\n")
+        box = card(html, i)
+        if not box:
+            problems.append(f"{page}: no chart card around {title!r}"); continue
+        end = box[1]
+        html = html[:end].rstrip() + "\n" + link(page, slug) + html[end:]
     return html
 
 
