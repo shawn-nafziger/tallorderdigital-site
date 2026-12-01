@@ -30,8 +30,8 @@
 <link rel="preconnect" href="https://services.swpc.noaa.gov" crossorigin>
 <style>
 :root{
-  /* Site-shell tokens, fixed to dark: this showpiece is dark-only (like the daylight showpiece), so the shared header,
-     share row, subscribe card and footer use the dark palette whatever the reader's theme. */
+  /* Dark by default (the site opens dark). In light mode the page around the chart turns light, and the chart
+     cards keep their own dark colors: the picture only works on black (Dec 1, 2026). */
   --ink-2:#DDDAD3;--ink-3:#9FB1B8;--rule:#1E3A44;--surface:#0a1322;--amber:#F99A2B;--ghost:#3A5762;--navy:#7FC4D6;--funnel:rgba(127,196,214,.28);
   --logo-2:#7FC4D6;--logo-3:#4F8D9E;--logo-4:#2E6272;--logo-ink:#F3F4EF;--logo-sub:#DDDAD3;
   --font-body:Inter,system-ui,sans-serif;--font-data:"JetBrains Mono",monospace;--font-display:"Barlow Semi Condensed",sans-serif;
@@ -156,9 +156,28 @@ th{white-space:normal}
 .related a{display:block;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
 .related a span{display:block;font-size:13.5px;color:var(--ink2);margin-top:4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.theme-toggle{display:none!important}
 @media (prefers-reduced-motion:reduce){.live-pill i{animation:none}}
 
+/* light-frame:start (Dec 1, 2026): light page around the dark chart cards */
+:root[data-theme="light"]{--ink-2:#4A403A;--ink-3:#6E645D;--rule:#DDDAD3;--surface:#ffffff;--amber:#B36000;--ghost:#CDC9C1;--navy:#0A3746;--funnel:rgba(127,196,214,.3);--logo-2:#0A3746;--logo-3:#366F80;--logo-4:#62A8BB;--logo-ink:#201914;--logo-sub:#4A403A;--bg:#F3F4EF;--bg2:#ffffff;--line:#DDDAD3;--ink:#201914;--ink2:#4A403A;--ink3:#6E645D;color-scheme:light;--green:#0F7A4C;--violet:#6B3FB8;--gold:#8A6A00;--accent:#0F7A4C;}
+:root[data-theme="dark"]{color-scheme:dark}
+.stage,.kpchart,.infotip{--bg:#040912;--bg2:#0a1322;--line:#1b2a3f;--ink:#eef3f8;--ink2:#b7c4d4;--ink3:#8494a8;--green:#5cf2a0;--violet:#b98cff;--gold:#ffd76a;--accent:#5cf2a0;color:var(--ink)}
+[data-theme="light"] body{background:var(--bg)}
+[data-theme="light"] h1 span{background:linear-gradient(92deg,#0F7A4C 0%,#127C69 35%,#2B5FA8 65%,#6B3FB8 100%);-webkit-background-clip:text;background-clip:text}
+[data-theme="light"] a{color:#0F6A44}
+[data-theme="light"] .answer b{color:var(--ink)}
+[data-theme="light"] .combo ul{background:#fff;border-color:var(--line);box-shadow:0 18px 40px rgba(32,25,20,.18)}
+[data-theme="light"] .combo li[aria-selected="true"],[data-theme="light"] .seg button[aria-pressed="true"]{background:#E3F1EA}
+[data-theme="light"] .ghost:hover{border-color:var(--ink3)}
+[data-theme="light"] .story{background:var(--bg2)}
+[data-theme="light"] .dots button{background:#CFE0D7}
+[data-theme="light"] .dots button[aria-current="true"]{box-shadow:none}
+[data-theme="light"] .navbtn.primary{color:#fff}
+[data-theme="light"] .key-pin i{background:#201914;box-shadow:0 0 0 3px rgba(32,25,20,.18)}
+[data-theme="light"] .feednote{color:#B3361C}
+[data-theme="light"] .stage,[data-theme="light"] .kpchart{box-shadow:0 18px 50px rgba(32,25,20,.18)}
+.kpchart a,.infotip a{color:#8fe8c0}
+/* light-frame:end */
 /* Site chrome: shared with the rest of tallorderdigital.com */
 .site-bar, .site-foot { max-width: 860px; margin: 0 auto; }
 .site-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0 14px; border-bottom: 1px solid var(--rule); }

@@ -29,8 +29,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* Site-shell tokens, fixed to dark: this showpiece is dark-only, so the shared header, share row, subscribe card
-     and footer use the dark palette whatever the reader's theme (decided Nov 16, 2026). */
+  /* Dark by default (the site opens dark). In light mode the page around the chart turns light, and the chart
+     cards keep their own dark colors: the picture only works on black (Dec 1, 2026). */
   --ink-2:#DDDAD3;--ink-3:#9FB1B8;--rule:#1E3A44;--surface:#0c1124;--amber:#F99A2B;--ghost:#3A5762;--navy:#7FC4D6;--funnel:rgba(127,196,214,.28);
   --logo-2:#7FC4D6;--logo-3:#4F8D9E;--logo-4:#2E6272;--logo-ink:#F3F4EF;--logo-sub:#DDDAD3;
   --font-body:Inter,system-ui,sans-serif;--font-data:"JetBrains Mono",monospace;--font-display:"Barlow Semi Condensed",sans-serif;
@@ -129,7 +129,6 @@ td{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--ink2)}
 .crumbrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 0}
 .crumbs{font:400 13px Inter,sans-serif;color:var(--ink3)}
 .live-pill{font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
-.theme-toggle{display:none!important}
 .crumbs a{color:var(--ink2);text-decoration:none}.crumbs a:hover{text-decoration:underline}
 .byline{font:400 13px "JetBrains Mono",monospace;color:var(--ink3);margin:-10px 0 24px}
 .answer{font-size:clamp(17px,2vw,19px);color:var(--ink);max-width:760px;margin:0 0 12px}
@@ -144,6 +143,20 @@ h2.sec{font:700 26px/1.2 Fraunces,Georgia,serif;margin:46px 0 10px}
 .related a span{display:block;font-size:13.5px;color:var(--ink2);margin-top:4px}
 caption{caption-side:top;text-align:left;font-size:14px;color:var(--ink2);padding:0 0 8px}
 
+/* light-frame:start (Dec 1, 2026): light page around the dark chart cards */
+:root[data-theme="light"]{--ink-2:#4A403A;--ink-3:#6E645D;--rule:#DDDAD3;--surface:#ffffff;--amber:#B36000;--ghost:#CDC9C1;--navy:#0A3746;--funnel:rgba(127,196,214,.3);--logo-2:#0A3746;--logo-3:#366F80;--logo-4:#62A8BB;--logo-ink:#201914;--logo-sub:#4A403A;--bg:#F3F4EF;--bg2:#ffffff;--line:#DDDAD3;--ink:#201914;--ink2:#4A403A;--ink3:#6E645D;color-scheme:light;--sun:#A35A00;--sun2:#B3361C;--sky:#0A3746;--accent:#A35A00;}
+:root[data-theme="dark"]{color-scheme:dark}
+.stage{--bg:#060914;--bg2:#0c1124;--line:#1f2745;--ink:#eef1fb;--ink2:#b9c0d9;--ink3:#7f88a8;--sun:#ffc861;--sun2:#ff8a4c;--sky:#8fd0ff;--accent:#ffc861;color:var(--ink)}
+[data-theme="light"] body{background:var(--bg)}
+[data-theme="light"] h1 span{background:linear-gradient(90deg,#B36000,#C2410C 55%,#7A3FB0);-webkit-background-clip:text;background-clip:text}
+[data-theme="light"] .combo ul{background:#fff;border-color:var(--line);box-shadow:0 18px 40px rgba(32,25,20,.18)}
+[data-theme="light"] .combo li[aria-selected="true"],[data-theme="light"] .seg button[aria-pressed="true"]{background:#EFE7DC}
+[data-theme="light"] .story{background:var(--bg2)}
+[data-theme="light"] .dots button{background:#D8D3CA}
+[data-theme="light"] .dots button[aria-current="true"]{box-shadow:none}
+[data-theme="light"] .navbtn.primary{color:#fff}
+[data-theme="light"] .stage{box-shadow:0 18px 50px rgba(32,25,20,.18)}
+/* light-frame:end */
 /* Site chrome: shared with the rest of tallorderdigital.com */
 .site-bar, .site-foot { max-width: 860px; margin: 0 auto; }
 .site-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0 14px; border-bottom: 1px solid var(--rule); }
@@ -603,7 +616,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   <p>No cookies. Visits are counted anonymously (<a href="../../about/#privacy">privacy</a>).</p>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="../../assets/vendor/d3-7.9.0.min.js"></script>
 <script>
 (function(){
 "use strict";

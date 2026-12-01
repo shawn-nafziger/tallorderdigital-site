@@ -29,16 +29,26 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* Site-shell tokens, fixed to dark: this showpiece is dark-only, like "A year of daylight", so the shared header,
-     share row, subscribe card and footer use the dark palette whatever the reader's theme. */
+  /* Dark by default (the site opens dark). In light mode the page around the chart turns light, and the chart card
+     (.stage) keeps its own dark colors: the moons and the night sky only work on black (Dec 1, 2026). */
   --ink-2:#DDDAD3;--ink-3:#9FB1B8;--rule:#1E3A44;--surface:#0b1022;--amber:#F99A2B;--ghost:#3A5762;--navy:#7FC4D6;--funnel:rgba(127,196,214,.28);
   --logo-2:#7FC4D6;--logo-3:#4F8D9E;--logo-4:#2E6272;--logo-ink:#F3F4EF;--logo-sub:#DDDAD3;
   --font-body:Inter,system-ui,sans-serif;--font-data:"JetBrains Mono",monospace;--font-display:"Barlow Semi Condensed",sans-serif;
   --bg:#05070f;--bg2:#0b1022;--line:#1d2443;--ink:#eef1fb;--ink2:#b9c0d9;--ink3:#7f88a8;
   --moon:#e4e9ff;--moon2:#b9c6ff;--sky:#9fc3ff;--accent:#dfe6ff;--sun:#ffc861;--red:#ff8a6b;
 }
+:root[data-theme="light"]{
+  --ink-2:#4A403A;--ink-3:#6E645D;--rule:#DDDAD3;--surface:#ffffff;--amber:#B36000;--ghost:#CDC9C1;--navy:#0A3746;--funnel:rgba(127,196,214,.3);
+  --logo-2:#0A3746;--logo-3:#366F80;--logo-4:#62A8BB;--logo-ink:#201914;--logo-sub:#4A403A;
+  --bg:#F3F4EF;--bg2:#ffffff;--line:#DDDAD3;--ink:#201914;--ink2:#4A403A;--ink3:#6E645D;
+  --moon:#201914;--moon2:#3D4A8F;--sky:#0A3746;--red:#B3361C;color-scheme:light;
+}
+:root[data-theme="dark"]{color-scheme:dark}
+/* the chart card stays dark in both modes */
+.stage{--ink:#eef1fb;--ink2:#b9c0d9;--ink3:#7f88a8;--moon:#e4e9ff;--moon2:#b9c6ff;--red:#ff8a6b;color:var(--ink)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
+[data-theme="light"] body{background:var(--bg)}
 body{margin:0;background:radial-gradient(1100px 560px at 75% -12%,#1a2150 0%,transparent 60%),radial-gradient(700px 400px at 5% 10%,#11163a 0%,transparent 70%),var(--bg);color:var(--ink);font:400 16.5px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
 a{color:var(--sky)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
@@ -46,6 +56,7 @@ a{color:var(--sky)}
 .live-pill i{width:7px;height:7px;border-radius:50%;background:#5cf2a0;box-shadow:0 0 0 0 rgba(92,242,160,.6);animation:pulse 2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(92,242,160,.55)}70%{box-shadow:0 0 0 8px rgba(92,242,160,0)}100%{box-shadow:0 0 0 0 rgba(92,242,160,0)}}
 h1{font:700 clamp(36px,5.6vw,66px)/1.02 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:22px 0 18px;max-width:1100px}
+[data-theme="light"] h1 span{background:linear-gradient(90deg,#201914,#3D4A8F 55%,#5B63B8);-webkit-background-clip:text;background-clip:text}
 h1 span{background:linear-gradient(90deg,#f7f3e6,#c9d3ff 50%,#9aa6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{font:500 clamp(19px,2.4vw,23px)/1.4 Inter,system-ui,sans-serif;color:var(--ink);max-width:760px;margin:0 0 18px}
 .deck{font-size:clamp(17px,2.1vw,20px);color:var(--ink2);max-width:720px;margin:0 0 26px}
@@ -54,6 +65,13 @@ h1 span{background:linear-gradient(90deg,#f7f3e6,#c9d3ff 50%,#9aa6ff);-webkit-ba
 .combo{position:relative}
 .combo input{font:500 15px Inter,sans-serif;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:10px;height:44px;padding:0 34px 0 12px;width:250px;background-image:linear-gradient(45deg,transparent 50%,var(--ink3) 50%),linear-gradient(135deg,var(--ink3) 50%,transparent 50%);background-position:calc(100% - 17px) 19px,calc(100% - 12px) 19px;background-size:5px 5px;background-repeat:no-repeat}
 .combo input::placeholder{color:var(--ink3)}
+[data-theme="light"] .combo ul{background:#fff;border-color:var(--line);box-shadow:0 18px 40px rgba(32,25,20,.18)}
+[data-theme="light"] .combo li[aria-selected="true"],[data-theme="light"] .seg button[aria-pressed="true"],[data-theme="light"] .yearbox button:hover,[data-theme="light"] .sweep:hover{background:#E7E9F2}
+[data-theme="light"] .story{background:var(--bg2)}
+[data-theme="light"] .dots button{background:#C9CCDA}
+[data-theme="light"] .dots button[aria-current="true"]{box-shadow:none}
+[data-theme="light"] .navbtn.primary{color:#fff}
+[data-theme="light"] .stage{box-shadow:0 18px 50px rgba(32,25,20,.18)}
 .combo ul{position:absolute;z-index:10;top:48px;left:0;width:280px;max-height:320px;overflow-y:auto;margin:0;padding:6px;list-style:none;background:#0d1330;border:1px solid #2c3664;border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
 .combo li{padding:9px 10px;border-radius:7px;cursor:pointer;font:400 14.5px Inter,sans-serif;color:var(--ink2);display:flex;justify-content:space-between;gap:10px}
 .combo li small{font:400 11px "JetBrains Mono",monospace;color:var(--ink3);align-self:center}
@@ -142,7 +160,6 @@ td:first-child{color:var(--ink)}
 .crumbrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 0}
 .crumbs{font:400 13px Inter,sans-serif;color:var(--ink3)}
 .live-pill{font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
-.theme-toggle{display:none!important}
 .crumbs a{color:var(--ink2);text-decoration:none}.crumbs a:hover{text-decoration:underline}
 .byline{font:400 13px "JetBrains Mono",monospace;color:var(--ink3);margin:-10px 0 24px}
 .answer{font-size:clamp(17px,2vw,19px);color:var(--ink);max-width:780px;margin:0 0 12px}
@@ -619,7 +636,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   <p>No cookies. Visits are counted anonymously (<a href="../../about/#privacy">privacy</a>).</p>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="../../assets/vendor/d3-7.9.0.min.js"></script>
 <script>
 (function(){
 "use strict";
