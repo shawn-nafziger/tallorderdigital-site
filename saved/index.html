@@ -32,6 +32,7 @@
 /* Saved page only (Nov 24, 2026). The list lives in the reader's browser (localStorage "tod-saved", assets/saved.js);
    this page draws it. A link made with "Copy a link to this list" carries the list in ?list=, so it opens on another device. */
 #bar[hidden], #actions[hidden], #empty[hidden], #import[hidden] { display: none; }
+.saved-lede .bm { width: .9em; height: .9em; vertical-align: -.1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
 .saved-lede { font-size: 19px; line-height: 1.5; color: var(--ink-2); margin-top: 18px; max-width: 34em; }
 .saved-note { font: 400 13px/1.5 var(--font-data); color: var(--ink-3); margin-top: 10px; max-width: 46em; }
 .saved-note a { color: var(--ink-2); }
@@ -106,7 +107,7 @@
   <section aria-labelledby="saved-h">
     <p class="kicker">Your list</p>
     <h1 id="saved-h">Saved stories and charts</h1>
-    <p class="saved-lede">Everything you've saved, newest first. Look for <b>Save</b> under a story's headline, or <b>Save chart</b> under any chart.</p>
+    <p class="saved-lede">Everything you've saved, newest first. To save a story, tap <b>Save</b> under its headline. To save one chart, tap the bookmark <svg class="bm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.6-6.5 4.6v-16a1 1 0 0 1 1-1z"/></svg> at its top right.</p>
     <p class="saved-note">Your list stays in this browser on this device: there's no account, and it's never sent anywhere. Clearing your browser's site data erases it. To open it on another device, use <b>Copy a link to this list</b> below. (<a href="../about/#privacy">Privacy</a>)</p>
     <div class="saved-import" id="import" hidden></div>
     <div class="saved-bar" id="bar" hidden>
@@ -116,7 +117,7 @@
     <ul class="saved-list" id="list"></ul>
     <div class="saved-empty" id="empty" hidden>
       <p>Nothing saved yet.</p>
-      <p>Browse <a href="../stories/">Data stories</a>, <a href="../weather/">Weather</a> or <a href="../nba/">NBA</a>, and tap <b>Save</b> on anything you want to come back to.</p>
+      <p>Browse <a href="../stories/">Data stories</a>, <a href="../weather/">Weather</a> or <a href="../nba/">NBA</a>, and tap <b>Save</b> on a story, or the bookmark on a chart, to come back to it here.</p>
     </div>
     <div class="saved-actions" id="actions" hidden>
       <button type="button" id="copy">Copy a link to this list</button>
