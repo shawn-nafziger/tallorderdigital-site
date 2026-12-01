@@ -44,7 +44,7 @@ Run and report, in a few lines at the top of your message:
 - **Acronyms and units:** every one explained on first use, three acronyms at most, an everyday comparison for unfamiliar units.
 - **Reading level** of the story text: `node tools/fk.js story-text.txt` (grade 10 or lower, aim for 8–9).
 - **SEO checklist** (`docs/seo-standards.md` §7).
-- **Layout:** `node tools/check-layout.js <the page's folder>` reports no problems (the tool arrives with PR #149; until then, check the page by eye against the playbook's "Story layout").
+- **Layout:** `node tools/check-layout.js <the page's folder>` reports no problems (the same check runs on every pull request; without the site repo, check the page by eye against the playbook's "Story layout").
 - What you couldn't test.
 
 ### 4. Ship
