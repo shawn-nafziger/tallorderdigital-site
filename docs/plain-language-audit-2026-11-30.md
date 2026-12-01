@@ -21,9 +21,11 @@ Every story, showpiece, explainer and dashboard on tallorderdigital.com, checked
 
 ## Priority 1: rewrite this week
 
+**Status (Dec 1, 2026):** power demand done Nov 30; the four Check the Take pieces (Kessler, Wembanyama, the Heat and Luka) done in #144. The midterms page is left.
+
 | Page | Main problems | Fix |
 |---|---|---|
-| `weather/power-demand-heat-records/` | Six grid acronyms never explained (PJM ×8, ERCOT ×7…). "GW" ×10 with no reference point. "Population-weighted" and "modeled peak" everywhere. Method in the opening paragraph. The dek says three records, but a table heading says four grids "beat their highest". No "why should I care". | **Rewrite done:** in the Tall Order Digital project, `claude/plain-language-rewrites/power-demand-heat-records.md`, to be applied in the page's generator. Also check the old Texas record date (Aug 20, 2024 on the page, but EIA's Aug 2026 note says Aug 10, 2023; both are 85.5 GW). |
+| `weather/power-demand-heat-records/` | Six grid acronyms never explained (PJM ×8, ERCOT ×7…). "GW" ×10 with no reference point. "Population-weighted" and "modeled peak" everywhere. Method in the opening paragraph. The dek says three records, but a table heading says four grids "beat their highest". No "why should I care". | **Done Nov 30, 2026** (republished; rewrite in `docs/plain-language-example-power-demand.md`). Also check the old Texas record date (Aug 20, 2024 on the page, but EIA's Aug 2026 note says Aug 10, 2023; both are 85.5 GW). |
 | `nba/check-the-take-kessler-field-goal-percentage/` | "+8.8 pp", "1.4 times the normal chance wobble", "expected eFG%", "per 100 possessions… just short of beyond luck", "on/off" (×4). | Say "8.8 points better than the league's 53.5%". Replace "N times the chance wobble" with a verdict: "could still be luck" / "too big to be luck". Explain "expected" once: "what an average player would make on the same shots". Say "on/off" as "with him on the floor vs. off it". |
 | `nba/check-the-take-wembanyama-rim-shots/` | The same pp and wobble talk in the lead box: "+5.0 pp rise, 1.5 times the normal chance wobble", "±3.3 pp". | The same fixes. The lead box should read like: "Probably, but it's too early to be sure. 41% of his shots now come at the rim, up from 36%." |
 | `nba/check-the-take-heat-luck/` | "opponents' shot diet… was worth an expected eFG% of 52.9%". "Percentage points" and "chance wobble" chips. | Replace with: "Miami's opponents are taking harder shots than almost anyone's: shots that an average team would make less often." |
