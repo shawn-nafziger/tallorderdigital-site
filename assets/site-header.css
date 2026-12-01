@@ -2,8 +2,8 @@
 /* Site header (sitewide, Nov 2, 2026): pinned to the top while you scroll.
    On phones (680px and narrower) it slides away while you scroll down and comes back as soon as you scroll up
    (assets/site-header.js). Menu (Nov 16, 2026): Data stories ("Stories" on narrow phones), Weather, NBA, each with a
-   faint underline; then About, Subscribe (outlined; an envelope icon on phones), the search icon and the light/dark
-   button. The menu itself is written by tools/apply-header.py.
+   faint underline; then About, Subscribe (outlined; an envelope icon on phones), the Saved bookmark (once something
+   is saved), the search icon and the light/dark button. The menu itself is written by tools/apply-header.py.
    Master copy: tallorderdigital-site/assets/site-header.css. Self-contained pages (stories, dashboards)
    carry an inline copy written by tools/apply-header.py; edit this file, then re-run that tool. */
 :root { --header-h: 76px; }
@@ -18,6 +18,36 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 .site-bar .nav-search:hover { color: var(--amber); }
 .site-nav .nav-search[aria-current="page"] { color: var(--ink); box-shadow: none; padding-bottom: 0; }
 .site-bar .nav-search:focus-visible { outline: 2px solid var(--amber); outline-offset: -4px; }
+/* Saved (Nov 30, 2026): a bookmark linking to saved/, with how many stories and charts are saved in a small ink badge.
+   Hidden until the reader saves something (the line after it in the menu shows it before the page draws). */
+.site-nav .nav-saved { position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; margin: -12px -10px -12px -6px;
+  border-radius: 50%; color: var(--ink-2); }
+.site-nav .nav-saved[hidden] { display: none; }
+.nav-saved svg { width: 19px; height: 19px; }
+.nav-saved .n { position: absolute; top: 6px; right: 5px; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 8px;
+  background: var(--ink); color: var(--bg); font: 600 9.5px/15px var(--font-data, monospace); letter-spacing: 0; text-align: center; }
+.nav-saved .n:empty { display: none; }
+.site-bar .nav-saved:hover { color: var(--amber); }
+.site-nav .nav-saved[aria-current="page"] { color: var(--ink); box-shadow: none; padding-bottom: 0; }
+.site-nav .nav-saved[aria-current="page"] svg { fill: currentColor; }
+.site-bar .nav-saved:focus-visible { outline: 2px solid var(--amber); outline-offset: -4px; }
+/* The menu drops under the logo whenever it doesn't fit beside it (Nov 30, 2026). Story templates only wrapped at 420px
+   and under, so between about 420 and 600px the menu ran off the right edge, hiding Subscribe, search and the theme button. */
+.site-bar { flex-wrap: wrap; row-gap: 4px; }
+.site-bar .site-nav { margin-left: auto; }
+/* When the menu sits under the logo (under 780px, where it no longer fits beside it; Nov 30, 2026): 12px more space under
+   the logo, so the Saved badge doesn't crowd "DIGITAL", and the menu runs the full width, starting under the left edge
+   of the logo's orange bar and ending at the right margin (spread evenly on phones, 480px and under). */
+@media (max-width: 779px) {
+  .site-bar { row-gap: 16px; }
+  .site-bar .site-nav { flex: 1 1 100%; margin-left: 0; justify-content: space-between; }
+}
+/* Wider than a phone, spreading every item evenly leaves big gaps between the topics: keep the topics together on the
+   left and the site links on the right. */
+@media (min-width: 481px) and (max-width: 779px) {
+  .site-bar .site-nav { justify-content: flex-start; }
+  .site-bar .site-nav .nav-about { margin-left: auto; }
+}
 /* Subscribe (Nov 4, 2026): the one outlined menu item, so the weekly email is easy to find. Ink, never orange
    (orange is reserved for data meaning). Text on wider screens, an envelope icon on phones. */
 .site-nav .nav-sub { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; margin: -8px 0;
@@ -47,13 +77,20 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   .site-nav .nav-about { margin-left: 8px; }
   .site-nav .nav-about::before { left: -11px; height: 14px; margin-top: -7px; }
 }
-/* Narrowest phones (360px and under): tighter menu so everything fits on one row with the divider
-   (Nov 23, 2026: tightened again after "Stories / Weather / NBA" ran 18px off a 320px screen). */
+/* Phones (420px and under) get a tighter menu, and the narrowest (360px and under) tighter still, so everything fits
+   on one row with the divider (Nov 23, 2026: tightened again after "Stories / Weather / NBA" ran 18px off a 320px
+   screen; Nov 30, 2026: again for the Saved bookmark). */
+@media (max-width: 420px) {
+  .site-bar .site-nav { gap: 8px; letter-spacing: .02em; }
+}
 @media (max-width: 360px) {
   .site-bar .site-nav { gap: 6px; letter-spacing: 0; }
   .site-bar .site-nav .nav-about { margin-left: 4px; }
   .site-bar .site-nav .nav-about::before { left: -6px; }
+  /* Room for the Saved bookmark (Nov 30, 2026): the four icons get 38px boxes instead of 44px. */
+  .site-bar .site-nav .nav-sub, .site-bar .site-nav .nav-saved, .site-bar .site-nav .nav-search, .site-bar .theme-toggle { width: 38px; }
 }
+@media (max-width: 340px) { .site-bar .site-nav { gap: 4px; } }
 /* Animated logo intro: hide the static logo until assets/site-header.js takes over (home: the hero; elsewhere: the header logo). */
 .tod-intro .hero-logo .mark rect, .tod-intro .hero-logo .wm,
 .tod-intro body:not(:has(.hero-logo)) .site-bar .brand .mark rect,

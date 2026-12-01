@@ -40,6 +40,13 @@ TOGGLE = ('<button type="button" class="theme-toggle" aria-label="Switch theme">
           '</button>')
 MAIL = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
         'stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg>')
+# Saved list (Nov 30, 2026): a bookmark between Subscribe and search, linking to saved/, with how many items are saved.
+# It stays hidden until the reader has saved something; the line after it shows it (and the count) before the page draws,
+# reading the list assets/saved.js keeps (localStorage "tod-saved"), so nothing moves. saved.js keeps it current.
+BOOKMARK = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" '
+            'aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.6-6.5 4.6v-16a1 1 0 0 1 1-1z"/></svg>')
+SAVED_NAV = ('<script>try{var s=JSON.parse(localStorage.getItem("tod-saved")||"[]"),a=document.currentScript.previousElementSibling;'
+             'if(Array.isArray(s)&&s.length){a.hidden=false;a.querySelector(".n").textContent=s.length;a.setAttribute("aria-label","Saved ("+s.length+")")}}catch(e){}</script>')
 TBLOCK = re.compile(r"/\* theme-toggle:start \*/.*?/\* theme-toggle:end \*/", re.S)
 TSCRIPT = re.compile(r"<script>\s*/\* theme-toggle:start \*/.*?/\* theme-toggle:end \*/\s*</script>\n?", re.S)
 BLOCK = re.compile(r"/\* site-header:start \*/.*?/\* site-header:end \*/", re.S)
@@ -64,12 +71,13 @@ def section_of(path):
         return ""
     top = rel.split("/", 1)[0] if "/" in rel else ""
     return {"nba": "nba", "takes": "nba", "weather": "weather", "stories": "stories", "politics": "stories",
-            "travel": "stories", "numbers": "stories", "culture": "stories", "nature": "stories", "about": "about", "subscribe": "subscribe", "search": "search"}.get(top, "")
+            "travel": "stories", "numbers": "stories", "culture": "stories", "nature": "stories", "about": "about", "subscribe": "subscribe", "search": "search", "saved": "saved"}.get(top, "")
 
 
 def menu(root, here):
     """The whole menu, written fresh every time: Data stories, Weather, NBA (order and label from Nov 16, 2026;
-    "Stories" on narrow phones), | About, Subscribe, then the search icon and the light/dark button. The three topics
+    "Stories" on narrow phones), | About, Subscribe, the Saved bookmark (only once something is saved; Nov 30, 2026),
+    then the search icon and the light/dark button. The three topics
     carry .nav-topic, a faint underline each so they read as three separate items. A thin divider before About
     (Nov 9, 2026) separates the topics from the site links (.nav-about in assets/site-header.css). The section the
     page belongs to is marked as current."""
@@ -80,6 +88,7 @@ def menu(root, here):
             f'<a class="nav-topic" href="{root}nba/"{cur("nba")}>NBA</a>'
             f'<a class="nav-about" href="{root}about/"{cur("about")}>About</a>'
             f'<a class="nav-sub" href="{root}subscribe/"{cur("subscribe")}><span class="t">Subscribe</span>{MAIL}</a>'
+            f'<a class="nav-saved" href="{root}saved/" aria-label="Saved"{cur("saved")} hidden>{BOOKMARK}<span class="n"></span></a>{SAVED_NAV}'
             f'<a class="nav-search" href="{root}search/" aria-label="Search"{cur("search")}>{ICON}</a>'
             f'{TOGGLE}</nav>')
 
