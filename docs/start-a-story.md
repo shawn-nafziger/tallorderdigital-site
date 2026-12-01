@@ -31,8 +31,10 @@ This repo is public. Attach or clone `shawn-nafziger/tallorderdigital-site` if y
 - The page's address (`<topic>/<slug>/`) and one or two search phrases to check.
 
 ### 2. Build
+- For multi-source stories, keep the idea's Status and Notes current on the Multi-source tab of the Story Pipeline sheet.
 - Pull the data, check it (match rates for joins, sample sizes, the data repo's methods rules), then do the analysis.
 - Every claim in the text is checked by the build script, which stops if a refresh breaks one.
+- Layout follows the playbook's "Story layout" section (`docs/design-system-and-dataviz-playbook.md`), as it stands when you build; don't copy its numbers into the story's notes. Start the page from an existing story template so it inherits the current layout.
 - Fixed `id` on every chart; site header, share row and Save buttons from `tools/apply-header.py` and `tools/apply-subscribe.py`.
 
 ### 3. Before showing Shawn a draft
@@ -42,6 +44,7 @@ Run and report, in a few lines at the top of your message:
 - **Acronyms and units:** every one explained on first use, three acronyms at most, an everyday comparison for unfamiliar units.
 - **Reading level** of the story text: `node tools/fk.js story-text.txt` (grade 10 or lower, aim for 8–9).
 - **SEO checklist** (`docs/seo-standards.md` §7).
+- **Layout:** `node tools/check-layout.js <the page's folder>` reports no problems (the same check runs on every pull request; without the site repo, check the page by eye against the playbook's "Story layout").
 - What you couldn't test.
 
 ### 4. Ship
@@ -49,4 +52,4 @@ Run and report, in a few lines at the top of your message:
 - Lead each PR with what Shawn needs to know and do, in plain words.
 
 ## Changing a rule
-Change the doc in `docs/` by PR, and note the date. Nothing else needs updating: threads read this repo, not pasted copies. If a project doc somewhere repeats a rule, replace it with a pointer to this file.
+Change the doc in `docs/` by PR, and note the date. This file only points to the other docs, so layout, SEO or wording changes made there reach every new story without touching this file. Nothing else needs updating: threads read this repo, not pasted copies. If a project doc somewhere repeats a rule, replace it with a pointer to this file.

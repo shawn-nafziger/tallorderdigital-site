@@ -46,6 +46,19 @@ Every story, showpiece, explainer and dashboard on tallorderdigital.com, checked
 | `explained/charts/heatmap/`, `dot-map/`, `histogram/`, `treemap/` | They use "MW" and "PJM" without explaining them (the electricity example data). Spell out "megawatts" and give PJM's region. |
 | `nba/dashboards/player-profile/`, `team-profile/` | The `<h1>` is empty in the HTML until a script fills it. That's an SEO-standards issue more than wording, but it means no headline for crawlers or for anyone whose scripts fail. |
 
+## Trivia (checked Nov 30, 2026; fixed in site PR #139)
+
+The three trivia pages (`trivia/`, `trivia/weather/`, `trivia/nba/`) and every question and answer as players see them: 3,822 weather questions, 2,793 past-season NBA questions and the 1,080 in that day's this-season NBA file. The question wording lives in the game engines (`claude/trivia/engine.js`, `claude/trivia/nba/engine.js` in the Tall Order Digital project), so one fix covers every day's questions, including the ones the morning NBA run builds.
+
+**Before:** reading level was already fine (grade 5–7.6, no question sentence over 30 words). The read-through found:
+- Team codes in this season's NBA answers ("scored 38 at IND", "against LAC").
+- Abbreviated units in sentences ("averages 90 in of snow", "91.8°F", "38 pts").
+- Our own shorthand in the record-lows questions ("A steady climate would give about 73", "within what chance alone produces").
+- Awkward lines: "a reading it has hit twice", "Whose best scoring game so far this season is the highest?", and a pre-draft-team hint that left out high school (LeBron's answer).
+- On the pages: NOAA never spelled out, "the sun's own math", 3 sentences over 30 words, and "Where do the answers come from?" not answered in its first sentence.
+
+**After (PR #139):** sentences say degrees, below zero, inches and points (option buttons and charts keep °F and "in"); team names instead of codes; "if the climate weren't changing"; "reached on July 4, 1911 and on one other day"; "Who has scored the most points in one game so far this season?"; NOAA spelled out where it first appears; the G League explained. Scores: pages grade 5.3–5.8, questions 6.9 (weather), 7.5 (past NBA), 7.0 (this season), no sentence over 30 words anywhere. The remaining capital letters are state codes and players' initials.
+
 ## Passes (no change needed, or one small touch)
 
 `weather/every-thanksgiving-weather/` · `weather/shortest-day-of-the-year/` · `weather/year-of-daylight-hours/` · `weather/almanac/` and city pages (sample: Indianapolis) · `travel/flight-delays-us-airlines/` · `travel/flight-delays-domino-effect/` · `travel/airport-delays/` and airport pages (sample: Indianapolis) · `travel/seaweed-beaches-sargassum/` · `numbers/how-much-is-a-billion/` · `numbers/state-vs-country-size/` and `/alaska/` · `culture/blockbusters-got-longer/` (its grade-11 score comes from the 466-item list of films; the story text reads fine) · `nature/houseplants-native-homes/` (the long sentences are in the data notes) · `politics/midterms-2026/districts/` · `politics/midterms-2026/results/` · `nba/every-season-starts-fast-pace-fouls/` · `nba/weird-stat/` · `nba/dashboards/game-overview/`, `hot-cold/`, `team-ratings/` · `explained/true-shooting/` (the formula is the point of the page; the dek explains it) · `explained/charts/` and the other 17 chart pages (grade 3.5–5.9).
