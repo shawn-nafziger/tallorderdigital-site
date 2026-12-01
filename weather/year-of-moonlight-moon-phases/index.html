@@ -1010,7 +1010,7 @@ const svg = d3.select('#ov'), tip = document.getElementById('tip');
 let geo = null;
 const DPR = () => Math.min(2, devicePixelRatio || 1);
 function drawMoon(c, x, y, r, day, flip, opts = {}){
-  const k = day.k, lit = opts.lit || '#eef0f8';
+  const k = day.k, lit = opts.lit || '#eef0f8'; if (!(r > 0)) return;
   c.save(); c.translate(x, y);
   // lit-limb direction: position angle χ from north through east; east is left with north up
   let th = Math.atan2(-Math.cos(day.chi*RAD), -Math.sin(day.chi*RAD)); if (flip) th += Math.PI;
@@ -1465,6 +1465,9 @@ document.getElementById('yPrev').addEventListener('click', () => { state.year = 
 document.getElementById('yNext').addEventListener('click', () => { state.year = Math.min(2100, state.year + 1); syncControls(); refresh(); renderStepText(); });
 
 function refresh(){
+  // A hidden page or frame can measure 0 px wide at load; wait until there's room to draw
+  if (stage.clientWidth < 120){ if (!refresh.waiting && typeof ResizeObserver !== 'undefined'){ refresh.waiting = true;
+    const ro = new ResizeObserver(() => { if (stage.clientWidth >= 120){ ro.disconnect(); refresh.waiting = false; lastW = stage.clientWidth; refresh(); renderStepText(); } }); ro.observe(stage); } return; }
   M = modelFor(loc(), state.year);
   if (state.view === 'sky'){ geo = layoutSky(); drawSky(); overlaySky(); }
   else { geo = layoutMoons(); drawMoons(); overlayMoons(); }
