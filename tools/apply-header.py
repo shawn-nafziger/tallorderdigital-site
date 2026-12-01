@@ -29,8 +29,10 @@ ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width
 THEME_JS = (ROOT / "assets/theme.js").read_text().strip().replace("</", "<\\/")  # a literal "</script>" in a comment would end the inline script
 _site_css = (ROOT / "assets/site.css").read_text()
 THEME_CSS = "\n".join(l for l in _site_css.splitlines() if l.startswith(".theme-toggle") or l.startswith("  border: 0; border-radius: 50%"))
-# Applies a saved light/dark choice before the page draws (no flash of the wrong theme).
-SAVED = '<script>try{var t=localStorage.getItem("tod-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>'
+# Applies a saved light/dark choice before the page draws (no flash of the wrong theme). With no saved choice the
+# page opens dark (Dec 1, 2026; until then the first visit followed the reader's system setting).
+SAVED = '<script>try{var t=localStorage.getItem("tod-theme");document.documentElement.dataset.theme=t==="light"||t==="dark"?t:"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>'
+SAVED_ANY = re.compile(r'<script>try\{var t=localStorage\.getItem\("tod-theme"\);.*?</script>')
 # Animated logo intro (Nov 9, 2026): hides the static logo before drawing on the first page of a visit, unless reduce
 # motion is on; the intro code in assets/site-header.js takes over (or the logo comes back after 2 s if it never runs).
 INTRO = '<script>try{if(!sessionStorage.getItem("tod-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("tod-intro");setTimeout(function(){if(!window.todIntroStarted)document.documentElement.classList.remove("tod-intro")},2000)}}catch(e){}</script>'
@@ -111,7 +113,12 @@ def apply(html, path):
     html = html[: nav.start()] + menu(root, section_of(path)) + html[nav.end():]
 
     # 1b. Light/dark: the saved-choice line first thing in <head> (the button is part of the menu).
-    if "tod-theme" not in html.split("</head>", 1)[0]:
+    head = html.split("</head>", 1)[0]
+    old_line = SAVED_ANY.search(head)
+    if old_line:
+        if old_line.group(0) != SAVED:
+            html = html.replace(old_line.group(0), SAVED, 1)
+    elif "tod-theme" not in head:
         html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + SAVED, 1)
     # 1c. The animated logo intro's guard line, right after the saved-theme line.
     head = html.split("</head>", 1)[0]

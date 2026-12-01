@@ -150,3 +150,9 @@ Readers come for NBA, for weather, or for everything else, and NBA will publish 
 - Trademark search (USPTO), domain, and social handle checks; any filing in the LLC's name. A quick web search found no exact "Tall Order Digital" match; nearby names include Tall Order Creatives, TallOrder (South Africa), and Tall (UK agency).
 - Decide on a tagline ("Find what stands out." is the leading candidate).
 - Get one-page case study briefs from the NBA analytics and Weather intelligence projects.
+
+## Dark by default: DECIDED (Dec 1, 2026)
+- **A first visit opens in dark mode** on every page (Shawn: dark "should be the default"). The sun/moon button still switches, and a reader's choice is remembered (`tod-theme`). Until Dec 1 the first visit followed the reader's system setting.
+- How: the one-line script at the top of each page sets `data-theme` to the saved choice or `dark`, and `assets/theme.js` treats a missing choice as dark. Both are written by `tools/apply-header.py`, which now also replaces an older copy of the line. Without JavaScript, pages still follow the system setting (CSS `prefers-color-scheme`).
+- **Still to do in other repos:** run `tools/apply-header.py` on the story templates (nba-analytics, weather-intelligence, misc-analytics, politics-analytics, travel-analytics), and update the daily pages' templates in nba-analytics (dashboards, weird stat) and the Almanac templates in weather-live, which keep their own light/dark script. Until then, a re-built page from those repos goes back to following the system setting.
+
