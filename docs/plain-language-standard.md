@@ -128,7 +128,7 @@ Measure the headline, dek, headings, story paragraphs and chart titles together 
 - **Target: grade 8–9.** Grade 10 is the most a story should reach. Anything higher gets rewritten before publishing.
 - The score is a smoke alarm, not the goal. A page can score grade 8 and still be full of acronyms, so the two tests in §2 decide. The power-demand story scored grade 8.2 before its rewrite, even with six grid acronyms nobody outside the industry knows. Formulas only count word and sentence length.
 - So also count **unexplained acronyms and analysis terms** in the story text. The target is zero unexplained, and no more than three acronyms in total.
-- `fk.js` (project copy: `claude/plain-language/fk.js`) computes the grade, the average sentence length and the number of sentences over 30 words.
+- `tools/fk.js` computes the grade, the average sentence length and the number of sentences over 30 words: `node tools/fk.js story-text.txt` (the text file holds the story text only, without the method note, tables or footer).
 
 ## 5. Before-and-after example
 
