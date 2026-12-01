@@ -105,6 +105,16 @@ def apply(page, html, problems):
         if not box:
             problems.append(f"{page}: no chart card around {title!r}"); continue
         end = box[1]
+        # Travel stories (Nov 30, 2026): the section holds the headline, and the chart sits on a .chart-card inside it,
+        # so the link goes at the bottom of that card, as on the other stories.
+        inner = html.rfind('<div class="chart-card">', box[0], end)
+        if inner >= 0:
+            depth, pos = 1, inner + len('<div class="chart-card">')
+            while depth:
+                t = re.compile(r'<(/?)div\b[^>]*>', re.I).search(html, pos)
+                depth += -1 if t.group(1) else 1
+                pos = t.end()
+            end = t.start()
         html = html[:end].rstrip() + "\n" + link(page, slug) + html[end:]
     return html
 

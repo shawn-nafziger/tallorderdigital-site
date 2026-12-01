@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-/* Layout: one reading column (760px) with wider chart blocks (1080px); the route lookup is a card; phone = single column. */
+/* Layout: the site's standard story frame (860px; text 680px; every chart on a card; see chart-card below); phone = single column. */
 :root {
   --bg: #f3f4ef; --surface: #ffffff; --ink: #201914; --ink-2: #4a403a; --ink-3: #6e645d; --rule: #dddad3;
   --amber: #b36000; --edge: #e3b88a; --ghost: #cdc9c1; --navy: #0a3746; --funnel: rgba(127,196,214,.3);
@@ -378,6 +378,23 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 .theme-toggle[data-showing="dark"] .i-sun { display: block; }
 .theme-toggle[data-showing="dark"] .i-moon { display: none; }
 /* theme-toggle:end */
+/* chart-card:start */
+/* Standard story layout (Nov 30, 2026; docs/design-system-and-dataviz-playbook.md, "Story layout"):
+   one 860px frame, reading text 680px and left-aligned, every chart on a card. */
+.col, .wide { max-width: 860px; margin: 0 auto; }
+.dek, .sub, .prose p, .method p, .method li, .y-what { max-width: 680px; }
+.chart-card { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 20px 20px 14px; margin-top: 18px; min-width: 0; position: relative; }
+.chart-card > :first-child { margin-top: 0; }
+.chart-card .lookup { background: none; box-shadow: none; border-radius: 0; padding: 0; margin-top: 0; }
+.chart-card .miles { background: var(--bg); }
+.melt { border: 1px solid var(--rule); border-radius: 6px; box-shadow: none; }
+.melts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); } /* two panels side by side in the 860px frame */
+/* marks drawn with a halo in the page color get a halo in the card color */
+.chart-card .map svg circle.apt, .chart-card .map svg circle.home, .chart-card .map svg text.code { stroke: var(--surface); }
+.chart-card .ntrack .end, .chart-card .track .dot { border-color: var(--surface); }
+.chart-card .track .rep { background: var(--surface); }
+@media (max-width: 560px) { .chart-card { padding: 14px 12px 10px; margin-left: -4px; margin-right: -4px; } }
+/* chart-card:end */
 /* subscribe:start */
 /* Weekly-email signup (Buttondown). Same markup on the home page, subscribe/ and, later, the end of each story.
    White card, ink button (orange is reserved for data meaning; the button turns Burnt/Orange on hover only). */
@@ -408,7 +425,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 .share-row.share-solo { margin: 0; }
 /* Stories whose sections carry their own side margins (the travel stories: sections with the class wrap and a 760px
    column inside) leave the main element full width, so the tool wraps the share row and card in this matching column. */
-.story-end { box-sizing: border-box; max-width: 792px; margin: 0 auto; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.story-end { box-sizing: border-box; max-width: 892px; margin: 0 auto; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
 .story-end .share-row { margin: 0 0 20px; } /* pages with no subscribe card below (the weird stat of the day) */
 .share-row .share-ask { margin: 0; color: var(--ink-2); }
 .share-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px; font: 600 15px/1 var(--font-body);
@@ -491,11 +508,13 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     <p class="kicker">Time of day</p>
     <h2>An evening flight is three times as likely to be late as a 6 a.m. one</h2>
     <p class="sub">Share of flights that arrived 15+ minutes late, by scheduled departure time.</p>
+    <div class="chart-card">
     <div class="figure" id="c1"></div>
     <div class="people-row" id="c1-people"></div>
     <p class="howto"><b>How to read:</b> each point is every flight that left in that hour over three years. Higher means late more often.</p>
     <div class="notes"><span>Times are local at the departure airport.</span><span id="c1-n"></span></div>
     <details class="tbl"><summary>Show the numbers</summary><div class="tbl-scroll" id="c1-tbl"></div></details>
+    </div>
   </div></section>
 
   <!-- Chart 2 -->
@@ -503,6 +522,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     <p class="kicker">Your route</p>
     <h2>How often is your flight late?</h2>
     <p class="sub">Pick where you're flying from and to. Nonstop flights only.</p>
+    <div class="chart-card">
     <div class="lookup">
       <div class="fields">
         <div class="field f-from"><label for="from">From</label><input id="from" list="apt-list" autocomplete="off" placeholder="City or code"></div>
@@ -515,6 +535,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     </div>
     <div class="key" id="c2-key"></div>
     <div class="notes"><span id="c2-n"></span><span>A number needs at least 300 flights; a time-of-day bar or month needs 100 (paler or dashed under 300).</span></div>
+    </div>
   </div></section>
 
   <!-- Chart 3 -->
@@ -522,6 +543,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     <p class="kicker">Airports</p>
     <h2 id="c3-title">Where flights leaving most often arrive late</h2>
     <p class="sub">Every airport with 10,000+ departures. Bigger dot = more flights. Darker = flights leaving there arrive late more often.</p>
+    <div class="chart-card">
     <div class="map-grid">
       <div class="figure map" id="c3"></div>
       <div class="rank" id="c3-rank"></div>
@@ -530,8 +552,9 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     <p class="howto"><b>How to read:</b> tap an airport to see its numbers and look up its routes. Puerto Rico, the Virgin Islands and Guam are in the route lookup but not on the map.</p>
     <div class="notes"><span>Map: US Census Bureau state outlines (via us-atlas).</span><span>Airports: OurAirports (public domain).</span></div>
     <details class="tbl"><summary>Show the numbers</summary><div class="tbl-scroll" id="c3-tbl"></div></details>
-  </div>
 <!-- chart-howto:start --><p class="chart-howto" style="margin:14px 0 0;font:500 13px/1.4 var(--font-data, monospace)"><a href="../../explained/charts/dot-map/" style="color:var(--ink-2, inherit);text-underline-offset:2px">How to read a dot map →</a></p><!-- chart-howto:end -->
+</div>
+  </div>
 </section>
 
   <!-- Chart 4 -->
@@ -539,13 +562,15 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     <p class="kicker">Airlines</p>
     <h2 id="c4-title">Some airlines are worse than average on both counts</h2>
     <p class="sub" id="c4-sub">How often each airline's flights arrived late (across) and were cancelled (up). The dashed lines are the average for all US flights.</p>
+    <div class="chart-card">
     <div class="figure scat" id="c4"></div>
     <div class="key" id="c4-key"></div>
     <p class="howto"><b>How to read:</b> farther right = more of the airline's flights arrive late; higher = more are cancelled. The lower-left corner is the best place to be.</p>
     <div class="notes" id="c4-notes"></div>
     <details class="tbl"><summary>Show the numbers</summary><div class="tbl-scroll" id="c4-tbl"></div></details>
-  </div>
 <!-- chart-howto:start --><p class="chart-howto" style="margin:14px 0 0;font:500 13px/1.4 var(--font-data, monospace)"><a href="../../explained/charts/scatter-plot/" style="color:var(--ink-2, inherit);text-underline-offset:2px">How to read a scatter plot →</a></p><!-- chart-howto:end -->
+</div>
+  </div>
 </section>
 
   <!-- Chart 5 -->
@@ -553,12 +578,14 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     <p class="kicker">One plane's day</p>
     <h2>One late flight usually doesn't ruin the day</h2>
     <p class="sub" id="c5-sub"></p>
+    <div class="chart-card">
     <div class="split" id="c5-split" role="img"></div>
     <div class="key" id="c5-key"></div>
     <div class="planes" id="c5-planes"></div>
     <p class="howto"><b>How to read:</b> each row is one flight by the same plane, in order. Bars show how late it arrived; the dashed line is the 15-minute mark.</p>
     <div class="col prose" style="margin:0"><p id="c5-text"></p></div>
     <div class="notes"><span id="c5-n"></span><span>Examples are picked from the middle of each group, never the worst days. Times are local.</span></div>
+    </div>
   </div></section>
 
   <!-- Chart 6 -->
@@ -566,6 +593,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     <p class="kicker">Whose fault is your delay?</p>
     <h2>"Your plane came in late." But why was it late?</h2>
     <p class="sub">Every 100 minutes of delay, split by cause. Airlines report a cause for every late arrival; the biggest is <button type="button" class="term" data-term="handed">handed down</button>.</p>
+    <div class="chart-card">
     <div class="toggle" role="group" aria-label="View">
       <button type="button" id="v-rep" aria-pressed="true">As airlines report it</button>
       <button type="button" id="v-rt" aria-pressed="false">Followed back up the plane's day</button>
@@ -576,6 +604,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     <p class="robust" id="c6-robust"></p>
     <p class="howto"><b>How to read:</b> each square is one minute out of every 100 minutes of delay. Switch views to follow the handed-down minutes back to where they started.</p>
     <details class="tbl"><summary>Show the numbers</summary><div class="tbl-scroll" id="c6-tbl"></div></details>
+    </div>
   </div></section>
 
   <!-- Chart 7 -->
@@ -583,10 +612,12 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     <p class="kicker">Whose fault, airline by airline</p>
     <h2 id="c7-title">When Delta is late, it's usually Delta's own doing</h2>
     <p class="sub" id="c7-sub">Every 100 minutes of each airline's delay, split by whose problem it was, after following handed-down delays back up each plane's day.</p>
+    <div class="chart-card">
     <div class="key" id="c7-key"></div>
     <div class="stack" id="c7"></div>
     <p class="howto"><b>How to read:</b> each bar adds up to 100 minutes of that airline's delay. Longer blue = more of the delay was the airline's own problem. Orange is the part we couldn't follow back, so it could belong to either side.</p>
     <details class="tbl"><summary>Show the numbers</summary><div class="tbl-scroll" id="c7-tbl"></div></details>
+    </div>
   </div></section>
 
   <section class="method wrap"><div class="col">
