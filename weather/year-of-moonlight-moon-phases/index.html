@@ -94,6 +94,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .stage .lbl-s{font-family:Inter,sans-serif;font-size:11.5px;fill:var(--ink2);paint-order:stroke;stroke:rgba(4,6,14,.85);stroke-width:4px;stroke-linejoin:round}
 .stage .lbl-b{font-weight:600}
 .stage .lbl-c{font-size:11.5px;font-weight:600}
+.stage .keytxt{font-family:Inter,sans-serif;font-size:12px;fill:var(--ink2)}
 .stage .fmn{font-family:Inter,sans-serif;font-size:12px;fill:var(--ink2)}
 .stage .fmn-s{font-family:Inter,sans-serif;font-size:10.5px;fill:var(--ink2)}
 .evline{fill:none;stroke:rgba(255,255,255,.75);stroke-width:1.2}
@@ -458,19 +459,10 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   </section>
 
   <div class="stage" id="stage" data-view="moons">
-    <img id="still" src="moons-south-bend-2027.webp" width="1136" height="605" fetchpriority="high" alt="A year of moons for South Bend, Indiana, in 2027: 365 moons in a grid of months and days, each at its phase, with the 12 full moons running in a diagonal. The Jan. 22 supermoon glows, gold rings mark the Feb. 6 and Aug. 2 solar eclipses, and red rings mark three faint lunar eclipses.">
+    <img id="still" src="moons-south-bend-2027.webp" width="1136" height="633" fetchpriority="high" alt="A year of moons for South Bend, Indiana, in 2027: 365 moons in a grid of months and days, each at its phase, with the 12 full moons running in a diagonal. The Jan. 22 supermoon glows, gold rings mark the Feb. 6 and Aug. 2 solar eclipses, and red rings mark three faint lunar eclipses.">
     <canvas id="field" aria-hidden="true"></canvas>
     <svg id="ov" role="img" aria-labelledby="ovDesc"><desc id="ovDesc">Every night of the chosen year as a moon at its phase, in a grid of months and days, with a line under each moon showing when it is above the horizon between 6 p.m. and 6 a.m. In the Night sky view, days run left to right and the night runs top to bottom from noon to noon, with the moon’s time above the horizon drawn as silver streaks and moonrise and moonset as white lines.</desc></svg>
     <div class="tip" id="tip"></div>
-  </div>
-  <div class="legend">
-    <span class="lg-moons"><i class="bar"></i>Moon up between 6 p.m. and 6 a.m.</span>
-    <span class="lg-moons">✦ supermoon (closest full moon)</span>
-    <span class="lg-moons"><i class="ring"></i>solar eclipse</span>
-    <span class="lg-moons"><i class="ring red"></i>lunar eclipse (dashed: faint)</span>
-    <span class="lg-sky"><i class="silver"></i>Moon above the horizon, brighter when fuller</span>
-    <span class="lg-sky">White lines: moonrise (solid) and moonset (dashed)</span>
-    <span id="lgToday" style="color:#5cf2a0">Green ring: today</span>
   </div>
 
   <div class="livegrid" aria-live="polite">
@@ -1010,7 +1002,7 @@ const svg = d3.select('#ov'), tip = document.getElementById('tip');
 let geo = null;
 const DPR = () => Math.min(2, devicePixelRatio || 1);
 function drawMoon(c, x, y, r, day, flip, opts = {}){
-  const k = day.k, lit = opts.lit || '#eef0f8';
+  const k = day.k, lit = opts.lit || '#eef0f8'; if (!(r > 0)) return;
   c.save(); c.translate(x, y);
   // lit-limb direction: position angle χ from north through east; east is left with north up
   let th = Math.atan2(-Math.cos(day.chi*RAD), -Math.sin(day.chi*RAD)); if (flip) th += Math.PI;
@@ -1031,15 +1023,58 @@ function drawMoon(c, x, y, r, day, flip, opts = {}){
   c.restore();
 }
 
+// ---------------- the key, drawn inside the chart above the days ----------------
+const KEY_FONT = '12px Inter, system-ui, sans-serif', KEY_ROW = 22, KEY_SW = 30, KEY_GAP = 22;
+const mctx = document.createElement('canvas').getContext('2d');
+function keyItems(view, narrow){
+  const today = M && todayIdx() >= 0;
+  const it = view === 'moons' ? [
+    ['line', narrow ? 'Moon up, 6 p.m. to 6 a.m.' : 'Line: when the moon is up, 6 p.m. to 6 a.m.'],
+    ['super', 'Supermoon'],
+    ['solar', 'Solar eclipse'],
+    ['lunar', narrow ? 'Lunar eclipse' : 'Lunar eclipse (dashed: faint)'] ]
+  : [ ['silver', narrow ? 'Moon up' : 'Moon up, brighter when fuller'], ['rise', 'Moonrise'], ['set', 'Moonset'] ];
+  if (today) it.push(['today', 'Today']);
+  return it;
+}
+function keyLayout(view, W, x0, narrow){ // positions items left to right, wrapping; returns {items, rows}
+  mctx.font = KEY_FONT; let x = x0, row = 0; const out = [];
+  keyItems(view, narrow).forEach(([kind, label]) => { const w = KEY_SW + 6 + mctx.measureText(label).width;
+    if (x > x0 && x + w > W - 8){ x = x0; row++; }
+    out.push({ kind, label, x, row }); x += w + KEY_GAP; });
+  return { items: out, rows: row + 1 };
+}
+function drawKey(Lr, g, y0){
+  const K = keyLayout(g.kind, g.W, g.keyX, g.narrow);
+  K.items.forEach(({ kind, label, x, row }) => {
+    const y = y0 + row*KEY_ROW, cx = x + KEY_SW/2, G = Lr.append('g').attr('class', 'key');
+    if (kind === 'line'){ G.append('rect').attr('x', x).attr('y', y - 1).attr('width', KEY_SW).attr('height', 2).attr('fill', 'rgba(140,160,220,.3)');
+      G.append('rect').attr('x', x + 9).attr('y', y - 1.5).attr('width', 14).attr('height', 3).attr('fill', '#e2e8ff'); }
+    if (kind === 'super') G.append('circle').attr('cx', cx).attr('cy', y).attr('r', 6.5).attr('fill', '#eef0f8').attr('filter', 'url(#glow)');
+    if (kind === 'solar'){ G.append('circle').attr('cx', cx).attr('cy', y).attr('r', 6).attr('fill', '#141a36');
+      G.append('circle').attr('cx', cx).attr('cy', y).attr('r', 7.5).attr('fill', 'none').attr('stroke', '#ffd68c').attr('stroke-width', 1.8); }
+    if (kind === 'lunar'){ G.append('circle').attr('cx', cx).attr('cy', y).attr('r', 6).attr('fill', '#e4e8f6');
+      G.append('circle').attr('cx', cx).attr('cy', y).attr('r', 8.5).attr('fill', 'none').attr('stroke', '#ff8a6b').attr('stroke-width', 1.3).attr('stroke-dasharray', '2 2.5'); }
+    if (kind === 'today'){ if (g.kind === 'moons') G.append('circle').attr('cx', cx).attr('cy', y).attr('r', 7.5).attr('fill', 'none').attr('stroke', '#5cf2a0').attr('stroke-width', 1.6);
+      else G.append('line').attr('x1', cx).attr('x2', cx).attr('y1', y - 8).attr('y2', y + 8).attr('class', 'todayline'); }
+    if (kind === 'silver') G.append('rect').attr('x', x).attr('y', y - 5).attr('width', KEY_SW).attr('height', 10).attr('rx', 2).attr('fill', 'url(#silverGrad)');
+    if (kind === 'rise') G.append('line').attr('x1', x).attr('x2', x + KEY_SW).attr('y1', y).attr('y2', y).attr('class', 'evline');
+    if (kind === 'set') G.append('line').attr('x1', x).attr('x2', x + KEY_SW).attr('y1', y).attr('y2', y).attr('class', 'evline set');
+    G.append('text').attr('class', 'keytxt').attr('x', x + KEY_SW + 6).attr('y', y + 4).text(label);
+  });
+}
+
 // ---------------- view 1: the field of moons ----------------
 function layoutMoons(){
   const W = stage.clientWidth, narrow = W < 640;
   if (!narrow){
-    const mL = 52, mR = 118, mT = 58, mB = 16, cw = (W - mL - mR)/31, ch = Math.max(40, cw*1.42);
-    return { kind: 'moons', W, H: mT + 12*ch + mB, mL, mR, mT, mB, cw, ch, r: Math.min(cw*0.36, ch*0.27), narrow, rows: 'months' };
+    const keyX = 14, keyRows = keyLayout('moons', W, keyX, false).rows, mT = 64 + keyRows*KEY_ROW;
+    const mL = 52, mR = 118, mB = 16, cw = (W - mL - mR)/31, ch = Math.max(40, cw*1.42);
+    return { kind: 'moons', W, H: mT + 12*ch + mB, mL, mR, mT, mB, cw, ch, r: Math.min(cw*0.36, ch*0.27), narrow, rows: 'months', keyX, keyY: 46 };
   }
-  const mL = 26, mR = 6, mT = 46, mB = 12, cw = (W - mL - mR)/12, r = Math.min(cw*0.3, 10.5), ch = r*2 + 13;
-  return { kind: 'moons', W, H: mT + 31*ch + mB, mL, mR, mT, mB, cw, ch, r, narrow, rows: 'days' };
+  const keyX = 8, keyRows = keyLayout('moons', W, keyX, true).rows, mT = 52 + keyRows*KEY_ROW;
+  const mL = 26, mR = 6, mB = 12, cw = (W - mL - mR)/12, r = Math.min(cw*0.3, 10.5), ch = r*2 + 13;
+  return { kind: 'moons', W, H: mT + 31*ch + mB, mL, mR, mT, mB, cw, ch, r, narrow, rows: 'days', keyX, keyY: 42 };
 }
 function cellXY(g, mo, d){ // centre of the moon for month mo (0-11), day d (1-31)
   if (g.rows === 'months') return [g.mL + (d - 0.5)*g.cw, g.mT + mo*g.ch + g.ch*0.40];
@@ -1067,10 +1102,11 @@ function drawMoons(){
     // the night line: 6 p.m. to 6 a.m., bright where the moon is up after dark
     if (day.bits){
       const half = g.rows === 'months' ? g.cw*0.43 : g.cw*0.42, by = y + g.r + (g.rows === 'months' ? 7 : 5), x0 = x - half, sw = 2*half/72;
-      ctx.fillStyle = 'rgba(140,160,220,.13)'; ctx.fillRect(x0, by - 1, 2*half, 2);
-      for (let k = 0; k < 72; k++){ const b = day.bits[k]; if (!(b & 1)) continue;
+      ctx.fillStyle = 'rgba(140,160,220,.16)'; ctx.fillRect(x0, by - 1, 2*half, 2);
+      for (let k = 0; k < 72;){ const b = day.bits[k]; if (!(b & 1)){ k++; continue; }
+        let j = k; while (j < 72 && day.bits[j] === b) j++;
         ctx.fillStyle = (b & 2) ? `rgba(226,232,255,${(0.28 + 0.72*day.k).toFixed(3)})` : 'rgba(170,185,230,.22)';
-        ctx.fillRect(x0 + k*sw, by - 1.5, sw + 0.05, 3); }
+        ctx.fillRect(x0 + k*sw, by - 1.5, (j - k)*sw, 3); k = j; }
     }
     if (i === ti){ ctx.beginPath(); ctx.arc(x, y, g.r + 5, 0, 2*Math.PI); ctx.strokeStyle = '#5cf2a0'; ctx.lineWidth = 1.6; ctx.stroke(); }
   });
@@ -1083,6 +1119,7 @@ function overlayMoons(){
   Lr.append('text').attr('class','lbl lbl-b').attr('x', g.narrow ? 6 : g.mL - 4).attr('y', 20).style('font-size','14px').text(M.L.name + ' · ' + M.Y);
   if (!g.narrow) Lr.append('text').attr('class','lbl-s').attr('x', g.W - 14).attr('y', 20).attr('text-anchor','end')
     .text(M.L.lat < 0 ? 'Drawn as seen south of the equator, where the moon looks upside down' : 'The full moons run in a diagonal, each about a day earlier in the month');
+  drawKey(Lr, g, g.keyY);
   if (g.rows === 'months'){
     Lr.append('g').selectAll('text').data(d3.range(12)).join('text').attr('x', g.mL - 10).attr('y', m => cellXY(g, m, 1)[1] + 4).attr('text-anchor','end').text(m => MON3[m]);
     Lr.append('g').selectAll('text').data([1,5,10,15,20,25,31]).join('text').attr('x', d => cellXY(g, 0, d)[0]).attr('y', g.mT - 12).attr('text-anchor','middle').text(d => d);
@@ -1112,9 +1149,12 @@ function overlayMoons(){
 // ---------------- view 2: the night sky, every night of the year ----------------
 function layoutSky(){
   const W = stage.clientWidth, narrow = W < 640;
-  const mL = narrow ? 44 : 66, mR = narrow ? 10 : 18, mT = narrow ? 84 : 112, mB = 30, lenH = narrow ? 34 : 46;
+  const keyX = narrow ? 8 : 14, keyRows = keyLayout('sky', W, keyX, narrow).rows;
+  // bands from the top: title (y 20), key rows, full-moon names (two staggered rows, desktop only), the "how lit" strip, then the plot
+  const lenH = narrow ? 34 : 46, keyBottom = 44 + (keyRows - 1)*KEY_ROW + 12, names = narrow ? 0 : 36;
+  const mL = narrow ? 44 : 66, mR = narrow ? 10 : 18, mT = keyBottom + names + 10 + lenH + 14, mB = 30;
   const plotH = narrow ? 420 : Math.min(560, Math.max(420, W*0.46));
-  return { kind: 'sky', W, H: mT + plotH + mB, mL, mR, mT, mB, lenH, plotW: W - mL - mR, plotH, narrow };
+  return { kind: 'sky', W, H: mT + plotH + mB, mL, mR, mT, mB, lenH, plotW: W - mL - mR, plotH, narrow, keyX, keyY: 44 };
 }
 const SKY = [[-90,[3,5,12]],[-18,[5,8,20]],[-12,[12,17,42]],[-6,[26,32,72]],[-0.833,[52,52,96]],[2,[40,52,94]],[10,[32,48,90]],[90,[28,44,84]]];
 const SKYLUT = new Uint8ClampedArray(721*3);
@@ -1225,6 +1265,7 @@ function overlaySky(){
       Lr.append('text').attr('class','lbl-s').attr('x', SX(ti) + 10).attr('y', SY(nm) + 4).text('now'); }
   }
   Lr.append('text').attr('class','lbl lbl-b').attr('x', g.mL).attr('y', 20).style('font-size','14px').text(M.L.name + ' · ' + M.Y + (M.L.tz ? '' : ' · sun’s time'));
+  drawKey(Lr, g, g.keyY);
   if (!g.narrow) Lr.append('text').attr('class','lbl-s').attr('x', g.W - g.mR).attr('y', 20).attr('text-anchor','end').text('Moonrise comes later each night, so the streaks of moonlight slant');
 }
 
@@ -1465,16 +1506,19 @@ document.getElementById('yPrev').addEventListener('click', () => { state.year = 
 document.getElementById('yNext').addEventListener('click', () => { state.year = Math.min(2100, state.year + 1); syncControls(); refresh(); renderStepText(); });
 
 function refresh(){
+  // A hidden page or frame can measure 0 px wide at load; wait until there's room to draw
+  if (stage.clientWidth < 120){ if (!refresh.waiting && typeof ResizeObserver !== 'undefined'){ refresh.waiting = true;
+    const ro = new ResizeObserver(() => { if (stage.clientWidth >= 120){ ro.disconnect(); refresh.waiting = false; lastW = stage.clientWidth; refresh(); renderStepText(); } }); ro.observe(stage); } return; }
   M = modelFor(loc(), state.year);
   if (state.view === 'sky'){ geo = layoutSky(); drawSky(); overlaySky(); }
   else { geo = layoutMoons(); drawMoons(); overlayMoons(); }
   stage.style.height = geo.H + 'px';
   liveNumbers(); table();
-  const lt = document.getElementById('lgToday'); if (lt) lt.hidden = todayIdx() < 0;
 }
 if (!svg.select('defs').size()){
   const gl = svg.append('defs').append('filter').attr('id','glow').attr('x','-200%').attr('y','-200%').attr('width','500%').attr('height','500%');
   gl.append('feGaussianBlur').attr('stdDeviation', 4).attr('result','b');
+  const sg = svg.select('defs').append('linearGradient').attr('id', 'silverGrad'); sg.append('stop').attr('offset', 0).attr('stop-color', '#11173a'); sg.append('stop').attr('offset', 1).attr('stop-color', '#e4e9ff');
   const mg = gl.append('feMerge'); mg.append('feMergeNode').attr('in','b'); mg.append('feMergeNode').attr('in','SourceGraphic');
 }
 let rz, lastW = stage.clientWidth;
