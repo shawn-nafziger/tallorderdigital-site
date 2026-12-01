@@ -134,7 +134,8 @@ Readers come for NBA, for weather, or for everything else, and NBA will publish 
 ## Story layout: DECIDED (Nov 30, 2026)
 - **One frame for every story:** 860px column; text 680px, starting at the same left edge as the charts; every chart on a card. Shawn: the chart cards "look so much better", and differences are fine only when there's a reason. Reasons that count: showpieces, the seaweed story, dashboards and the Almanac, small inline examples in reference text. Rule and details: the playbook, section 6, "Story layout".
 - **Travel stories moved onto it** (Shawn chose "match the site" over keeping 1080px-wide maps, Nov 30, 2026). Their maps lost about 20% of their width.
-- **Still to fix:** the shortest-day story and the true-shooting explainer (cards, in their data-repo templates) and the power-demand story (760px to 860px, in the "Multi-source data viz" project).
+- **Fixed Dec 1, 2026:** the shortest-day story (weather-intelligence) and the true-shooting explainer (nba-analytics) now put their charts on cards.
+- **Still to fix:** the power-demand story (760px to 860px), in the "Multi-source data viz" project.
 
 ## Open items
 - Sign a written IP assignment from Shawn to Tall Order Digital LLC covering existing and future site content, charts, code and the logo.
