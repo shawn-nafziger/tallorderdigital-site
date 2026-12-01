@@ -135,4 +135,39 @@
   }
   requestAnimationFrame(frame);
 })();
+
+/* First-visit light/dark tip (Dec 1, 2026). The site opens dark; once per browser, on the first page a reader
+   lands on, a small note under the sun/moon button points it out. Not shown to anyone who has already picked
+   light or dark (localStorage "tod-theme"), never shown again once seen ("tod-theme-tip"), and only on pages
+   where the button is visible. Goes away on a tap, on scroll or after 8 s. GoatCounter: theme-tip/shown and
+   theme-tip/switched (the reader pressed the button while the tip was up). */
+(function () {
+  try { if (localStorage.getItem("tod-theme") || localStorage.getItem("tod-theme-tip")) return; } catch (e) { return; }
+  function count(p) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: p, event: true }); } catch (e) {} }
+  function show() {
+    var btn = [].filter.call(document.querySelectorAll(".theme-toggle"), function (b) { return b.offsetParent; })[0];
+    if (!btn) return;
+    try { localStorage.setItem("tod-theme-tip", "1"); } catch (e) {}
+    var light = document.documentElement.dataset.theme === "light";
+    var tip = document.createElement("div");
+    tip.className = "theme-tip"; tip.setAttribute("role", "status");
+    tip.innerHTML = (light ? "Prefer dark mode? Tap the moon." : "Prefer light mode? Tap the sun.") + '<span class="x" aria-hidden="true">×</span>';
+    document.body.appendChild(tip);
+    function place() {
+      var r = btn.getBoundingClientRect(), w = tip.offsetWidth, left = Math.max(8, Math.min(window.innerWidth - w - 8, r.right - w + 6));
+      tip.style.left = left + "px"; tip.style.top = (r.bottom + 10) + "px";
+      tip.style.setProperty("--arrow", Math.max(10, left + w - (r.left + r.width / 2) - 7) + "px");
+    }
+    place(); count("theme-tip/shown");
+    var gone = false;
+    function hide() { if (gone) return; gone = true; tip.remove(); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", place); }
+    function onScroll() { if (window.scrollY > 40) hide(); }
+    tip.addEventListener("click", hide);
+    btn.addEventListener("click", function () { if (!gone) count("theme-tip/switched"); hide(); }, { once: true });
+    window.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("resize", place);
+    setTimeout(hide, 8000);
+  }
+  function later() { setTimeout(show, 900); }
+  if (document.readyState === "complete") later(); else window.addEventListener("load", later);
+})();
 /* site-header:end */
