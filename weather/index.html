@@ -9,17 +9,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <title>Weather · Tall Order Digital</title>
-<meta name="description" content="Weather in context: how each city's weather compares with its own official record, and stories on how the climate has changed.">
+<meta name="description" content="Weather in context: how each city's weather compares with its own past, and stories on how the climate has changed.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tall Order Digital">
 <meta property="og:title" content="Weather · Tall Order Digital">
-<meta property="og:description" content="Weather in context: how each city's weather compares with its own official record, and stories on how the climate has changed.">
+<meta property="og:description" content="Weather in context: how each city's weather compares with its own past, and stories on how the climate has changed.">
 <link rel="canonical" href="https://tallorderdigital.com/weather/">
 <meta property="og:url" content="https://tallorderdigital.com/weather/">
 <meta property="og:image" content="https://tallorderdigital.com/assets/share-home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Tall Order Digital logo: data stories and visualization, with a focus on NBA analytics.">
+<meta property="og:image:alt" content="Tall Order Digital logo: data stories and visualization, told in charts you can play with.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../assets/brand/tod-app-icon.svg" type="image/svg+xml">
@@ -32,7 +32,7 @@
 <script src="../assets/topic-filter.js" defer></script>
 <!-- seo:start -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://tallorderdigital.com/weather/#webpage","url":"https://tallorderdigital.com/weather/","name":"Weather","description":"Weather in context: how each city's weather compares with its own official record, and stories on how the climate has changed.","inLanguage":"en-US","isPartOf":{"@id":"https://tallorderdigital.com/#website"},"breadcrumb":{"@id":"https://tallorderdigital.com/weather/#breadcrumb"},"dateModified":"2026-12-01"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tallorderdigital.com/"},{"@type":"ListItem","position":2,"name":"Weather","item":"https://tallorderdigital.com/weather/"}],"@id":"https://tallorderdigital.com/weather/#breadcrumb"}]}
+{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://tallorderdigital.com/weather/#webpage","url":"https://tallorderdigital.com/weather/","name":"Weather","description":"Weather in context: how each city's weather compares with its own past, and stories on how the climate has changed.","inLanguage":"en-US","isPartOf":{"@id":"https://tallorderdigital.com/#website"},"breadcrumb":{"@id":"https://tallorderdigital.com/weather/#breadcrumb"},"dateModified":"2026-12-01"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tallorderdigital.com/"},{"@type":"ListItem","position":2,"name":"Weather","item":"https://tallorderdigital.com/weather/"}],"@id":"https://tallorderdigital.com/weather/#breadcrumb"}]}
 </script>
 <!-- seo:end -->
 </head>
@@ -45,14 +45,14 @@
   <header>
     <p class="kicker">Weather, in context</p>
     <h1>Weather</h1>
-    <p class="lede">How unusual is the weather where you are? Each city's days measured against its own official record, and stories on how the climate has changed.</p>
+    <p class="lede">How unusual is the weather where you are? We compare each city's latest weather with its own past, often more than 100 years of daily readings, and show how its climate has changed.</p>
   </header>
 
   <!-- The Almanac is built daily in weather-live and served at weather/almanac/ by a Cloudflare Worker (it is not in this repo). -->
   <a class="almanac" href="https://tallorderdigital.com/weather/almanac/">
     <p class="kicker">Weather Almanac · Updated daily</p>
-    <h2>Your city, against its own record</h2>
-    <p class="dek">Yesterday in context, the record book, how the climate has changed, rain and snow: one page per city, from official NOAA station data.</p>
+    <h2>How today compares with your city's past</h2>
+    <p class="dek">One page per city: how yesterday compared, the record book, rain and snow, and how the climate has changed. From official U.S. weather station readings.</p>
     <span class="go">Open the Almanac →</span>
   </a>
   <!-- Weather trivia (Nov 17, 2026): same card style as the Almanac. -->
@@ -69,15 +69,15 @@
         <button type="button" data-topic="all" aria-pressed="true"><span class="l">All</span></button>
         <button type="button" data-topic="month-in-review" aria-pressed="false"><span class="l">Month in review</span></button>
         <button type="button" data-topic="record-watch" aria-pressed="false"><span class="l">Record watch</span></button>
-        <button type="button" data-topic="focus" aria-pressed="false"><span class="l">Focus stories</span></button>
-        <button type="button" data-topic="showpiece" aria-pressed="false"><span class="l">Showpieces</span></button>
+        <button type="button" data-topic="focus" aria-pressed="false"><span class="l">Stories</span></button>
+        <button type="button" data-topic="showpiece" aria-pressed="false"><span class="l">Featured visuals</span></button>
       </div>
     </div>
     <p class="topic-status" role="status" aria-live="polite"></p>
     <!-- cards:start -->
     <a class="story" data-topic="weather" data-series="showpiece" href="year-of-moonlight-moon-phases/">
       <div>
-        <p class="kicker">Showpiece · Dec 1, 2026</p>
+        <p class="kicker">Featured visual · Dec 1, 2026</p>
         <h2>A Year of Moonlight, Night by Night</h2>
         <p class="dek">Every night of 2027 as a moon, with moonrise and moonset for your town. The moon rises about 50 minutes later each night, but around the Harvest Moon it can rise just 20 minutes later.</p>
         <p class="meta">1 interactive chart · about 4 minutes</p>
@@ -88,7 +88,7 @@
     </a>
     <a class="story" data-topic="weather" data-series="focus" href="power-demand-heat-records/">
       <div>
-        <p class="kicker">Focus story · Nov 24, 2026</p>
+        <p class="kicker">Story · Nov 24, 2026</p>
         <h2>Why Texas Broke Its Power Record in 2026</h2>
         <p class="dek">On a 100-degree day, Texas now uses 23% more electricity than in 2019. That growth, more than the heat, set this summer’s power records in Texas and two other big grids.</p>
         <p class="meta">4 charts · about 6 minutes</p>
@@ -110,7 +110,7 @@
     </a>
     <a class="story" data-topic="weather" data-series="focus" href="shortest-day-of-the-year/">
       <div>
-        <p class="kicker">Focus story · Nov 17, 2026</p>
+        <p class="kicker">Story · Nov 17, 2026</p>
         <h2>The Shortest Day of the Year Isn’t Your Darkest Evening</h2>
         <p class="dek">Monday, Dec. 21, is the shortest day of 2026. But in most US cities the earliest sunset comes about two weeks earlier, and the darkest mornings come in January. Sunrise and sunset for 51 cities.</p>
         <p class="meta">4 charts · about 5 minutes</p>
@@ -121,7 +121,7 @@
     </a>
     <a class="story" data-topic="weather" data-series="showpiece" href="northern-lights-forecast/">
       <div>
-        <p class="kicker">Showpiece · Nov 16, 2026</p>
+        <p class="kicker">Featured visual · Nov 16, 2026</p>
         <h2>Will You See the Northern Lights Tonight?</h2>
         <p class="dek">NOAA's live aurora forecast on a night-side globe, with your place's odds for tonight. Since 1932 there have been 3,636 geomagnetic storms strong enough to bring the aurora to the northern US, but only 23 reached Kp 9, the latest in May 2024.</p>
         <p class="meta">1 live globe and a 94-year storm chart · about 4 minutes</p>
@@ -132,7 +132,7 @@
     </a>
     <a class="story" data-topic="weather" data-series="showpiece" href="year-of-daylight-hours/">
       <div>
-        <p class="kicker">Showpiece · Nov 16, 2026</p>
+        <p class="kicker">Featured visual · Nov 16, 2026</p>
         <h2>A Year of Daylight, Every Minute of It</h2>
         <p class="dek">Every sunrise, sunset and twilight of the year in one live picture. On Dec. 21 Seattle gets 8h 26m and Miami 10h 32m, yet the earliest sunset comes weeks sooner; north of 67.4° the sun doesn't rise at all.</p>
         <p class="meta">1 interactive chart · about 4 minutes</p>
@@ -154,7 +154,7 @@
     </a>
     <a class="story" data-published="2026-11-08" data-topic="weather" data-series="focus" data-evergreen href="record-lows-disappearing/">
       <div>
-        <p class="kicker">Focus story · Updated Nov 8, 2026</p>
+        <p class="kicker">Story · Updated Nov 8, 2026</p>
         <h2>Record Lows Are Disappearing</h2>
         <p class="dek">Since 2000, 328 US cities have set only half the daily record lows chance alone would give. The cold records faded first; record highs took off later.</p>
         <p class="meta">4 charts · about 5 minutes</p>
@@ -165,7 +165,7 @@
     </a>
     <a class="story" data-published="2026-10-28" data-topic="weather" data-series="focus" data-evergreen href="phoenix-after-dark/">
       <div>
-        <p class="kicker">Focus story · Updated Oct 28, 2026</p>
+        <p class="kicker">Story · Updated Oct 28, 2026</p>
         <h2>Phoenix After Dark</h2>
         <p class="dek">For most of the last century, a Phoenix night that stayed at 90°F or warmer almost never happened. Now it happens every summer. In 2024 it happened 39 times.</p>
         <p class="meta">4 charts · about 4 minutes</p>
@@ -192,12 +192,12 @@
         <span class="more-link">All 2 →</span>
       </a>
       <a class="series" href="?series=focus#latest">
-        <h3>Focus stories</h3>
+        <h3>Stories</h3>
         <p class="dek">A longer look at one weather question.</p>
         <span class="more-link">All 4 →</span>
       </a>
       <a class="series" href="?series=showpiece#latest">
-        <h3>Showpieces</h3>
+        <h3>Featured visuals</h3>
         <p class="dek">One big interactive picture that rewards exploring.</p>
         <span class="more-link">All 3 →</span>
       </a>
