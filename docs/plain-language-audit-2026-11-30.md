@@ -21,9 +21,11 @@ Every story, showpiece, explainer and dashboard on tallorderdigital.com, checked
 
 ## Priority 1: rewrite this week
 
+**Status (Dec 1, 2026):** power demand done Nov 30; the four Check the Take pieces (Kessler, Wembanyama, the Heat and Luka) done in #144. The midterms page is left.
+
 | Page | Main problems | Fix |
 |---|---|---|
-| `weather/power-demand-heat-records/` | Six grid acronyms never explained (PJM ×8, ERCOT ×7…). "GW" ×10 with no reference point. "Population-weighted" and "modeled peak" everywhere. Method in the opening paragraph. The dek says three records, but a table heading says four grids "beat their highest". No "why should I care". | **Rewrite done:** in the Tall Order Digital project, `claude/plain-language-rewrites/power-demand-heat-records.md`, to be applied in the page's generator. Also check the old Texas record date (Aug 20, 2024 on the page, but EIA's Aug 2026 note says Aug 10, 2023; both are 85.5 GW). |
+| `weather/power-demand-heat-records/` | Six grid acronyms never explained (PJM ×8, ERCOT ×7…). "GW" ×10 with no reference point. "Population-weighted" and "modeled peak" everywhere. Method in the opening paragraph. The dek says three records, but a table heading says four grids "beat their highest". No "why should I care". | **Done Nov 30, 2026** (republished; rewrite in `docs/plain-language-example-power-demand.md`). Also check the old Texas record date (Aug 20, 2024 on the page, but EIA's Aug 2026 note says Aug 10, 2023; both are 85.5 GW). |
 | `nba/check-the-take-kessler-field-goal-percentage/` | "+8.8 pp", "1.4 times the normal chance wobble", "expected eFG%", "per 100 possessions… just short of beyond luck", "on/off" (×4). | Say "8.8 points better than the league's 53.5%". Replace "N times the chance wobble" with a verdict: "could still be luck" / "too big to be luck". Explain "expected" once: "what an average player would make on the same shots". Say "on/off" as "with him on the floor vs. off it". |
 | `nba/check-the-take-wembanyama-rim-shots/` | The same pp and wobble talk in the lead box: "+5.0 pp rise, 1.5 times the normal chance wobble", "±3.3 pp". | The same fixes. The lead box should read like: "Probably, but it's too early to be sure. 41% of his shots now come at the rim, up from 36%." |
 | `nba/check-the-take-heat-luck/` | "opponents' shot diet… was worth an expected eFG% of 52.9%". "Percentage points" and "chance wobble" chips. | Replace with: "Miami's opponents are taking harder shots than almost anyone's: shots that an average team would make less often." |
@@ -43,6 +45,19 @@ Every story, showpiece, explainer and dashboard on tallorderdigital.com, checked
 | `weather/phoenix-after-dark/` | The headline is a title. The dek is excellent: lift it, e.g. "Phoenix nights that stay above 90 degrees used to be rare. Now they happen every summer." |
 | `explained/charts/heatmap/`, `dot-map/`, `histogram/`, `treemap/` | They use "MW" and "PJM" without explaining them (the electricity example data). Spell out "megawatts" and give PJM's region. |
 | `nba/dashboards/player-profile/`, `team-profile/` | The `<h1>` is empty in the HTML until a script fills it. That's an SEO-standards issue more than wording, but it means no headline for crawlers or for anyone whose scripts fail. |
+
+## Trivia (checked Nov 30, 2026; fixed in site PR #139)
+
+The three trivia pages (`trivia/`, `trivia/weather/`, `trivia/nba/`) and every question and answer as players see them: 3,822 weather questions, 2,793 past-season NBA questions and the 1,080 in that day's this-season NBA file. The question wording lives in the game engines (`claude/trivia/engine.js`, `claude/trivia/nba/engine.js` in the Tall Order Digital project), so one fix covers every day's questions, including the ones the morning NBA run builds.
+
+**Before:** reading level was already fine (grade 5–7.6, no question sentence over 30 words). The read-through found:
+- Team codes in this season's NBA answers ("scored 38 at IND", "against LAC").
+- Abbreviated units in sentences ("averages 90 in of snow", "91.8°F", "38 pts").
+- Our own shorthand in the record-lows questions ("A steady climate would give about 73", "within what chance alone produces").
+- Awkward lines: "a reading it has hit twice", "Whose best scoring game so far this season is the highest?", and a pre-draft-team hint that left out high school (LeBron's answer).
+- On the pages: NOAA never spelled out, "the sun's own math", 3 sentences over 30 words, and "Where do the answers come from?" not answered in its first sentence.
+
+**After (PR #139):** sentences say degrees, below zero, inches and points (option buttons and charts keep °F and "in"); team names instead of codes; "if the climate weren't changing"; "reached on July 4, 1911 and on one other day"; "Who has scored the most points in one game so far this season?"; NOAA spelled out where it first appears; the G League explained. Scores: pages grade 5.3–5.8, questions 6.9 (weather), 7.5 (past NBA), 7.0 (this season), no sentence over 30 words anywhere. The remaining capital letters are state codes and players' initials.
 
 ## Passes (no change needed, or one small touch)
 
