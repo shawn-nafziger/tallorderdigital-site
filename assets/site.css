@@ -294,7 +294,7 @@ h2 { font-size: clamp(24px, 4.2vw, 34px); }
 /* saved:start */
 /* Save buttons (Nov 24, 2026; script assets/saved.js). Under the intro, "Save" sits beside "Share" and reads the same way
    (mono, secondary ink, underlined). At the end, "Save this story" is an outlined button beside "Share this story".
-   Under each chart's title, a small "Save chart" line like the "How to read" links. The bookmark icon fills in once saved.
+   Each chart gets a bookmark icon at its top right (Nov 30, 2026). The bookmark icon fills in once saved.
    Ink, never orange, except on hover and focus as with the other buttons. */
 .save-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 0; border: 0; border-radius: 0;
   background: transparent; cursor: pointer; font: 400 13px/1.4 var(--font-data); color: var(--ink-3);
@@ -309,9 +309,20 @@ h2 { font-size: clamp(24px, 4.2vw, 34px); }
   text-decoration: none; border: 1.5px solid var(--ink); border-radius: 6px; }
 .share-row .save-btn svg { width: 18px; height: 18px; }
 .share-row .save-btn:hover { border-color: var(--amber); color: var(--amber); }
-.save-chart { margin: 2px 0 0; font: 400 13px/1.4 var(--font-data); }
-.save-chart .save-btn { min-height: 28px; padding: 2px 0; font-size: 12px; }
-.save-chart .save-btn svg { width: 13px; height: 13px; }
+/* Chart bookmark (Nov 30, 2026): an icon at the top right of each chart, floated beside its title. Hollow until saved,
+   filled once saved; the confirmation shows in a note at the bottom of the screen (.save-toast). */
+.save-btn.save-chart-btn { float: right; position: relative; z-index: 1; display: inline-grid; place-items: center; width: 36px; height: 36px;
+  min-height: 0; margin: -6px -8px 4px 12px; padding: 0; border-radius: 50%; color: var(--ink-3); text-decoration: none; }
+.save-btn.save-chart-btn svg { width: 18px; height: 18px; }
+.save-btn.save-chart-btn.save-corner { position: absolute; float: none; top: 10px; right: 10px; margin: 0; }
+.save-btn.save-chart-btn:hover, .save-btn.save-chart-btn[aria-pressed="true"] { color: var(--ink); }
+.save-btn.save-chart-btn:focus-visible { outline-offset: -4px; }
+.save-toast { position: fixed; z-index: 60; left: 50%; bottom: 20px; max-width: calc(100vw - 32px); margin: 0; padding: 10px 16px;
+  border-radius: 8px; background: var(--ink); color: var(--bg); font: 400 13px/1.45 var(--font-data); box-shadow: 0 6px 24px rgba(0,0,0,.25);
+  transform: translate(-50%, 12px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+.save-toast.on { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+.save-toast a { color: var(--bg); text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .save-toast { transition: none; } }
 .save-msg:not([hidden]) { display: block; margin: 2px 0 0; font: 400 12px/1.5 var(--font-data); color: var(--ink-2); overflow-wrap: anywhere; }
 .share-row .save-msg { flex-basis: 100%; margin: 0; font-size: 13px; }
 .save-msg a { color: var(--ink); text-underline-offset: 3px; }

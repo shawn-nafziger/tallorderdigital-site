@@ -124,6 +124,13 @@ Readers come for NBA, for weather, or for everything else, and NBA will publish 
 - **Privacy:** answers and scores stay in the reader's browser (localStorage); the About page's privacy section says so. GoatCounter gets `trivia/weather/daily-done/<score>`, `trivia/weather/endless` and `share/trivia-weather` events. Saved progress uses `tod-trivia-weather-*` keys, so each game keeps its own.
 - Generator and page source: the Tall Order Digital project, `claude/weather-trivia/` (README there).
 
+## Saved stories and charts: DECIDED (Nov 24, revised Nov 30, 2026)
+- **No login.** The saved list lives in the reader's browser; `saved/` shows it, and "Copy a link to this list" moves it to another device. `saved/` is `noindex`.
+- **Menu (Nov 30):** a bookmark between Subscribe and search, with a small ink badge counting saved items. It appears only once the reader has saved something, so first-time visitors see the same menu as before. It links to `saved/`.
+- **On a chart (Nov 30):** a bookmark icon at the chart's top right, beside the title (hollow until saved, filled once saved), with the confirmation in a short note at the bottom of the screen. It replaced a "Save chart" line under the title. **"How to read a <chart> →" moved to the bottom of the chart card.** The point, in Shawn's words: too much to read before the chart. A chart card now opens with its title, subtitle, key and the chart.
+- **On a story:** "Save" beside the Share button under the intro, and "Save this story" beside "Share this story" at the end.
+- Ink, never orange, like the other buttons (orange is for data).
+
 ## Open items
 - Sign a written IP assignment from Shawn to Tall Order Digital LLC covering existing and future site content, charts, code and the logo.
 - Each January, update the footer year (or switch to a range, "© 2026–2027") across the site, the data-repo templates and the Almanac templates.
