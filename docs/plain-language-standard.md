@@ -142,7 +142,7 @@ From `weather/power-demand-heat-records/` (Nov 24, 2026):
 > **Texas now needs a fifth more electricity on a hot day than it did in 2019**
 > On a 100-degree summer day, Texas now uses about 23% more electricity than it did on an equally hot day in 2019. That growth, more than the heat, is why the Texas power grid set a record this summer. The record day was only about 1 degree hotter than the old record day.
 
-The full rewrite is in the Tall Order Digital project, `claude/plain-language-rewrites/power-demand-heat-records.md`. The page itself is generated in the "Multi-source data viz" project (`claude/power-demand-heat-records/09_page.py`), so the rewrite is applied there and then re-copied here.
+The full rewrite, with every heading, chart title and label, is in `docs/plain-language-example-power-demand.md`. The live page shows the result: `weather/power-demand-heat-records/` (republished Nov 30, 2026).
 
 ## 6. Checklist before publishing
 
