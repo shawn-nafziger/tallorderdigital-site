@@ -101,7 +101,11 @@ input[type=range] { accent-color: var(--amber); height: 44px; flex: 1; min-width
 .reveal .big { font: 700 30px/1.1 var(--font-display); }
 .citybar select:focus-visible, .btn:focus-visible, .play:focus-visible, .chip:focus-visible, input[type=range]:focus-visible,
 summary:focus-visible, th button:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
-figure { margin: 24px 0 8px; }
+/* Every chart on a card (Nov 30, 2026; the site playbook's "Story layout"): same card as the other stories. */
+figure { margin: 24px 0 8px; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 20px 20px 14px; min-width: 0; position: relative; }
+@media (max-width: 560px) { figure { padding: 14px 12px 10px; margin-left: -4px; margin-right: -4px; } }
+figure .ring { fill: var(--surface); }
+figure .midtick.sel { stroke: var(--surface); }
 .fig-title { font: 600 17px/1.35 var(--font-body); margin: 0 0 4px; }
 .fig-sub { font-size: 14px; line-height: 1.45; color: var(--ink-2); margin: 0 0 12px; max-width: 700px; }
 .key { display: grid; gap: 2px; font-size: 13.5px; color: var(--ink-2); margin: 0 0 10px; }
@@ -489,7 +493,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   <p>Not on the shortest day. In <b data-k="cityName">New York</b>, the earliest sunset of the year comes on <b data-k="esDate">Dec. 8</b> (<span class="num" data-k="esTime">4:28 p.m.</span>), <span data-k="esGap">13 days</span> before the solstice. Sunrises, meanwhile, keep getting later until <b data-k="lrDate">Jan. 4</b> (<span class="num" data-k="lrTime">7:20 a.m.</span>). For the typical city of the 51, the earliest sunset comes 14 days before Dec. 21; in Boston it’s Dec. 8 (<span class="num">4:11 p.m.</span>).</p>
   </div>
 
-  <figure>
+  <figure id="sunset-sunrise">
     <p class="fig-title" id="curvesTitle">Sunset and sunrise in <span data-k="cityName">New York</span>, Nov. 1 to Jan. 31</p>
     <p class="fig-sub">The low point of the sunset line comes <span data-k="esGap">13 days</span> before the solstice; the latest sunrise comes after it. Each city’s dates are in the table at the end.</p>
     <div class="key js-only"><span><i class="k-line"></i><b>Line:</b> clock time</span><span><i class="k-youdot"></i><b class="c-amber">Orange dot:</b> earliest sunset and latest sunrise</span></div>
@@ -506,7 +510,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   <p>How far apart the two dates fall depends on latitude. The farther south you are, the less the day length changes near the solstice, so the drift matters more: Honolulu’s earliest sunset comes on Nov. 26 and its latest sunrise on Jan. 16. In Fairbanks, where the days shrink and grow fast, both land within a few days of the solstice (Dec. 18 and Dec. 24).</p>
   </div>
 
-  <figure>
+  <figure id="earliest-sunset-by-latitude">
     <p class="fig-title" id="pairsTitle">The farther south, the earlier the earliest sunset and the later the latest sunrise</p>
     <p class="fig-sub">The earliest sunset comes 3 days before the solstice in Fairbanks and 25 days before in Honolulu.</p>
     <div class="key js-only"><span><i class="k-dot"></i><b>Filled dot:</b> earliest sunset</span><span><i class="k-ring"></i><b>Ring:</b> latest sunrise</span><span><i class="k-youdot"></i><b class="c-amber">Orange:</b> your city</span></div>
@@ -577,7 +581,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   <p>In the evening, in every one of the 51 cities. <span data-k="g31s">By Jan. 31, New York gains 50 minutes of daylight: 40 minutes at the end of the day and only 10 minutes at the start.</span> Farther south the split is even more lopsided: in Tampa, Miami and Honolulu, mornings on Jan. 31 are still darker than they were on the solstice.</p>
   </div>
 
-  <figure>
+  <figure id="daylight-gained">
     <p class="fig-title" id="gainTitle">Daylight gained since the solstice in <span data-k="cityName">New York</span></p>
     <p class="fig-sub">The evening line climbs right away; the morning line dips below zero first. Measured in standard time, so the March 14 clock change doesn’t count as extra light.</p>
     <div class="key js-only"><span><i class="k-ink"></i><b>Thick line:</b> total</span><span><i class="k-line"></i><b>Solid line:</b> in the evening</span><span><i class="k-dash"></i><b>Dashed line:</b> in the morning</span></div>
