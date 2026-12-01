@@ -95,4 +95,14 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 .tod-intro .hero-logo .mark rect, .tod-intro .hero-logo .wm,
 .tod-intro body:not(:has(.hero-logo)) .site-bar .brand .mark rect,
 .tod-intro body:not(:has(.hero-logo)) .site-bar .brand .wm { opacity: 0; }
+/* First-visit light/dark tip (Dec 1, 2026; script in assets/site-header.js). Paper on dark pages, ink on light ones. */
+.theme-tip { position: fixed; z-index: 60; max-width: 260px; background: #f3f4ef; color: #201914; border-radius: 10px;
+  padding: 10px 34px 10px 13px; font: 500 14px/1.35 "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .35); cursor: pointer; animation: tod-tip-in .25s ease-out both; }
+[data-theme="light"] .theme-tip { background: #201914; color: #f3f4ef; }
+.theme-tip::before { content: ""; position: absolute; top: -7px; right: var(--arrow, 14px); width: 14px; height: 14px;
+  background: inherit; transform: rotate(45deg); border-radius: 2px; }
+.theme-tip .x { position: absolute; top: 6px; right: 9px; font-size: 17px; line-height: 1; opacity: .6; }
+@keyframes tod-tip-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .theme-tip { animation: none; } }
 /* site-header:end */
