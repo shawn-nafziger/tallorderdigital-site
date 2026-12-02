@@ -490,6 +490,48 @@ function teamProfileCard() {
   </div>`;
 }
 
+function leagueCard(page) {
+  // The three League pages (nba/league/...). Fixed, made-up shapes with no names or numbers, so the cards never go
+  // out of date: an offense-vs-defense map, four factor strips, or a grid of small zone maps.
+  const W = 440, H = 400;
+  let seed = { summary: 11, factors: 23, shots: 5 }[page]; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  let chart = "";
+  if (page === "summary") {
+    const m = 24, X = (v) => m + v * (W - 2 * m), Y = (v) => m + v * (H - 2 * m);
+    const lines = [-.4, -.2, 0, .2, .4].map((n) => `<line x1="${X(0)}" y1="${Y(0 - n)}" x2="${X(1)}" y2="${Y(1 - n)}" stroke="${C.sub}" stroke-opacity=".5" stroke-width="2" stroke-dasharray="${n ? "3 7" : "8 6"}"/>`).join("");
+    const dots = Array.from({ length: 30 }, () => { const o = .1 + rnd() * .8, d = Math.min(.92, Math.max(.06, 1 - o + (rnd() - .5) * .55)); const net = o - (1 - d);
+      return `<circle cx="${X(o).toFixed(1)}" cy="${Y(1 - d).toFixed(1)}" r="9" fill="${Math.abs(net) > .38 ? C.orange : Math.abs(net) > .3 ? "#8f6230" : C.slateDark}"/>`; }).join("");
+    chart = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><clipPath id="c"><rect x="${m}" y="${m}" width="${W - 2 * m}" height="${H - 2 * m}"/></clipPath></defs><g clip-path="url(#c)">${lines}</g>${dots}</svg>`;
+  } else if (page === "factors") {
+    const rows = ["Shooting", "Turnovers", "Off. rebounds", "Free throws"];
+    chart = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">` + rows.map((lab, i) => { const y = 50 + i * 95;
+      const dots = Array.from({ length: 30 }, () => { const v = rnd() * .9 + .05, far = Math.abs(v - .5) > (i === 3 ? .28 : .36);
+        return `<circle cx="${(20 + v * (W - 40)).toFixed(1)}" cy="${y + (rnd() - .5) * 14}" r="8" fill="${far ? C.orange : C.slateDark}"/>`; }).join("");
+      return `<text x="20" y="${y - 22}" font-family="IBM Plex Mono" font-size="17" fill="${C.sub}">${lab}</text><rect x="${W * .3}" y="${y - 16}" width="${W * .4}" height="32" rx="6" fill="${C.sky}" fill-opacity=".22"/>${dots}`; }).join("") + `</svg>`;
+  } else {
+    const c3 = Math.sqrt(237.5 ** 2 - 220 ** 2);
+    const court = `<path d="M -250 -47.5 L 250 -47.5 L 250 305 L -250 305 Z" fill="${C.sky}" fill-opacity=".22"/><path d="M -220 -47.5 L -220 ${c3} A 237.5 237.5 0 0 0 220 ${c3} L 220 -47.5" fill="none" stroke="${C.sub}" stroke-width="10"/><rect x="-80" y="-47.5" width="160" height="190" fill="none" stroke="${C.sub}" stroke-width="10"/><path d="M -40 -47.5 L -40 0 A 40 40 0 0 0 40 0 L 40 -47.5" fill="none" stroke="${C.sub}" stroke-width="10"/>`;
+    chart = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">` + Array.from({ length: 9 }, (_, i) =>
+      `<svg x="${(i % 3) * 148}" y="${Math.floor(i / 3) * 134}" width="140" height="122" viewBox="-260 -60 520 375">${court}</svg>`).join("") + `</svg>`;
+  }
+  const T = { summary: ["League stats", "Which NBA teams are clearly good or bad so far, and which could still be luck."],
+              factors: ["Four factors", "Shooting, turnovers, offensive rebounds and free throws for every NBA offense and defense."],
+              shots: ["Shot profile", "Where every NBA team shoots from, and where it lets opponents shoot."] }[page];
+  return `${base}<style>
+    .wrap { position: absolute; inset: 56px 72px 56px; display: grid; grid-template-columns: minmax(0, 1fr) ${W}px; grid-template-rows: 1fr auto; column-gap: 40px; }
+    .kicker { font: 500 20px "IBM Plex Mono"; letter-spacing: .16em; text-transform: uppercase; color: ${C.orange}; margin-bottom: 20px; }
+    h1 { font: 700 96px/.95 "Barlow Semi Condensed"; text-transform: uppercase; }
+    .dek { font-size: 26px; line-height: 1.35; color: ${C.sub}; margin-top: 22px; }
+    .chart { align-self: center; }
+    .foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid ${C.rule}; padding-top: 24px; }
+  </style>
+  <div class="wrap">
+    <div><p class="kicker">NBA · All 30 teams · Updated daily</p><h1>${T[0]}</h1><p class="dek">${T[1]}</p></div>
+    <div class="chart">${chart}</div>
+    <div class="foot">${lockup(64)}<span class="url">tallorderdigital.com</span></div>
+  </div>`;
+}
+
 function playerProfileCard() {
   // A fixed, made-up usage vs true-shooting cloud with one player ringed, plus dashed league lines.
   // No names or numbers, so the card never goes out of date.
@@ -1116,6 +1158,9 @@ function homeCard() {
     ["nba/dashboards/team-profile/share.png", teamProfileCard()],
     ["nba/dashboards/player-profile/share.png", playerProfileCard()],
     ["nba/dashboards/hot-cold/share.png", hotColdCard()],
+    ["nba/league/share.png", leagueCard("summary")],
+    ["nba/league/four-factors/share.png", leagueCard("factors")],
+    ["nba/league/shot-profile/share.png", leagueCard("shots")],
     ["nba/weird-stat/share.png", weirdStatCard()],
     ["politics/midterms-2026/share.png", midtermsCard(MT)],
     ["politics/midterms-2026/results/share.png", resultsCard()],

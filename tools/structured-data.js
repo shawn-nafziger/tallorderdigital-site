@@ -25,7 +25,7 @@
  *   - author: Shawn Nafziger when the page's byline says "By Shawn Nafziger"; otherwise the site itself
  *
  * Skipped: redirect pages (noindex), search/, the 404 page, pages whose canonical points to another site (the
- * seaweed story), and the daily pages Shawn commits straight to main (nba/dashboards/<name>/, nba/weird-stat/):
+ * seaweed story), and the daily pages Shawn commits straight to main (nba/dashboards/<name>/, nba/league/, nba/weird-stat/):
  * their next morning's publish would overwrite the block, so those get it from their nba-analytics templates instead.
  *
  * Re-run in the same PR as any new, moved or retitled page (after build-hubs.js, before sitemap.js, which reads
@@ -38,7 +38,7 @@ const ROOT = path.resolve(__dirname, "..");
 const SITE = "https://tallorderdigital.com/";
 const CHECK = process.argv.includes("--check");
 const SKIP_DIRS = new Set([".git", "assets", "docs", "tools", "search"]);
-const DAILY = /^nba\/(dashboards\/[^/]+\/|weird-stat\/)$/;
+const DAILY = /^nba\/(dashboards\/[^/]+\/|weird-stat\/|league\/(four-factors\/|shot-profile\/)?)$/;
 
 const ORG_ID = SITE + "#organization";
 const SITE_ID = SITE + "#website";
