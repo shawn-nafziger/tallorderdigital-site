@@ -24,35 +24,28 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<!-- colors:start --><link rel="stylesheet" href="../../../assets/colors.css"><!-- colors:end -->
 <style>
 /* Layout: the site's standard story frame (860px; text 680px; every chart on a card; see chart-card below); phone = single column. Base styles copied from Part 1. */
 :root {
-  --bg: #f3f4ef; --surface: #ffffff; --ink: #201914; --ink-2: #4a403a; --ink-3: #6e645d; --rule: #dddad3;
-  --amber: #b36000; --edge: #e3b88a; --ghost: #cdc9c1; --navy: #0a3746; --funnel: rgba(127,196,214,.3);
   --land: #e9e7e0; --land-edge: #f3f4ef;
   --q0: #6ab2c5; --q1: #3f8fa6; --q2: #21718a; --q3: #0f5168; --q4: #0a3746;
   --q-text-dark: #201914; --q-text-light: #ffffff;
-  --logo-o: #f99a2b; --logo-2: #0a3746; --logo-3: #366f80; --logo-4: #62a8bb; --logo-ink: #201914; --logo-sub: #4a403a;
+  --logo-o: #f99a2b;
   --shadow: 0 1px 2px rgba(32,25,20,.06), 0 6px 24px rgba(32,25,20,.08);
   --font-display: "Barlow Semi Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
   --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
   --font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #03222c; --surface: #0a3746; --ink: #f3f4ef; --ink-2: #dddad3; --ink-3: #9fb1b8; --rule: #1e3a44;
-  --amber: #f99a2b; --edge: #8f6230; --ghost: #3a5762; --navy: #7fc4d6; --funnel: rgba(127,196,214,.25);
   --land: #0b3442; --land-edge: #03222c;
   --q0: #3b7486; --q1: #5592a4; --q2: #72b3c6; --q3: #9fd3e2; --q4: #d6eff5;
   --q-text-dark: #f3f4ef; --q-text-light: #03222c;
-  --logo-2: #7fc4d6; --logo-3: #4f8d9e; --logo-4: #2e6272; --logo-ink: #f3f4ef; --logo-sub: #dddad3;
   --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 24px rgba(0,0,0,.35); color-scheme: dark; } }
 :root[data-theme="dark"] {
-  --bg: #03222c; --surface: #0a3746; --ink: #f3f4ef; --ink-2: #dddad3; --ink-3: #9fb1b8; --rule: #1e3a44;
-  --amber: #f99a2b; --edge: #8f6230; --ghost: #3a5762; --navy: #7fc4d6; --funnel: rgba(127,196,214,.25);
   --land: #0b3442; --land-edge: #03222c;
   --q0: #3b7486; --q1: #5592a4; --q2: #72b3c6; --q3: #9fd3e2; --q4: #d6eff5;
   --q-text-dark: #f3f4ef; --q-text-light: #03222c;
-  --logo-2: #7fc4d6; --logo-3: #4f8d9e; --logo-4: #2e6272; --logo-ink: #f3f4ef; --logo-sub: #dddad3;
   --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 24px rgba(0,0,0,.35); color-scheme: dark; }
 
 * { box-sizing: border-box; }

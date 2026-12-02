@@ -1,0 +1,74 @@
+/* Tall Order Digital: the site's colors, in one place (Dec 2, 2026).
+   Every page takes its colors from this file: site pages through site.css, stories, dashboards and
+   data pages through a link written by tools/apply-colors.py. Change a color here and every page
+   follows as soon as the change is merged. Never copy these tokens into a page or template.
+   Roles and rules: docs/design-system-and-dataviz-playbook.md.
+   Dec 2, 2026: --ghost (gray, noise) and --edge (light orange, "at the edge") made stronger, because
+   since Nov 30 every chart sits on a card, where the old values were about 1.65:1 and hard to see.
+   Now: dark gray 3.2:1 and light orange 3.6:1 on the dark card; light gray 2.45:1 and light orange
+   2.2:1 on the white card. */
+:root {
+  --bg: #f3f4ef;
+  --surface: #ffffff;
+  --ink: #201914;
+  --ink-2: #4a403a;
+  --ink-3: #6e645d;
+  --rule: #dddad3;
+  --ghost: #aaa59c;
+  --navy: #0a3746;
+  --amber: #b36000;
+  --edge: #d9a46d;
+  --funnel: rgba(127, 196, 214, .3);
+  --s1: #0a3746;
+  --s2: #4a403a;
+  --s3: #0a3746;
+  --logo-2: #0a3746;
+  --logo-3: #366f80;
+  --logo-4: #62a8bb;
+  --logo-ink: #201914;
+  --logo-sub: #4a403a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #03222c;
+    --surface: #0a3746;
+    --ink: #f3f4ef;
+    --ink-2: #dddad3;
+    --ink-3: #9fb1b8;
+    --rule: #1e3a44;
+    --ghost: #64848f;
+    --navy: #7fc4d6;
+    --amber: #f99a2b;
+    --edge: #b47c40;
+    --funnel: rgba(127, 196, 214, .25);
+    --s1: #7fc4d6;
+    --s2: #dddad3;
+    --s3: #7fc4d6;
+    --logo-2: #7fc4d6;
+    --logo-3: #4f8d9e;
+    --logo-4: #2e6272;
+    --logo-ink: #f3f4ef;
+    --logo-sub: #dddad3;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #03222c;
+  --surface: #0a3746;
+  --ink: #f3f4ef;
+  --ink-2: #dddad3;
+  --ink-3: #9fb1b8;
+  --rule: #1e3a44;
+  --ghost: #64848f;
+  --navy: #7fc4d6;
+  --amber: #f99a2b;
+  --edge: #b47c40;
+  --funnel: rgba(127, 196, 214, .25);
+  --s1: #7fc4d6;
+  --s2: #dddad3;
+  --s3: #7fc4d6;
+  --logo-2: #7fc4d6;
+  --logo-3: #4f8d9e;
+  --logo-4: #2e6272;
+  --logo-ink: #f3f4ef;
+  --logo-sub: #dddad3;
+}

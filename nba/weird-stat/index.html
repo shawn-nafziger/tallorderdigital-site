@@ -23,35 +23,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<!-- colors:start --><link rel="stylesheet" href="../../assets/colors.css"><!-- colors:end -->
 <style>
 /* Layout: the site's 860px column. Today's weird stat on the dark band (the number big, the tag as a stamp), then every night so far, the Legit / On purpose / Fluke tally, what the tags mean and how it's picked. Site tokens only. */
 :root {
-  --bg: #f3f4ef;
-  --surface: #ffffff;
-  --ink: #201914;
-  --ink-2: #4a403a;
-  --ink-3: #6e645d;
-  --rule: #dddad3;
-  --ghost: #cdc9c1;
-  --navy: #0a3746;
-  --amber: #b36000;
-  --edge: #e3b88a;
-  --funnel: rgba(127, 196, 214, .3);
   --court: #f7f5f0;
   --home: #0a3746; --away: #ffffff; --away-line: #0a3746;
   --hero: #03222c; --hero-ink: #f3f4ef; --hero-ink-2: #c9d3d6; --hero-ink-3: #9fb1b8; --hero-rule: #1e3a44; --hero-signal: #f99a2b;
-  --logo-2: #0a3746; --logo-3: #366f80; --logo-4: #62a8bb; --logo-ink: #201914; --logo-sub: #4a403a;
   --font-display: "Barlow Semi Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
   --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --font-data: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #03222c; --surface: #0a3746; --ink: #f3f4ef; --ink-2: #dddad3; --ink-3: #9fb1b8; --rule: #1e3a44; --ghost: #3a5762; --navy: #7fc4d6; --amber: #f99a2b; --edge: #8f6230; --funnel: rgba(127, 196, 214, .25); --court: #082f3c; --home: #7fc4d6; --away: #0a3746; --away-line: #7fc4d6; --hero: #0e4152; --hero-ink: #f3f4ef; --hero-ink-2: #dddad3; --hero-ink-3: #9fb1b8; --hero-rule: #2a5664; --hero-signal: #f99a2b; --logo-2: #7fc4d6; --logo-3: #4f8d9e; --logo-4: #2e6272; --logo-ink: #f3f4ef; --logo-sub: #dddad3; color-scheme: dark;
+  :root:not([data-theme="light"]) { --court: #082f3c; --home: #7fc4d6; --away: #0a3746; --away-line: #7fc4d6; --hero: #0e4152; --hero-ink: #f3f4ef; --hero-ink-2: #dddad3; --hero-ink-3: #9fb1b8; --hero-rule: #2a5664; --hero-signal: #f99a2b; color-scheme: dark;
   }
 }
-:root[data-theme="dark"] {
-  --bg: #03222c; --surface: #0a3746; --ink: #f3f4ef; --ink-2: #dddad3; --ink-3: #9fb1b8; --rule: #1e3a44; --ghost: #3a5762; --navy: #7fc4d6; --amber: #f99a2b; --edge: #8f6230; --funnel: rgba(127, 196, 214, .25); --court: #082f3c; --home: #7fc4d6; --away: #0a3746; --away-line: #7fc4d6; --hero: #0e4152; --hero-ink: #f3f4ef; --hero-ink-2: #dddad3; --hero-ink-3: #9fb1b8; --hero-rule: #2a5664; --hero-signal: #f99a2b; --logo-2: #7fc4d6; --logo-3: #4f8d9e; --logo-4: #2e6272; --logo-ink: #f3f4ef; --logo-sub: #dddad3; color-scheme: dark;
+:root[data-theme="dark"] { --court: #082f3c; --home: #7fc4d6; --away: #0a3746; --away-line: #7fc4d6; --hero: #0e4152; --hero-ink: #f3f4ef; --hero-ink-2: #dddad3; --hero-ink-3: #9fb1b8; --hero-rule: #2a5664; --hero-signal: #f99a2b; color-scheme: dark;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--font-body);

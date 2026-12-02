@@ -1,0 +1,20 @@
+name: Check colors
+
+# Every page takes its colors from assets/colors.css (Dec 2, 2026). This fails a pull request that brings a
+# page with its own copy of the site's colors, so a color decision can't drift out of date page by page.
+# Fix a failing page with: python3 tools/apply-colors.py <page>
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-colors:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Every page uses assets/colors.css
+        run: python3 tools/apply-colors.py --check
