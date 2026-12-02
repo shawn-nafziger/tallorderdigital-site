@@ -752,8 +752,8 @@ function weirdStatCard() {
     .foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid ${C.rule}; padding-top: 24px; }
   </style>
   <div class="wrap">
-    <div><p class="kicker">NBA · New every morning</p><h1>Weird stat of the day</h1>
-      <p class="dek">The strangest thing in last night's box scores, and one word on whether it means anything.</p></div>
+    <div><p class="kicker">Pro basketball · New every morning</p><h1>Weird stat of the day</h1>
+      <p class="dek">The strangest number from last night's NBA games, and whether it's a real habit or just luck.</p></div>
     <div class="stamps">
       ${stamp("Fluke", "#9fb1b8", 6, 210, 20, 58)}
       ${stamp("On purpose", C.mist, -3, 10, 120, 58)}
