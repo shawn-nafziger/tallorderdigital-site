@@ -41,7 +41,7 @@ This repo is public. Attach or clone `shawn-nafziger/tallorderdigital-site` if y
 Run and report, in a few lines at the top of your message:
 - **Skim test:** do the headline, subtitle, headings and first sentences alone tell the story, with the main number?
 - **Finding:** is it in the headline or subtitle, and no stronger than the data supports?
-- **Cold read:** a separate reviewer that has seen only the text (no charts) runs the skim and read-aloud tests and lists every sentence it couldn't follow; rewrite each one (`docs/plain-language-standard.md` §2). The subtitle and opening are full sentences about the finding, not descriptions of the chart.
+- **Cold read:** pull the text with `python3 tools/cold-read-text.py <page>` (it works on a built page from any repo); a separate reviewer that has seen only that text (no charts) runs the skim and read-aloud tests and lists every sentence it couldn't follow; rewrite each one (`docs/plain-language-standard.md` §2). The subtitle and opening are full sentences about the finding, not descriptions of the chart.
 - **Acronyms and units:** every one explained on first use, three acronyms at most, an everyday comparison for unfamiliar units.
 - **Reading level** of the story text: `node tools/fk.js story-text.txt` (grade 10 or lower, aim for 8–9).
 - **SEO checklist** (`docs/seo-standards.md` §7).
