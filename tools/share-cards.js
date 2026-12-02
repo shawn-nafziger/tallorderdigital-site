@@ -543,14 +543,15 @@ function midtermsCard(D) {
     .wrap { position: absolute; inset: 64px 72px 56px; display: grid; grid-template-columns: 1fr ${W}px; grid-template-rows: 1fr auto; column-gap: 44px; }
     .kicker { font: 500 20px "IBM Plex Mono"; letter-spacing: .16em; text-transform: uppercase; color: ${C.sub}; margin-bottom: 22px; }
     h1 { font: 700 80px/.95 "Barlow Semi Condensed"; text-transform: uppercase; }
+    h1.long { font-size: 58px; }
     .dek { font-size: 26px; line-height: 1.35; color: ${C.sub}; margin-top: 22px; }
     .chart { align-self: center; }
     .chart text { font-family: "IBM Plex Sans"; font-size: 17px; fill: ${C.sub}; }
     .foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid ${C.rule}; padding-top: 26px; }
   </style>
   <div class="wrap">
-    <div><p class="kicker">Politics · 2026 midterms</p><h1>Redistricting moved the line</h1>
-      <p class="dek">On the new district maps, a House majority takes a ${D.t26[0]}-point swing toward Democrats, up from ${D.t24[0]}.</p></div>
+    <div><p class="kicker">Politics · 2026 midterms</p><h1 class="long">How the new district maps changed the race for the House</h1>
+      <p class="dek">Democrats would need to gain ${D.t26[0]} points on the 2024 vote to win the House on the new maps, up from ${D.t24[0]} on the old ones.</p></div>
     <svg class="chart" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
       <text x="${P}" y="20">2024 maps</text>${row(D.d24, 84, D.t24[0])}
       <text x="${P}" y="170">2026 maps</text>${row(D.districts, 234, D.t26[0])}
