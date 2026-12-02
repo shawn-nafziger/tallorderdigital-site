@@ -6,11 +6,11 @@
 <script>try{if(!sessionStorage.getItem("tod-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("tod-intro");setTimeout(function(){if(!window.todIntroStarted)document.documentElement.classList.remove("tod-intro")},2000)}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NBA Usage Rate and Minutes: Whose Role Really Changed · Tall Order Digital</title>
-<meta name="description" content="One week in, a player's shooting is noise. His role isn't. Whose role has really changed this season, and whose only looks like it.">
+<meta name="description" content="One week in, how much a player plays and how often the offense runs through him are already real. His shooting isn't. Whose role has really changed this season.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Tall Order Digital">
-<meta property="og:title" content="Role Call">
-<meta property="og:description" content="One week in, a player's shooting is noise. His role isn't. Whose role has really changed this season, and whose only looks like it.">
+<meta property="og:title" content="One week in, a player's role is real. His shooting isn't.">
+<meta property="og:description" content="One week in, how much a player plays and how often the offense runs through him are already real. His shooting isn't. Whose role has really changed this season.">
 <link rel="canonical" href="https://tallorderdigital.com/nba/role-call-minutes-usage/">
 <meta property="og:url" content="https://tallorderdigital.com/nba/role-call-minutes-usage/">
 <meta property="og:image" content="https://tallorderdigital.com/nba/role-call-minutes-usage/share.png">
@@ -144,8 +144,6 @@ body { margin: 0; }
 .site-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0 14px; border-bottom: 1px solid var(--rule); }
 .site-bar a { color: inherit; text-decoration: none; }
 .site-nav { display: flex; gap: 18px; font: 500 12px/1 var(--font-data); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
-/* Phone: with three nav items, the header wraps under the logo (same rule as assets/site.css). */
-@media (max-width: 420px) { .site-bar { flex-wrap: wrap; gap: 4px 8px; } .site-nav { gap: 12px; letter-spacing: .08em; margin-left: auto; } }
 .site-bar a:hover { color: var(--amber); }
 .site-bar a:focus-visible, .site-foot a:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 2px; }
 .site-foot { border-top: 1px solid var(--rule); padding: 20px 0 40px; display: grid; gap: 6px; font: 400 12px/1.5 var(--font-data); color: var(--ink-3); }
@@ -164,6 +162,8 @@ body { margin: 0; }
 .muted { color: var(--ink-3); }
 details, .tablewrap { min-width: 0; max-width: 100%; }
 @media (max-width: 520px) { .rbar { grid-template-columns: 128px minmax(0, 1fr) 40px; font-size: 13px; } .ptable { font-size: 12px; } .ptable td, .ptable th { white-space: normal; padding: 5px 4px; } .ptable .hide-m { display: none; } }
+/* Phone: with three nav items, the header wraps under the logo (same rule as assets/site.css). */
+@media (max-width: 420px) { .site-bar { flex-wrap: wrap; gap: 4px 8px; } .site-nav { gap: 12px; letter-spacing: .08em; margin-left: auto; } }
 /* site-header:start */
 /* Site header (sitewide, Nov 2, 2026): pinned to the top while you scroll.
    On phones (680px and narrower) it slides away while you scroll down and comes back as soon as you scroll up
@@ -372,7 +372,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 <!-- seo:start -->
 <meta property="article:published_time" content="2026-10-28">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tallorderdigital.com/nba/role-call-minutes-usage/#article","headline":"Role Call","description":"One week in, a player's shooting is noise. His role isn't. Whose role has really changed this season, and whose only looks like it.","image":["https://tallorderdigital.com/nba/role-call-minutes-usage/share.png"],"datePublished":"2026-10-28","dateModified":"2026-10-28","author":{"@id":"https://tallorderdigital.com/#shawn-nafziger"},"publisher":{"@id":"https://tallorderdigital.com/#organization"},"copyrightHolder":{"@id":"https://tallorderdigital.com/#organization"},"isAccessibleForFree":true,"inLanguage":"en-US","mainEntityOfPage":{"@id":"https://tallorderdigital.com/nba/role-call-minutes-usage/#webpage"}},{"@type":"WebPage","@id":"https://tallorderdigital.com/nba/role-call-minutes-usage/#webpage","url":"https://tallorderdigital.com/nba/role-call-minutes-usage/","name":"Role Call","description":"One week in, a player's shooting is noise. His role isn't. Whose role has really changed this season, and whose only looks like it.","inLanguage":"en-US","isPartOf":{"@id":"https://tallorderdigital.com/#website"},"breadcrumb":{"@id":"https://tallorderdigital.com/nba/role-call-minutes-usage/#breadcrumb"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tallorderdigital.com/"},{"@type":"ListItem","position":2,"name":"NBA","item":"https://tallorderdigital.com/nba/"},{"@type":"ListItem","position":3,"name":"Role Call","item":"https://tallorderdigital.com/nba/role-call-minutes-usage/"}],"@id":"https://tallorderdigital.com/nba/role-call-minutes-usage/#breadcrumb"},{"@type":"Organization","@id":"https://tallorderdigital.com/#organization","name":"Tall Order Digital","legalName":"Tall Order Digital LLC","url":"https://tallorderdigital.com/","logo":{"@type":"ImageObject","url":"https://tallorderdigital.com/assets/brand/tod-app-icon-512.png","width":512,"height":512}},{"@type":"Person","@id":"https://tallorderdigital.com/#shawn-nafziger","name":"Shawn Nafziger"}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tallorderdigital.com/nba/role-call-minutes-usage/#article","headline":"One week in, a player's role is real. His shooting isn't.","description":"One week in, how much a player plays and how often the offense runs through him are already real. His shooting isn't. Whose role has really changed this season.","image":["https://tallorderdigital.com/nba/role-call-minutes-usage/share.png"],"datePublished":"2026-10-28","dateModified":"2026-10-28","author":{"@id":"https://tallorderdigital.com/#shawn-nafziger"},"publisher":{"@id":"https://tallorderdigital.com/#organization"},"copyrightHolder":{"@id":"https://tallorderdigital.com/#organization"},"isAccessibleForFree":true,"inLanguage":"en-US","mainEntityOfPage":{"@id":"https://tallorderdigital.com/nba/role-call-minutes-usage/#webpage"}},{"@type":"WebPage","@id":"https://tallorderdigital.com/nba/role-call-minutes-usage/#webpage","url":"https://tallorderdigital.com/nba/role-call-minutes-usage/","name":"One week in, a player's role is real. His shooting isn't.","description":"One week in, how much a player plays and how often the offense runs through him are already real. His shooting isn't. Whose role has really changed this season.","inLanguage":"en-US","isPartOf":{"@id":"https://tallorderdigital.com/#website"},"breadcrumb":{"@id":"https://tallorderdigital.com/nba/role-call-minutes-usage/#breadcrumb"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tallorderdigital.com/"},{"@type":"ListItem","position":2,"name":"NBA","item":"https://tallorderdigital.com/nba/"},{"@type":"ListItem","position":3,"name":"One week in, a player's role is real. His shooting isn't.","item":"https://tallorderdigital.com/nba/role-call-minutes-usage/"}],"@id":"https://tallorderdigital.com/nba/role-call-minutes-usage/#breadcrumb"},{"@type":"Organization","@id":"https://tallorderdigital.com/#organization","name":"Tall Order Digital","legalName":"Tall Order Digital LLC","url":"https://tallorderdigital.com/","logo":{"@type":"ImageObject","url":"https://tallorderdigital.com/assets/brand/tod-app-icon-512.png","width":512,"height":512}},{"@type":"Person","@id":"https://tallorderdigital.com/#shawn-nafziger","name":"Shawn Nafziger"}]}
 </script>
 <!-- seo:end -->
 </head>
@@ -385,9 +385,9 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 
 <main>
   <header class="col">
-    <p class="kicker">NBA · 2026-27 · Week 2</p>
-    <h1>Role Call</h1>
-    <p class="dek">One week in, a player's shooting is noise. His role isn't. Here's whose role has really changed this season, and whose only looks like it.</p>
+    <p class="kicker">NBA · Role Call · Week 2</p>
+    <h1>One week in, a player's role is real. His shooting isn't.</h1>
+    <p class="dek">After four games, how many minutes a player gets and how often the offense runs through him already predict the rest of his season. Whether his shots go in doesn't, yet. <strong>47 of 249</strong> players have had a real change in role, so here's how to tell a new job from a lucky week.</p>
     <p class="byline">By Shawn Nafziger · Data through Oct 27, 2026</p>
   <!-- share-top:start --><p class="share-top"><button type="button" class="share-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share</button><button type="button" class="save-btn" data-save="page" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.6-6.5 4.6v-16a1 1 0 0 1 1-1z"/></svg><span class="save-t">Save</span></button><span class="share-msg" role="status" hidden></span><span class="save-msg" role="status" hidden></span></p><!-- share-top:end -->
   </header>
@@ -401,14 +401,14 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 
   <section>
     <div class="prose">
-      <h2>Coaches decide roles. Luck decides makes.</h2>
-      <p>How many minutes a player gets, how often the offense runs through him and where he shoots from are decisions, made by coaches and players before the ball goes up. Whether the shot goes in is partly luck. Among the 367 players who played at least 40 games last season, the decisions showed up within 4 games. The makes didn't.</p>
+      <h2>What do a player's first four games tell you?</h2>
+      <p>His role, yes. His shooting, not yet. How many minutes a player gets, how often the offense runs through him and where he shoots from are decisions, made by coaches and players before the ball goes up. Whether the shot goes in is partly luck. Among the 367 players who played at least 40 games last season, the decisions showed up within 4 games. The makes didn't.</p>
     </div>
-    <figure class="figure" style="margin:0">
+    <figure id="chart-how-well-a-players-first-4-games-predict-the-res" class="figure" style="margin:0">
       <div class="fig-head">
         <div>
-          <p class="fig-title">How well a player's first 4 games predict the rest of his season</p>
-          <p class="fig-sub">Correlation across players, 2025-26 regular season (1.0 = perfect).<br>
+          <p class="fig-title">Minutes and role settle within four games. Shooting doesn't</p>
+          <p class="fig-sub">How well a player's first 4 games predict the rest of his season (correlation across players, 2025-26 regular season; 1.0 = perfect).<br>
             <span class="amber">Orange</span>: role decisions, which settle fast.<br>
             <span style="color:var(--ink-3)">Gray</span>: shooting, which is still noise.</p>
         </div>
@@ -420,22 +420,23 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 
   <section>
     <div class="prose">
-      <h2>Whose role changed</h2>
-      <p>Each dot is one player. <strong>Across:</strong> how his minutes per game changed since last season. <strong>Up:</strong> how his <button type="button" class="term" data-term="usg">usage</button> changed, meaning how much of the offense runs through him.</p>
-      <p>The shaded box shows what a normal first week looks like: about ±10 minutes and ±6 usage points of random <button type="button" class="term" data-term="wobble">wobble</button>. Being inside the box isn't good or bad. It means we can't yet tell his change from noise.</p>
-      <p>Orange dots are outside the box: a change bigger than a noisy week explains, so it reflects a real decision about that player's role. <strong>47 of 249</strong> players are there.</p>
+      <h2>Whose role has really changed?</h2>
+      <p><strong>47 of 249</strong> players have changed more than a normal first week can explain.</p>
+      <p>Each dot is one player. <strong>Across:</strong> how his minutes per game changed since last season. <strong>Up:</strong> how his <button type="button" class="term" data-term="usg">usage</button> changed. Usage is the share of his team's plays he finishes with a shot, free throws or a turnover while he's on the floor. It shows how much of the offense runs through him.</p>
+      <p>The shaded box shows what a normal first week looks like: about ±10 minutes and ±6 points of usage, just from the usual <button type="button" class="term" data-term="wobble">ups and downs</button>. Being inside the box isn't good or bad. It means we can't yet tell his change from luck.</p>
+      <p>Orange dots are outside the box: a change bigger than a noisy week explains, so it reflects a real decision about that player's role.</p>
       <p>Light orange dots are at the edge: at least 80% of the way out of the box, so probably real but not yet certain.</p>
       <p>Whether that's good news depends on the player. More minutes for a second-year player is usually good; a smaller share for a star on a new team is a question.</p>
     </div>
-    <figure class="figure" style="margin:0">
+    <figure id="chart-change-since-2025-26-minutes-per-game-and-usage" class="figure" style="margin:0">
       <div class="fig-head">
         <div>
-          <p class="fig-title">Change since 2025-26: minutes per game and usage</p>
-          <p class="fig-sub">2026-27 through Oct 27 (56 games). Hover or tap a dot for details.</p>
+          <p class="fig-title">47 players' roles changed more than a normal first week</p>
+          <p class="fig-sub">Change since 2025-26 in minutes per game and usage, 2026-27 through Oct 27 (56 games). Hover or tap a dot for details.</p>
         </div>
         <div class="picker" id="move-picker" aria-label="Show"></div>
       </div>
-      <div class="legend"><span><i class="dot" style="background:var(--amber)"></i>Changed more than a normal week</span><span><i class="dot" style="background:var(--edge)"></i>At the edge of the box</span><span><i class="dot" style="background:var(--ghost)"></i>Inside normal week-1 wobble</span><span><i class="ring" style="border-color:var(--ink-2)"></i>Hollow dot: new team this season</span><span><i class="bar" style="height:10px;width:16px;border-radius:2px"></i>Shaded box: a normal first week</span></div>
+      <div class="legend"><span><i class="dot" style="background:var(--amber)"></i>Changed more than a normal week</span><span><i class="dot" style="background:var(--edge)"></i>At the edge of the box</span><span><i class="dot" style="background:var(--ghost)"></i>Within a normal first week</span><span><i class="ring" style="border-color:var(--ink-2)"></i>Hollow dot: new team this season</span><span><i class="bar" style="height:10px;width:16px;border-radius:2px"></i>Shaded box: a normal first week</span></div>
       <div class="chart" id="scatter"></div>
       <details>
         <summary>Show players outside the box as a table (* = new team)</summary>
@@ -447,10 +448,11 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 
   <section>
     <div class="prose">
-      <h2>Three kinds of change</h2>
+      <h2>How have roles changed?</h2>
+      <p>In three main ways.</p>
       <ul style="margin:0;padding-left:20px;display:grid;gap:8px">
-        <li><strong>New team, smaller share.</strong> Jaylen Brown (BOS to PHI) is using 24.9% of plays, down from 35.1%, while playing more minutes (34.4 to 36.8). Ja Morant (MEM to POR): 30.5% to 20.7%. Jonathan Kuminga (GSW/ATL to MIN) is playing 29.8 minutes a game, up from 23.1, but his usage fell from 22.6% to 14.2%.</li>
-        <li><strong>Bigger share of the offense.</strong> Naz Reid (MIN to CHA): 21.3% to 28.1%. Brandon Miller: 27.2% to 34.4%. Duncan Robinson (15.2% to 21.3%) is the player behind Detroit's new <a href="../shot-diet-three-point-rate/">shot diet</a>. Anthony Edwards, already a high-usage star, is up to 36.7%, right at the edge of the box.</li>
+        <li><strong>New team, smaller share.</strong> Jaylen Brown (Boston to Philadelphia) is using 24.9% of plays, down from 35.1%, while playing more minutes (34.4 to 36.8). Ja Morant (Memphis to Portland): 30.5% to 20.7%. Jonathan Kuminga (Golden State and Atlanta to Minnesota) is playing 29.8 minutes a game, up from 23.1, but his usage fell from 22.6% to 14.2%.</li>
+        <li><strong>Bigger share of the offense.</strong> Naz Reid (Minnesota to Charlotte): 21.3% to 28.1%. Brandon Miller: 27.2% to 34.4%. Duncan Robinson (15.2% to 21.3%) is the player behind Detroit's new <a href="../shot-diet-three-point-rate/">shot diet</a>. Anthony Edwards, already a star the offense runs through, is up to 36.7%, right at the edge of the box.</li>
         <li><strong>More minutes.</strong> Khaman Maluach went from 8.9 to 23.4 minutes a game. Dylan Harper (22.6 to 31.1) is at the edge of the box: probably real, but not yet beyond what a noisy week could do.</li>
       </ul>
       <p>Same team, smaller role happens too: Alex Sarr's usage is 13.8%, down from 25.2%.</p>
@@ -579,7 +581,7 @@ function drawScatter() {
       el("text", { x: at.x + 2, y: at.y + 11, class: D.named.includes(p.name) ? "lbl-strong" : "lbl" }, s, txt);
     });
   }
-  s.setAttribute("role", "img"); s.setAttribute("aria-label", "Scatter of each player's change in minutes and usage since last season, with a shaded box for normal week-1 wobble.");
+  s.setAttribute("role", "img"); s.setAttribute("aria-label", "Scatter of each player's change in minutes and usage since last season, with a shaded box for a normal first week's ups and downs.");
   host.prepend(s);
   const rows = P.filter(outside).sort((a, b) => Math.abs(b.du) / W2.u + Math.abs(b.dm) / W2.m - Math.abs(a.du) / W2.u - Math.abs(a.dm) / W2.m);
   document.querySelector("#role-table tbody").innerHTML = rows.map(p => `<tr><td>${p.name}</td><td>${p.moved ? `<span class="muted hide-m">${p.from} →</span> ` : ""}${p.t}${p.moved ? `<span class="muted"> *</span>` : ""}</td><td>${p.mpg.toFixed(1)} <span class="${Math.abs(p.dm) > W2.m ? "up" : "muted"}">(${fmt(p.dm)})</span></td><td>${p.usg.toFixed(1)}% <span class="${Math.abs(p.du) > W2.u ? "up" : "muted"}">(${fmt(p.du)})</span></td><td class="hide-m">${p.ppg}</td></tr>`).join("");
@@ -590,7 +592,7 @@ const GLOSSARY = {
   usg: ["Usage %", "The share of his team's plays a player finishes while he's on the floor, with a shot, free throws or a turnover. Five players share 100%, so 20% is average; stars run 30% and up.", "usage"],
   corr: ["Correlation", "A measure of how closely two sets of numbers line up, from 0 (no relationship) to 1.0 (perfect). Here: do players who look a certain way after 4 games stay that way? Around 0.7 and up, early numbers are a good guide.", "correlation"],
   ts: ["True shooting %", "Shooting efficiency that counts threes and free throws: points ÷ (2 × (field-goal attempts + 0.44 × free-throw attempts)). League average is around 57%.", "efg"],
-  wobble: ["Wobble", "How far a player's numbers over his first 4 games typically sit from his full-season numbers, just from a small sample: about " + D.wobble.mpg + " minutes and " + D.wobble.usg + " usage points (one standard deviation). The box shows twice that.", "chance-wobble"],
+  wobble: ["Normal ups and downs", "How far a player's numbers over his first 4 games typically sit from his full-season numbers, just from a small sample: about " + D.wobble.mpg + " minutes and " + D.wobble.usg + " usage points (one standard deviation). The box shows twice that.", "chance-wobble"],
 };
 const pop = document.createElement("div"); pop.className = "term-pop"; pop.id = "term-pop"; pop.setAttribute("role", "tooltip"); pop.hidden = true; document.body.appendChild(pop);
 let popFor = null;
