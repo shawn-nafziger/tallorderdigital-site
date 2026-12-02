@@ -56,6 +56,9 @@ p { margin: 0; }
 .site-foot a { color: var(--ink-2); }
 
 main { padding-block: 56px 72px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 64px; }
+/* Home (Nov 23, 2026): no big logo, so the intro starts close under the header. */
+main.home { padding-top: 24px; gap: 48px; }
+.home .lede { margin-top: 12px; }
 /* minmax(0, 1fr): a wide child (e.g. the topic filter) can't stretch the column past the screen. */
 .kicker { font: 500 12px/1.2 var(--font-data); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 14px; }
 h1, h2 { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: 0; line-height: .95; margin: 0; text-wrap: balance; }
@@ -212,14 +215,32 @@ h2 { font-size: clamp(24px, 4.2vw, 34px); }
 /* Home: "Featured visual" pill under the intro (Nov 16, 2026), linking the newest showpiece (tools/build-hubs.js).
    Thin orange outline (Shawn's call, Nov 16): the one decorative use of the signal color, so the featured piece stands out.
    Text stays ink; on hover the title and arrow turn orange too. */
-.featured-pill { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; max-width: 100%; min-height: 44px; box-sizing: border-box;
-  margin-top: 20px; padding: 9px 16px; border: 1px solid var(--amber); border-radius: 999px; text-decoration: none; color: var(--ink); }
+.featured-pill { display: grid; grid-template-columns: minmax(0, auto) auto; column-gap: 16px; row-gap: 3px; align-items: center;
+  width: fit-content; max-width: 100%; min-height: 44px; box-sizing: border-box;
+  margin-top: 20px; padding: 10px 18px; border: 1px solid var(--amber); border-radius: 14px; text-decoration: none; color: var(--ink); }
+/* Two lines (Nov 23, 2026): label on top, title below, arrow at the right; the pills stack, one per line. */
+.featured-pill .fp-k { grid-column: 1; grid-row: 1; }
+.featured-pill .fp-t { grid-column: 1; grid-row: 2; }
+.featured-pill .fp-go { grid-column: 2; grid-row: 1 / span 2; }
+.featured-pill + .featured-pill { margin-top: 12px; }
 .featured-pill .fp-k { font: 500 11px/1.2 var(--font-data); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
 .featured-pill .fp-t { font: 600 15px/1.3 var(--font-body); }
 .featured-pill:hover { box-shadow: inset 0 0 0 1px var(--amber); }
 .featured-pill:hover .fp-t, .featured-pill:hover .fp-go { color: var(--amber); }
 .featured-pill:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
 /* hubs:end */
+/* Daily trivia links (Nov 17, 2026): a second pill on the home page, a card under the Almanac on the weather page. */
+.featured-pill.trivia-pill { border-color: var(--navy); }
+.featured-pill.trivia-pill:hover { box-shadow: inset 0 0 0 1px var(--navy); }
+.almanac.trivia-card { margin-top: -40px; }
+/* NBA trivia card on nba/ (Nov 24, 2026): the weird stat's card style, with an outlined button so the daily stat stays first. */
+.feature.trivia-feature { margin-top: -40px; }
+.feature.trivia-feature .feature-go { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.feature.trivia-feature:hover .feature-go { background: var(--amber); color: var(--bg); box-shadow: none; }
+/* Saved list link (Nov 24, 2026): a quieter pill, shown only when the reader has saved something. */
+.featured-pill[hidden] { display: none; }
+.featured-pill.saved-pill { border-color: var(--ink-3); }
+.featured-pill.saved-pill:hover { box-shadow: inset 0 0 0 1px var(--ink-3); }
 
 /* Visually hidden, still read by screen readers (form labels, live status). */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -251,7 +272,7 @@ h2 { font-size: clamp(24px, 4.2vw, 34px); }
 .share-row.share-solo { margin: 0; }
 /* Stories whose sections carry their own side margins (the travel stories: sections with the class wrap and a 760px
    column inside) leave the main element full width, so the tool wraps the share row and card in this matching column. */
-.story-end { box-sizing: border-box; max-width: 792px; margin: 0 auto; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.story-end { box-sizing: border-box; max-width: 892px; margin: 0 auto; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
 .story-end .share-row { margin: 0 0 20px; } /* pages with no subscribe card below (the weird stat of the day) */
 .share-row .share-ask { margin: 0; color: var(--ink-2); }
 .share-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px; font: 600 15px/1 var(--font-body);
@@ -270,3 +291,39 @@ h2 { font-size: clamp(24px, 4.2vw, 34px); }
 .share-top .share-btn:hover { color: var(--ink); }
 .share-top .share-msg:not([hidden]) { display: block; margin-top: 2px; font: 400 12px/1.5 var(--font-data); color: var(--ink-2); overflow-wrap: anywhere; }
 /* share:end */
+/* saved:start */
+/* Save buttons (Nov 24, 2026; script assets/saved.js). Under the intro, "Save" sits beside "Share" and reads the same way
+   (mono, secondary ink, underlined). At the end, "Save this story" is an outlined button beside "Share this story".
+   Each chart gets a bookmark icon at its top right (Nov 30, 2026). The bookmark icon fills in once saved.
+   Ink, never orange, except on hover and focus as with the other buttons. */
+.save-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 0; border: 0; border-radius: 0;
+  background: transparent; cursor: pointer; font: 400 13px/1.4 var(--font-data); color: var(--ink-3);
+  text-decoration: underline; text-underline-offset: 3px; }
+.save-btn svg { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.save-btn[aria-pressed="true"] svg { fill: currentColor; }
+.save-btn[aria-pressed="true"] { color: var(--ink-2); }
+.save-btn:hover { color: var(--ink); }
+.save-btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.share-top .save-btn { margin-left: 20px; }
+.share-row .save-btn { gap: 8px; min-height: 44px; padding: 10px 18px; font: 600 15px/1 var(--font-body); color: var(--ink);
+  text-decoration: none; border: 1.5px solid var(--ink); border-radius: 6px; }
+.share-row .save-btn svg { width: 18px; height: 18px; }
+.share-row .save-btn:hover { border-color: var(--amber); color: var(--amber); }
+/* Chart bookmark (Nov 30, 2026): an icon at the top right of each chart, floated beside its title. Hollow until saved,
+   filled once saved; the confirmation shows in a note at the bottom of the screen (.save-toast). */
+.save-btn.save-chart-btn { float: right; position: relative; z-index: 1; display: inline-grid; place-items: center; width: 36px; height: 36px;
+  min-height: 0; margin: -6px -8px 4px 12px; padding: 0; border-radius: 50%; color: var(--ink-3); text-decoration: none; }
+.save-btn.save-chart-btn svg { width: 18px; height: 18px; }
+.save-btn.save-chart-btn.save-corner { position: absolute; float: none; top: 10px; right: 10px; margin: 0; }
+.save-btn.save-chart-btn:hover, .save-btn.save-chart-btn[aria-pressed="true"] { color: var(--ink); }
+.save-btn.save-chart-btn:focus-visible { outline-offset: -4px; }
+.save-toast { position: fixed; z-index: 60; left: 50%; bottom: 20px; max-width: calc(100vw - 32px); margin: 0; padding: 10px 16px;
+  border-radius: 8px; background: var(--ink); color: var(--bg); font: 400 13px/1.45 var(--font-data); box-shadow: 0 6px 24px rgba(0,0,0,.25);
+  transform: translate(-50%, 12px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+.save-toast.on { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+.save-toast a { color: var(--bg); text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .save-toast { transition: none; } }
+.save-msg:not([hidden]) { display: block; margin: 2px 0 0; font: 400 12px/1.5 var(--font-data); color: var(--ink-2); overflow-wrap: anywhere; }
+.share-row .save-msg { flex-basis: 100%; margin: 0; font-size: 13px; }
+.save-msg a { color: var(--ink); text-underline-offset: 3px; }
+/* saved:end */

@@ -1,0 +1,28 @@
+name: Check layout
+
+# Runs tools/check-layout.js on every pull request (Dec 1, 2026): every story page must follow the playbook's
+# "Story layout" rule (one 860px frame, text and charts on one left edge, every chart on a card). A story that
+# breaks it shows a red X on the pull request, with the page and the chart named in this job's log.
+# It only reads the site; it publishes nothing and doesn't stop a merge on its own.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-layout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install the browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Check every story page
+        run: node tools/check-layout.js

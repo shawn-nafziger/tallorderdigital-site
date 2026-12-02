@@ -36,23 +36,25 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
 const SERIES = {
   nba: [
     { key: "check-the-take", name: "Check the Take", one: "Check the Take", dek: "A popular claim about a player or team, tested against the data.", page: "check-the-take/" },
-    { key: "focus", name: "Focus stories", one: "Focus story", dek: "A longer look at one question, chart by chart." },
+    { key: "focus", name: "Stories", one: "Story", dek: "A longer look at one question, chart by chart." },
   ],
   weather: [
     { key: "month-in-review", name: "Month in review", one: "Month in review", dek: "How last month ranked against every year on record." },
     { key: "record-watch", name: "Record watch", one: "Record watch", dek: "A record broken, or a streak still running." },
-    { key: "focus", name: "Focus stories", one: "Focus story", dek: "A longer look at one weather question." },
+    { key: "focus", name: "Stories", one: "Story", dek: "A longer look at one weather question." },
     // Showpieces (Nov 16, 2026): one big interactive visual with its own look, outside the usual playbook style.
-    { key: "showpiece", name: "Showpieces", one: "Showpiece", dek: "One big interactive picture that rewards exploring." },
+    // Readers see them as "Featured visual(s)" (Dec 1, 2026), the same name as the home page pill; "Focus story" became
+    // "Story" the same day (plain-language standard). The keys (focus, showpiece) and ?series= links don't change.
+    { key: "showpiece", name: "Featured visuals", one: "Featured visual", dek: "One big interactive picture that rewards exploring." },
   ],
 };
 // How many pieces each topic page's Latest list shows before "Show all" (assets/topic-filter.js reads data-limit).
 const LIMIT = 5;
 // Topic pages, in menu and home-door order (Nov 16, 2026: Data stories, Weather, NBA).
 const PAGES = [
-  { key: "stories", file: "stories/index.html", dir: "stories/", name: "Data stories", dek: "Politics, travel and everything else with data too good to pass up." },
-  { key: "weather", file: "weather/index.html", dir: "weather/", name: "Weather", dek: "Each city's weather against its own official record, and how the climate has changed.",
-    extra: { k: "Weather Almanac · Updated daily", t: "Your city, against its own record", href: "https://tallorderdigital.com/weather/almanac/" } },
+  { key: "stories", file: "stories/index.html", dir: "stories/", name: "Data stories", dek: "Politics, travel, movies and more, told in charts." },
+  { key: "weather", file: "weather/index.html", dir: "weather/", name: "Weather", dek: "How each city's weather compares with its own past, and how the climate has changed.",
+    extra: { k: "Weather Almanac · Updated daily", t: "How today compares with your city's past", href: "https://tallorderdigital.com/weather/almanac/" } },
   { key: "nba", file: "nba/index.html", dir: "nba/", name: "NBA", dek: "Stories, popular takes checked against the data, opinion columns and dashboards that update every morning.",
     homeSeries: ["focus"],
     // Daily pages lead the NBA door, game summaries first (Nov 8, 2026): they're what brings readers back every morning.
@@ -61,7 +63,7 @@ const PAGES = [
       { k: "Weird stat of the day · New every morning", t: "The strangest thing in last night's box scores", href: "nba/weird-stat/" },
     ] }
 ];
-const TOPIC_NAMES = { politics: "Politics", travel: "Travel", culture: "Culture", nature: "Nature" };
+const TOPIC_NAMES = { politics: "Politics", travel: "Travel", numbers: "Numbers", culture: "Culture", nature: "Nature" };
 
 const CARD = /<a class="story"[^>]*>[\s\S]*?<\/a>(?=\s*(?:<a class="story"|<!-- cards:end -->))/g;
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

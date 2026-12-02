@@ -2,24 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>try{var t=localStorage.getItem("tod-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem("tod-theme");document.documentElement.dataset.theme=t==="light"||t==="dark"?t:"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <script>try{if(!sessionStorage.getItem("tod-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("tod-intro");setTimeout(function(){if(!window.todIntroStarted)document.documentElement.classList.remove("tod-intro")},2000)}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <title>NBA · Tall Order Digital</title>
-<meta name="description" content="NBA stories, Check the Take, Tall Takes and daily dashboards: what stands out in the 2026-27 season, with honest sample sizes.">
+<meta name="description" content="NBA stories, Check the Take, Tall Takes and daily dashboards: what stands out in the 2026-27 season, with every number checked.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tall Order Digital">
 <meta property="og:title" content="NBA · Tall Order Digital">
-<meta property="og:description" content="NBA stories, Check the Take, Tall Takes and daily dashboards: what stands out in the 2026-27 season, with honest sample sizes.">
+<meta property="og:description" content="NBA stories, Check the Take, Tall Takes and daily dashboards: what stands out in the 2026-27 season, with every number checked.">
 <link rel="canonical" href="https://tallorderdigital.com/nba/">
 <meta property="og:url" content="https://tallorderdigital.com/nba/">
 <meta property="og:image" content="https://tallorderdigital.com/assets/share-home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Tall Order Digital logo: data stories and visualization, with a focus on NBA analytics.">
+<meta property="og:image:alt" content="Tall Order Digital logo: data stories and visualization, told in charts you can play with.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../assets/brand/tod-app-icon.svg" type="image/svg+xml">
@@ -32,14 +32,14 @@
 <script src="../assets/topic-filter.js" defer></script>
 <!-- seo:start -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://tallorderdigital.com/nba/#webpage","url":"https://tallorderdigital.com/nba/","name":"NBA","description":"NBA stories, Check the Take, Tall Takes and daily dashboards: what stands out in the 2026-27 season, with honest sample sizes.","inLanguage":"en-US","isPartOf":{"@id":"https://tallorderdigital.com/#website"},"breadcrumb":{"@id":"https://tallorderdigital.com/nba/#breadcrumb"},"dateModified":"2026-11-07"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tallorderdigital.com/"},{"@type":"ListItem","position":2,"name":"NBA","item":"https://tallorderdigital.com/nba/"}],"@id":"https://tallorderdigital.com/nba/#breadcrumb"}]}
+{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://tallorderdigital.com/nba/#webpage","url":"https://tallorderdigital.com/nba/","name":"NBA","description":"NBA stories, Check the Take, Tall Takes and daily dashboards: what stands out in the 2026-27 season, with every number checked.","inLanguage":"en-US","isPartOf":{"@id":"https://tallorderdigital.com/#website"},"breadcrumb":{"@id":"https://tallorderdigital.com/nba/#breadcrumb"},"dateModified":"2026-11-17"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tallorderdigital.com/"},{"@type":"ListItem","position":2,"name":"NBA","item":"https://tallorderdigital.com/nba/"}],"@id":"https://tallorderdigital.com/nba/#breadcrumb"}]}
 </script>
 <!-- seo:end -->
 </head>
 <body>
 <header class="site-bar wrap">
   <a class="brand" href="../" aria-label="Tall Order Digital, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="6" width="18" height="88" rx="3" class="m-o"/><rect x="30" y="50" width="18" height="44" rx="3" class="m-2"/><rect x="54" y="60" width="18" height="34" rx="3" class="m-3"/><rect x="78" y="70" width="18" height="24" rx="3" class="m-4"/></svg><span class="wm"><span class="wm-1">Tall Order</span><span class="wm-2">Digital</span></span></a>
-  <nav class="site-nav" aria-label="Site"><a class="nav-topic" href="../stories/" aria-label="Data stories"><span class="nav-long">Data </span>stories</a><a class="nav-topic" href="../weather/">Weather</a><a class="nav-topic" href="../nba/" aria-current="page">NBA</a><a class="nav-about" href="../about/">About</a><a class="nav-sub" href="../subscribe/"><span class="t">Subscribe</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg></a><a class="nav-search" href="../search/" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a><button type="button" class="theme-toggle" aria-label="Switch theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button></nav>
+  <nav class="site-nav" aria-label="Site"><a class="nav-topic" href="../stories/" aria-label="Data stories"><span class="nav-long">Data </span>stories</a><a class="nav-topic" href="../weather/">Weather</a><a class="nav-topic" href="../nba/" aria-current="page">NBA</a><a class="nav-about" href="../about/">About</a><a class="nav-sub" href="../subscribe/"><span class="t">Subscribe</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg></a><a class="nav-saved" href="../saved/" aria-label="Saved" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.6-6.5 4.6v-16a1 1 0 0 1 1-1z"/></svg><span class="n"></span></a><script>try{var s=JSON.parse(localStorage.getItem("tod-saved")||"[]"),a=document.currentScript.previousElementSibling;if(Array.isArray(s)&&s.length){a.hidden=false;a.querySelector(".n").textContent=s.length;a.setAttribute("aria-label","Saved ("+s.length+")")}}catch(e){}</script><a class="nav-search" href="../search/" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a><button type="button" class="theme-toggle" aria-label="Switch theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button></nav>
 </header>
 <main class="wrap">
   <header>
@@ -57,6 +57,15 @@
     </span>
     <span class="feature-go">See today's →</span>
   </a>
+  <!-- NBA trivia (Nov 24, 2026): written by hand, same card style as the weird stat. -->
+  <a class="feature trivia-feature" href="../trivia/nba/">
+    <span class="feature-text">
+      <span class="kicker">NBA trivia · New every day</span>
+      <span class="feature-title">Who scored more: Zubac or Avdija?</span>
+      <span class="dek">Five questions a day from NBA.com stats: scoring, team records, the draft. Then keep going for a streak.</span>
+    </span>
+    <span class="feature-go">Play today's 5 →</span>
+  </a>
 
   <div class="top-pair">
     <!-- take:start -->
@@ -71,7 +80,7 @@
     <aside class="box" aria-labelledby="dash-h">
       <p class="kicker" id="dash-h">Dashboards · updated every morning</p>
       <ul class="mini tight">
-        <li><a href="dashboards/team-ratings/"><span class="k">Net rating</span><span class="t">Team Ratings</span></a></li>
+        <li><a href="dashboards/team-ratings/"><span class="k">Points scored minus allowed</span><span class="t">Team Ratings</span></a></li>
         <li><a href="dashboards/game-overview/"><span class="k">Last night</span><span class="t">Game Overview</span></a></li>
         <li><a href="dashboards/team-profile/"><span class="k">Any team</span><span class="t">Team Profile</span></a></li>
         <li><a href="dashboards/player-profile/"><span class="k">Any player</span><span class="t">Player Profile</span></a></li>
@@ -87,11 +96,33 @@
       <div class="topic-filter" data-filter="series" data-limit="5" role="group" aria-label="Show NBA pieces by series" hidden>
         <button type="button" data-topic="all" aria-pressed="true"><span class="l">All</span></button>
         <button type="button" data-topic="check-the-take" aria-pressed="false"><span class="l">Check the Take</span></button>
-        <button type="button" data-topic="focus" aria-pressed="false"><span class="l">Focus stories</span></button>
+        <button type="button" data-topic="focus" aria-pressed="false"><span class="l">Stories</span></button>
       </div>
     </div>
     <p class="topic-status" role="status" aria-live="polite"></p>
     <!-- cards:start -->
+    <a class="story" data-topic="nba" data-series="check-the-take" href="check-the-take-wembanyama-rim-shots/">
+      <div>
+        <p class="kicker">Check the Take · Nov 17, 2026</p>
+        <h2>Is Wemby living at the rim?</h2>
+        <p class="dek">A writer says Victor Wembanyama now takes 43% of his shots at the rim, up from 36%. By the NBA's zones it's 41%, and the rise is still within chance. Verdict: too early, but his finishing there is beyond luck.</p>
+        <p class="meta">3 charts · about 3 minutes</p>
+      </div>
+      <div class="spark" aria-hidden="true">
+        <svg viewBox="0 0 320 120"><text x="8" y="18">rim share of his shots</text><rect x="70" y="32" width="170" height="16" rx="8" fill="var(--funnel)"/><line x1="146" x2="198" y1="40" y2="40" stroke="var(--ink-3)" stroke-width="2"/><circle cx="146" cy="40" r="5.5" fill="var(--surface)" stroke="var(--ink-2)" stroke-width="2"/><circle cx="198" cy="40" r="6.5" fill="var(--navy)"/><text x="140" y="66" text-anchor="end" style="fill:var(--ink-2)">35.7%</text><text x="204" y="66" style="fill:var(--ink-2)">40.7%</text><circle cx="14" cy="96" r="5" fill="var(--amber)"/><text x="26" y="100" style="fill:var(--ink-2)">rim FG% +13.7 pp vs league</text><text x="312" y="116" text-anchor="end">Wembanyama</text></svg>
+      </div>
+    </a>
+    <a class="story" data-topic="nba" data-series="check-the-take" href="check-the-take-kessler-field-goal-percentage/">
+      <div>
+        <p class="kicker">Check the Take · Nov 16, 2026</p>
+        <h2>Kessler's 68%: finishing or the shots?</h2>
+        <p class="dek">ESPN calls Walker Kessler the Lakers' best newcomer, shooting 69% from the field. We split it: most comes from where he shoots, the easiest shots in the league. Verdict: holds up, mostly because of his shot locations; his finishing is within chance so far.</p>
+        <p class="meta">5 charts · about 4 minutes</p>
+      </div>
+      <div class="spark" aria-hidden="true">
+        <svg viewBox="0 0 320 120"><rect x="8" y="12" width="171" height="12" rx="3" fill="var(--navy)"/><text x="186" y="22" style="fill:var(--ink-2)">league 53.5</text><rect x="180" y="35" width="27" height="10" rx="3" fill="none" stroke="var(--ink-2)" stroke-width="2"/><text x="214" y="44" style="fill:var(--ink-2)">+8.8 shots</text><rect x="183" y="54" width="51" height="14" rx="7" fill="var(--funnel)"/><rect x="207" y="56" width="18" height="10" rx="3" fill="var(--ghost)"/><text x="240" y="65" style="fill:var(--ink-2)">+5.7</text><rect x="8" y="78" width="218" height="12" rx="3" fill="var(--navy)"/><text x="232" y="88" style="fill:var(--ink-2)">Kessler 68.0</text><text x="8" y="116">eFG%: location + finishing</text></svg>
+      </div>
+    </a>
     <a class="story" data-topic="nba" data-series="check-the-take" href="check-the-take-luka-unguardable/">
       <div>
         <p class="kicker">Check the Take · Nov 7, 2026</p>
@@ -105,7 +136,7 @@
     </a>
     <a class="story" data-topic="nba" data-series="focus" href="every-season-starts-fast-pace-fouls/">
       <div>
-        <p class="kicker">Focus story · Nov 3, 2026</p>
+        <p class="kicker">Story · Nov 3, 2026</p>
         <h2>Every season starts fast</h2>
         <p class="dek">Early reports called it the fastest pace in 40 years. Through Nov 10, 2026-27 is slower than last season's start, and fouls are within chance of last year's. What has changed is the three: a record share of shots.</p>
         <p class="meta">3 charts · about 4 minutes</p>
@@ -131,7 +162,7 @@
     </a>
     <a class="story" data-topic="nba" data-series="focus" href="ready-now-rookie-age/">
       <div>
-        <p class="kicker">Focus story · Oct 29, 2026</p>
+        <p class="kicker">Story · Oct 29, 2026</p>
         <h2>Ready Now</h2>
         <p class="dek">Yaxel Lendeborg is a 24-year-old rookie playing star minutes. Older rookies usually get smaller jobs and grow less. How unusual his start is, and what five games can tell us.</p>
         <p class="meta">4 charts · about 5 minutes</p>
@@ -144,7 +175,7 @@
     </a>
     <a class="story" data-topic="nba" data-series="focus" href="injury-tax-missing-stars/">
       <div>
-        <p class="kicker">Focus story · Oct 29, 2026</p>
+        <p class="kicker">Story · Oct 29, 2026</p>
         <h2>The Injury Tax</h2>
         <p class="dek">Tyrese Haliburton is out again, and he isn't alone. Last season, teams played 5.9 points per 100 possessions worse without their 25-point scorer. Who's missing now.</p>
         <p class="meta">3 charts · about 4 minutes</p>
@@ -157,7 +188,7 @@
     </a>
     <a class="story" data-topic="nba" data-series="focus" href="new-team-shot-maps/">
       <div>
-        <p class="kicker">Focus story · Oct 28, 2026</p>
+        <p class="kicker">Story · Oct 28, 2026</p>
         <h2>New Team, New Spots</h2>
         <p class="dek">Shot maps for the biggest names who changed teams. One week in, their percentages are noise, but where they shoot already shows their new roles.</p>
         <p class="meta">Shot maps for 22 players · about 4 minutes</p>
@@ -170,7 +201,7 @@
     </a>
     <a class="story" data-topic="nba" data-series="focus" href="role-call-minutes-usage/">
       <div>
-        <p class="kicker">Focus story · Oct 28, 2026</p>
+        <p class="kicker">Story · Oct 28, 2026</p>
         <h2>Role Call</h2>
         <p class="dek">One week in, a player's shooting is noise. His role isn't. Whose role has really changed this season, and whose only looks like it.</p>
         <p class="meta">2 charts · about 4 minutes</p>
@@ -184,7 +215,7 @@
     </a>
     <a class="story" data-topic="nba" data-series="focus" href="shot-diet-three-point-rate/">
       <div>
-        <p class="kicker">Focus story · Oct 28, 2026</p>
+        <p class="kicker">Story · Oct 28, 2026</p>
         <h2>The Shot Diet</h2>
         <p class="dek">One week in, a team's 3-point percentage is noise. Where it shoots from isn't, and a few teams have really changed.</p>
         <p class="meta">3 charts · about 4 minutes</p>
@@ -202,7 +233,7 @@
     </a>
     <a class="story" data-topic="nba" data-series="focus" href="early-season-mirage-net-rating/">
       <div>
-        <p class="kicker">Focus story · Oct 28, 2026</p>
+        <p class="kicker">Story · Oct 28, 2026</p>
         <h2>The Early-Season Mirage</h2>
         <p class="dek">Four games into a season, a team's net rating is mostly noise. Five seasons of games show when the numbers start telling the truth.</p>
         <p class="meta">5 charts · about 6 minutes</p>
@@ -229,10 +260,10 @@
       <a class="series" href="check-the-take/">
         <h3>Check the Take</h3>
         <p class="dek">A popular claim about a player or team, tested against the data.</p>
-        <span class="more-link">All 2 →</span>
+        <span class="more-link">All 4 →</span>
       </a>
       <a class="series" href="?series=focus#latest">
-        <h3>Focus stories</h3>
+        <h3>Stories</h3>
         <p class="dek">A longer look at one question, chart by chart.</p>
         <span class="more-link">All 7 →</span>
       </a>
