@@ -58,9 +58,9 @@ LINKS = {
     "weather/power-demand-heat-records": [("On a 100-degree day, Texas now needs", "scatter-plot"),
                                           ("Texas grew more than twice as much", "dot-plot"),
                                           ("Power use on a hot day, each year compared with 2019", "line-chart")],
-    "weather/shortest-day-of-the-year": [("Sunset and sunrise in", "line-chart"),
+    "weather/shortest-day-of-the-year": [("The earliest sunset comes before Dec. 21", "line-chart"),
                                          ("The farther south, the earlier the earliest sunset", "dumbbell"),
-                                         ("Daylight gained since the solstice", "line-chart")],
+                                         ("The light comes back in the evening first", "line-chart")],
 }
 BLOCK = re.compile(r"<!-- chart-howto:start -->.*?<!-- chart-howto:end -->\n?", re.S)
 OPEN = re.compile(r'<(figure|section|div)\b([^>]*)>', re.I)
