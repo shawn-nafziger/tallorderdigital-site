@@ -959,7 +959,7 @@ function recordLowsCard(D) {
 }
 
 function firstFreezeCard(D) {
-  // Each place stacked by the week of its typical first freeze: orange = still waiting, unusually late (the signal),
+  // Each place stacked by the week of its usual first freeze: orange = still waiting, unusually late (the signal),
   // sky = has frozen, rings = still waiting, nothing unusual. Dashed line = the latest day in the records.
   const FROM = 45, TO = 229, NB = Math.ceil((TO - FROM) / 7), W = 560, Ht = 360, L = 6, B = 316;
   const order = { frozen: 0, late: 1, edge: 2, waiting: 3 };
@@ -984,7 +984,7 @@ function firstFreezeCard(D) {
     .foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid ${C.rule}; padding-top: 24px; }
   </style>
   <div class="wrap">
-    <div><p class="kicker">Weather · ${D.places.length} US places</p><h1>Fall's first freeze is running late</h1>
+    <div><p class="kicker">Weather · ${D.places.length} US places</p><h1>First freeze dates are running late</h1>
       <p class="dek"><b>${late} places</b> are still waiting, later than 9 falls in 10.</p></div>
     <div class="chart"><svg width="${W}" height="${Ht}" viewBox="0 0 ${W} ${Ht}">
       <line x1="${L}" x2="${W - L}" y1="${B + 3}" y2="${B + 3}" stroke="${C.rule}" stroke-width="2"/>${dots}${mon}
