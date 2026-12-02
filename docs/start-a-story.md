@@ -21,6 +21,19 @@ This repo is public. Attach or clone `shawn-nafziger/tallorderdigital-site` if y
 5. If the story joins two or more datasets: `docs/multi-source-method.md`. If it's one big interactive visual: `docs/showpiece-build-guide.md`.
 6. The `CLAUDE.md` of the data repo the story will be built in (nba-analytics, weather-intelligence, weather-live, politics-analytics, travel-analytics or misc-analytics) for its methods, sources and build steps.
 
+**If your session can't attach or clone the repo** (a Claude Project chat with no GitHub access, for example), read the same files on the web. The repo is public, and these addresses always show the current version:
+- https://raw.githubusercontent.com/shawn-nafziger/tallorderdigital-site/main/docs/start-a-story.md
+- https://raw.githubusercontent.com/shawn-nafziger/tallorderdigital-site/main/docs/plain-language-standard.md
+- https://raw.githubusercontent.com/shawn-nafziger/tallorderdigital-site/main/docs/plain-language-example-power-demand.md
+- https://raw.githubusercontent.com/shawn-nafziger/tallorderdigital-site/main/docs/seo-standards.md
+- https://raw.githubusercontent.com/shawn-nafziger/tallorderdigital-site/main/docs/design-system-and-dataviz-playbook.md
+- https://raw.githubusercontent.com/shawn-nafziger/tallorderdigital-site/main/docs/brand-decisions.md
+- https://raw.githubusercontent.com/shawn-nafziger/tallorderdigital-site/main/docs/multi-source-method.md
+- https://raw.githubusercontent.com/shawn-nafziger/tallorderdigital-site/main/docs/showpiece-build-guide.md
+- https://raw.githubusercontent.com/shawn-nafziger/tallorderdigital-site/main/CLAUDE.md
+
+**Don't save copies of these files into a Claude Project.** A copy stops updating the day it's made. Read them from the repo or these addresses each time. If a project already holds a copy, replace it with a one-line pointer to the address above.
+
 **Never ask Shawn to paste or upload a rules file.** If a copy of a rule in a Claude Project disagrees with this repo, this repo wins. If you can't reach the repo, say so in one line and stop.
 
 ### 1. The question and the finding (stop here for Shawn's OK)
