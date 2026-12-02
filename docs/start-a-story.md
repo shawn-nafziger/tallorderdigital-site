@@ -32,7 +32,7 @@ This repo is public. Attach or clone `shawn-nafziger/tallorderdigital-site` if y
 - https://raw.githubusercontent.com/shawn-nafziger/tallorderdigital-site/main/docs/showpiece-build-guide.md
 - https://raw.githubusercontent.com/shawn-nafziger/tallorderdigital-site/main/CLAUDE.md
 
-**Don't save copies of these files into a Claude Project.** A copy stops updating the day it's made. Read them from the repo or these addresses each time. If a project already holds a copy, replace it with a one-line pointer to the address above.
+**Copies of rules in a Claude Project: handle them without asking Shawn.** Don't save copies of these files into a project; a copy stops updating the day it's made. If a session saved a copy, summary or restatement of any site rule in your project, replace it with a one-line pointer to its web address above, then tell Shawn in one line what you changed. Files Shawn uploaded can't be edited from a session: leave them, and where they disagree with the repo, the repo wins. Never ask Shawn what to do about a rule copy.
 
 **Never ask Shawn to paste or upload a rules file.** If a copy of a rule in a Claude Project disagrees with this repo, this repo wins. If you can't reach the repo, say so in one line and stop.
 
