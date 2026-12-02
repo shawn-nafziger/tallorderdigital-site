@@ -113,10 +113,10 @@
         <svg id="coin-plot" viewBox="0 0 600 150" role="img" aria-label="Dots showing the share of heads in each set of flips, with the normal chance wobble shaded."></svg>
         <p class="note"><span style="color:var(--navy);font-weight:600">Teal dot</span>: one set of flips.<br>
           <span class="amber" style="color:var(--amber);font-weight:600">Orange dot</span>: a rare one, more than twice the wobble from 50%, by pure luck.<br>
-          Shaded: the normal wobble (±1) and twice the wobble (±2) for each number of coins.<br>
+          Shaded: one wobble either side of 50%, and two wobbles either side, for each number of coins.<br>
           With 100 coins the wobble is ±5 points; with 1,000 coins it shrinks to about ±1.6.</p>
       </div>
-      <div class="eg"><b>In basketball</b>On 369 opponent shots against Miami, the share taken at the rim would normally wobble about ±2.3 points. It was 9.5 points below the league average, about four times the wobble, so it's not a fluke. On only 42 midrange shots, though, the wobble is huge (about ±12 points for a 90% range), so a hot opponent midrange percentage over four games means very little.</div>
+      <div class="eg"><b>In basketball</b>On 369 opponent shots against Miami, the share taken at the rim would normally wobble about ±2.3 points. It was 9.5 points below the league average, about four times the wobble, so it's not a fluke. On only 42 midrange shots, though, the wobble is huge, about ±8 points, so a hot opponent midrange percentage over four games means very little.</div>
       <p>Our rule of thumb: a gap more than <strong>twice</strong> the wobble is "too big to be a fluke." Even then, if you check 30 teams at once, one or two will clear that bar by luck, so an early result is a "watch this," not proof.</p>
       <details><summary>The math</summary>
         <p>For a percentage <span class="f">p</span> based on <span class="f">n</span> tries: wobble = √(p × (1 − p) ÷ n). For 100 coin flips: √(0.5 × 0.5 ÷ 100) = 0.05, or 5 points. Quadruple the tries and the wobble halves.</p>
@@ -190,7 +190,7 @@
       <h2>Effective FG% and true shooting</h2>
       <p class="aka">eFG% and TS%</p>
       <p class="short">Shooting percentages that give threes (and, for true shooting, free throws) their full value.</p>
-      <div class="eg"><b>In basketball</b>Going 4-for-10 on threes scores 12 points; going 5-for-10 on twos scores 10. Plain FG% says the second is better (50% vs 40%); effective FG% says the first is (60% vs 50%). True shooting also counts free throws, so it's the best single measure of scoring efficiency. League average true shooting has been about 57–58% in recent seasons.</div>
+      <div class="eg"><b>In basketball</b>Going 4-for-10 on threes scores 12 points; going 5-for-10 on twos scores 10. Plain FG% says the second is better (50% vs 40%); effective FG% says the first is (60% vs 50%). True shooting also counts free throws, so it's the best single measure of scoring efficiency. League average true shooting has been between about 56.5% and 58% in recent seasons.</div>
       <details><summary>The math</summary><p>eFG% = (made shots + 0.5 × made threes) ÷ shot attempts. TS% = points ÷ (2 × (shot attempts + 0.44 × free-throw attempts)).</p></details>
       <p><a href="true-shooting/">True shooting in full: why 0.44, what counts as good, and a calculator →</a></p>
     </section>
@@ -213,7 +213,7 @@
             <text x="-150" y="-52" text-anchor="middle">Corner 3</text><text x="150" y="-52" text-anchor="middle">Corner 3</text>
           </g>
         </svg>
-        <p class="note">The baseline is at the top, with the basket just below it.</p>
+        <p class="note">The end line under the basket (the baseline) is at the top, with the basket just below it.</p>
       </div>
       <p><strong>Rim:</strong> the restricted area right under the basket, the easiest shots in the game.<br>
         <strong>Paint:</strong> the rest of the lane, mostly floaters and hooks.<br>
@@ -234,7 +234,7 @@
       <h2>Expected eFG%</h2>
       <p class="short">What a set of shots "should" produce if each one went in at the league's rate for its spot on the floor.</p>
       <div class="eg"><b>In basketball</b>A team whose opponents take lots of shots at the rim will allow a high expected eFG%, because rim shots go in most often. If opponents' actual eFG% is far above expected, they're making more than their locations predict: often luck, sometimes great shooters.</div>
-      <p>Ours uses location only. Private tracking models (like GeniusIQ, from the company behind Second Spectrum) also know how close the defender was and what kind of shot it was, so they're sharper. We say which one a story uses.</p>
+      <p>Ours uses location only. Private tracking models, built from camera data, also know how close the defender was and what kind of shot it was, so they're sharper. We say which one a story uses.</p>
     </section>
 
     <section class="entry" id="usage">

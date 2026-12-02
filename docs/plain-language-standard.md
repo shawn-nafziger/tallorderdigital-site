@@ -27,6 +27,8 @@ If a word would need explaining to a smart 16-year-old, explain it or replace it
 
 **The read-aloud test.** Read each paragraph out loud as if you were explaining it to a neighbor. Any sentence you'd have to stop and rephrase for them gets rewritten the way you'd actually say it.
 
+**Who runs the tests (Dec 2, 2026).** Not the writer. Whoever wrote the text has seen the charts and knows what every line means, so a sentence that only makes sense after seeing the chart reads fine to them. Before a preview goes to Shawn, a separate reviewer that has seen only the text (no charts, no screenshots, no earlier drafts) runs both tests. Get the text with `python3 tools/cold-read-text.py <page folder or built HTML file>`, which takes out the charts and controls, and give the reviewer only that. Its findings go in the pull request's "Cold read" section (`.github/pull_request_template.md`); a PR that changes words a reader sees without that section isn't ready. It reports each sentence it had to read twice or couldn't follow, and each one gets rewritten. The reading-level score doesn't replace this: a short sentence of short words scores as easy even when it makes no sense ("Every night of 2027 as a moon, with moonrise and moonset for your town" scored grade 5).
+
 ## 3. The rules
 
 ### Lead with what the data says (decided Nov 30, 2026)
@@ -52,6 +54,8 @@ The two rarely conflict: people search in plain words ("why did Texas break its 
 
 ### Subtitle (dek)
 - One or two sentences: what we found and why it matters to the reader. Leave the method out ("we matched 11 summers of hourly data") unless that's the hook.
+- **Full sentences, about the finding, never about the chart** (Dec 2, 2026). The reader hasn't seen the chart yet, so a subtitle that describes it ("Every night of 2027 as a moon, with moonrise and moonset for your town") means nothing to them. Say what the chart shows instead ("The moon rises about 50 minutes later each night. But around September's Harvest Moon, it rises only about 20 minutes later…"). How to read the chart goes in a line after the opening, next to the chart.
+- The same goes for the meta description and share text: full sentences, finding first.
 
 ### The opening (first two or three sentences)
 - The finding, with its main number, in everyday terms.
@@ -155,7 +159,8 @@ The full rewrite, with every heading, chart title and label, is in `docs/plain-l
 - [ ] Chart titles and axis labels are plain words, with a "what to notice" line.
 - [ ] Headline, dek, key facts, tables and share card agree with each other.
 - [ ] Reading level grade 10 or lower (target 8–9) for the story text.
-- [ ] Read-aloud test done.
+- [ ] The subtitle, the opening and the meta description are full sentences about the finding, not descriptions of the chart.
+- [ ] Skim and read-aloud tests run by a reviewer that saw only the text (§2), and every sentence it flagged rewritten. Report its findings with the other checks.
 
 ## 7. Existing pages
 
