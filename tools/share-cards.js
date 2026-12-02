@@ -902,8 +902,9 @@ function houseplantsCard(D) {
 }
 
 function thanksgivingCard(D) {
-  // Every Thanksgiving high in the default city (South Bend), warmest and coldest in sky, this year's forecast in orange.
-  const P = D.places.find((p) => p.slug === D.default), R = P.r, fc = P.fc;
+  // Every Thanksgiving high in the default city (South Bend), warmest and coldest in sky, and this year in orange:
+  // the forecast (a diamond) before Thanksgiving, the actual high (a dot) once it is in the records.
+  const P = D.places.find((p) => p.slug === D.default), R = P.r, fc = P.fc, now = P.now;
   const W = 560, Ht = 360, L = 52, Rt = 24, B = 316, T = 20, lo = 10, hi = 80;
   const x0 = R[0][0], x1 = D.year;
   const x = (yr) => L + (yr - x0) * (W - L - Rt) / (x1 - x0), y = (v) => B - (v - lo) * (B - T) / (hi - lo);
@@ -912,6 +913,7 @@ function thanksgivingCard(D) {
   const rec = (r) => r[1] === P.warm || r[1] === P.cold;
   const dots = R.map((r) => `<circle cx="${x(r[0]).toFixed(1)}" cy="${y(r[1]).toFixed(1)}" r="${rec(r) ? 8 : 4.5}" fill="${rec(r) ? C.sky : C.sub}"${rec(r) ? ` stroke="${C.ink}" stroke-width="2"` : ` fill-opacity=".45"`}/>`).join("");
   const med = `<line x1="${L}" x2="${W - Rt}" y1="${y(P.median)}" y2="${y(P.median)}" stroke="${C.sub}" stroke-opacity=".6" stroke-width="2" stroke-dasharray="6 6"/>`;
+  const nowm = now ? `<circle cx="${x(x1).toFixed(1)}" cy="${y(now.high).toFixed(1)}" r="10" fill="${C.orange}" stroke="${C.ink}" stroke-width="2"/>` : "";
   const fcm = fc ? (() => { const cx = x(x1), cy = y(fc.high), s = 11; return `<path d="M${cx},${cy - s}L${cx + s},${cy}L${cx},${cy + s}L${cx - s},${cy}Z" fill="${C.orange}" stroke="${C.ink}" stroke-width="2"/>`; })() : "";
   return `${base}<style>
     .wrap { position: absolute; inset: 56px 72px 56px; display: grid; grid-template-columns: 1fr ${W}px; grid-template-rows: 1fr auto; column-gap: 32px; }
@@ -923,8 +925,8 @@ function thanksgivingCard(D) {
   </style>
   <div class="wrap">
     <div><p class="kicker">Weather · ${D.places.length} US cities</p><h1>Thanksgiving weather, every year</h1>
-      <p class="dek">Each dot is one Thanksgiving's high in ${P.name}, ${P.st} since ${P.first}. Pick your city and see where ${D.year}'s forecast lands.</p></div>
-    <div class="chart"><svg width="${W}" height="${Ht}" viewBox="0 0 ${W} ${Ht}">${grid}${ticks}${med}${dots}${fcm}</svg></div>
+      <p class="dek">Each dot is one Thanksgiving's high in ${P.name}, ${P.st} since ${P.first}. Pick your city and see where ${D.year}${now ? " landed" : "'s forecast lands"}.</p></div>
+    <div class="chart"><svg width="${W}" height="${Ht}" viewBox="0 0 ${W} ${Ht}">${grid}${ticks}${med}${dots}${nowm}${fcm}</svg></div>
     <div class="foot">${lockup(64)}<span class="url">tallorderdigital.com</span></div>
   </div>`;
 }
