@@ -54,7 +54,7 @@ LINKS = {
                                    ("Nights per year that stayed at 90", "bar-chart")],
     "weather/record-lows-disappearing": [("Nine in 10 cities have set fewer record lows since 2000 than a steady climate would give", "dot-map"),
                                          ("Every group has set under two thirds of its share of record lows", "dot-plot")],
-    "weather/first-freeze-running-late": [("This fall's first freeze, place by place", "dot-map")],
+    "weather/first-freeze-running-late": [("The late places cluster in the Midwest and Great Lakes", "dot-map")],
     "weather/power-demand-heat-records": [("On a 100-degree day, Texas now needs", "scatter-plot"),
                                           ("Texas grew more than twice as much", "dot-plot"),
                                           ("Power use on a hot day, each year compared with 2019", "line-chart")],
