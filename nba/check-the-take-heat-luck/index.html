@@ -2,15 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>try{var t=localStorage.getItem("tod-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem("tod-theme");document.documentElement.dataset.theme=t==="light"||t==="dark"?t:"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <script>try{if(!sessionStorage.getItem("tod-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("tod-intro");setTimeout(function(){if(!window.todIntroStarted)document.documentElement.classList.remove("tod-intro")},2000)}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Are the Miami Heat Unlucky? What the Shot Data Says · Tall Order Digital</title>
-<meta name="description" content="Zach Kram says Miami's ugly start is partly bad luck and the Heat are bound to improve. His luck numbers are private, but the public shot data around them isn't. Here's what it shows.">
+<meta name="description" content="Miami&#x27;s opponents take some of the league&#x27;s hardest shots, yet shoot 3.7 points better than an average team would. Last season, that didn&#x27;t last.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Tall Order Digital">
 <meta property="og:title" content="Check the Take: Is Miami just unlucky?">
-<meta property="og:description" content="Zach Kram says Miami's ugly start is partly bad luck and the Heat are bound to improve. His luck numbers are private, but the public shot data around them isn't. Here's what it shows.">
+<meta property="og:description" content="Miami&#x27;s opponents take some of the league&#x27;s hardest shots, yet shoot 3.7 points better than an average team would. Last season, that didn&#x27;t last.">
 <link rel="canonical" href="https://tallorderdigital.com/nba/check-the-take-heat-luck/">
 <meta property="og:url" content="https://tallorderdigital.com/nba/check-the-take-heat-luck/">
 <meta property="og:image" content="https://tallorderdigital.com/nba/check-the-take-heat-luck/share.png">
@@ -144,8 +144,6 @@ body { margin: 0; }
 .site-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0 14px; border-bottom: 1px solid var(--rule); }
 .site-bar a { color: inherit; text-decoration: none; }
 .site-nav { display: flex; gap: 18px; font: 500 12px/1 var(--font-data); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
-/* Phone: with three nav items, the header wraps under the logo (same rule as assets/site.css). */
-@media (max-width: 420px) { .site-bar { flex-wrap: wrap; gap: 4px 8px; } .site-nav { gap: 12px; letter-spacing: .08em; margin-left: auto; } }
 .site-bar a:hover { color: var(--amber); }
 .site-bar a:focus-visible, .site-foot a:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 2px; }
 .site-foot { border-top: 1px solid var(--rule); padding: 20px 0 40px; display: grid; gap: 6px; font: 400 12px/1.5 var(--font-data); color: var(--ink-3); }
@@ -162,12 +160,14 @@ body { margin: 0; }
 .zonemap svg { width: 100%; height: auto; display: block; }
 .take { border-left: 3px solid var(--rule); padding: 2px 0 2px 16px; color: var(--ink-2); }
 @media (max-width: 560px) { .verdict li { grid-template-columns: 1fr; gap: 2px; } }
+/* Phone: with three nav items, the header wraps under the logo (same rule as assets/site.css). */
+@media (max-width: 420px) { .site-bar { flex-wrap: wrap; gap: 4px 8px; } .site-nav { gap: 12px; letter-spacing: .08em; margin-left: auto; } }
 /* site-header:start */
 /* Site header (sitewide, Nov 2, 2026): pinned to the top while you scroll.
    On phones (680px and narrower) it slides away while you scroll down and comes back as soon as you scroll up
    (assets/site-header.js). Menu (Nov 16, 2026): Data stories ("Stories" on narrow phones), Weather, NBA, each with a
-   faint underline; then About, Subscribe (outlined; an envelope icon on phones), the search icon and the light/dark
-   button. The menu itself is written by tools/apply-header.py.
+   faint underline; then About, Subscribe (outlined; an envelope icon on phones), the Saved bookmark (once something
+   is saved), the search icon and the light/dark button. The menu itself is written by tools/apply-header.py.
    Master copy: tallorderdigital-site/assets/site-header.css. Self-contained pages (stories, dashboards)
    carry an inline copy written by tools/apply-header.py; edit this file, then re-run that tool. */
 :root { --header-h: 76px; }
@@ -182,6 +182,36 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 .site-bar .nav-search:hover { color: var(--amber); }
 .site-nav .nav-search[aria-current="page"] { color: var(--ink); box-shadow: none; padding-bottom: 0; }
 .site-bar .nav-search:focus-visible { outline: 2px solid var(--amber); outline-offset: -4px; }
+/* Saved (Nov 30, 2026): a bookmark linking to saved/, with how many stories and charts are saved in a small ink badge.
+   Hidden until the reader saves something (the line after it in the menu shows it before the page draws). */
+.site-nav .nav-saved { position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; margin: -12px -10px -12px -6px;
+  border-radius: 50%; color: var(--ink-2); }
+.site-nav .nav-saved[hidden] { display: none; }
+.nav-saved svg { width: 19px; height: 19px; }
+.nav-saved .n { position: absolute; top: 6px; right: 5px; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 8px;
+  background: var(--ink); color: var(--bg); font: 600 9.5px/15px var(--font-data, monospace); letter-spacing: 0; text-align: center; }
+.nav-saved .n:empty { display: none; }
+.site-bar .nav-saved:hover { color: var(--amber); }
+.site-nav .nav-saved[aria-current="page"] { color: var(--ink); box-shadow: none; padding-bottom: 0; }
+.site-nav .nav-saved[aria-current="page"] svg { fill: currentColor; }
+.site-bar .nav-saved:focus-visible { outline: 2px solid var(--amber); outline-offset: -4px; }
+/* The menu drops under the logo whenever it doesn't fit beside it (Nov 30, 2026). Story templates only wrapped at 420px
+   and under, so between about 420 and 600px the menu ran off the right edge, hiding Subscribe, search and the theme button. */
+.site-bar { flex-wrap: wrap; row-gap: 4px; }
+.site-bar .site-nav { margin-left: auto; }
+/* When the menu sits under the logo (under 780px, where it no longer fits beside it; Nov 30, 2026): 12px more space under
+   the logo, so the Saved badge doesn't crowd "DIGITAL", and the menu runs the full width, starting under the left edge
+   of the logo's orange bar and ending at the right margin (spread evenly on phones, 480px and under). */
+@media (max-width: 779px) {
+  .site-bar { row-gap: 16px; }
+  .site-bar .site-nav { flex: 1 1 100%; margin-left: 0; justify-content: space-between; }
+}
+/* Wider than a phone, spreading every item evenly leaves big gaps between the topics: keep the topics together on the
+   left and the site links on the right. */
+@media (min-width: 481px) and (max-width: 779px) {
+  .site-bar .site-nav { justify-content: flex-start; }
+  .site-bar .site-nav .nav-about { margin-left: auto; }
+}
 /* Subscribe (Nov 4, 2026): the one outlined menu item, so the weekly email is easy to find. Ink, never orange
    (orange is reserved for data meaning). Text on wider screens, an envelope icon on phones. */
 .site-nav .nav-sub { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; margin: -8px 0;
@@ -211,17 +241,34 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   .site-nav .nav-about { margin-left: 8px; }
   .site-nav .nav-about::before { left: -11px; height: 14px; margin-top: -7px; }
 }
-/* Narrowest phones (360px and under): tighter menu so everything fits on one row with the divider
-   (Nov 23, 2026: tightened again after "Stories / Weather / NBA" ran 18px off a 320px screen). */
+/* Phones (420px and under) get a tighter menu, and the narrowest (360px and under) tighter still, so everything fits
+   on one row with the divider (Nov 23, 2026: tightened again after "Stories / Weather / NBA" ran 18px off a 320px
+   screen; Nov 30, 2026: again for the Saved bookmark). */
+@media (max-width: 420px) {
+  .site-bar .site-nav { gap: 8px; letter-spacing: .02em; }
+}
 @media (max-width: 360px) {
   .site-bar .site-nav { gap: 6px; letter-spacing: 0; }
   .site-bar .site-nav .nav-about { margin-left: 4px; }
   .site-bar .site-nav .nav-about::before { left: -6px; }
+  /* Room for the Saved bookmark (Nov 30, 2026): the four icons get 38px boxes instead of 44px. */
+  .site-bar .site-nav .nav-sub, .site-bar .site-nav .nav-saved, .site-bar .site-nav .nav-search, .site-bar .theme-toggle { width: 38px; }
 }
+@media (max-width: 340px) { .site-bar .site-nav { gap: 4px; } }
 /* Animated logo intro: hide the static logo until assets/site-header.js takes over (home: the hero; elsewhere: the header logo). */
 .tod-intro .hero-logo .mark rect, .tod-intro .hero-logo .wm,
 .tod-intro body:not(:has(.hero-logo)) .site-bar .brand .mark rect,
 .tod-intro body:not(:has(.hero-logo)) .site-bar .brand .wm { opacity: 0; }
+/* First-visit light/dark tip (Dec 1, 2026; script in assets/site-header.js). Paper on dark pages, ink on light ones. */
+.theme-tip { position: fixed; z-index: 60; max-width: 260px; background: #f3f4ef; color: #201914; border-radius: 10px;
+  padding: 10px 34px 10px 13px; font: 500 14px/1.35 "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .35); cursor: pointer; animation: tod-tip-in .25s ease-out both; }
+[data-theme="light"] .theme-tip { background: #201914; color: #f3f4ef; }
+.theme-tip::before { content: ""; position: absolute; top: -7px; right: var(--arrow, 14px); width: 14px; height: 14px;
+  background: inherit; transform: rotate(45deg); border-radius: 2px; }
+.theme-tip .x { position: absolute; top: 6px; right: 9px; font-size: 17px; line-height: 1; opacity: .6; }
+@keyframes tod-tip-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .theme-tip { animation: none; } }
 /* site-header:end */
 /* theme-toggle:start */
 /* Light/dark button. Master copy: tallorderdigital-site/assets/site.css (.theme-toggle). */
@@ -264,7 +311,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 .share-row.share-solo { margin: 0; }
 /* Stories whose sections carry their own side margins (the travel stories: sections with the class wrap and a 760px
    column inside) leave the main element full width, so the tool wraps the share row and card in this matching column. */
-.story-end { box-sizing: border-box; max-width: 792px; margin: 0 auto; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.story-end { box-sizing: border-box; max-width: 892px; margin: 0 auto; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
 .story-end .share-row { margin: 0 0 20px; } /* pages with no subscribe card below (the weird stat of the day) */
 .share-row .share-ask { margin: 0; color: var(--ink-2); }
 .share-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px; font: 600 15px/1 var(--font-body);
@@ -286,7 +333,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 /* saved:start */
 /* Save buttons (Nov 24, 2026; script assets/saved.js). Under the intro, "Save" sits beside "Share" and reads the same way
    (mono, secondary ink, underlined). At the end, "Save this story" is an outlined button beside "Share this story".
-   Under each chart's title, a small "Save chart" line like the "How to read" links. The bookmark icon fills in once saved.
+   Each chart gets a bookmark icon at its top right (Nov 30, 2026). The bookmark icon fills in once saved.
    Ink, never orange, except on hover and focus as with the other buttons. */
 .save-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 0; border: 0; border-radius: 0;
   background: transparent; cursor: pointer; font: 400 13px/1.4 var(--font-data); color: var(--ink-3);
@@ -301,9 +348,20 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   text-decoration: none; border: 1.5px solid var(--ink); border-radius: 6px; }
 .share-row .save-btn svg { width: 18px; height: 18px; }
 .share-row .save-btn:hover { border-color: var(--amber); color: var(--amber); }
-.save-chart { margin: 2px 0 0; font: 400 13px/1.4 var(--font-data); }
-.save-chart .save-btn { min-height: 28px; padding: 2px 0; font-size: 12px; }
-.save-chart .save-btn svg { width: 13px; height: 13px; }
+/* Chart bookmark (Nov 30, 2026): an icon at the top right of each chart, floated beside its title. Hollow until saved,
+   filled once saved; the confirmation shows in a note at the bottom of the screen (.save-toast). */
+.save-btn.save-chart-btn { float: right; position: relative; z-index: 1; display: inline-grid; place-items: center; width: 36px; height: 36px;
+  min-height: 0; margin: -6px -8px 4px 12px; padding: 0; border-radius: 50%; color: var(--ink-3); text-decoration: none; }
+.save-btn.save-chart-btn svg { width: 18px; height: 18px; }
+.save-btn.save-chart-btn.save-corner { position: absolute; float: none; top: 10px; right: 10px; margin: 0; }
+.save-btn.save-chart-btn:hover, .save-btn.save-chart-btn[aria-pressed="true"] { color: var(--ink); }
+.save-btn.save-chart-btn:focus-visible { outline-offset: -4px; }
+.save-toast { position: fixed; z-index: 60; left: 50%; bottom: 20px; max-width: calc(100vw - 32px); margin: 0; padding: 10px 16px;
+  border-radius: 8px; background: var(--ink); color: var(--bg); font: 400 13px/1.45 var(--font-data); box-shadow: 0 6px 24px rgba(0,0,0,.25);
+  transform: translate(-50%, 12px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+.save-toast.on { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+.save-toast a { color: var(--bg); text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .save-toast { transition: none; } }
 .save-msg:not([hidden]) { display: block; margin: 2px 0 0; font: 400 12px/1.5 var(--font-data); color: var(--ink-2); overflow-wrap: anywhere; }
 .share-row .save-msg { flex-basis: 100%; margin: 0; font-size: 13px; }
 .save-msg a { color: var(--ink); text-underline-offset: 3px; }
@@ -312,21 +370,21 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 <!-- seo:start -->
 <meta property="article:published_time" content="2026-10-30">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tallorderdigital.com/nba/check-the-take-heat-luck/#article","headline":"Is Miami just unlucky?","description":"Zach Kram says Miami's ugly start is partly bad luck and the Heat are bound to improve. His luck numbers are private, but the public shot data around them isn't. Here's what it shows.","image":["https://tallorderdigital.com/nba/check-the-take-heat-luck/share.png"],"datePublished":"2026-10-30","dateModified":"2026-10-30","author":{"@id":"https://tallorderdigital.com/#shawn-nafziger"},"publisher":{"@id":"https://tallorderdigital.com/#organization"},"copyrightHolder":{"@id":"https://tallorderdigital.com/#organization"},"isAccessibleForFree":true,"inLanguage":"en-US","mainEntityOfPage":{"@id":"https://tallorderdigital.com/nba/check-the-take-heat-luck/#webpage"}},{"@type":"WebPage","@id":"https://tallorderdigital.com/nba/check-the-take-heat-luck/#webpage","url":"https://tallorderdigital.com/nba/check-the-take-heat-luck/","name":"Is Miami just unlucky?","description":"Zach Kram says Miami's ugly start is partly bad luck and the Heat are bound to improve. His luck numbers are private, but the public shot data around them isn't. Here's what it shows.","inLanguage":"en-US","isPartOf":{"@id":"https://tallorderdigital.com/#website"},"breadcrumb":{"@id":"https://tallorderdigital.com/nba/check-the-take-heat-luck/#breadcrumb"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tallorderdigital.com/"},{"@type":"ListItem","position":2,"name":"NBA","item":"https://tallorderdigital.com/nba/"},{"@type":"ListItem","position":3,"name":"Is Miami just unlucky?","item":"https://tallorderdigital.com/nba/check-the-take-heat-luck/"}],"@id":"https://tallorderdigital.com/nba/check-the-take-heat-luck/#breadcrumb"},{"@type":"Organization","@id":"https://tallorderdigital.com/#organization","name":"Tall Order Digital","legalName":"Tall Order Digital LLC","url":"https://tallorderdigital.com/","logo":{"@type":"ImageObject","url":"https://tallorderdigital.com/assets/brand/tod-app-icon-512.png","width":512,"height":512}},{"@type":"Person","@id":"https://tallorderdigital.com/#shawn-nafziger","name":"Shawn Nafziger"}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tallorderdigital.com/nba/check-the-take-heat-luck/#article","headline":"Is Miami just unlucky?","description":"Miami&#x27;s opponents take some of the league&#x27;s hardest shots, yet shoot 3.7 points better than an average team would. Last season, that didn&#x27;t last.","image":["https://tallorderdigital.com/nba/check-the-take-heat-luck/share.png"],"datePublished":"2026-10-30","dateModified":"2026-10-30","author":{"@id":"https://tallorderdigital.com/#shawn-nafziger"},"publisher":{"@id":"https://tallorderdigital.com/#organization"},"copyrightHolder":{"@id":"https://tallorderdigital.com/#organization"},"isAccessibleForFree":true,"inLanguage":"en-US","mainEntityOfPage":{"@id":"https://tallorderdigital.com/nba/check-the-take-heat-luck/#webpage"}},{"@type":"WebPage","@id":"https://tallorderdigital.com/nba/check-the-take-heat-luck/#webpage","url":"https://tallorderdigital.com/nba/check-the-take-heat-luck/","name":"Is Miami just unlucky?","description":"Miami&#x27;s opponents take some of the league&#x27;s hardest shots, yet shoot 3.7 points better than an average team would. Last season, that didn&#x27;t last.","inLanguage":"en-US","isPartOf":{"@id":"https://tallorderdigital.com/#website"},"breadcrumb":{"@id":"https://tallorderdigital.com/nba/check-the-take-heat-luck/#breadcrumb"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tallorderdigital.com/"},{"@type":"ListItem","position":2,"name":"NBA","item":"https://tallorderdigital.com/nba/"},{"@type":"ListItem","position":3,"name":"Is Miami just unlucky?","item":"https://tallorderdigital.com/nba/check-the-take-heat-luck/"}],"@id":"https://tallorderdigital.com/nba/check-the-take-heat-luck/#breadcrumb"},{"@type":"Organization","@id":"https://tallorderdigital.com/#organization","name":"Tall Order Digital","legalName":"Tall Order Digital LLC","url":"https://tallorderdigital.com/","logo":{"@type":"ImageObject","url":"https://tallorderdigital.com/assets/brand/tod-app-icon-512.png","width":512,"height":512}},{"@type":"Person","@id":"https://tallorderdigital.com/#shawn-nafziger","name":"Shawn Nafziger"}]}
 </script>
 <!-- seo:end -->
 </head>
 <body>
 <header class="site-bar">
   <a class="brand" href="../../" aria-label="Tall Order Digital, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="6" width="18" height="88" rx="3" class="m-o"/><rect x="30" y="50" width="18" height="44" rx="3" class="m-2"/><rect x="54" y="60" width="18" height="34" rx="3" class="m-3"/><rect x="78" y="70" width="18" height="24" rx="3" class="m-4"/></svg><span class="wm"><span class="wm-1">Tall Order</span><span class="wm-2">Digital</span></span></a>
-  <nav class="site-nav" aria-label="Site"><a class="nav-topic" href="../../stories/" aria-label="Data stories"><span class="nav-long">Data </span>stories</a><a class="nav-topic" href="../../weather/">Weather</a><a class="nav-topic" href="../../nba/" aria-current="page">NBA</a><a class="nav-about" href="../../about/">About</a><a class="nav-sub" href="../../subscribe/"><span class="t">Subscribe</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg></a><a class="nav-search" href="../../search/" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a><button type="button" class="theme-toggle" aria-label="Switch theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button></nav>
+  <nav class="site-nav" aria-label="Site"><a class="nav-topic" href="../../stories/" aria-label="Data stories"><span class="nav-long">Data </span>stories</a><a class="nav-topic" href="../../weather/">Weather</a><a class="nav-topic" href="../../nba/" aria-current="page">NBA</a><a class="nav-about" href="../../about/">About</a><a class="nav-sub" href="../../subscribe/"><span class="t">Subscribe</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg></a><a class="nav-saved" href="../../saved/" aria-label="Saved" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.6-6.5 4.6v-16a1 1 0 0 1 1-1z"/></svg><span class="n"></span></a><script>try{var s=JSON.parse(localStorage.getItem("tod-saved")||"[]"),a=document.currentScript.previousElementSibling;if(Array.isArray(s)&&s.length){a.hidden=false;a.querySelector(".n").textContent=s.length;a.setAttribute("aria-label","Saved ("+s.length+")")}}catch(e){}</script><a class="nav-search" href="../../search/" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a><button type="button" class="theme-toggle" aria-label="Switch theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button></nav>
 </header>
 
 <main>
   <header class="col">
     <p class="kicker">Check the Take · NBA · Oct 30, 2026</p>
     <h1>Is Miami just unlucky?</h1>
-    <p class="dek">Zach Kram says Miami's ugly start is partly bad luck and the Heat are bound to improve. His luck numbers are private, but the public shot data around them isn't. Here's what it shows.</p>
+    <p class="dek">Miami's opponents are taking harder shots than almost anyone's, and making them anyway. Last season, hot shooting like that didn't last, so Zach Kram's call that the 0–4 Heat will improve holds up on the part we can check.</p>
     <p class="byline">By Shawn Nafziger · Shot data through Oct 27, the same games Kram used</p>
   <!-- share-top:start --><p class="share-top"><button type="button" class="share-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share</button><button type="button" class="save-btn" data-save="page" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.6-6.5 4.6v-16a1 1 0 0 1 1-1z"/></svg><span class="save-t">Save</span></button><span class="share-msg" role="status" hidden></span><span class="save-msg" role="status" hidden></span></p><!-- share-top:end -->
   </header>
@@ -335,8 +393,8 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     <p class="vk">The verdict</p>
     <p class="vh">Holds up, on the part we can check</p>
     <ul>
-      <li><b>Tough shots</b><span>Opponents get to the rim far less against Miami (18.4% of their shots vs 27.9% league-wide). By location alone, that's the 5th-toughest shot diet in the league.</span></li>
-      <li><b>Hot shooting</b><span>They're making those shots anyway, +3.7 points of <button type="button" class="term" data-term="efg">effective FG%</button> above what their locations predict. Over just 4 games, a gap that size is well within chance.</span></li>
+      <li><b>Tough shots</b><span>Opponents get to the rim far less against Miami (18.4% of their shots vs 27.9% league-wide). By location alone, that's the 5th-toughest mix of shots in the league.</span></li>
+      <li><b>Hot shooting</b><span>They're making those shots anyway: 3.7 points of <button type="button" class="term" data-term="efg">shooting percentage</button> better than their shot locations predict. Over just 4 games, a gap that size could easily be luck.</span></li>
       <li><b>Will it last?</b><span>Last season, how well opponents shot in a team's first 4 games said nothing about the rest of the season. Where they shot did.</span></li>
       <li><b>Can't check</b><span>Kram's <button type="button" class="term" data-term="giq">GeniusIQ</button> luck numbers, and how closely each shot was contested.</span></li>
     </ul>
@@ -345,7 +403,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   <section>
     <div class="prose">
       <h2>The take</h2>
-      <p class="take">In ESPN's <a href="https://www.espn.com/nba/story/_/id/50301628/giannis-heat-ty-jerome-warriors-overreactions">early-season overreactions piece</a> (Oct 29), Zach Kram argues the 0–4 Heat are bound to improve: by GeniusIQ tracking they've had some of the league's worst shooting luck at both ends, and Miami is actually forcing opponents into tough shots, only for them to hit 53% from midrange and 40% from three (per Cleaning the Glass).</p>
+      <p class="take">In ESPN's <a href="https://www.espn.com/nba/story/_/id/50301628/giannis-heat-ty-jerome-warriors-overreactions">early-season overreactions piece</a> (Oct 29), Zach Kram argues the 0–4 Heat are bound to improve. By GeniusIQ tracking, they've had some of the league's worst shooting luck at both ends. And Miami is actually forcing opponents into tough shots, only for them to hit 53% from midrange and 40% from three (per Cleaning the Glass).</p>
       <p>GeniusIQ is a private tracking model; we can't see it. But the shots themselves are public: every attempt, where it came from, and whether it went in. So we checked the parts of the take the public data can reach.</p>
     </div>
   </section>
@@ -353,10 +411,10 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   <section>
     <div class="prose">
       <h2>Miami keeps opponents away from the rim</h2>
-      <p>Shots at the rim are the easiest in basketball. Against Miami, only 18.4% of opponents' shots came there, compared with 27.9% league-wide. On 369 shots, that share would normally wobble about ±2.3 points by chance, so a gap about 4 times that size is no fluke. More of their shots were threes and floaters instead.</p>
-      <p>If you value each shot at what the league made from that spot last season, opponents' shot diet against Miami was worth an <button type="button" class="term" data-term="xefg">expected eFG%</button> of 52.9%, 5th-lowest in the league (the league average is 54.5%). That's location only, not how tightly each shot was guarded, but it points the same way as Kram's "tough shots."</p>
+      <p>Shots at the rim are the easiest in basketball. Against Miami, only 18.4% of opponents' shots came there, compared with 27.9% league-wide. On 369 shots, luck alone moves that share only about 2.3 points either way, so a gap this size is too big to be luck. More of their shots were threes and floaters instead.</p>
+      <p>Miami's opponents are taking harder shots than almost anyone's: shots that an average team would make less often. Value each shot at what the league made from that spot last season, and an average team would make 52.9% of the shots Miami allows (its <button type="button" class="term" data-term="xefg">expected</button> rate). That's 5th-lowest in the league; the league average is 54.5%. It's location only, not how tightly each shot was guarded, but it points the same way as Kram's "tough shots."</p>
     </div>
-    <figure class="figure" style="margin:0">
+    <figure id="chart-where-opponents-shot-against-miami-through-oct-2" class="figure" style="margin:0">
       <div class="fig-head"><div>
         <p class="fig-title">Where opponents shot against Miami, through Oct 27</p>
         <p class="fig-sub">Share of opponents' shots from each area. Hover or tap a row for details.</p>
@@ -364,9 +422,9 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
       <div class="chart zonemap" id="zones"></div>
       <div class="chart" id="mix"></div>
       <p class="source"><strong>Court</strong>: the five shot zones (both corners count as Corner 3). Each label shows Miami's opponents' share, then the league average and the gap in <button type="button" class="term" data-term="pp">percentage points</button>.<br>
-        <span class="amber">Orange</span> chip: a gap too big to be a fluke, more than twice the normal <button type="button" class="term" data-term="se">chance wobble</button> on 369 shots.<br>
+        <span class="amber">Orange</span> chip: a gap too big to be <button type="button" class="term" data-term="se">luck</button> on 369 shots.<br>
         <span style="font-weight:600"><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--edge);margin-right:5px;vertical-align:1px"></i>Light orange</span> chip: close to that line.<br>
-        No chip: within normal chance wobble.<br>
+        No chip: could still be luck.<br>
         <span style="color:var(--navy);font-weight:600">Teal bars</span>: Miami's opponents (4 games).<br>
         <strong>Tick mark</strong>: league average.<br>
         Source: NBA.com shot locations.</p>
@@ -376,41 +434,41 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   <section>
     <div class="prose">
       <h2>Opponents are hot, but four games is very few</h2>
-      <p>Opponents' actual eFG% against Miami was 56.5%, +3.7 points above what their locations predict, the 3rd-biggest gap in the league. On 42 midrange shots they made 59.5% (league: 40.0%), the hottest in the league; from three, 39.0% on 177 attempts. (Cleaning the Glass filters out garbage time and draws its zones differently, so its 53% and our 59.5% differ; both point the same way.)</p>
-      <p>But 42 shots is about ten a game. On that few, a team's opponent midrange percentage can swing about ±12 points by chance alone. Over the whole 2025-26 season, every team's opponent midrange percentage landed between 37.5% and 45.7%.</p>
+      <p>Opponents are shooting 56.5% against Miami, counting each made three as 1.5 makes. That's 3.7 points better than their shot locations predict, the 3rd-biggest gap in the league. On 42 midrange shots they made 59.5% (league: 40.0%), the hottest in the league; from three, 39.0% on 177 attempts. (Cleaning the Glass filters out garbage time and draws its zones differently, so its 53% and our 59.5% differ; both point the same way.)</p>
+      <p>But 42 shots is about ten a game. On that few, a team's opponent midrange percentage can swing about 12 points either way by luck alone. Over the whole 2025-26 season, every team's opponent midrange percentage landed between 37.5% and 45.7%.</p>
     </div>
-    <figure class="figure" style="margin:0">
+    <figure id="chart-opponent-shooting-vs-what-their-shot-locations-p" class="figure" style="margin:0">
       <div class="fig-head"><div>
         <p class="fig-title">Opponent shooting vs what their shot locations predict, every defense</p>
-        <p class="fig-sub">Effective FG% allowed through Oct 27. Dots above the line: opponents made more than their shot locations predict.</p>
-<!-- chart-howto:start --><p class="chart-howto" style="margin:4px 0 0;font:500 13px/1.4 var(--font-data, monospace)"><a href="../../explained/charts/scatter-plot/" style="color:var(--ink-2, inherit);text-underline-offset:2px">How to read a scatter plot →</a></p><!-- chart-howto:end -->
+        <p class="fig-sub">Shooting percentage allowed (threes count 1.5), through Oct 27. Dots above the line: opponents made more than their shot locations predict.</p>
       </div></div>
       <div class="chart" id="luck"></div>
-      <p class="source"><span class="amber">Orange</span>: a gap too big to be a fluke, more than twice the normal <button type="button" class="term" data-term="se">chance wobble</button> for that many shots.<br>
-        <span style="font-weight:600"><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--edge);margin-right:5px;vertical-align:1px"></i>Light orange</span>: at the edge (at least 80% of the way there).<br>
-        <span style="color:var(--ink-3);font-weight:600">Gray</span>: within normal chance wobble. Miami is labeled, whatever its color.<br>
-        <span style="display:inline-block;width:14px;height:6px;border-radius:3px;background:var(--funnel);vertical-align:middle;margin-right:4px"></span><strong>Light band</strong>: how far a typical defense can land from the line by chance (90%).<br>
+      <p class="source"><span class="amber">Orange</span>: a gap too big to be <button type="button" class="term" data-term="se">luck</button> for that many shots.<br>
+        <span style="font-weight:600"><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--edge);margin-right:5px;vertical-align:1px"></i>Light orange</span>: close to that line.<br>
+        <span style="color:var(--ink-3);font-weight:600">Gray</span>: could still be luck. Miami is labeled, whatever its color.<br>
+        <span style="display:inline-block;width:14px;height:6px;border-radius:3px;background:var(--funnel);vertical-align:middle;margin-right:4px"></span><strong>Light band</strong>: how far a typical defense can land from the line by luck alone (90% of the time).<br>
         Source: NBA.com shot locations; expected values use 2025-26 league make rates by zone.</p>
-    </figure>
+<!-- chart-howto:start --><p class="chart-howto" style="margin:14px 0 0;font:500 13px/1.4 var(--font-data, monospace)"><a href="../../explained/charts/scatter-plot/" style="color:var(--ink-2, inherit);text-underline-offset:2px">How to read a scatter plot →</a></p><!-- chart-howto:end -->
+</figure>
   </section>
 
   <section>
     <div class="prose">
       <h2>Hot opponent shooting doesn't last</h2>
-      <p>The real question behind "bound to improve" is whether early opponent shooting tells you anything about later. Last season it didn't. A team's opponent midrange percentage over its first 4 games had a <button type="button" class="term" data-term="r">correlation</button> of -0.11 with the rest of its season; opponent 3-point percentage, -0.03. In plain terms: none.</p>
-      <p>Where opponents shoot is different. Opponents' share of shots at the rim carried over strongly (0.74). Defenses control where shots come from far more than whether they go in. So the part of Miami's start that's likely to last is the good part.</p>
+      <p>The real question behind "bound to improve" is whether early opponent shooting tells you anything about later. Last season it didn't. How well opponents shot from midrange in a team's first 4 games had nothing to do with how they shot the rest of the season. The same went for threes. The early and late numbers didn't <button type="button" class="term" data-term="r">go up and down together</button> at all.</p>
+      <p>Where opponents shoot is different. A team that kept opponents away from the rim early usually kept doing it all season. Defenses control where shots come from far more than whether they go in. So the part of Miami's start that's likely to last is the good part.</p>
     </div>
-    <figure class="figure" style="margin:0">
+    <figure id="chart-2025-26-do-a-defenses-first-4-games-predict-the" class="figure" style="margin:0">
       <div class="fig-head"><div>
         <p class="fig-title">2025-26: do a defense's first 4 games predict the rest of its season?</p>
-        <p class="fig-sub">Correlation between each team's first 4 games and its remaining games, all 30 defenses.</p>
+        <p class="fig-sub">How closely each team's first 4 games matched the rest of its season, all 30 defenses. 0 means no link; 1 means a perfect match.</p>
       </div></div>
       <div class="chart" id="stab"></div>
       <p class="source"><span class="amber">Orange</span>: where opponents shoot, which carries over.<br>
         <span style="color:var(--ink-3);font-weight:600">Gray</span>: whether they make them, which mostly doesn't. Effective FG% mixes both, so it lands in between.<br>
         <strong><button type="button" class="term" data-term="r">Correlation</button></strong>: 0 means no relationship; 1 means the first games predict the rest exactly.</p>
     </figure>
-    <p class="callout">Kram's take holds up where public data can reach it: Miami is forcing tougher shots, opponents are making them anyway, and that kind of hot shooting hasn't lasted. The Heat's offense (4.1 points of eFG% below what its shot locations predict) is the same story in reverse.</p>
+    <p class="callout">Kram's take holds up where public data can reach it: Miami is forcing tougher shots, opponents are making them anyway, and that kind of hot shooting hasn't lasted. The Heat's offense, shooting 4.1 points worse than its shot locations predict, is the same story in reverse.</p>
   </section>
 
   <section class="method">
@@ -418,8 +476,8 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     <ul>
       <li><strong>Data:</strong> every regular-season shot from the <a href="https://www.nba.com/stats">NBA.com</a> statistics, via the open-source <code>nba_api</code> client: 2025-26, and 2026-27 through Oct 27 (4 Heat games), matching the games in Kram's article.</li>
       <li><strong>Expected eFG%:</strong> each shot is valued at the league's 2025-26 make rate for its zone (at the rim, rest of the paint, midrange, corner 3, above-the-break 3), times 1.5 for threes. It knows location, not defender distance, shot type or shooter.</li>
-      <li><strong>Chance:</strong> the gap's <button type="button" class="term" data-term="se">standard error</button> comes from the shot-by-shot spread (3.3 points for Miami's opponents). The midrange swing is a 90% range around the league rate on 42 shots. With 30 defenses, two or three will land beyond 2 standard errors by chance alone, so a colored dot this early is a "watch this," not proof.</li>
-      <li><strong>Carry-over:</strong> for each 2025-26 defense, its first 4 games vs the rest of its season, correlated across the 30 teams.</li>
+      <li><strong>Chance:</strong> the gap's <button type="button" class="term" data-term="se">standard error</button> comes from the shot-by-shot spread (3.3 points for Miami's opponents). The midrange swing is a 90% range around the league rate on 42 shots. With 30 defenses, two or three will land beyond 2 standard errors by chance alone, so a colored dot this early is a "watch this," not proof. Miami's rim-share gap is 4.1 standard errors; its opponents' shooting gap, 1.1. "Too big to be luck" = more than 2 standard errors; "close to" that line = at least 1.6.</li>
+      <li><strong>Carry-over:</strong> for each 2025-26 defense, its first 4 games vs the rest of its season, correlated across the 30 teams: −0.11 for opponent midrange percentage, −0.03 for opponent three-point percentage, 0.74 for opponents' share of shots at the rim.</li>
       <li><strong>Not checked:</strong> GeniusIQ's shot-quality and luck model (private tracking data) and Cleaning the Glass's filtered splits; we cite them, we don't reproduce them.</li>
     </ul>
   </section>
@@ -532,6 +590,8 @@ function drawMix() {
     el("rect", { x: 0, y: top, width: W, height: row, fill: "transparent" }, g);
     el("text", phone ? { x: 0, y: top + 13, class: "lbl-strong" } : { x: m.l - 12, y: cy + 4, "text-anchor": "end", class: "lbl-strong" }, g, r.label);
     el("rect", { x: x0, y: cy - 7, width: Math.max(2, x(r.team) - x0), height: 14, rx: 3, fill: css("--navy") }, g);
+    // League tick with a halo in the card color, so it stays visible where it sits on top of the (equally dark) bar.
+    el("line", { x1: x(r.lg), x2: x(r.lg), y1: cy - 12, y2: cy + 12, stroke: css("--surface"), "stroke-width": 6, "stroke-linecap": "round" }, g);
     el("line", { x1: x(r.lg), x2: x(r.lg), y1: cy - 11, y2: cy + 11, stroke: css("--ink"), "stroke-width": 2.5 }, g);
     const tx = Math.max(x(r.team), x(r.lg)) + 8;
     if (r.tier !== "noise") el("rect", { x: tx, y: cy - 4.5, width: 9, height: 9, rx: 2, fill: css(r.tier === "big" ? "--amber" : "--edge") }, g);
@@ -557,8 +617,8 @@ function drawLuck() {
   for (let v = Math.ceil(xl); v <= xh; v += 1) el("text", { x: x(v), y: H - m.b + 15, "text-anchor": "middle" }, s, v);
   el("line", { x1: x(lo), y1: y(lo), x2: x(hi), y2: y(hi), stroke: css("--ink-3"), "stroke-dasharray": "5 4", "clip-path": `url(#${cid})` }, s);
   if (W >= 520) el("text", { x: W - m.r - 4, y: Math.max(m.t + 24, y(xh) + 14), "text-anchor": "end", class: "lbl" }, s, "Made what locations predict");
-  el("text", { x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle" }, s, "Expected eFG% from shot locations →");
-  el("text", { x: m.l + 4, y: m.t + 10, class: "lbl" }, s, "Actual eFG% allowed");
+  el("text", { x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle" }, s, "What an average team would make on these shots (%) →");
+  el("text", { x: m.l + 4, y: m.t + 10, class: "lbl" }, s, "What opponents actually made (%)");
   [...D.teams].sort((a, b) => (a.t === D.team) - (b.t === D.team)).forEach(t => {
     const cx = x(t.xefg), cy = y(t.efg), me = t.t === D.team;
     const g = el("g", { tabindex: 0, "aria-label": `${t.t}: expected ${t.xefg}, actual ${t.efg}` }, s);
@@ -593,10 +653,10 @@ function drawStab() {
 /* ---------- Glossary popovers (hover, tap, or keyboard focus) ---------- */
 const GLOSSARY = {
   efg: ["Effective FG%", "Field-goal percentage that counts a made three as 1.5 makes, since it's worth 50% more. League average is about 54%.", "efg"],
-  xefg: ["Expected eFG%", "What a set of shots 'should' produce if each were made at the league's rate for its spot on the floor. Here it uses location only, not how closely the shot was guarded.", "expected"],
+  xefg: ["Expected (what an average team would make)", "What an average team would make on the same shots (analysts call it expected eFG%): what a set of shots 'should' produce if each were made at the league's rate for its spot on the floor. Here it uses location only, not how closely the shot was guarded.", "expected"],
   giq: ["GeniusIQ", "A private tracking model (from the company behind Second Spectrum) that rates every shot's difficulty using player positions. Only its subscribers can see the numbers.", "expected"],
   pp: ["Percentage points", "The plain difference between two percentages: 18% to 28% is a 10-point (pp) gap, not 10%.", "pp"],
-  se: ["Chance wobble (standard error)", "How much a percentage would move by luck alone if the same games were replayed. It shrinks as the number of shots grows. A gap more than twice the wobble is unlikely to be a fluke. Statisticians call it the standard error.", "chance-wobble"],
+  se: ["Luck: how we measure it", "Every number moves a bit by luck alone, as if the same games were replayed. We call that the chance wobble (statisticians call it the standard error), and it shrinks as the number of shots grows. A gap more than twice the wobble is 'too big to be luck'; at least 1.6 times is 'close to' that line; anything smaller 'could still be luck'.", "chance-wobble"],
   r: ["Correlation", "How closely two numbers move together, from 0 (not at all) to 1 (perfectly). Below about 0.2, the first number tells you almost nothing about the second.", "correlation"],
 };
 const pop = document.createElement("div"); pop.className = "term-pop"; pop.id = "term-pop"; pop.setAttribute("role", "tooltip"); pop.hidden = true; document.body.appendChild(pop);
@@ -777,25 +837,59 @@ new MutationObserver(drawAll).observe(document.documentElement, { attributes: tr
   }
   requestAnimationFrame(frame);
 })();
+
+/* First-visit light/dark tip (Dec 1, 2026). The site opens dark; once per browser, on the first page a reader
+   lands on, a small note under the sun/moon button points it out. Not shown to anyone who has already picked
+   light or dark (localStorage "tod-theme"), never shown again once seen ("tod-theme-tip"), and only on pages
+   where the button is visible. Goes away on a tap, on scroll or after 8 s. GoatCounter: theme-tip/shown and
+   theme-tip/switched (the reader pressed the button while the tip was up). */
+(function () {
+  try { if (localStorage.getItem("tod-theme") || localStorage.getItem("tod-theme-tip")) return; } catch (e) { return; }
+  function count(p) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: p, event: true }); } catch (e) {} }
+  function show() {
+    var btn = [].filter.call(document.querySelectorAll(".theme-toggle"), function (b) { return b.offsetParent; })[0];
+    if (!btn) return;
+    try { localStorage.setItem("tod-theme-tip", "1"); } catch (e) {}
+    var light = document.documentElement.dataset.theme === "light";
+    var tip = document.createElement("div");
+    tip.className = "theme-tip"; tip.setAttribute("role", "status");
+    tip.innerHTML = (light ? "Prefer dark mode? Tap the moon." : "Prefer light mode? Tap the sun.") + '<span class="x" aria-hidden="true">×</span>';
+    document.body.appendChild(tip);
+    function place() {
+      var r = btn.getBoundingClientRect(), w = tip.offsetWidth, left = Math.max(8, Math.min(window.innerWidth - w - 8, r.right - w + 6));
+      tip.style.left = left + "px"; tip.style.top = (r.bottom + 10) + "px";
+      tip.style.setProperty("--arrow", Math.max(10, left + w - (r.left + r.width / 2) - 7) + "px");
+    }
+    place(); count("theme-tip/shown");
+    var gone = false;
+    function hide() { if (gone) return; gone = true; tip.remove(); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", place); }
+    function onScroll() { if (window.scrollY > 40) hide(); }
+    tip.addEventListener("click", hide);
+    btn.addEventListener("click", function () { if (!gone) count("theme-tip/switched"); hide(); }, { once: true });
+    window.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("resize", place);
+    setTimeout(hide, 8000);
+  }
+  function later() { setTimeout(show, 900); }
+  if (document.readyState === "complete") later(); else window.addEventListener("load", later);
+})();
 /* site-header:end */
 </script>
 <script>
 /* theme-toggle:start */
 /* Tall Order Digital: light/dark toggle.
-   - First visit follows the reader's system setting.
+   - A first visit opens dark (Dec 1, 2026; it followed the reader's system setting before that).
    - Clicking a .theme-toggle button switches theme and remembers it (localStorage "tod-theme").
    - Each page also carries a one-line script in <head> that applies the saved choice
      before anything draws, so there's no flash of the wrong theme:
-       <script>try{var t=localStorage.getItem("tod-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}<\/script>
+       <script>try{var t=localStorage.getItem("tod-theme");document.documentElement.dataset.theme=t==="light"||t==="dark"?t:"dark"}catch(e){document.documentElement.dataset.theme="dark"}<\/script>
    - The CSS reads :root[data-theme="light" | "dark"]; story charts already redraw when data-theme changes. */
 (function () {
   var root = document.documentElement;
-  var media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  // Dark unless the reader chose light (the line in <head> normally sets this before the page draws).
+  if (root.dataset.theme !== "light" && root.dataset.theme !== "dark") root.dataset.theme = "dark";
 
   function current() {
-    var t = root.dataset.theme;
-    if (t === "light" || t === "dark") return t;
-    return media && media.matches ? "dark" : "light";
+    return root.dataset.theme === "light" ? "light" : "dark";
   }
 
   function sync() {
@@ -819,12 +913,6 @@ new MutationObserver(drawAll).observe(document.documentElement, { attributes: tr
       try { window.goatcounter.count({ path: "theme/" + next, event: true }); } catch (err) {}
     }
   });
-
-  if (media) {
-    var onChange = function () { if (!root.dataset.theme) sync(); };
-    if (media.addEventListener) media.addEventListener("change", onChange);
-    else if (media.addListener) media.addListener(onChange);
-  }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", sync);
   else sync();
@@ -901,8 +989,10 @@ new MutationObserver(drawAll).observe(document.documentElement, { attributes: tr
 <script>
 /* saved:start */
 /* Saved stories and charts (Nov 24, 2026). A reader can save a whole page (the Save button next to Share under the
-   intro, and "Save this story" next to Share at the end) or one chart (a small "Save chart" button under each chart's
-   title, added by this script). The list lives only in the reader's browser (localStorage "tod-saved"): no login, no
+   intro, and "Save this story" next to Share at the end) or one chart (a bookmark icon in the top right of each chart,
+   beside its title, added by this script; Nov 30, 2026, replacing a "Save chart" line under the title). A chart save
+   is confirmed in a small note at the bottom of the screen, and the Saved bookmark in the menu (tools/apply-header.py)
+   shows the new count. The list lives only in the reader's browser (localStorage "tod-saved"): no login, no
    server, nothing sent anywhere. It's shown on saved/, which can also turn the list into a link to open on another
    device. A save counts in GoatCounter as save/<page> or save/<page>/<chart> (title says top, end or chart); the
    reader isn't identified.
@@ -937,7 +1027,19 @@ new MutationObserver(drawAll).observe(document.documentElement, { attributes: tr
     } catch (e) { return []; }
   }
   function write(list) {
-    try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, MAX))); return true; } catch (e) { return false; }
+    var ok;
+    try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, MAX))); ok = true; } catch (e) { ok = false; }
+    syncNav();
+    return ok;
+  }
+  // The Saved bookmark in the menu (tools/apply-header.py): shown once anything is saved, with the count.
+  function syncNav() {
+    var n = read().length;
+    document.querySelectorAll(".site-nav .nav-saved").forEach(function (a) {
+      a.hidden = !n;
+      var c = a.querySelector(".n"); if (c) c.textContent = n ? String(n) : "";
+      a.setAttribute("aria-label", n ? "Saved (" + n + ")" : "Saved");
+    });
   }
   function keyOf(p, c) { return p + (c ? "#" + c : ""); }
   function has(k) { return read().some(function (x) { return x.k === k; }); }
@@ -995,6 +1097,10 @@ new MutationObserver(drawAll).observe(document.documentElement, { attributes: tr
     return out;
   }
 
+  function boxed(el) {
+    var cs = getComputedStyle(el), bg = cs.backgroundColor;
+    return (bg && bg !== "transparent" && !/rgba\(.*,\s*0\)$/.test(bg)) || parseFloat(cs.borderTopWidth) > 0 || cs.boxShadow !== "none";
+  }
   function icon() {
     var s = document.createElementNS(NS, "svg");
     s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true");
@@ -1003,9 +1109,20 @@ new MutationObserver(drawAll).observe(document.documentElement, { attributes: tr
     s.appendChild(p);
     return s;
   }
-  // "Saved. See your list" with a link to saved/.
+  // "Saved. See your list" with a link to saved/. With no message line (chart icons), a note at the bottom of the screen.
+  var toast, toastTimer;
   function say(msg, text, link) {
-    if (!msg) return;
+    if (!msg) {
+      if (!toast) {
+        toast = document.createElement("p");
+        toast.className = "save-toast"; toast.setAttribute("role", "status");
+        document.body.appendChild(toast);
+      }
+      msg = toast;
+      clearTimeout(toastTimer);
+      toast.classList.add("on");
+      toastTimer = setTimeout(function () { toast.classList.remove("on"); }, 5000);
+    }
     msg.textContent = text;
     if (link) {
       msg.appendChild(document.createTextNode(" "));
@@ -1021,10 +1138,11 @@ new MutationObserver(drawAll).observe(document.documentElement, { attributes: tr
   var buttons = [];
   function label(b, on) {
     b.setAttribute("aria-pressed", on ? "true" : "false");
+    if (b.classList.contains("save-chart-btn")) b.title = on ? "Saved. Click to remove" : "Save chart";
     var t = b.querySelector(".save-t");
     if (t) t.textContent = on ? (b.getAttribute("data-on") || "Saved") : (b.getAttribute("data-off") || "Save");
   }
-  function refresh() { buttons.forEach(function (b) { label(b.el, has(b.k)); }); }
+  function refresh() { buttons.forEach(function (b) { label(b.el, has(b.k)); }); syncNav(); }
 
   function wire(btn, msg, makeItem, where) {
     if (!btn.querySelector("svg")) btn.insertBefore(icon(), btn.firstChild);
@@ -1059,34 +1177,35 @@ new MutationObserver(drawAll).observe(document.documentElement, { attributes: tr
       wire(b, box && box.querySelector(".save-msg"), pageItem, b.closest(".share-top") ? "top" : "end");
     });
 
-    // 2. A "Save chart" button under each chart's title. Only on pages that carry the page buttons (stories), so
+    // 2. A bookmark icon on each chart, beside its title. Only on pages that carry the page buttons (stories), so
     //    site pages that load this file just for saved/ or the home link don't sprout chart buttons.
     if (document.querySelector("button.save-btn[data-save='page']")) {
       var hadHash = location.hash && !document.getElementById(decodeURIComponent(location.hash.slice(1)));
       findCharts(document).forEach(function (ch) {
         if (!ch.el.id) ch.el.id = ch.id;
-        var line = document.createElement("p");
-        line.className = "save-chart";
         var b = document.createElement("button");
         b.type = "button";
-        b.className = "save-btn";
-        b.setAttribute("data-off", "Save chart");
+        b.className = "save-btn save-chart-btn";
         b.setAttribute("aria-label", "Save chart: " + ch.title);
-        var t = document.createElement("span");
-        t.className = "save-t";
-        b.appendChild(t);
-        var msg = document.createElement("span");
-        msg.className = "save-msg"; msg.setAttribute("role", "status"); msg.hidden = true;
-        line.appendChild(b); line.appendChild(msg);
-        // Right under the title and the lines that belong to it (subtitle, "How to read" link), or at the top of the chart.
-        var after = ch.titleEl && ch.el.contains(ch.titleEl) ? ch.titleEl : null;
-        if (after) {
-          var n = after.nextElementSibling;
-          while (n && n.matches(".fig-sub, .sub, .chart-howto, .fig-dek")) { after = n; n = n.nextElementSibling; }
-          after.parentNode.insertBefore(line, after.nextSibling);
+        b.appendChild(icon());
+        // Charts drawn in a card (a background, border or shadow, narrower than the screen) get the icon in the card's top right corner, and their
+        // title keeps clear of it. Charts without a card (full-width sections) get it floated right just before the
+        // title, so the title's first line wraps beside it. Either way it sits outside the title, so scripts that
+        // rewrite a title's text don't remove it.
+        var t = ch.titleEl && ch.el.contains(ch.titleEl) ? ch.titleEl : null;
+        var d = t && getComputedStyle(t.parentNode).display;
+        var card = boxed(ch.el) && ch.el.getBoundingClientRect().width < document.documentElement.clientWidth - 40;  // full-width bands aren't cards
+        if (card || !t || /flex|grid/.test(d)) {
+          if (getComputedStyle(ch.el).position === "static") ch.el.style.position = "relative";
+          b.classList.add("save-corner");
+          ch.el.appendChild(b);
+          // Keep the title (or, with no title, the chart's first block) clear of the icon.
+          var top = t || ch.el.firstElementChild;
+          if (top && top !== b && top.getBoundingClientRect().top - ch.el.getBoundingClientRect().top < 64) top.style.paddingRight = "36px";
         } else {
-          ch.el.insertBefore(line, ch.el.firstChild);
+          t.parentNode.insertBefore(b, t);
         }
+        var msg = null;
         wire(b, msg, function () {
           return { k: keyOf(here, ch.id), p: here, c: ch.id, t: ch.title, s: info.t, d: ch.sub, img: info.img };
         }, "chart");

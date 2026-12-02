@@ -4,7 +4,7 @@ Adopted November 10, 2026. Owner: Shawn Nafziger.
 
 **Master copy: `docs/seo-standards.md` in the `tallorderdigital-site` repo.** Every repo that builds pages for tallorderdigital.com (nba-analytics, weather-intelligence, weather-live, politics-analytics, travel-analytics) points here from its `CLAUDE.md`, and the Claude Projects keep a reference copy. If a copy disagrees with this file, this file wins. Change it by PR, in the same PR as the change that needs it.
 
-**Who follows it:** anyone, person or Claude, who adds or changes a page, template, generator, address or publishing step. Read it before starting, not after. Where it conflicts with `design-system-and-dataviz-playbook.md` on a design question, the playbook wins; where it conflicts on what search engines can read, raise it with Shawn.
+**Who follows it:** anyone, person or Claude, who adds or changes a page, template, generator, address or publishing step. Read it before starting, not after. Where it conflicts with `design-system-and-dataviz-playbook.md` on a design question, the playbook wins; where it conflicts on what search engines can read, raise it with Shawn. On wording, `docs/plain-language-standard.md` wins (Nov 30, 2026): the `<title>` can carry the search phrase, but in plain words, and a keyword never makes a sentence harder to read.
 
 **Why it exists:** on Nov 9–10, 2026 an audit found that pages were readable to people but much less so to search engines and AI tools: titles nobody searches for, no structured data, chart findings visible only after scripts ran, and 327 Almanac city pages that no plain link reached. Each rule below prevents one of those. The plan, the checklist and the reasoning behind each decision are in `docs/seo-plan.md`.
 

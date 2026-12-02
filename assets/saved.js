@@ -1,6 +1,8 @@
 /* Saved stories and charts (Nov 24, 2026). A reader can save a whole page (the Save button next to Share under the
-   intro, and "Save this story" next to Share at the end) or one chart (a small "Save chart" button under each chart's
-   title, added by this script). The list lives only in the reader's browser (localStorage "tod-saved"): no login, no
+   intro, and "Save this story" next to Share at the end) or one chart (a bookmark icon in the top right of each chart,
+   beside its title, added by this script; Nov 30, 2026, replacing a "Save chart" line under the title). A chart save
+   is confirmed in a small note at the bottom of the screen, and the Saved bookmark in the menu (tools/apply-header.py)
+   shows the new count. The list lives only in the reader's browser (localStorage "tod-saved"): no login, no
    server, nothing sent anywhere. It's shown on saved/, which can also turn the list into a link to open on another
    device. A save counts in GoatCounter as save/<page> or save/<page>/<chart> (title says top, end or chart); the
    reader isn't identified.
@@ -35,7 +37,19 @@
     } catch (e) { return []; }
   }
   function write(list) {
-    try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, MAX))); return true; } catch (e) { return false; }
+    var ok;
+    try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, MAX))); ok = true; } catch (e) { ok = false; }
+    syncNav();
+    return ok;
+  }
+  // The Saved bookmark in the menu (tools/apply-header.py): shown once anything is saved, with the count.
+  function syncNav() {
+    var n = read().length;
+    document.querySelectorAll(".site-nav .nav-saved").forEach(function (a) {
+      a.hidden = !n;
+      var c = a.querySelector(".n"); if (c) c.textContent = n ? String(n) : "";
+      a.setAttribute("aria-label", n ? "Saved (" + n + ")" : "Saved");
+    });
   }
   function keyOf(p, c) { return p + (c ? "#" + c : ""); }
   function has(k) { return read().some(function (x) { return x.k === k; }); }
@@ -93,6 +107,10 @@
     return out;
   }
 
+  function boxed(el) {
+    var cs = getComputedStyle(el), bg = cs.backgroundColor;
+    return (bg && bg !== "transparent" && !/rgba\(.*,\s*0\)$/.test(bg)) || parseFloat(cs.borderTopWidth) > 0 || cs.boxShadow !== "none";
+  }
   function icon() {
     var s = document.createElementNS(NS, "svg");
     s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true");
@@ -101,9 +119,20 @@
     s.appendChild(p);
     return s;
   }
-  // "Saved. See your list" with a link to saved/.
+  // "Saved. See your list" with a link to saved/. With no message line (chart icons), a note at the bottom of the screen.
+  var toast, toastTimer;
   function say(msg, text, link) {
-    if (!msg) return;
+    if (!msg) {
+      if (!toast) {
+        toast = document.createElement("p");
+        toast.className = "save-toast"; toast.setAttribute("role", "status");
+        document.body.appendChild(toast);
+      }
+      msg = toast;
+      clearTimeout(toastTimer);
+      toast.classList.add("on");
+      toastTimer = setTimeout(function () { toast.classList.remove("on"); }, 5000);
+    }
     msg.textContent = text;
     if (link) {
       msg.appendChild(document.createTextNode(" "));
@@ -119,10 +148,11 @@
   var buttons = [];
   function label(b, on) {
     b.setAttribute("aria-pressed", on ? "true" : "false");
+    if (b.classList.contains("save-chart-btn")) b.title = on ? "Saved. Click to remove" : "Save chart";
     var t = b.querySelector(".save-t");
     if (t) t.textContent = on ? (b.getAttribute("data-on") || "Saved") : (b.getAttribute("data-off") || "Save");
   }
-  function refresh() { buttons.forEach(function (b) { label(b.el, has(b.k)); }); }
+  function refresh() { buttons.forEach(function (b) { label(b.el, has(b.k)); }); syncNav(); }
 
   function wire(btn, msg, makeItem, where) {
     if (!btn.querySelector("svg")) btn.insertBefore(icon(), btn.firstChild);
@@ -157,34 +187,35 @@
       wire(b, box && box.querySelector(".save-msg"), pageItem, b.closest(".share-top") ? "top" : "end");
     });
 
-    // 2. A "Save chart" button under each chart's title. Only on pages that carry the page buttons (stories), so
+    // 2. A bookmark icon on each chart, beside its title. Only on pages that carry the page buttons (stories), so
     //    site pages that load this file just for saved/ or the home link don't sprout chart buttons.
     if (document.querySelector("button.save-btn[data-save='page']")) {
       var hadHash = location.hash && !document.getElementById(decodeURIComponent(location.hash.slice(1)));
       findCharts(document).forEach(function (ch) {
         if (!ch.el.id) ch.el.id = ch.id;
-        var line = document.createElement("p");
-        line.className = "save-chart";
         var b = document.createElement("button");
         b.type = "button";
-        b.className = "save-btn";
-        b.setAttribute("data-off", "Save chart");
+        b.className = "save-btn save-chart-btn";
         b.setAttribute("aria-label", "Save chart: " + ch.title);
-        var t = document.createElement("span");
-        t.className = "save-t";
-        b.appendChild(t);
-        var msg = document.createElement("span");
-        msg.className = "save-msg"; msg.setAttribute("role", "status"); msg.hidden = true;
-        line.appendChild(b); line.appendChild(msg);
-        // Right under the title and the lines that belong to it (subtitle, "How to read" link), or at the top of the chart.
-        var after = ch.titleEl && ch.el.contains(ch.titleEl) ? ch.titleEl : null;
-        if (after) {
-          var n = after.nextElementSibling;
-          while (n && n.matches(".fig-sub, .sub, .chart-howto, .fig-dek")) { after = n; n = n.nextElementSibling; }
-          after.parentNode.insertBefore(line, after.nextSibling);
+        b.appendChild(icon());
+        // Charts drawn in a card (a background, border or shadow, narrower than the screen) get the icon in the card's top right corner, and their
+        // title keeps clear of it. Charts without a card (full-width sections) get it floated right just before the
+        // title, so the title's first line wraps beside it. Either way it sits outside the title, so scripts that
+        // rewrite a title's text don't remove it.
+        var t = ch.titleEl && ch.el.contains(ch.titleEl) ? ch.titleEl : null;
+        var d = t && getComputedStyle(t.parentNode).display;
+        var card = boxed(ch.el) && ch.el.getBoundingClientRect().width < document.documentElement.clientWidth - 40;  // full-width bands aren't cards
+        if (card || !t || /flex|grid/.test(d)) {
+          if (getComputedStyle(ch.el).position === "static") ch.el.style.position = "relative";
+          b.classList.add("save-corner");
+          ch.el.appendChild(b);
+          // Keep the title (or, with no title, the chart's first block) clear of the icon.
+          var top = t || ch.el.firstElementChild;
+          if (top && top !== b && top.getBoundingClientRect().top - ch.el.getBoundingClientRect().top < 64) top.style.paddingRight = "36px";
         } else {
-          ch.el.insertBefore(line, ch.el.firstChild);
+          t.parentNode.insertBefore(b, t);
         }
+        var msg = null;
         wire(b, msg, function () {
           return { k: keyOf(here, ch.id), p: here, c: ch.id, t: ch.title, s: info.t, d: ch.sub, img: info.img };
         }, "chart");

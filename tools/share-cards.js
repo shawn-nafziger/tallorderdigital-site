@@ -225,7 +225,7 @@ function takeHeatCard(D) {
   </style>
   <div class="wrap">
     <div><p class="kicker">Check the Take · NBA</p><h1>Is Miami just unlucky?</h1>
-      <p class="dek">A pundit says the Heat are bound to improve. We checked what public shot data can reach.</p>
+      <p class="dek">Miami's opponents take some of the league's hardest shots and make them anyway. Last season, that didn't last.</p>
       <p class="verdict">Verdict: holds up, on the part we can check</p></div>
     <div class="court"><svg width="470" height="400" viewBox="-250 -50 500 425">
       ${zone(`M -250 ${c3} L -220 ${c3} A 237.5 237.5 0 0 0 220 ${c3} L 250 ${c3} L 250 365 L -250 365 Z`)}
@@ -262,11 +262,11 @@ function takeLukaCard(D) {
   </style>
   <div class="wrap">
     <div><p class="kicker">Check the Take · NBA</p><h1>Is Luka unguardable?</h1>
-      <p class="dek">A pundit calls him the MVP favorite. We checked his workload, shot making and on/off.</p>
+      <p class="dek">A pundit calls him the MVP favorite. He carries the league's biggest load and makes shots others wouldn't.</p>
       <p class="verdict">Verdict: holds up. The leap from last season is too early to call</p></div>
     <div class="chart"><svg width="470" height="330" viewBox="0 0 470 330">
 ${rows}</svg>
-      <p class="key">Shot making, pp of eFG% · line = 0<br>band = luck range</p></div>
+      <p class="key">Points above an average shooter<br>line = 0 · band = luck range</p></div>
     <div class="foot">${lockup(64)}<span class="url">tallorderdigital.com</span></div>
   </div>`;
 }
@@ -300,7 +300,7 @@ function takeKesslerCard(D) {
       <p class="verdict">Verdict: holds up, mostly because of where he shoots</p></div>
     <div class="chart"><svg width="470" height="340" viewBox="0 0 470 340">
 ${bars}</svg>
-      <p class="key">eFG% · band = luck range for finishing</p></div>
+      <p class="key">Shooting % · band = luck range for finishing</p></div>
     <div class="foot">${lockup(64)}<span class="url">tallorderdigital.com</span></div>
   </div>`;
 }
@@ -318,8 +318,8 @@ function takeWembyCard(D) {
     <text x="${x(r.share) + 6}" y="138" text-anchor="start" font-family="IBM Plex Mono" font-size="22" font-weight="600" fill="${C.mist}">${r.share.toFixed(1)}%</text>
     <text x="0" y="200" font-family="IBM Plex Mono" font-size="20" fill="${C.sub}">Rim FG% vs the league</text>
     <circle cx="22" cy="246" r="13" fill="${C.orange}" stroke="${C.ink}" stroke-width="3"/>
-    <text x="48" y="254" font-family="IBM Plex Mono" font-size="26" font-weight="600" fill="${C.mist}">${g.v > 0 ? "+" : "−"}${Math.abs(g.v).toFixed(1)} pp</text>
-    <text x="48" y="286" font-family="IBM Plex Mono" font-size="18" fill="${C.sub}">beyond luck (${(g.v / g.se).toFixed(1)}× the wobble)</text>`;
+    <text x="48" y="254" font-family="IBM Plex Mono" font-size="26" font-weight="600" fill="${C.mist}">${g.v > 0 ? "+" : "−"}${Math.abs(g.v).toFixed(1)} points</text>
+    <text x="48" y="286" font-family="IBM Plex Mono" font-size="18" fill="${C.sub}">too big to be luck</text>`;
   return `${base}<style>
     .wrap { position: absolute; inset: 56px 72px 56px; display: grid; grid-template-columns: 1fr 470px; grid-template-rows: 1fr auto; column-gap: 40px; }
     .kicker { font: 500 20px "IBM Plex Mono"; letter-spacing: .16em; text-transform: uppercase; color: ${C.orange}; margin-bottom: 18px; }
@@ -336,7 +336,7 @@ function takeWembyCard(D) {
       <p class="verdict">Verdict: too early. The finishing is real</p></div>
     <div class="chart"><svg width="470" height="300" viewBox="0 0 470 300">
 ${chart}</svg>
-      <p class="key">○ 2025-26 &nbsp; ● 2026-27 · band = chance range</p></div>
+      <p class="key">○ 2025-26 &nbsp; ● 2026-27 · band = luck range</p></div>
     <div class="foot">${lockup(64)}<span class="url">tallorderdigital.com</span></div>
   </div>`;
 }
@@ -543,14 +543,15 @@ function midtermsCard(D) {
     .wrap { position: absolute; inset: 64px 72px 56px; display: grid; grid-template-columns: 1fr ${W}px; grid-template-rows: 1fr auto; column-gap: 44px; }
     .kicker { font: 500 20px "IBM Plex Mono"; letter-spacing: .16em; text-transform: uppercase; color: ${C.sub}; margin-bottom: 22px; }
     h1 { font: 700 80px/.95 "Barlow Semi Condensed"; text-transform: uppercase; }
+    h1.long { font-size: 58px; }
     .dek { font-size: 26px; line-height: 1.35; color: ${C.sub}; margin-top: 22px; }
     .chart { align-self: center; }
     .chart text { font-family: "IBM Plex Sans"; font-size: 17px; fill: ${C.sub}; }
     .foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid ${C.rule}; padding-top: 26px; }
   </style>
   <div class="wrap">
-    <div><p class="kicker">Politics · 2026 midterms</p><h1>Redistricting moved the line</h1>
-      <p class="dek">On the new district maps, a House majority takes a ${D.t26[0]}-point swing toward Democrats, up from ${D.t24[0]}.</p></div>
+    <div><p class="kicker">Politics · 2026 midterms</p><h1 class="long">How the new district maps changed the race for the House</h1>
+      <p class="dek">Democrats would need to gain ${D.t26[0]} points on the 2024 vote to win the House on the new maps, up from ${D.t24[0]} on the old ones.</p></div>
     <svg class="chart" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
       <text x="${P}" y="20">2024 maps</text>${row(D.d24, 84, D.t24[0])}
       <text x="${P}" y="170">2026 maps</text>${row(D.districts, 234, D.t26[0])}
@@ -1041,7 +1042,7 @@ function homeCard() {
     .tag { font-size: 34px; color: ${C.sub}; line-height: 1.35; }
     .url { position: absolute; left: 96px; bottom: 56px; }
   </style>
-  <div class="wrap">${lockup(200)}<p class="tag">Data stories &amp; visualization: the NBA, the weather, and more.</p></div>
+  <div class="wrap">${lockup(200)}<p class="tag">Data stories &amp; visualization: the weather, the NBA, and more, told in charts you can play with.</p></div>
   <span class="url">tallorderdigital.com</span>`;
 }
 
