@@ -43,15 +43,15 @@ function storyCard(curve) {
   return `${base}<style>
     .wrap { position: absolute; inset: 64px 72px 56px; display: grid; grid-template-columns: 1fr ${W}px; grid-template-rows: 1fr auto; column-gap: 48px; }
     .kicker { font: 500 20px "IBM Plex Mono"; letter-spacing: .16em; text-transform: uppercase; color: ${C.orange}; margin-bottom: 22px; }
-    h1 { font: 700 84px/.95 "Barlow Semi Condensed"; text-transform: uppercase; }
+    h1 { font: 700 62px/.95 "Barlow Semi Condensed"; text-transform: uppercase; }
     .dek { font-size: 26px; line-height: 1.35; color: ${C.sub}; margin-top: 22px; }
     .chart { align-self: center; }
     .chart text { font-family: "IBM Plex Mono"; font-size: 17px; fill: ${C.sub}; }
     .foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid ${C.rule}; padding-top: 26px; }
   </style>
   <div class="wrap">
-    <div><p class="kicker">NBA · Data story</p><h1>The Early-Season Mirage</h1>
-      <p class="dek">When does a team's net rating start telling the truth? About game ${hit.k}.</p></div>
+    <div><p class="kicker">NBA · The Early-Season Mirage</p><h1>Wait about ${hit.k} games before trusting an NBA team's start</h1>
+      <p class="dek">Four games in, how much a team outscores its opponents is mostly luck.</p></div>
     <svg class="chart" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
       <line x1="${P}" x2="${W - P}" y1="${y(0.7)}" y2="${y(0.7)}" stroke="${C.rule}" stroke-width="2" stroke-dasharray="6 6"/>
       <text x="${W - P}" y="${y(0.7) - 12}" text-anchor="end">0.7 = good guide</text>
@@ -72,15 +72,15 @@ function shotDietCard(curve) {
   return `${base}<style>
     .wrap { position: absolute; inset: 64px 72px 56px; display: grid; grid-template-columns: 1fr ${W}px; grid-template-rows: 1fr auto; column-gap: 48px; }
     .kicker { font: 500 20px "IBM Plex Mono"; letter-spacing: .16em; text-transform: uppercase; color: ${C.orange}; margin-bottom: 22px; }
-    h1 { font: 700 96px/.95 "Barlow Semi Condensed"; text-transform: uppercase; }
+    h1 { font: 700 62px/.95 "Barlow Semi Condensed"; text-transform: uppercase; }
     .dek { font-size: 26px; line-height: 1.35; color: ${C.sub}; margin-top: 22px; }
     .chart { align-self: center; }
     .chart text { font-family: "IBM Plex Mono"; font-size: 17px; fill: ${C.sub}; }
     .foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid ${C.rule}; padding-top: 26px; }
   </style>
   <div class="wrap">
-    <div><p class="kicker">NBA · Data story</p><h1>The Shot Diet</h1>
-      <p class="dek">One week in, where teams shoot is real. Whether the shots go in isn't.</p></div>
+    <div><p class="kicker">NBA · The Shot Diet</p><h1>One week in, how often teams shoot threes is real. Their accuracy isn't.</h1>
+      <p class="dek">A cold shooting start means little. Detroit and Dallas really do shoot more threes.</p></div>
     <svg class="chart" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
       <path d="${d("p3")}" fill="none" stroke="${C.slateDark}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
       <path d="${d("r3")}" fill="none" stroke="${C.orange}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
@@ -99,7 +99,7 @@ function roleCallCard(stab) {
   return `${base}<style>
     .wrap { position: absolute; inset: 64px 72px 56px; display: grid; grid-template-columns: 1fr 430px; grid-template-rows: 1fr auto; column-gap: 48px; }
     .kicker { font: 500 20px "IBM Plex Mono"; letter-spacing: .16em; text-transform: uppercase; color: ${C.orange}; margin-bottom: 22px; }
-    h1 { font: 700 104px/.95 "Barlow Semi Condensed"; text-transform: uppercase; }
+    h1 { font: 700 62px/.95 "Barlow Semi Condensed"; text-transform: uppercase; }
     .dek { font-size: 26px; line-height: 1.35; color: ${C.sub}; margin-top: 22px; }
     .bars { align-self: center; display: grid; gap: 14px; }
     .rb { display: grid; grid-template-columns: 190px 1fr 50px; align-items: center; gap: 12px; font: 400 18px "IBM Plex Sans"; color: ${C.sub}; }
@@ -109,8 +109,8 @@ function roleCallCard(stab) {
     .foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid ${C.rule}; padding-top: 26px; }
   </style>
   <div class="wrap">
-    <div><p class="kicker">NBA · Data story</p><h1>Role Call</h1>
-      <p class="dek">One week in, a player's role is real. His shooting isn't, yet.</p></div>
+    <div><p class="kicker">NBA · Role Call</p><h1>One week in, a player's role is real. His shooting isn't.</h1>
+      <p class="dek">Minutes and how often the offense runs through a player settle within four games.</p></div>
     <div class="bars">${rows}</div>
     <div class="foot">${lockup(64)}<span class="url">tallorderdigital.com</span></div>
   </div>`;
@@ -129,7 +129,7 @@ function newSpotsCard(pl) {
   return `${base}<style>
     .wrap { position: absolute; inset: 56px 72px 56px; display: grid; grid-template-columns: 1fr 470px; grid-template-rows: 1fr auto; column-gap: 40px; }
     .kicker { font: 500 20px "IBM Plex Mono"; letter-spacing: .16em; text-transform: uppercase; color: ${C.orange}; margin-bottom: 20px; }
-    h1 { font: 700 88px/.95 "Barlow Semi Condensed"; text-transform: uppercase; }
+    h1 { font: 700 62px/.95 "Barlow Semi Condensed"; text-transform: uppercase; }
     .dek { font-size: 25px; line-height: 1.35; color: ${C.sub}; margin-top: 20px; }
     .courts { align-self: center; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .ct p { font: 500 17px "IBM Plex Mono"; color: ${C.sub}; margin-bottom: 8px; }
@@ -137,14 +137,14 @@ function newSpotsCard(pl) {
     .foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid ${C.rule}; padding-top: 24px; }
   </style>
   <div class="wrap">
-    <div><p class="kicker">NBA · Data story</p><h1>New Team, New Spots</h1>
-      <p class="dek">${pl.name}'s shot map, ${pl.from} vs ${pl.t}. One week in, where players shoot is already real.</p></div>
+    <div><p class="kicker">NBA · New Team, New Spots</p><h1>Stars on new teams are already shooting from new spots</h1>
+      <p class="dek">${pl.name}'s shots, last season vs this one.</p></div>
     <div class="courts">${courtSvg(pl.hexl, pl.nl, "2025-26 · " + pl.from)}${courtSvg(pl.hexn, pl.n, "2026-27 · " + pl.t)}</div>
     <div class="foot">${lockup(64)}<span class="url">tallorderdigital.com</span></div>
   </div>`;
 }
 
-function injuryCard(stars, med) {
+function injuryCard(stars, med, slope) {
   const R = stars.filter((r) => r.ppg >= 25).sort((a, b) => b.diff - a.diff);
   const W = 430, row = 24, H = R.length * row + 34, ext = 26, x = (v) => 10 + (v + ext) / (2 * ext) * (W - 20);
   const rows = R.map((r, i) => {
@@ -155,14 +155,14 @@ function injuryCard(stars, med) {
   return `${base}<style>
     .wrap { position: absolute; inset: 56px 72px 56px; display: grid; grid-template-columns: 1fr ${W}px; grid-template-rows: 1fr auto; column-gap: 48px; }
     .kicker { font: 500 20px "IBM Plex Mono"; letter-spacing: .16em; text-transform: uppercase; color: ${C.orange}; margin-bottom: 20px; }
-    h1 { font: 700 96px/.95 "Barlow Semi Condensed"; text-transform: uppercase; }
+    h1 { font: 700 62px/.95 "Barlow Semi Condensed"; text-transform: uppercase; }
     .dek { font-size: 25px; line-height: 1.35; color: ${C.sub}; margin-top: 22px; }
     .chart { align-self: center; } .chart p { font: 500 16px "IBM Plex Mono"; color: ${C.sub}; margin-bottom: 8px; }
     .foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid ${C.rule}; padding-top: 24px; }
   </style>
   <div class="wrap">
-    <div><p class="kicker">NBA · Data story</p><h1>The Injury Tax</h1>
-      <p class="dek">Last season, teams played a typical ${med.toFixed(1)} points per 100 possessions worse without their 25-point scorer. Haliburton is out again.</p></div>
+    <div><p class="kicker">NBA · The Injury Tax</p><h1>Without its 25-point scorer, a typical team plays like one ${Math.round(med * slope)} wins worse</h1>
+      <p class="dek">Last season's with-and-without numbers. Haliburton is out again.</p></div>
     <div class="chart"><p>25-point scorers, 2025-26</p><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
       <line x1="${x(0)}" x2="${x(0)}" y1="0" y2="${H - 26}" stroke="${C.sub}" stroke-opacity=".5" stroke-width="2"/>${rows}
       <text x="${x(0)}" y="${H - 4}" text-anchor="middle" font-family="IBM Plex Mono" font-size="15" fill="${C.sub}">0</text>
@@ -183,14 +183,14 @@ function readyNowCard(D) {
   return `${base}<style>
     .wrap { position: absolute; inset: 56px 72px 56px; display: grid; grid-template-columns: 1fr ${W}px; grid-template-rows: 1fr auto; column-gap: 44px; }
     .kicker { font: 500 20px "IBM Plex Mono"; letter-spacing: .16em; text-transform: uppercase; color: ${C.orange}; margin-bottom: 20px; }
-    h1 { font: 700 96px/.95 "Barlow Semi Condensed"; text-transform: uppercase; }
+    h1 { font: 700 62px/.95 "Barlow Semi Condensed"; text-transform: uppercase; }
     .dek { font-size: 25px; line-height: 1.35; color: ${C.sub}; margin-top: 22px; }
     .chart { align-self: center; }
     .foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid ${C.rule}; padding-top: 24px; }
   </style>
   <div class="wrap">
-    <div><p class="kicker">NBA · Data story</p><h1>Ready Now</h1>
-      <p class="dek">No rookie 23 or older has averaged 30 minutes since 2020-21. Yaxel Lendeborg, 24, is playing ${me.mpg} a night.</p></div>
+    <div><p class="kicker">NBA · Ready Now</p><h1>Lendeborg, 24, is playing star minutes. Rookies his age almost never do.</h1>
+      <p class="dek">No rookie 23 or older has averaged 30 minutes over a season since 2020-21. He's at ${me.mpg}.</p></div>
     <div class="chart"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
       <rect x="${x(22.5)}" y="${m.t}" width="${W - m.r - x(22.5)}" height="${H - m.t - m.b}" fill="${C.sky}" fill-opacity=".08"/>
       <line x1="${m.l}" x2="${W - m.r}" y1="${y(30)}" y2="${y(30)}" stroke="${C.sub}" stroke-opacity=".5" stroke-dasharray="6 5" stroke-width="2"/>
@@ -1104,7 +1104,7 @@ function homeCard() {
     ["nba/shot-diet-three-point-rate/share.png", shotDietCard(SD.curve.avg)],
     ["nba/role-call-minutes-usage/share.png", roleCallCard(RC.stab)],
     ["nba/new-team-shot-maps/share.png", newSpotsCard(NS.players.find((p) => p.name === "LeBron James"))],
-    ["nba/injury-tax-missing-stars/share.png", injuryCard(IT.stars, IT.tiers.star.median)],
+    ["nba/injury-tax-missing-stars/share.png", injuryCard(IT.stars, IT.tiers.star.median, IT.slope)],
     ["nba/ready-now-rookie-age/share.png", readyNowCard(RN)],
     ["nba/check-the-take-heat-luck/share.png", takeHeatCard(TH)],
     ["nba/check-the-take-luka-unguardable/share.png", takeLukaCard(TL)],
