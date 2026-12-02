@@ -48,6 +48,8 @@ def extract(src):
     mm = re.search(r'<main\b[^>]*>', body)
     m = body[mm.start():body.find('</main>', mm.start())] if mm else body
     m = re.sub(r'<!--\s*(' + DROP_MARKED + r'):start\s*-->.*?<!--\s*\1:end\s*-->', '', m, flags=re.S)
+    # glossary terms are buttons inside the sentence (class "term"): keep their words, drop the button
+    m = re.sub(r'<button\b[^>]*\bclass="[^"]*\b(?:term|gloss\w*)\b[^"]*"[^>]*>(.*?)</button>', r'\1', m, flags=re.S)
     m = re.sub(r'<(' + DROP_BLOCKS + r')\b.*?</\1>', '', m, flags=re.S)
     m = re.sub(r'<(img|input)\b[^>]*>', '', m)
     for cls in DROP_CLASSES:

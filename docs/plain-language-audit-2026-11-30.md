@@ -1,5 +1,7 @@
 # Plain-language audit, Nov 30, 2026
 
+> **Dec. 2, 2026:** this audit was graded by the sessions that wrote the pages and passed some that a reader can't follow without the chart. The cold read in `cold-read-2026-12-02.md`, by reviewers that saw only the text, replaces its pass/fail verdicts; keep using this file for its rewrite notes.
+
 Every story, showpiece, explainer and dashboard on tallorderdigital.com, checked against `docs/plain-language-standard.md`.
 
 **Where each page is fixed:** in the template or generator that builds it, never in the copy here. The power-demand story is built in the "Multi-source data viz" Claude Project. NBA stories are built in `nba-analytics`, the general stories (blockbusters, houseplants, numbers, chart guide) in `misc-analytics`, and politics and travel in their own repos (see `CLAUDE.md`).
