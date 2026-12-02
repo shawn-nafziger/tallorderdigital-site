@@ -99,7 +99,8 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .stage .lbl-s{font:400 11px "JetBrains Mono",monospace;fill:var(--ink2);paint-order:stroke;stroke:rgba(3,6,15,.9);stroke-width:4px;stroke-linejoin:round}
 .pin{fill:#fff;stroke:#03060f;stroke-width:2}
 .ring{fill:rgba(255,255,255,.05);stroke:#fff;stroke-width:1.2;stroke-dasharray:4 3}
-.stateline{fill:rgba(255,255,255,.04);stroke:#fff;stroke-width:1.2}
+.stateline{fill:rgba(255,255,255,.04);stroke:#fff;stroke-width:1.6;stroke-linejoin:round}
+.stateline-halo{fill:none;stroke:rgba(3,6,15,.85);stroke-width:5;stroke-linejoin:round}
 .timeline{position:relative;background:#03060f;border:1px solid var(--line);border-top:1px solid #121a33;border-radius:0 0 16px 16px;padding:6px 0 0;box-shadow:0 30px 80px rgba(0,0,0,.35)}
 .timeline svg{display:block}
 .tl-note{margin:2px 14px 0;font:400 12px/1.4 Inter,sans-serif;color:var(--ink2)}
@@ -858,9 +859,9 @@ function drawBase(){
   c.fillStyle = g; c.fillRect(0, 0, W, H);
   const p = d3.geoPath(proj, c);
   c.beginPath(); p(d3.geoGraticule().step([10, 10])()); c.strokeStyle = 'rgba(120,140,200,.07)'; c.lineWidth = .6; c.stroke();
-  c.beginPath(); p(BASE.land); c.fillStyle = '#0c1629'; c.fill(); c.strokeStyle = '#25395f'; c.lineWidth = .7; c.stroke();
-  c.beginPath(); p(BASE.countries); c.strokeStyle = 'rgba(70,95,150,.55)'; c.lineWidth = .5; c.stroke();
-  c.beginPath(); p(BASE.states); c.strokeStyle = 'rgba(70,95,150,.35)'; c.lineWidth = .4; c.stroke();
+  c.beginPath(); p(BASE.land); c.fillStyle = '#16233f'; c.fill(); c.strokeStyle = '#3d5a8c'; c.lineWidth = .8; c.stroke();
+  c.beginPath(); p(BASE.countries); c.strokeStyle = 'rgba(95,125,185,.6)'; c.lineWidth = .5; c.stroke();
+  c.beginPath(); p(BASE.states); c.strokeStyle = 'rgba(95,125,185,.4)'; c.lineWidth = .45; c.stroke();
 }
 
 // ---------------- which storms are shown / highlighted ----------------
@@ -994,7 +995,7 @@ function drawOverlay(){
   const p = state.place;
   if (p && p.kind === 'state'){
     const g = BASE.stateShapes[p.id];
-    if (g) svg.append('path').attr('class', 'stateline').attr('d', path(g));
+    if (g){ const d = path(g); svg.append('path').attr('class', 'stateline-halo').attr('d', d); svg.append('path').attr('class', 'stateline').attr('d', d); }
   }
   if (p && p.kind === 'point'){
     const circ = d3.geoCircle().center([p.lon, p.lat]).radius(R50 / 111.195)();
