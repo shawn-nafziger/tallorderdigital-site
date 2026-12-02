@@ -2,7 +2,7 @@
 
 *The shared design rules for everything Tall Order Digital publishes: the website, weather and NBA stories, the live weather page, and Power BI dashboards. Read it before designing any page, chart, story or Power BI visual. Adopted October 29, 2026. Owner: Shawn Nafziger.*
 
-***Master copy: this file, `docs/design-system-and-dataviz-playbook.md` in the `tallorderdigital-site` repo.** Changes arrive as pull requests like any other site change. The Claude Projects "Tall Order Digital", "Weather intelligence" and "NBA analytics" may hold reference copies; if a copy disagrees with this file, this file wins. Last updated October 30, 2026 (NBA dashboard colors, §1).*
+***Master copy: this file, `docs/design-system-and-dataviz-playbook.md` in the `tallorderdigital-site` repo.** Changes arrive as pull requests like any other site change. The Claude Projects "Tall Order Digital", "Weather intelligence" and "NBA analytics" may hold reference copies; if a copy disagrees with this file, this file wins. Last updated December 2, 2026 (the three luck verdicts, §1 color rule 1).*
 
 ---
 
@@ -69,7 +69,7 @@ Shawn's palette (12 swatches, adopted Oct 29, 2026; Sky added the same day) is t
 
 ### Color rules
 
-1. **Color keys:** orange = the real signal; light orange = "at the edge"; gray = noise. The key words stay the same in both themes, even though the shades shift.
+1. **Color keys:** orange = the real signal; light orange = almost there; gray = noise. Where the colors say whether a change is real or luck, the key, labels and verdicts use the same three phrases everywhere (Dec 2, 2026): **Orange: Too big to be luck. Light orange: Almost too big to be luck. Gray: Could still be luck.** The cut-offs (2 and 1.6 standard errors) go in the method note, not the key. The key words stay the same in both themes, even though the shades shift.
 2. **Above / below normal** (temperature anomalies, a player vs league average) uses the **teal/sky ↔ orange diverging scale** with a neutral midpoint: below = blue, above = orange. Never a rainbow.
 3. **Magnitude** (precipitation, counts, shot volume) uses a **single-hue sequential ramp**: Sky → Teal → Deep.
 4. **Color follows meaning, never rank.** Filtering must not repaint the remaining series.
@@ -241,7 +241,7 @@ They work **in sequence**, each one narrowing what the next has to explain. Use 
    - **Weekly-email signup (`.subscribe`, added Nov 3, 2026):** a white card (`--surface`) with a mono kicker ("The weekly email"), a short headline, one line on what readers get, then an email box and an ink **Subscribe** button (it turns Burnt/Orange on hover only, since orange is reserved for data meaning). A small mono note underneath names Buttondown and links to the privacy section. No pop-ups, ever. Placement: the menu's Subscribe link on every page, the card after the story list on the home page, on `subscribe/`, and last in each story (just above the footer); site and story footers also link to `subscribe/`. Dashboards get only the menu link.
    - **Share row (`.share-row`, added Nov 8, 2026):** last in each story, just above the subscribe card: one line in secondary ink ("Know someone who'd like this?") and an outlined ink **Share this story** button with a share icon. Outlined so it ranks below the filled Subscribe button; orange only on hover and focus. On phones the button opens the device's share menu; elsewhere it copies the link and says so in a small mono status line. Stories, plus the weird stat of the day, where it sits right under the stat card ("Share this weird stat", `share-solo` spacing) and shares the night on screen. Not on dashboards. **Top Share button (`.share-top`, added Nov 8, 2026):** a quiet second way in, on its own line under each story's byline (or date/status line, or the intro paragraph when there's neither): share icon plus the underlined word "Share", in the byline's mono secondary ink, 32px tall. Same behavior as the end button; GoatCounter says which one was used. The share row and subscribe card always line up with the story's text column: on stories whose sections set their own margins (the travel stories), the tool wraps both in the story's centered 860px frame (`.story-end`; 760px until Nov 30, 2026), so they line up with the text.
 8. **Trust signals:** the data source on every page, a methods note, and clearly labeled modeled data. NBA pages name NBA.com as the source and keep the "not affiliated with the NBA" line.
-9. **Sample sizes:** say how many years (or games, or shots) a figure is out of; mark uncertain changes as "at the edge" or "noise", not "signal".
+9. **Sample sizes:** say how many years (or games, or shots) a figure is out of; mark uncertain changes as "Almost too big to be luck" or "Could still be luck", never in the signal color.
 
 ## 7. Reference sources
 

@@ -98,7 +98,7 @@ Labels we invent while doing the analysis stay out of the story text and chart t
 | usage rate, net rating, true shooting % (NBA) | say what it measures in a phrase the first time: "usage rate, the share of a team's plays a player finishes" |
 | median | the typical (middle) value (use "median" only if you explain it) |
 | +5.7 pp | 5.7 points higher (and "from 36% to 41%" when the change is the point) |
-| 1.4 times the normal chance wobble | a verdict in words: "could still be luck", "too big to be luck" (the multiple goes in the method note) |
+| 1.4 times the normal chance wobble; beyond luck, maybe, at the edge, within chance | one of three verdicts, the same on every page (Dec 2, 2026): "Too big to be luck" (orange), "Almost too big to be luck" (light orange), "Could still be luck" (gray). The multiple goes in the method note |
 | expected eFG% / expected | what an average player would make on the same shots (explain once) |
 | on/off, per 100 possessions | with him on the floor vs. off it; "points per 100 trips down the floor" the first time |
 | records chance would give, due places, the line moves, the tide | whatever it means in plain words, every time it appears (these are our own shorthand) |

@@ -66,7 +66,7 @@ Logo kit in `assets/brand/` (see its README; updated Oct 29, 2026): four bars, t
 
 **Color rules:**
 - **Text wears text colors.** A highlighted number stays ink, with a small colored chip beside it (classes `.big`, `.near`, `.up`). Light orange is never used for text.
-- **Color keys:** orange = the real signal, light orange = "at the edge", gray = noise. Each key goes on its own line, starting with the color word.
+- **Color keys:** orange = the real signal, light orange = almost there, gray = noise; where they mean real vs. luck, the words are "Too big to be luck" / "Almost too big to be luck" / "Could still be luck" (Dec 2, 2026; playbook §1, color rule 1). Each key goes on its own line, starting with the color word.
 
 **Type:** Barlow Semi Condensed (headlines, big numbers, logo), IBM Plex Sans (body), IBM Plex Mono (data and labels).
 
