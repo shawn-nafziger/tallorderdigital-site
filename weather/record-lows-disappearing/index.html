@@ -399,7 +399,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 
   <div class="stats" role="list">
     <div class="stat" role="listitem"><b>14,031</b><span>Daily record lows set since 2000 that still stand. A steady climate would give about <strong>27,655</strong></span></div>
-    <div class="stat" role="listitem"><b>256 <small>of 328</small></b><span>Places with clearly fewer record lows than a steady climate would give. 192 have half or fewer</span></div>
+    <div class="stat" role="listitem"><b>256 <small>of 328</small></b><span>Places with fewer record lows than a steady climate would give, too big to be luck. 192 have half or fewer</span></div>
     <div class="stat" role="listitem"><b>0</b><span>Record lows since 2000 in Las Vegas, Phoenix, Palm Springs and Riverside</span></div>
   </div>
 
@@ -452,7 +452,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
         <summary>Show every place</summary>
         <div class="tablewrap"><table id="place-table"><thead><tr><th>Place</th><th>Since</th><th>Record lows</th><th>Expected</th><th>Record highs</th></tr></thead><tbody></tbody></table></div>
       </details>
-      <p class="source">"Clearly" means the shortfall is too big to be luck (see How this was measured). "Expected" is the count a steady climate would give. Alaska and Hawaii are shown in insets.</p>
+      <p class="source">"Too big to be luck" is explained in How this was measured. "Expected" is the count a steady climate would give. Alaska and Hawaii are shown in insets.</p>
 <!-- chart-howto:start --><p class="chart-howto" style="margin:14px 0 0;font:500 13px/1.4 var(--font-data, monospace)"><a href="../../explained/charts/dot-map/" style="color:var(--ink-2, inherit);text-underline-offset:2px">How to read a dot map →</a></p><!-- chart-howto:end -->
 </figure>
   </section>
@@ -538,7 +538,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
       <li><strong>Data:</strong> the official daily record NOAA keeps for each city (ThreadEx records via the Regional Climate Centers' ACIS service), the same 328 records the <a href="../almanac/">Almanac</a> publishes. Records are as kept, without adjustments; many join a downtown site and an airport.</li>
       <li><strong>A record low</strong> is the coldest low for a calendar date that still stands today. When years tie, they share it. February 29 is left out.</li>
       <li><strong>"By chance"</strong> gives every year with a reading on that date the same share of that date's record, then adds the shares up. It's the count you'd expect if the climate were steady.</li>
-      <li><strong>"Clearly fewer":</strong> for each place, the same number of years was drawn at random from its own record 20,000 times (whole years, so one cold snap's records stay together). Fewer than 2.5% of draws doing as well counts as clear; under 6% is "at the edge".</li>
+      <li><strong>"Too big to be luck":</strong> for each place, the same number of years was drawn at random from its own record 20,000 times (whole years, so one cold snap's records stay together). Fewer than 2.5% of draws doing as well counts as "too big to be luck"; under 6% is "almost too big to be luck"; anything else "could still be luck".</li>
       <li><strong>Groups:</strong> the 50 biggest metro areas are the Almanac's first wave, one official record each. Regions follow state lines.</li>
       <li><strong>Adjusted data:</strong> NOAA's nClimDiv statewide monthly averages of daily lows (October 2026 release), corrected for station moves, instrument and observing-time changes. Same test: each state and calendar month's coldest year since 1895, ties shared.</li>
       <li><strong>Not included:</strong> 5 places the Almanac's own checks hold back (too few complete years, or checks that disagree about nights).</li>
@@ -629,10 +629,10 @@ function drawDecades(svgId, hostId, tipId, rows, opts = {}) {
 
 /* ---------- Map ---------- */
 const CLASSES = [
-  ["far", "--amber", "Orange", "half or fewer of the record lows a steady climate would give, clearly"],
-  ["fewer", "--edge", "Light orange", "fewer than a steady climate would give, but not that far"],
-  ["about", "--ghost", "Gray", "about what a steady climate would give"],
-  ["more", "--navy", "Teal", "more record lows than a steady climate would give"],
+  ["far", "--amber", "Orange", "half or fewer of the record lows a steady climate would give. Too big to be luck"],
+  ["fewer", "--edge", "Light orange", "fewer than a steady climate would give, but not half as few, or only almost too big to be luck"],
+  ["about", "--ghost", "Gray", "about what a steady climate would give. Could still be luck"],
+  ["more", "--navy", "Teal", "more record lows than a steady climate would give. Too big, or almost too big, to be luck"],
 ];
 const cls = (p) => p.far ? "far" : p.side === "fewer" && p.tlo !== "noise" ? "fewer" : p.side === "more" && p.tlo !== "noise" ? "more" : "about";
 function drawMap() {
