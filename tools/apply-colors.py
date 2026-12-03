@@ -20,7 +20,8 @@ Run from the site repo:
     python3 tools/apply-colors.py path/to/template.html ...   # templates in the data repos
     python3 tools/apply-colors.py --check             # report pages that carry their own copy; change nothing
 
-A page with a deliberately different palette goes in OWN_PALETTE and is left alone.
+A page with a deliberately different palette goes in OWN_PALETTE (pages here) or carries the marker
+<!-- colors:own --> (templates in the data repos), and is left alone.
 The "Check colors" workflow runs --check on every pull request.
 """
 import pathlib
@@ -43,6 +44,9 @@ OWN_PALETTE = {
     "weather/northern-lights-forecast/index.html",
     "weather/year-of-daylight-hours/index.html",
     "weather/year-of-moonlight-moon-phases/index.html",
+    # The seaweed story is also built for shawnnafziger.com (no colors.css there), so its template keeps
+    # its own copy; the copy here may carry it too when re-copied.
+    "travel/seaweed-beaches-sargassum/index.html",
 }
 
 START, END = "<!-- colors:start -->", "<!-- colors:end -->"
@@ -139,6 +143,8 @@ def main(argv):
         if rel in OWN_PALETTE:
             continue
         old = f.read_text(encoding="utf-8")
+        if "<!-- colors:own" in old:
+            continue  # a template with its own palette on purpose
         if check:
             for p in problems(old, f):
                 bad += 1
