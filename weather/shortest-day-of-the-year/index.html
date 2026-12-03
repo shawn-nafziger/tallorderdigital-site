@@ -425,16 +425,16 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 <main>
   <article>
   <header>
-  <p class="kicker">Weather · Focus story · 51 US cities</p>
+  <p class="kicker">Weather · Story · 51 US cities</p>
   <h1>The shortest day of the year isn’t your <em>darkest evening</em></h1>
-  <p class="deck prose">Monday, Dec. 21, is the shortest day of 2026: the winter solstice arrives at 3:50 p.m. Eastern. Across 51 US cities, daylight that day runs from <span class="num">10h 50m</span> in Honolulu down to <span class="num">3h 41m</span> in Fairbanks. But in most of the country, the earliest sunset of the year is already about two weeks behind you by then.</p>
-  <p class="byline">By Shawn Nafziger · Published <time datetime="2026-11-17">Nov. 17, 2026</time> · Computed from NOAA’s solar equations</p>
+  <p class="deck prose">Monday, Dec. 21, is the shortest day of 2026, with <span class="num">10h 50m</span> of daylight in Honolulu and just <span class="num">3h 41m</span> in Fairbanks. But in most US cities the earliest sunset comes about two weeks before that, so by the shortest day your evenings are already getting a little lighter.</p>
+  <p class="byline">By Shawn Nafziger · Published <time datetime="2026-11-17">Nov. 17, 2026</time> · Computed from sun equations published by the National Oceanic and Atmospheric Administration (NOAA), the U.S. weather agency</p>
   <!-- share-top:start --><p class="share-top"><button type="button" class="share-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share</button><button type="button" class="save-btn" data-save="page" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.6-6.5 4.6v-16a1 1 0 0 1 1-1z"/></svg><span class="save-t">Save</span></button><span class="share-msg" role="status" hidden></span><span class="save-msg" role="status" hidden></span></p><!-- share-top:end -->
   </header>
 
   <h2>When is the shortest day of the year?</h2>
   <div class="prose">
-  <p>In 2026 the shortest day of the year is <b>Monday, Dec. 21</b>, in every US time zone. The winter solstice, the moment the sun is farthest south, comes at <span class="num">3:50 p.m.</span> Eastern (20:50 UTC), and every one of the 51 cities below gets less daylight that day than on any other. The farther north, the shorter it is: <span class="num">10h 50m</span> in Honolulu, <span class="num">5h 27m</span> in Anchorage and <span class="num">3h 41m</span> in Fairbanks.</p>
+  <p>In 2026 the shortest day of the year is <b>Monday, Dec. 21</b>, in every US time zone. The winter solstice, the moment the sun is farthest south, comes at <span class="num">3:50 p.m.</span> Eastern, and every one of the 51 cities below gets less daylight that day than on any other. The farther north, the shorter it is: <span class="num">10h 50m</span> in Honolulu, <span class="num">5h 27m</span> in Anchorage and <span class="num">3h 41m</span> in Fairbanks.</p>
   </div>
 
   <div class="stats" role="list">
@@ -465,12 +465,12 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 
   <h2>What time is sunset on the shortest day of the year?</h2>
   <div class="prose">
-  <p>On Dec. 21, latitude sets how long the day is, and your time zone sets when it ends. Each bar below is one city’s day, from sunrise to sunset on the clock. The farther north, the shorter the bar. That part is geometry.</p>
+  <p>On Dec. 21, how far north you are sets how long the day is, and your time zone sets when it ends. Each bar below is one city’s day, from sunrise to sunset on the clock. The farther north, the shorter the bar. That part is geometry.</p>
   <p>Where the bar sits is politics: time zones. Boston and Detroit get the same <span class="num">9h 05m</span> of light on the solstice, on the same clock, but the sun sets at <span class="num">4:15 p.m.</span> in Boston and <span class="num">5:03 p.m.</span> in Detroit, which sits near the western edge of Eastern time. South Bend (<span class="num">5:18 p.m.</span>) and Indianapolis (<span class="num">5:23 p.m.</span>) sit even farther west, so their sunsets come after 5:15.</p>
   </div>
 
   <figure id="heroFig">
-    <p class="fig-title" id="heroTitle">Daylight in 51 US cities, north to south</p>
+    <p class="fig-title" id="heroTitle">On Dec. 21, the farther north, the shorter the day</p>
     <p class="fig-sub">On Dec. 21 the day runs from 10h 50m in Honolulu to 3h 41m in Fairbanks; cities farther west in their time zone get later sunsets. Every city’s times are in the table at the end.</p>
     <div class="scrub js-only">
       <button class="play" id="playBtn" type="button" aria-label="Play through the season">▶</button>
@@ -489,7 +489,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   </div>
 
   <figure id="sunset-sunrise">
-    <p class="fig-title" id="curvesTitle">Sunset and sunrise in <span data-k="cityName">New York</span>, Nov. 1 to Jan. 31</p>
+    <p class="fig-title" id="curvesTitle">The earliest sunset comes before Dec. 21 and the latest sunrise after it, in <span data-k="cityName">New York</span></p>
     <p class="fig-sub">The low point of the sunset line comes <span data-k="esGap">13 days</span> before the solstice; the latest sunrise comes after it. Each city’s dates are in the table at the end.</p>
     <div class="key js-only"><span><i class="k-line"></i><b>Line:</b> clock time</span><span><i class="k-youdot"></i><b class="c-amber">Orange dot:</b> earliest sunset and latest sunrise</span></div>
     <div class="panels js-only">
@@ -501,13 +501,13 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 
   <h2>Why is the earliest sunset before the solstice?</h2>
   <div class="prose">
-  <p>Because the sun keeps its own schedule. Clocks assume the sun peaks at the same moment every day, but in December “solar noon” drifts about half a minute later each day (23 to 30 seconds), because Earth is speeding up toward its closest pass by the sun in early January and because of the planet’s tilt. Near the solstice the day is barely shrinking, so that drift wins: sunsets start getting later before the days start getting longer, and sunrises keep sliding later after.</p>
-  <p>How far apart the two dates fall depends on latitude. The farther south you are, the less the day length changes near the solstice, so the drift matters more: Honolulu’s earliest sunset comes on Nov. 26 and its latest sunrise on Jan. 16. In Fairbanks, where the days shrink and grow fast, both land within a few days of the solstice (Dec. 18 and Dec. 24).</p>
+  <p>Because clocks and the sun don’t quite agree. Clocks assume the sun is highest in the sky at the same time every day. In December, that moment (called solar noon) comes about half a minute later each day (23 to 30 seconds). That’s because Earth speeds up as it nears its closest point to the sun in early January, and because of the planet’s tilt. Near the shortest day, the days hardly shrink at all, so the later solar noon wins. Sunsets start getting later before the days start getting longer, and sunrises keep getting later after.</p>
+  <p>How far apart the two dates fall depends on how far north you are. The farther south you are, the less the day length changes near the solstice, so the later solar noon matters more: Honolulu’s earliest sunset comes on Nov. 26 and its latest sunrise on Jan. 16. In Fairbanks, where the days shrink and grow fast, both land within a few days of the solstice (Dec. 18 and Dec. 24).</p>
   </div>
 
   <figure id="earliest-sunset-by-latitude">
     <p class="fig-title" id="pairsTitle">The farther south, the earlier the earliest sunset and the later the latest sunrise</p>
-    <p class="fig-sub">The earliest sunset comes 3 days before the solstice in Fairbanks and 25 days before in Honolulu.</p>
+    <p class="fig-sub">The earliest sunset comes 3 days before the solstice in Fairbanks and 25 days before in Honolulu. Each city sits higher the farther north it is.</p>
     <div class="key js-only"><span><i class="k-dot"></i><b>Filled dot:</b> earliest sunset</span><span><i class="k-ring"></i><b>Ring:</b> latest sunrise</span><span><i class="k-youdot"></i><b class="c-amber">Orange:</b> your city</span></div>
     <div class="chart" id="pairs" role="img" aria-label="Dot plot of the earliest sunset date and latest sunrise date for each city by latitude"></div>
     <details class="fig-table"><summary>Show the data as a table</summary>
@@ -577,8 +577,8 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   </div>
 
   <figure id="daylight-gained">
-    <p class="fig-title" id="gainTitle">Daylight gained since the solstice in <span data-k="cityName">New York</span></p>
-    <p class="fig-sub">The evening line climbs right away; the morning line dips below zero first. Measured in standard time, so the March 14 clock change doesn’t count as extra light.</p>
+    <p class="fig-title" id="gainTitle">The light comes back in the evening first, in <span data-k="cityName">New York</span></p>
+    <p class="fig-sub">The evening line climbs right away; the morning line dips below zero first. The March 14 clock change is left out, so the hour it moves doesn’t count as extra light.</p>
     <div class="key js-only"><span><i class="k-ink"></i><b>Thick line:</b> total</span><span><i class="k-line"></i><b>Solid line:</b> in the evening</span><span><i class="k-dash"></i><b>Dashed line:</b> in the morning</span></div>
     <div class="chart" id="gain" role="img" aria-label="Lines showing minutes of daylight gained from Dec. 21 to March 20, split into morning and evening"></div>
     <details class="fig-table"><summary>Show the data as a table</summary>
@@ -714,8 +714,8 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 
   <section class="related" aria-labelledby="rel-h">
     <h2 id="rel-h">More on daylight and your city</h2>
-    <p><a href="../year-of-daylight-hours/">A year of daylight, every minute of it</a>: pick any place on Earth and see its whole year of sunrise, sunset and twilight at once, including Alaska and the polar night.</p>
-    <p>Each of these 51 cities has a page in the <a href="../almanac/">Weather Almanac</a>: yesterday against the record, the record book and how its days and nights have changed, updated daily.</p>
+    <p><a href="../year-of-daylight-hours/">A year of daylight, every minute of it</a>: pick any place on Earth and see its whole year of sunrise and sunset, including Alaska’s dark winters.</p>
+    <p>Each of these 51 cities has a page in the <a href="../almanac/">Weather Almanac</a>. It compares yesterday’s weather with the records and is updated every day.</p>
   </section>
 
   <details>
@@ -724,7 +724,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
       <li><b>Times are computed, not looked up.</b> Sunrise and sunset come from NOAA’s solar calculator equations (based on Jean Meeus’s <i>Astronomical Algorithms</i>), run for each city’s downtown coordinates for every day from September 2026 through March 2027.</li>
       <li><b>Sunrise and sunset</b> are when the top edge of the sun meets a flat horizon, allowing for normal atmospheric bending of light. Hills, tall buildings and elevation can move what you see by a few minutes.</li>
       <li><b>Checked against a second calculation</b> (the open-source Astral library): over September to March, the median difference is 14 seconds and the largest under a minute (Fairbanks at the solstice).</li>
-      <li><b>The solstice moment</b>, 20:50 UTC on Dec. 21, 2026 (3:50 p.m. Eastern), is as published by Royal Museums Greenwich and others; our calculation lands within a minute of it.</li>
+      <li><b>The solstice moment</b>, 3:50 p.m. Eastern on Dec. 21, 2026 (20:50 Coordinated Universal Time), is as published by Royal Museums Greenwich and others; our calculation lands within a minute of it.</li>
       <li><b>Clock times</b> include daylight saving time, which ends Nov. 1, 2026, and starts March 14, 2027. “Daylight gained” is measured in standard time so the clock change isn’t counted as light.</li>
       <li><b>Earliest sunset</b> is the earliest from Nov. 2 to Jan. 31; <b>latest sunrise</b> the latest from Dec. 1 to March 13. Both are the exact turning points; around each, the clock time often holds within a minute for a week or more.</li>
       <li>Farther north than these cities, the sun doesn’t rise at all for a while: in Utqiaġvik, Alaska, it sets on Nov. 18 and doesn’t rise again until Jan. 23.</li>
