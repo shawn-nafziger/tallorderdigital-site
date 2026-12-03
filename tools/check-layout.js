@@ -43,7 +43,6 @@ const NARROW = ["explained/true-shooting"];
 
 // Known to break the rule, fix planned: reported, but the check still passes.
 const KNOWN = {
-  "weather/power-demand-heat-records": "760px frame instead of 860px; fix in the \"Multi-source data viz\" project (09_page.py)",
 };
 
 function showpieces() {
