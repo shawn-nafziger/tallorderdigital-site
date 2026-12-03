@@ -49,17 +49,19 @@ Logo kit in `assets/brand/` (see its README; updated Oct 29, 2026): four bars, t
 **Read `docs/design-system-and-dataviz-playbook.md` before designing anything.** This repo's `docs/` folder is the **master copy** of the playbook, `docs/brand-decisions.md`, `docs/seo-standards.md`, `docs/seo-plan.md` and `docs/plain-language-standard.md`. Copies in Claude Projects are reference only; if one disagrees with `docs/`, `docs/` wins. Update `docs/` in the same pull request as any design change, so the docs always match what's live.
 
 **Who owns what:**
-- **Sitewide (owned by the "Tall Order Digital" Claude Project):** `assets/site.css` tokens, the light/dark theme and toggle (`assets/theme.js`), header, footer, navigation, logo kit and favicon, the home, About and 404 pages, and `docs/`.
-- **Stories (owned by the weather and NBA data repos and their projects):** story pages, their templates and charts. Stories use the shared tokens, header and logo rules as they are; they don't define new colors or change the shell. If a story needs a new sitewide token or component, add it to `docs/` and `assets/site.css` first, in its own PR.
+- **Sitewide (owned by the "Tall Order Digital" Claude Project):** `assets/colors.css` (every page's colors), `assets/site.css`, the light/dark theme and toggle (`assets/theme.js`), header, footer, navigation, logo kit and favicon, the home, About and 404 pages, and `docs/`.
+- **Stories (owned by the weather and NBA data repos and their projects):** story pages, their templates and charts. Stories use the shared tokens, header and logo rules as they are; they don't define new colors or change the shell. If a story needs a new sitewide color, add it to `docs/` and `assets/colors.css` first (a new component to `assets/site.css`), in its own PR.
 
 **Palette (rolled out Oct 29, 2026):** ink on paper.
 - **Light:** Paper `#F3F4EF` background, white cards, Ink `#201914` text, Bark `#4A403A` secondary.
 - **Dark:** Deep `#03222C` background, Teal `#0A3746` cards, Paper text, Stone `#DDDAD3` secondary.
 
-**Chart roles** (tokens in `assets/site.css` and each story template; story data colors come only from these):
+**One color file (Dec 2, 2026): every page takes its colors from `assets/colors.css`.** Site pages get it through `site.css` (which imports it); stories, dashboards, data pages and their templates in the data repos link it, written between `colors:start`/`colors:end` markers by `python3 tools/apply-colors.py` (no arguments = every page here; or pass template paths; `--check` reports any page or template that carries its own copy). **Never copy the color tokens into a page or template:** to change a color, change `assets/colors.css` (and the playbook) in one PR, and every page follows when it's merged. The **Check colors** workflow (`.github/workflows/check-colors.yml`) runs `--check` on every pull request. Pages with their own palette on purpose (Phoenix After Dark and the showpieces) are listed in `OWN_PALETTE` in the tool; a new showpiece goes there. Run the tool on any new template, as with `apply-header.py`.
+
+**Chart roles** (tokens in `assets/colors.css`; story data colors come only from these):
 - `--amber` = signal: Burnt `#B36000` light, Orange `#F99A2B` dark
-- `--edge` = at the edge: Peach `#E3B88A` light (a pale tint of Burnt, so it reads weaker than the signal; changed from Orange on Oct 29), `#8F6230` dark
-- `--ghost` = noise: `#CDC9C1` / `#3A5762`
+- `--edge` = at the edge: `#D9A46D` light, `#B47C40` dark (a tint of Burnt/Orange, weaker than the signal; changed from Orange on Oct 29; made stronger Dec 2, 2026, from `#E3B88A` / `#8F6230`, because charts now sit on cards)
+- `--ghost` = noise: `#AAA59C` / `#64848F` (made stronger Dec 2, 2026, from `#CDC9C1` / `#3A5762`, about 1.65:1 on the card)
 - `--navy` = comparison: Teal / Sky `#7FC4D6`
 - `--funnel` = bands: Sky at 25-30%
 - `--ink-3` = small labels: derived `#6E645D` / `#9FB1B8`, 4.5:1 or better

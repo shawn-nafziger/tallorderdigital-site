@@ -57,8 +57,8 @@ Shawn's palette (12 swatches, adopted Oct 29, 2026; Sky added the same day) is t
 | Small labels (axes, captions, meta) | `#6E645D`† | `#9FB1B8`† | 4.5:1 or better on the page background |
 | Rules, gridlines, borders | Stone `#DDDAD3` | `#1E3A44`† | Recessive |
 | **Signal** (the one thing that matters) | **Burnt `#B36000`** | **Orange `#F99A2B`** | Orange is too light on Paper for text or thin marks (1.96:1); Burnt carries the signal in light mode |
-| **At the edge** | Peach `#E3B88A`† | `#8F6230`† | A pale tint of Burnt, so it reads weaker than the signal (changed from Orange on Oct 29, 2026) |
-| **Noise** (ordinary marks) | `#CDC9C1`† | `#3A5762`† | Slightly stronger than gridlines so dots don't vanish |
+| **At the edge** | `#D9A46D`† (2.2:1 on white) | `#B47C40`† (3.6:1 on the card) | A tint of Burnt / Orange, weaker than the signal (changed from Orange on Oct 29, 2026; made stronger Dec 2, 2026, from Peach `#E3B88A` / `#8F6230`) |
+| **Noise** (ordinary marks) | `#AAA59C`† (2.45:1 on white) | `#64848F`† (3.2:1 on the card) | Visible but quiet. Made stronger Dec 2, 2026 (from `#CDC9C1` / `#3A5762`, about 1.65:1): since Nov 30 every chart sits on a card, where the old gray nearly vanished. Checked on the card, not the page |
 | **Comparison** series (lines, dots, labels) | Teal `#0A3746` | **Sky `#7FC4D6`** (8.5:1 on Deep, 6.5:1 on Teal) | |
 | Bands and fills (normal range, shaded areas) | Sky at about 25-30% opacity | Sky at about 25-30% opacity | In light mode Sky is **fills only**: as text or thin lines it's too pale on Paper (1.8:1) |
 | Brand accent (logo bar, headline highlights) | Orange `#F99A2B` | Orange `#F99A2B` | **Decided Oct 29, 2026:** the logo moves from `#E8912D` to `#F99A2B` |
@@ -136,7 +136,7 @@ What the checks found (Nov 2, 2026; OKLab ΔE×100, worst of normal vision and t
 
 ### Website tokens (as live)
 
-The site's CSS names these roles as: `--amber` signal, `--edge` at the edge, `--ghost` noise, `--navy` comparison, `--funnel` bands, `--ink` / `--ink-2` / `--ink-3` text, `--rule` gridlines, `--logo-*` logo bars. They live in `assets/site.css`, and each story template carries its own copy.
+The site's CSS names these roles as: `--amber` signal, `--edge` at the edge, `--ghost` noise, `--navy` comparison, `--funnel` bands, `--ink` / `--ink-2` / `--ink-3` text, `--rule` gridlines, `--logo-*` logo bars. **They live in one file, `assets/colors.css`, and every page takes them from it (Dec 2, 2026).** Site pages get it through `site.css`; stories, dashboards and data pages link it (written by `tools/apply-colors.py`). Never copy these tokens into a page or template: change a color in `assets/colors.css` and every page follows as soon as the change is merged. The **Check colors** workflow fails any pull request with a page that carries its own copy. Pages with their own palette on purpose (Phoenix After Dark, the showpieces) are listed in the tool and keep their own colors.
 
 ### Rollout
 
