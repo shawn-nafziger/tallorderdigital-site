@@ -252,11 +252,13 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 /* Story-specific: Your Kind of Nice */
 /* Sequential ramp for "how many days match" (Sky to Teal in light mode; Teal to Paper in dark mode, so more
    always reads as stronger). Gray = under 1 day in 10. */
-:root { --q0: var(--ghost); --q1: #bfe2eb; --q2: #7fc4d6; --q3: #3f96ae; --q4: #1a6378; --q5: #0a3746; }
+/* Map shades: a story-specific light-to-strong ramp. The lowest step stays fainter than the next, so it isn't the
+   shared gray (--ghost, made stronger Dec 2, 2026), which would sit out of order. */
+:root { --q0: #cdc9c1; --q1: #bfe2eb; --q2: #7fc4d6; --q3: #3f96ae; --q4: #1a6378; --q5: #0a3746; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --q0: var(--ghost); --q1: #2e6272; --q2: #4f8d9e; --q3: #7fc4d6; --q4: #b5dee9; --q5: #f3f4ef; }
+  :root:not([data-theme="light"]) { --q0: #3a5762; --q1: #2e6272; --q2: #4f8d9e; --q3: #7fc4d6; --q4: #b5dee9; --q5: #f3f4ef; }
 }
-:root[data-theme="dark"] { --q0: var(--ghost); --q1: #2e6272; --q2: #4f8d9e; --q3: #7fc4d6; --q4: #b5dee9; --q5: #f3f4ef; }
+:root[data-theme="dark"] { --q0: #3a5762; --q1: #2e6272; --q2: #4f8d9e; --q3: #7fc4d6; --q4: #b5dee9; --q5: #f3f4ef; }
 .q0 { --qc: var(--q0); } .q1 { --qc: var(--q1); } .q2 { --qc: var(--q2); } .q3 { --qc: var(--q3); } .q4 { --qc: var(--q4); } .q5 { --qc: var(--q5); }
 h3 { font: 600 13px/1.3 var(--font-data); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0; }
 
