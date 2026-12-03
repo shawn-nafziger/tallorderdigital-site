@@ -356,15 +356,15 @@ function startsFastCard(D) {
   return `${base}<style>
     .wrap { position: absolute; inset: 56px 72px 56px; display: grid; grid-template-columns: 1fr 470px; grid-template-rows: 1fr auto; column-gap: 40px; }
     .kicker { font: 500 20px "IBM Plex Mono"; letter-spacing: .16em; text-transform: uppercase; color: ${C.orange}; margin-bottom: 18px; }
-    h1 { font: 700 92px/.92 "Barlow Semi Condensed"; text-transform: uppercase; }
+    h1 { font: 700 62px/.95 "Barlow Semi Condensed"; text-transform: uppercase; }
     .dek { font-size: 25px; line-height: 1.35; color: ${C.sub}; margin-top: 20px; }
     .key { font: 500 19px "IBM Plex Mono"; color: ${C.sub}; margin-top: 4px; text-align: right; }
     .chart { align-self: center; }
     .foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid ${C.rule}; padding-top: 24px; }
   </style>
   <div class="wrap">
-    <div><p class="kicker">NBA · pace and fouls</p><h1>Every season starts fast</h1>
-      <p class="dek">A quarter of the way in, 2026-27 is slower than last season, not faster, with more threes and more fouls. Every season's first weeks run fast.</p></div>
+    <div><p class="kicker">NBA · Every season starts fast</p><h1>The NBA is slower this season, with more threes and more fouls</h1>
+      <p class="dek">About ${Math.abs(Math.round(D.seasons.at(-1).early.pace - D.seasons.at(-2).early.pace))} fewer trips down the floor a game than at this point last season.</p></div>
     <div class="chart"><svg width="470" height="370" viewBox="0 0 470 370">${rows}</svg>
       <p class="key">● first ${days} days &nbsp; ○ rest of season · pace</p></div>
     <div class="foot">${lockup(64)}<span class="url">tallorderdigital.com</span></div>
