@@ -44,6 +44,9 @@ OWN_PALETTE = {
     "weather/northern-lights-forecast/index.html",
     "weather/year-of-daylight-hours/index.html",
     "weather/year-of-moonlight-moon-phases/index.html",
+    # The seaweed story is also built for shawnnafziger.com (no colors.css there), so its template keeps
+    # its own copy; the copy here may carry it too when re-copied.
+    "travel/seaweed-beaches-sargassum/index.html",
 }
 
 START, END = "<!-- colors:start -->", "<!-- colors:end -->"
