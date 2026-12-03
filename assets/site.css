@@ -126,6 +126,7 @@ h2 { font-size: clamp(24px, 4.2vw, 34px); }
 .crumb a { color: var(--ink-2); text-decoration: none; display: inline-block; padding: 14px 0; margin: -14px 0; }
 .crumb a:hover { color: var(--amber); }
 .note { color: var(--ink-3); font-size: 15px; max-width: 34em; }
+.note.home-links { max-width: none; } /* home page links under the doors: one line each when there's room (Dec 3, 2026) */
 .more-link { display: inline-flex; align-items: center; min-height: 44px; font: 500 12px/1 var(--font-data); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); text-decoration: none; }
 .more-link:hover { color: var(--amber); }
 /* Compact list of pieces: kicker (series · date), then the title. Used by series sections, doors and dashboards rows. */
