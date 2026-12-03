@@ -42,7 +42,9 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif}
 a{color:inherit;text-decoration-color:var(--amber);text-underline-offset:3px}
-main{max-width:760px;margin:0 auto;padding:28px 0 60px}
+main{max-width:860px;margin:0 auto;padding:28px 0 60px}
+/* story layout (playbook §6): 860px frame, reading text capped at 680px from the same left edge as the charts */
+main>p,main>ul,main>.meta,main>.facts,main>section.note,.dek{max-width:680px}
 .crumb{font:400 13px "IBM Plex Mono";color:var(--ink-3)}
 h1{font:700 clamp(32px,6vw,48px)/1.08 "Barlow Semi Condensed";margin:.3em 0 .3em}
 h2{font:700 27px/1.2 "Barlow Semi Condensed";margin:2.2em 0 .4em}
@@ -86,6 +88,7 @@ figure.sm{margin:.4em 0;min-width:0}figure.sm figcaption{font:400 13px "IBM Plex
 .note{font-size:15px;color:var(--ink-2)}
 .grids p{margin:0 0 .5em;font-size:16px}.grids li{margin:.35em 0}.gfull{display:block;font-size:13px;color:var(--ink-3)}.note h2{font-size:22px}
 @media (max-width:600px){.wide-only{display:none}main figure:not(.sm){padding:16px 12px 10px}}@media (min-width:601px){.narrow-only{display:none}}
+main>.byline,main>.share-top{max-width:680px}
 
 body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 /* this page uses normal flow inside <main>, not the story grid: space the end row and card by margin */
