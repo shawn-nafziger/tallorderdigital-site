@@ -5,18 +5,20 @@
 (function () {
   var root = document.getElementById("play");
   var BASE = root.getAttribute("data-base") || "../../";     // path to the site root
-  var PAGE = root.getAttribute("data-page") || root.getAttribute("data-game");   // the page's folder: "weather", "nba"
+  var PAGE = root.hasAttribute("data-page") ? root.getAttribute("data-page") : root.getAttribute("data-game");   // the page's folder: "weather", "nba"; "" for trivia/ itself
   // A page can offer several question sets (NBA: "This season" and "Past seasons"), each with its own bank,
   // saved progress and events. data-sets is a JSON list of {id, label, bank, game, title}; without it the page
   // has one set from data-bank, data-game and data-title.
-  var SETS = JSON.parse(root.getAttribute("data-sets") || "null") || [{ id: "", bank: root.getAttribute("data-bank") || "bank.json",
+  var BANK = root.getAttribute("data-bank") || "bank.json";
+  if (BANK.charAt(0) === "[") BANK = JSON.parse(BANK);
+  var SETS = JSON.parse(root.getAttribute("data-sets") || "null") || [{ id: "", bank: BANK,
     game: root.getAttribute("data-game"), title: root.getAttribute("data-title") }];
   var SET, BANK_URL, GAME, TITLE, URL0, K;                   // the set being played
   var $ = function (id) { return document.getElementById(id); };
   var b, mode = "daily", state, endless, banks = {};
   function useSet(s) {
     SET = s; BANK_URL = s.bank; GAME = s.game; TITLE = s.title; K = "tod-trivia-" + GAME + "-";
-    URL0 = "https://tallorderdigital.com/trivia/" + PAGE + "/?" + (s.id && s.id !== SETS[0].id ? "set=" + s.id + "&" : "") + "ref=share";
+    URL0 = "https://tallorderdigital.com/trivia/" + (PAGE ? PAGE + "/" : "") + "?" + (s.id && s.id !== SETS[0].id ? "set=" + s.id + "&" : "") + "ref=share";
   }
 
   // Progress saved under the first address (trivia/, Nov 17, 2026) moves to the per-game keys once.
@@ -53,7 +55,7 @@
   function show(qi, label) {
     current = Trivia.render(b, qi, BASE);
     answered = false;
-    $("tv-label").textContent = label;
+    $("tv-label").textContent = label + (current.topic ? " · " + current.topic : "");   // the mixed game names each question's topic
     $("tv-ask").textContent = current.ask;
     $("tv-sub").textContent = current.sub;
     var box = $("tv-opts");
@@ -184,7 +186,7 @@
     } else {
       endless.seen.push(current.id);
       if (ok) { endless.streak++; endless.best = Math.max(endless.best, endless.streak); store(K + "best", endless.best); }
-      $("tv-label").textContent = "Keep playing · Streak " + endless.streak + " · Best " + endless.best;
+      $("tv-label").textContent = "Keep playing · Streak " + endless.streak + " · Best " + endless.best + (current.topic ? " · " + current.topic : "");
       $("tv-next").textContent = ok ? "Next question" : "Start a new streak";
       if (!ok) endless.over = true;
     }
@@ -228,7 +230,7 @@
     clearTimeout(timer);
     var el = $("tv-next-set");
     if (!el || mode !== "daily") return;
-    if (b.dates) { el.textContent = (el.textContent.indexOf("Days played") === 0 ? el.textContent.split(" · New questions")[0] + " · " : "") + "New questions every morning, from last night's games"; return; }
+    if (b.live) { el.textContent = (el.textContent.indexOf("Days played") === 0 ? el.textContent.split(" · New questions")[0] + " · " : "") + "New questions every morning, from last night's games"; return; }
     var now = new Date(), mid = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
     var m = Math.max(1, Math.round((mid - now) / 6e4));
     var base = el.textContent.split(" · Next set")[0];
@@ -259,9 +261,12 @@
   }
   function nextEndless() {
     if (endless.over) { endless.streak = 0; endless.over = false; }
-    var from = b.endless || null, n = from ? from.length : b.q.length, qi, guard = 0;   // b.endless: today's pool only
-    var recent = endless.seen.slice(-300);
-    do { qi = Math.floor(Math.random() * n); if (from) qi = from[qi]; } while (recent.indexOf(qi) >= 0 && guard++ < 50);
+    var recent = endless.seen.slice(-300), qi, guard = 0;
+    if (b.pick) qi = b.pick(recent);   // the mixed game picks a topic first
+    else {
+      var from = b.endless || null, n = from ? from.length : b.q.length;   // b.endless: today's pool only
+      do { qi = Math.floor(Math.random() * n); if (from) qi = from[qi]; } while (recent.indexOf(qi) >= 0 && guard++ < 50);
+    }
     show(qi, "Keep playing · Streak " + endless.streak + " · Best " + endless.best);
     $("tv-next").textContent = "Next question";
   }
@@ -287,8 +292,17 @@
     if (box) box.querySelectorAll("button").forEach(function (bt) { bt.setAttribute("aria-pressed", bt.getAttribute("data-set") === s.id); });
     var go = function () { root.hidden = false; endless = null; if (wantEndless) startEndless(); else startDaily(); };
     if (banks[s.id]) { b = banks[s.id]; return go(); }
-    fetch(BANK_URL).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {
-      b = banks[s.id] = Trivia.adapt ? Trivia.adapt(data) : data;
+    // data-bank can list several files (the mixed game on trivia/ reads every topic's bank); a file that doesn't
+    // load arrives as null, and adapt() decides whether the game can still be played without it.
+    var many = Array.isArray(BANK_URL), urls = many ? BANK_URL : [BANK_URL];
+    Promise.all(urls.map(function (u) {
+      return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(function () { return null; });
+    })).then(function (got) {
+      var data = many ? got : got[0];
+      if (!data) throw new Error("no bank");
+      b = Trivia.adapt ? Trivia.adapt(data) : data;
+      if (!b) throw new Error("no bank");
+      banks[s.id] = b;
       go();
     }).catch(function () {
       root.hidden = false;

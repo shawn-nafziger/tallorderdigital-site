@@ -8,21 +8,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<!-- Trivia home page (Nov 24, 2026; a forwarding page to the weather game from Nov 17). Lists each topic's game.
-     Planned (Shawn, Nov 16, 2026): this page becomes the general game, a daily set mixing every topic.
-     Generated from the Tall Order Digital project, claude/trivia/shared/home.html (node build.mjs <site> home). -->
-<title>Daily Trivia Games From Real Data · Tall Order Digital</title>
-<meta name="description" content="Daily trivia games where every answer comes from real data: weather records for 323 US cities and NBA.com stats. Five questions a day, then keep going for a streak.">
+<!-- Trivia home page: the mixed daily game (Dec 3, 2026; Shawn, Nov 16: "the main Trivia page could have the general
+     trivia game"), with links to each topic's own game. It listed the games from Nov 24 and forwarded to the weather
+     game from Nov 17. Generated from the Tall Order Digital project, claude/trivia/shared/home.html and mix.js
+     (node build.mjs <site> home). -->
+<title>Daily Trivia From Real Data: Weather and NBA Questions · Tall Order Digital</title>
+<meta name="description" content="Five trivia questions a day, mixing weather and the NBA, and every answer comes from real data: official records for 323 US cities and NBA.com stats. Then keep going for a streak.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tall Order Digital">
-<meta property="og:title" content="Trivia from Tall Order Digital: five questions a day, answered by real data">
-<meta property="og:description" content="Daily trivia games where every answer comes from real data: weather records for 323 US cities and NBA.com stats. Five questions a day, then keep going for a streak.">
+<meta property="og:title" content="Daily trivia: five questions a day, answered by real data">
+<meta property="og:description" content="Five trivia questions a day, mixing weather and the NBA, and every answer comes from real data: official records for 323 US cities and NBA.com stats. Then keep going for a streak.">
 <link rel="canonical" href="https://tallorderdigital.com/trivia/">
 <meta property="og:url" content="https://tallorderdigital.com/trivia/">
-<meta property="og:image" content="https://tallorderdigital.com/trivia/nba/share.png">
+<meta property="og:image" content="https://tallorderdigital.com/trivia/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="NBA trivia from Tall Order Digital: who scored more points in 2024-25, Ivica Zubac or Deni Avdija?">
+<meta property="og:image:alt" content="Daily trivia from Tall Order Digital: which city has colder January nights, Jacksonville or San Diego? Five questions a day about weather and the NBA.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../assets/brand/tod-app-icon.svg" type="image/svg+xml">
@@ -32,8 +33,9 @@
 <script src="../assets/theme.js" defer></script>
 <script src="../assets/site-header.js" defer></script>
 <script src="../assets/subscribe.js" defer></script>
+<link rel="stylesheet" href="game.css">
 <style>
-.games { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: -24px; }
+.games { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
 .game { display: grid; gap: 8px; align-content: start; padding: 22px 22px 24px; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); color: var(--ink); text-decoration: none; }
 .game .kicker { margin: 0; }
 .game h2 { font: 700 clamp(28px, 4.4vw, 36px)/1 var(--font-display); text-transform: uppercase; margin: 0; }
@@ -47,7 +49,7 @@
 </style>
 <!-- seo:start -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://tallorderdigital.com/trivia/#webpage","url":"https://tallorderdigital.com/trivia/","name":"Trivia","description":"Daily trivia games where every answer comes from real data: weather records for 323 US cities and NBA.com stats. Five questions a day, then keep going for a streak.","inLanguage":"en-US","isPartOf":{"@id":"https://tallorderdigital.com/#website"},"breadcrumb":{"@id":"https://tallorderdigital.com/trivia/#breadcrumb"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tallorderdigital.com/"},{"@type":"ListItem","position":2,"name":"Trivia","item":"https://tallorderdigital.com/trivia/"}],"@id":"https://tallorderdigital.com/trivia/#breadcrumb"}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://tallorderdigital.com/trivia/#webpage","url":"https://tallorderdigital.com/trivia/","name":"Daily trivia, answered by real data","description":"Five trivia questions a day, mixing weather and the NBA, and every answer comes from real data: official records for 323 US cities and NBA.com stats. Then keep going for a streak.","inLanguage":"en-US","isPartOf":{"@id":"https://tallorderdigital.com/#website"},"breadcrumb":{"@id":"https://tallorderdigital.com/trivia/#breadcrumb"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tallorderdigital.com/"},{"@type":"ListItem","position":2,"name":"Trivia","item":"https://tallorderdigital.com/trivia/"}],"@id":"https://tallorderdigital.com/trivia/#breadcrumb"}]}
 </script>
 <!-- seo:end -->
 </head>
@@ -59,11 +61,37 @@
 <main class="wrap">
   <article class="prose">
     <p class="kicker">Trivia</p>
-    <h1>Trivia</h1>
-    <p class="lede">Daily trivia games where every answer comes from real data, not someone's memory. Each game gives everyone the same five questions a day, shows the numbers behind each answer, and lets you keep going for a streak.</p>
+    <h1>Daily trivia, answered by real data</h1>
+    <p class="lede">Five questions a day: three about the weather in US cities and two about the NBA. Every answer comes from official records and stats, and the numbers behind it appear as soon as you pick.</p>
   </article>
 
-  <section class="games" aria-label="Trivia games">
+  <section class="tv" id="play" aria-label="Daily trivia game" data-game="mix" data-page="" data-base="../" data-title="Tall Order Trivia" data-bank='["weather/bank.json","nba/bank.json","nba/season.json"]' hidden>
+    <div class="tv-tabs" role="tablist">
+      <button type="button" role="tab" id="tab-daily" aria-selected="true">Today's 5</button>
+      <button type="button" role="tab" id="tab-endless" aria-selected="false">Keep playing</button>
+    </div>
+    <div class="tv-head"><span id="tv-label"></span><span class="tv-dots" id="tv-dots" aria-hidden="true"></span></div>
+    <div id="tv-question">
+      <h2 class="tv-q" id="tv-ask"></h2>
+      <p class="tv-sub" id="tv-sub"></p>
+      <div class="tv-opts" id="tv-opts"></div>
+      <div class="tv-reveal" id="tv-reveal" hidden>
+        <p class="tv-verdict" id="tv-verdict"></p>
+        <div class="tv-chart" id="tv-chart"></div>
+        <p class="tv-explain" id="tv-explain"></p>
+        <div class="tv-actions"><button type="button" class="tv-btn" id="tv-next">Next question</button><a class="tv-more" id="tv-more" href="#"></a></div>
+      </div>
+    </div>
+    <div class="tv-done" id="tv-done" hidden></div>
+    <p class="tv-status" id="tv-status" role="status" aria-live="polite"></p>
+  </section>
+  <noscript><p class="note">The game needs JavaScript. The sample questions below work without it.</p></noscript>
+
+  <article class="prose">
+    <h2>Want just one topic?</h2>
+    <p>Each topic has its own daily game, with five new questions of its own every day.</p>
+  </article>
+  <section class="games" aria-label="Trivia games by topic">
     <a class="game" href="weather/">
       <p class="kicker">Weather · New every day</p>
       <h2>Weather trivia</h2>
@@ -74,11 +102,29 @@
     <a class="game" href="nba/">
       <p class="kicker">NBA · New every day</p>
       <h2>NBA trivia</h2>
-      <p>Scoring, team records, the draft and more from NBA.com stats for the last six regular seasons.</p>
+      <p>Scoring, team records, the draft and more from NBA.com stats, for this season and the last six regular seasons.</p>
       <p class="ex">Who scored more points in 2024-25, Ivica Zubac or Deni Avdija?</p>
       <span class="go">Play today's 5 →</span>
     </a>
   </section>
+
+  <article class="prose">
+    <h2>How does it work?</h2>
+    <p>Everyone gets the same five questions each day, starting with an easy one. Pick an answer and the numbers behind it appear, with a link to learn more. When you're done, share your score as a row of squares without giving the answers away. A new set arrives at midnight, your time.</p>
+    <p>One question each day is about this NBA season, so it's also in that day's NBA game. The other four won't turn up in a topic game anywhere near the same day.</p>
+    <p>After today's 5, the <strong>Keep playing</strong> button mixes questions from both topics for as long as your streak lasts.</p>
+    <h2>Sample trivia questions and answers</h2>
+    <p>Five questions from the two topics, none of which will turn up in a daily set. Open each one for the answer.</p>
+    <ol class="samples">
+      <li><details><summary>Weather: Which city has the colder all-time record low?<span class="opts">El Paso, TX · Norfolk, VA</span></summary><p><strong>Answer: El Paso, TX.</strong> El Paso, TX's record low is 8 below zero, reached on January 11, 1962, in records going back to 1879. Norfolk, VA's is 3 below zero, reached on January 21, 1985, in records going back to 1874. <a href="../weather/almanac/el-paso/">See El Paso in the Weather Almanac</a></p></details></li>
+      <li><details><summary>NBA: Who scored more points in the 2024-25 regular season?<span class="opts">Ivica Zubac · Deni Avdija</span></summary><p><strong>Answer: Ivica Zubac.</strong> Ivica Zubac had 1,340 points in 80 games that season. Deni Avdija had 1,219 in 72 games. <a href="../nba/dashboards/player-profile/#p1627826">See Ivica Zubac this season</a></p></details></li>
+      <li><details><summary>Weather: Which city has the hotter all-time record high?<span class="opts">Boston, MA · Honolulu, HI</span></summary><p><strong>Answer: Boston, MA.</strong> Boston, MA's record high is 104 degrees, reached on July 4, 1911, in records going back to 1872. Honolulu, HI's is 95 degrees, reached on September 19, 1994 and on one other day, in records going back to 1940. <a href="../weather/almanac/boston/">See Boston in the Weather Almanac</a></p></details></li>
+      <li><details><summary>NBA: Who had more steals in the 2021-22 regular season?<span class="opts">Donovan Mitchell · Derrick White</span></summary><p><strong>Answer: Donovan Mitchell.</strong> Donovan Mitchell had 99 steals in 67 games that season. Derrick White had 64 in 75 games. <a href="../nba/dashboards/player-profile/#p1628378">See Donovan Mitchell this season</a></p></details></li>
+      <li><details><summary>Weather: Which city has hotter July afternoons?<span class="opts">Billings, MT · Detroit, MI</span></summary><p><strong>Answer: Billings, MT.</strong> Billings, MT averages 87.1 degrees on July afternoons. Detroit, MI averages 83.9 degrees. <a href="../weather/almanac/billings/">See Billings in the Weather Almanac</a></p></details></li>
+    </ol>
+    <h2>Where do the answers come from?</h2>
+    <p>From official data, worked out before it reaches the page. Weather answers come from records kept by NOAA, the National Oceanic and Atmospheric Administration (the US government's weather agency), for 323 US cities. NBA answers come from NBA.com's official stats. Each topic's page lists its sources in full: <a href="weather/">weather trivia</a> and <a href="nba/">NBA trivia</a>.</p>
+  </article>
 
   <section class="subscribe" id="subscribe" aria-labelledby="sub-h">
     <p class="kicker">The weekly email</p>
@@ -101,6 +147,366 @@
   <p>© 2026 Tall Order Digital LLC. Charts and text may be shared with credit and a link.</p>
   <p>No cookies. Visits are counted anonymously (<a href="../about/#privacy">privacy</a>).</p>
 </footer>
+<script>
+// Trivia engine: turns a compact question from bank.json into words, options and the reveal.
+// Shared by the page (inline copy) and build.mjs (which writes the sample questions into the HTML).
+// Place row: [slug, name, st, julHi, janLo, snow, precip, recHi, recHiDate, recHiN, recLo, recLoDate, recLoN,
+//             firstYear, lowsSince2000, lowsExpected, dlDec, dlJun]
+(function (root) {
+  var MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function longDate(iso) { var p = iso.split("-"); return MON[+p[1] - 1] + " " + (+p[2]) + ", " + p[0]; }
+  function deg(v) { return (v < 0 ? "−" : "") + Math.abs(Math.round(v)) + "°F"; }
+  function deg1(v) { return (v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + "°F"; }
+  function inch(v) { return (v >= 10 ? Math.round(v) : v.toFixed(1)) + " in"; }
+  // In sentences (plain-language standard, Nov 30, 2026): "92 degrees", "15 below zero", "38 inches".
+  function degW(v, dec) { var a = dec ? Math.abs(v).toFixed(1) : String(Math.abs(Math.round(v))); return v < 0 ? a + " below zero" : a + " degrees"; }
+  function inchW(v) { var a = v >= 10 ? String(Math.round(v)) : v.toFixed(1); return a + (a === "1.0" ? " inch" : " inches"); }
+  function hm(m) { return m === 0 ? "None" : Math.floor(m / 60) + " h " + (m % 60) + " min"; }
+  function hmLong(m) { return m === 0 ? "no daylight at all (the sun doesn't rise)" : m === 1440 ? "24 hours (the sun doesn't set)" : Math.floor(m / 60) + " hours " + (m % 60) + " minutes"; }
+
+  var FIELD = { jul: 3, jan: 4, snow: 5, rain: 6, rhi: 7, rlo: 10, dsol: 16, jsol: 17, jul4: 3, jan4: 4, snow4: 5, rain4: 6 };
+  var FMT = { jul: deg1, jan: deg1, jul4: deg1, jan4: deg1, snow: inch, snow4: inch, rain: inch, rain4: inch,
+              rhi: deg, rlo: deg, dsol: hm, jsol: hm };
+  // "dot" for temperatures (no true zero), "bar" for amounts.
+  var VIZ = { jul: "dot", jan: "dot", jul4: "dot", jan4: "dot", rhi: "dot", rlo: "dot", rhi4: "none", dec: "none",
+              snow: "bar", snow4: "bar", rain: "bar", rain4: "bar", dsol: "bar", jsol: "bar", dl4: "none", lows: "bar" };
+  var ASK = {
+    jul: ["Which city has hotter July afternoons?", "Average July high, 1991–2020"],
+    jan: ["Which city has colder January nights?", "Average January low, 1991–2020"],
+    snow: ["Which city gets more snow in a typical year?", "Average yearly snowfall, 1991–2020"],
+    rain: ["Which city gets more rain and melted snow in a typical year?", "Average yearly precipitation, 1991–2020"],
+    rhi: ["Which city has the hotter all-time record high?", "The hottest day in each city's official record"],
+    rlo: ["Which city has the colder all-time record low?", "The coldest night in each city's official record"],
+    dsol: ["Which city gets more daylight on the shortest day of the year?", "December 21, 2026, sunrise to sunset"],
+    jsol: ["Which city gets more daylight on the longest day of the year?", "June 21, 2027, sunrise to sunset"],
+    jul4: ["Which of these cities has the hottest July afternoons?", "Average July high, 1991–2020"],
+    jan4: ["Which of these cities has the coldest January nights?", "Average January low, 1991–2020"],
+    snow4: ["Which of these cities gets the most snow in a typical year?", "Average yearly snowfall, 1991–2020"],
+    rain4: ["Which of these cities gets the most rain and melted snow in a typical year?", "Average yearly precipitation, 1991–2020"],
+  };
+
+  function place(b, i) { var r = b.places[i]; return { i: i, slug: r[0], name: r[1], st: r[2], label: r[1] + ", " + r[2], row: r }; }
+  function almanac(base, p) { return base + "weather/almanac/" + p.slug + "/"; }
+  function recordWords(p, hot) {
+    var r = p.row, v = hot ? r[7] : r[10], d = hot ? r[8] : r[11], n = hot ? r[9] : r[12];
+    // Tied records: the date shown isn't always the first, so say "and on N other days", not "matched since".
+    return degW(v) + ", reached on " + longDate(d) + (n > 1 ? " and on " + (n === 2 ? "one other day" : (n - 1) + " other days") : "") +
+      ", in records going back to " + r[13];
+  }
+
+  // Returns {ask, sub, options:[{label, sub, value, shown, href}], answer, explain, more:{href,label}, viz}
+  function render(b, qi, base) {
+    base = base || "../../";
+    var q = b.q[qi], k = q[0], ps = q[1].map(function (i) { return place(b, i); }), x = q[2], o = q[3];
+    var out = { id: qi, kind: k, answer: x, viz: VIZ[k], options: [] };
+    var win = ps[x];
+    if (FIELD[k] !== undefined) {
+      var f = FIELD[k], fmt = FMT[k];
+      out.ask = ASK[k][0]; out.sub = ASK[k][1];
+      out.options = ps.map(function (p) { return { label: p.label, value: p.row[f], shown: fmt(p.row[f]), href: almanac(base, p) }; });
+      var others = ps.filter(function (p, j) { return j !== x; });
+      var words = { jul: function (v) { return degW(v, 1); }, jan: function (v) { return degW(v, 1); }, snow: inchW, rain: inchW }[k.replace("4", "")] || fmt;
+      var rest = others.map(function (p, i) { return p.label + (i === 0 ? " averages " : " ") + words(p.row[f]); });
+      var restW = rest.length === 1 ? rest[0] : rest.slice(0, -1).join(", ") + " and " + rest[rest.length - 1];
+      if (k === "jul" || k === "jul4") out.explain = win.label + " averages " + degW(win.row[f], 1) + " on July afternoons. " + restW + ".";
+      else if (k === "jan" || k === "jan4") out.explain = win.label + " averages " + degW(win.row[f], 1) + " on January nights. " + restW + ".";
+      else if (k === "snow" || k === "snow4") out.explain = win.label + " averages " + inchW(win.row[f]) + " of snow a year. " + restW + ".";
+      else if (k === "rain" || k === "rain4") out.explain = win.label + " averages " + inchW(win.row[f]) + " of rain and melted snow a year. " + restW + ".";
+      else if (k === "rhi" || k === "rlo") {
+        var hot = k === "rhi";
+        out.explain = win.label + "'s record " + (hot ? "high" : "low") + " is " + recordWords(win, hot) + ". " +
+          others[0].label + "'s is " + recordWords(others[0], hot) + ".";
+        out.options.forEach(function (op, j) { op.sub = "since " + ps[j].row[13]; });
+      } else {
+        var dec = k === "dsol";
+        out.explain = "On " + (dec ? "December 21" : "June 21") + ", " + win.label + " gets " + hmLong(win.row[f]) + " of daylight and " +
+          others[0].label + " " + hmLong(others[0].row[f]) + ". " +
+          (dec ? "In winter, the farther south you are, the longer the day." : "In summer, the farther north you are, the longer the day.");
+      }
+      out.more = (k === "dsol" || k === "jsol")
+        ? { href: base + "weather/year-of-daylight-hours/", label: "Explore a year of daylight" }
+        : { href: almanac(base, win), label: "See " + win.name + " in the Weather Almanac" };
+    } else if (k === "rhi4") {
+      var p = ps[0];
+      out.ask = "What is " + p.label + "'s all-time record high?";
+      out.sub = "The hottest day in the city's official record, back to " + p.row[13];
+      out.options = o.map(function (v) { return { label: deg(v), value: v }; });
+      out.explain = p.label + "'s record high is " + recordWords(p, true) + ".";
+      out.more = { href: almanac(base, p), label: "See " + p.name + " in the Weather Almanac" };
+    } else if (k === "dec") {
+      var p2 = ps[0];
+      out.ask = "In which decade did " + p2.label + " set its all-time record low?";
+      out.sub = "The coldest night in the city's official record, back to " + p2.row[13];
+      out.options = o.map(function (v) { return { label: v + "s", value: v }; });
+      out.explain = p2.label + "'s record low is " + recordWords(p2, false) + ".";
+      out.more = { href: almanac(base, p2), label: "See " + p2.name + " in the Weather Almanac" };
+    } else if (k === "lows") {
+      var p3 = ps[0], n = p3.row[14], e = p3.row[15];
+      out.ask = "Since 2000, has " + p3.label + " set more or fewer record-cold nights than you'd expect if the climate weren't changing?";
+      out.sub = "Every date on the calendar has one coldest-ever night. If nothing were changing, the years since 2000 would hold their fair share of them";
+      out.options = o.map(function (v) { return { label: v }; });
+      out.explain = p3.label + " has set " + n + " record-cold night" + (n === 1 ? "" : "s") + " since 2000. If the climate weren't changing, about " + e + " would be expected. " +
+        (x === 2 ? "Record cold is getting rarer there." : x === 0 ? "Record cold has been more common there, not less." : "The gap is small enough to be luck.");
+      out.chart = [{ label: "Record-cold nights since 2000", value: n, shown: String(n) }, { label: "Expected if nothing changed", value: e, shown: String(e) }];
+      out.more = { href: base + "weather/record-lows-disappearing/", label: "Read: Record lows are disappearing" };
+    } else if (k === "dl4") {
+      var p4 = ps[0];
+      out.ask = "How much daylight does " + p4.label + " get on the shortest day of the year?";
+      out.sub = "December 21, 2026, sunrise to sunset";
+      out.options = o.map(function (v) { return { label: hm(v), value: v }; });
+      out.explain = "On December 21, " + p4.label + " gets " + hmLong(p4.row[16]) + ". On June 21 it gets " + hmLong(p4.row[17]) + ".";
+      out.more = { href: base + "weather/year-of-daylight-hours/", label: "Explore a year of daylight" };
+    }
+    out.answerLabel = out.options[x].label;
+    return out;
+  }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  var api = { render: render };
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Trivia = api;
+})(this);
+</script>
+<script>var TriviaWeather = Trivia;</script>
+<script>
+// NBA trivia engine: turns a compact question from bank.json into words, options and the reveal.
+// Same interface as the weather engine (Trivia.render). Shared by the page and build.mjs (sample questions).
+// Player row: [name, NBA.com player id, on a roster this season (1/0)]. Team row: [abbreviation, name].
+(function (root) {
+  var STAT = {
+    PTS: { noun: "points", more: "scored more points", most: "scored the most points" },
+    AST: { noun: "assists", more: "had more assists", most: "had the most assists" },
+    REB: { noun: "rebounds", more: "grabbed more rebounds", most: "grabbed the most rebounds" },
+    FG3M: { noun: "3-pointers", more: "made more 3-pointers", most: "made the most 3-pointers" },
+    BLK: { noun: "blocks", more: "blocked more shots", most: "blocked the most shots" },
+    STL: { noun: "steals", more: "had more steals", most: "had the most steals" },
+  };
+  function n(v) { return Number(v).toLocaleString("en-US"); }
+  function ord(k) { var s = ["th", "st", "nd", "rd"], v = k % 100; return k + (s[(v - 20) % 10] || s[v] || s[0]); }
+  function list(a) { return a.length < 3 ? a.join(" and ") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
+
+  // ---------------------------------------------------------------- this season (season.json, built each morning)
+  // season.json: {season, thru, days: [{date, thru, q: [...]}], pool: [...]}, questions with names inline.
+  // adapt() turns it into the shape the game expects: q (every question), dates + days (the frozen daily sets)
+  // and endless (today's pool only, so Keep playing never shows an older day's totals).
+  var MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function longDate(iso) { var p = iso.split("-"); return MON[+p[1] - 1] + " " + (+p[2]) + ", " + p[0]; }
+  function shortDate(iso) { var p = iso.split("-"); return MON[+p[1] - 1].slice(0, 3) + " " + (+p[2]); }
+  function adapt(raw) {
+    if (!raw.pool) return raw;
+    var b = { live: true, season: raw.season, thru: raw.thru, q: [], dates: [], days: [], endless: [] };
+    raw.days.forEach(function (d) {
+      b.dates.push(d.date);
+      b.days.push(d.q.map(function (q) { q.thru = d.thru; b.q.push(q); return b.q.length - 1; }));
+    });
+    raw.pool.forEach(function (q) { q.thru = raw.thru; b.q.push(q); b.endless.push(b.q.length - 1); });
+    return b;
+  }
+  // Team names, not codes, in sentences (plain-language standard, Nov 30, 2026).
+  var TEAM = { ATL: "Atlanta", BOS: "Boston", BKN: "Brooklyn", CHA: "Charlotte", CHI: "Chicago", CLE: "Cleveland", DAL: "Dallas",
+    DEN: "Denver", DET: "Detroit", GSW: "Golden State", HOU: "Houston", IND: "Indiana", LAC: "the Clippers", LAL: "the Lakers",
+    MEM: "Memphis", MIA: "Miami", MIL: "Milwaukee", MIN: "Minnesota", NOP: "New Orleans", NYK: "the Knicks", OKC: "Oklahoma City",
+    ORL: "Orlando", PHI: "Philadelphia", PHX: "Phoenix", POR: "Portland", SAC: "Sacramento", SAS: "San Antonio", TOR: "Toronto",
+    UTA: "Utah", WAS: "Washington" };
+  function vsWords(m) {   // "DEN vs. LAL" -> "against the Lakers"; "DEN @ LAL" -> "at the Lakers"
+    var at = m.indexOf("@") >= 0, other = (m.split(/ vs\. | @ /)[1] || "").trim();
+    return (at ? "at " : "against ") + (TEAM[other] || other);
+  }
+  function renderLive(b, qi, base) {
+    var q = b.q[qi], k = q.k, x = q.x;
+    var out = { id: qi, kind: k, answer: x, viz: "bar", options: [] };
+    var thru = longDate(q.thru), so = "so far this season";
+    var prof = function (pl) { return { href: base + "nba/dashboards/player-profile/#p" + pl[1], label: "See " + pl[0] + " this season" }; };
+    if (k === "ps" || k === "p4") {
+      var st = STAT[q.m];
+      out.ask = (k === "ps" ? "Who has " + st.more : "Which of these players has " + st.most) + " " + so + "?";
+      out.sub = "Regular-season totals through " + thru;
+      out.options = q.p.map(function (pl, j) { return { label: pl[0], value: q.v[j], shown: n(q.v[j]) }; });
+      var rest = q.p.map(function (pl, j) { return j === x ? null : pl[0] + " " + n(q.v[j]) + " in " + q.g[j] + " games"; }).filter(Boolean);
+      rest[0] = rest[0].replace(/ (\d[\d,]*) in /, " has $1 in ");   // a verb on the first one: "Norman Powell has 30 in 13 games"
+      out.explain = q.p[x][0] + " has " + n(q.v[x]) + " " + st.noun + " in " + q.g[x] + " games through " + shortDate(q.thru) + ". " + list(rest) + ".";
+      out.more = prof(q.p[x]);
+    } else if (k === "tw") {
+      out.ask = "Which team has won more games " + so + "?";
+      out.sub = "Regular-season records through " + thru;
+      out.options = q.t.map(function (t, j) { return { label: t[1], value: q.v[j][0], shown: q.v[j][0] + "–" + q.v[j][1] }; });
+      out.explain = "Through " + shortDate(q.thru) + ", " + list(q.t.map(function (t, j) { return "the " + t[1] + " are " + q.v[j][0] + "–" + q.v[j][1]; })) + ".";
+      out.more = { href: base + "nba/dashboards/team-profile/#" + q.t[x][0], label: "See the " + q.t[x][1] + " this season" };
+    } else if (k === "ln") {
+      out.ask = "Who scored more points on " + shortDate(q.night) + "?";
+      out.sub = "Box scores from " + longDate(q.night);
+      out.options = q.p.map(function (pl, j) { return { label: pl[0], value: q.v[j], shown: q.v[j] + " points" }; });
+      out.explain = list(q.p.map(function (pl, j) { return pl[0] + " scored " + q.v[j] + " " + vsWords(q.vs[j]); })) + ".";
+      out.more = { href: base + "nba/dashboards/game-overview/", label: "See last night's games" };
+    } else if (k === "hi") {
+      out.ask = "Who has scored the most points in one game " + so + "?";
+      out.sub = "Most points in one game, through " + thru;
+      out.options = q.p.map(function (pl, j) { return { label: pl[0], value: q.v[j], shown: q.v[j] + " points" }; });
+      out.explain = q.p[x][0] + " scored " + q.v[x] + " points on " + shortDate(q.when[x]) + " " + vsWords(q.vs[x]) + ". " +
+        list(q.p.map(function (pl, j) { return j === x ? null : pl[0] + " " + q.v[j] + " (" + shortDate(q.when[j]) + ")"; }).filter(Boolean)) + ".";
+      out.more = prof(q.p[x]);
+    }
+    out.answerLabel = out.options[x].label;
+    return out;
+  }
+
+  function render(b, qi, base) {
+    base = base || "../../";
+    if (b.live) return renderLive(b, qi, base);
+    var q = b.q[qi], k = q[0], ids = q[1], x = q[2], e = q[3];
+    var P = function (i) { var r = b.players[i]; return { name: r[0], id: r[1], active: r[2] }; };
+    var T = function (i) { var r = b.teams[i]; return { abbr: r[0], name: r[1] }; };
+    var season = e.s !== undefined ? b.seasons[e.s] : null;
+    var span = b.seasons[0] + " through " + b.seasons[b.seasons.length - 1];
+    var out = { id: qi, kind: k, answer: x, viz: "bar", options: [] };
+    var profile = function (p) {
+      return p.active ? { href: base + "nba/dashboards/player-profile/#p" + p.id, label: "See " + p.name + " this season" }
+                      : { href: base + "nba/", label: "More NBA stories" };
+    };
+
+    if (k === "ps" || k === "p4") {
+      var st = STAT[e.m], ps = ids.map(P);
+      out.ask = (k === "ps" ? "Who " + st.more : "Which of these players " + st.most) + " in the " + season + " regular season?";
+      out.sub = "Regular-season totals, " + season;
+      out.options = ps.map(function (p, j) { return { label: p.name, value: e.v[j], shown: n(e.v[j]) }; });
+      var w = ps[x];
+      var rest = ps.map(function (p, j) { return j === x ? null : p.name + " " + n(e.v[j]) + " in " + e.g[j] + " games"; }).filter(Boolean);
+      rest[0] = rest[0].replace(/ (\d[\d,]*) in /, " had $1 in ");   // "Deni Avdija had 1,219 in 72 games"
+      out.explain = w.name + " had " + n(e.v[x]) + " " + st.noun + " in " + e.g[x] + " games that season. " + list(rest) + ".";
+      out.more = profile(w);
+    } else if (k === "pc") {
+      var st2 = STAT[e.m], pc = ids.map(P);
+      out.ask = "Who " + st2.more + " over the six regular seasons from " + span + "?";
+      out.sub = "Regular-season totals, " + span;
+      out.options = pc.map(function (p, j) { return { label: p.name, value: e.v[j], shown: n(e.v[j]) }; });
+      out.explain = "From " + span + ", " + pc[x].name + " had " + n(e.v[x]) + " " + st2.noun + " and " + pc[1 - x].name + " " + n(e.v[1 - x]) + ".";
+      out.more = profile(pc[x]);
+    } else if (k === "tw" || k === "t4") {
+      var ts = e.t.map(T);
+      out.ask = (k === "tw" ? "Which team won more games" : "Which of these teams won the most games") + " in the " + season + " regular season?";
+      out.sub = "82-game regular season, " + season;
+      out.options = ts.map(function (t, j) { return { label: t.name, value: e.v[j][0], shown: e.v[j][0] + "–" + e.v[j][1] }; });
+      var rec = ts.map(function (t, j) { return "the " + t.name + " went " + e.v[j][0] + "–" + e.v[j][1]; });
+      out.explain = "In " + season + ", " + list(rec) + ".";
+      out.more = { href: base + "nba/dashboards/team-profile/#" + ts[x].abbr, label: "See the " + ts[x].name + " this season" };
+    } else if (k === "dp") {
+      var dp = ids.map(P);
+      out.ask = "Who was picked earlier in the " + e.y + " NBA draft?";
+      out.sub = "Where each player was picked: 1st, 2nd, 3rd and so on";
+      out.viz = "none";
+      out.options = dp.map(function (p) { return { label: p.name }; });
+      out.explain = dp[x].name + " went " + ord(e.v[x]) + " overall; " + dp[1 - x].name + " went " + ord(e.v[1 - x]) + ".";
+      out.more = profile(dp[x]);
+    } else if (k === "col") {
+      var pl = P(ids[0]);
+      var intl = /\(/.test(e.o[x]);
+      out.ask = "Where did " + pl.name + " play before the NBA?";
+      out.sub = intl ? "His last team before the NBA draft" : "His last team before the NBA draft: a college, a high school, a team overseas or the G League (the NBA's minor league)";
+      out.viz = "none";
+      out.options = e.o.map(function (o) { return { label: o }; });
+      out.explain = pl.name + " came to the NBA from " + e.o[x] + ".";
+      out.more = profile(pl);
+    } else if (k === "und") {
+      var us = ids.map(P);
+      out.ask = "Which of these players went undrafted?";
+      out.sub = "Signed without being picked in the NBA draft";
+      out.viz = "none";
+      out.options = us.map(function (p) { return { label: p.name }; });
+      var picked = us.map(function (p, j) { return j === x ? null : p.name + " (" + ord(e.v[j][1]) + " pick, " + e.v[j][0] + ")"; }).filter(Boolean);
+      out.explain = us[x].name + " went undrafted and made it anyway. The others were all picked: " + list(picked) + ".";
+      out.more = profile(us[x]);
+    }
+    out.answerLabel = out.options[x].label;
+    return out;
+  }
+
+  var api = { render: render, adapt: adapt };
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Trivia = api;
+})(this);
+</script>
+<script>var TriviaNBA = Trivia;</script>
+<script>
+// Mixed daily trivia (trivia/, Dec 2026): one daily set mixing every topic's questions.
+// Uses the topic engines as they are: the page inlines engine.js (saved as TriviaWeather), nba/engine.js (TriviaNBA),
+// then this file, which becomes Trivia for the shared game.js. The page's data-bank lists the topic files:
+// ["weather/bank.json", "nba/bank.json", "nba/season.json"]; season.json is optional (off-season, or it didn't load).
+//
+// Today's 5, worked out in the browser from the date, so there is no schedule file to keep:
+//   1. weather, the easy question   (from the weather game's set for the same date a year later)
+//   2. NBA, the easy question       (from the NBA game's past-seasons set for the same date a year later)
+//   3. weather, a medium question
+//   4. NBA this season: the "last night" question from this morning's set (else a medium past-seasons one)
+//   5. weather, a record or daylight question
+// Taking the topic games' sets a year ahead (each schedule is two years long) keeps the mix from repeating the
+// question a reader sees in a topic game anywhere near the same day. Question 4 is the exception on purpose: it is
+// also in that day's NBA game, because it's about last night's games.
+//
+// Question ids are strings, so a saved day never depends on where a question sits in a file:
+//   "w:<i>" weather bank, "n:<i>" NBA past seasons, "s:<date>:<j>" question j of that date's NBA set,
+//   "p:<i>" this morning's Keep playing pool (only used in Keep playing, which isn't saved).
+(function (root) {
+  var TW = root.TriviaWeather, TN = root.TriviaNBA;
+  var EPOCH = { w: "2026-11-17", n: "2026-11-24" };   // Daily #1 of each topic game (gen.py, nba/gen_nba.py)
+  var TOPIC = { w: "Weather", n: "NBA", s: "NBA this season", p: "NBA this season" };
+
+  function dayOf(iso) { var p = iso.split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5; }
+  function todayISO() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function topicSet(bank, epoch, iso) {   // the topic game's set for the same date a year later
+    var n = bank.days.length, i = ((dayOf(iso) - dayOf(epoch) + 365) % n + n) % n;
+    return bank.days[i];
+  }
+
+  // got = [weather bank, NBA past-seasons bank, season.json or null]
+  function adapt(got) {
+    if (!got || !got[0] || !got[1]) return null;
+    var b = { mixed: true, w: got[0], n: got[1], s: got[2] && got[2].pool ? TN.adapt(got[2]) : null };
+    var today = todayISO();
+    var w = topicSet(b.w, EPOCH.w, today), n = topicSet(b.n, EPOCH.n, today);
+    var fourth = "n:" + n[1];
+    if (b.s && b.s.dates.length) {
+      var i = b.s.dates.length - 1;   // this morning's set (yesterday's until the morning run, as in the NBA game)
+      while (i > 0 && b.s.dates[i] > today) i--;
+      if (b.s.dates[i] <= today) {
+        var set = b.s.days[i], j = 0;
+        set.forEach(function (qi, k) { if (b.s.q[qi].k === "ln" && !j) j = k + 1; });
+        fourth = "s:" + b.s.dates[i] + ":" + (j ? j - 1 : 0);
+      }
+    }
+    b.dates = [today];
+    b.days = [["w:" + w[0], "n:" + n[0], "w:" + w[1], fourth, "w:" + w[2]]];
+    b.pick = function (recent) {   // Keep playing: half weather, half NBA (split between past and this season)
+      var id, guard = 0;
+      do {
+        var r = Math.random();
+        if (r < 0.5) id = "w:" + Math.floor(Math.random() * b.w.q.length);
+        else if (b.s && b.s.endless.length && r < 0.75) id = "p:" + b.s.endless[Math.floor(Math.random() * b.s.endless.length)];
+        else id = "n:" + Math.floor(Math.random() * b.n.q.length);
+      } while (recent.indexOf(id) >= 0 && guard++ < 50);
+      return id;
+    };
+    return b;
+  }
+
+  function render(b, id, base) {
+    var p = String(id).split(":"), src = p[0], out;
+    if (src === "w") out = TW.render(b.w, +p[1], base);
+    else if (src === "n") out = TN.render(b.n, +p[1], base);
+    else if (src === "p") out = TN.render(b.s, +p[1], base);
+    else {   // "s:<date>:<j>": that date's NBA set; a date no longer in the file falls back to the newest set
+      var d = b.s ? b.s.dates.indexOf(p[1]) : -1;
+      if (d < 0 && b.s && b.s.dates.length) d = b.s.dates.length - 1;
+      if (d < 0) { src = "n"; out = TN.render(b.n, b.n.days[0][1], base); }
+      else out = TN.render(b.s, b.s.days[d][+p[2]] !== undefined ? b.s.days[d][+p[2]] : b.s.days[d][0], base);
+    }
+    out.id = id;
+    out.topic = TOPIC[src];
+    return out;
+  }
+
+  var api = { render: render, adapt: adapt };
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Trivia = api;
+})(this);
+</script>
+<script src="game.js"></script>
 <!-- Analytics (both cookie-free): GoatCounter counts visits and reader actions; Cloudflare Web Analytics measures page speed. Same block on every page. -->
 <script data-goatcounter="https://tallorderdigital.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5d3a617ba3ea4ca68113ec25a9a48b1b"}'></script>
