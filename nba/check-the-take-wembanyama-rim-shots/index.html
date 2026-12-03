@@ -419,7 +419,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
         <span style="color:var(--navy);font-weight:600">Teal dot</span>: this season's share.<br>
         <span style="display:inline-block;width:14px;height:6px;border-radius:3px;background:var(--funnel);vertical-align:middle;margin-right:4px"></span><strong>Band</strong>: where this season's share could land by <button type="button" class="term" data-term="se">luck</button> alone if nothing had changed.<br>
         <span class="amber">Orange</span> chip: a change too big to be luck.<br>
-        <span style="font-weight:600"><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--edge);margin-right:5px;vertical-align:1px"></i>Light orange</span> chip: a change close to that line.<br>
+        <span style="font-weight:600"><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--edge);margin-right:5px;vertical-align:1px"></i>Light orange</span> chip: a change almost too big to be luck.<br>
         No chip: could still be luck (every zone, so far).<br>
         Source: NBA.com statistics (shot locations).</p>
       <details><summary>Show the numbers</summary><div class="tablewrap"><table><caption>Victor Wembanyama&#x27;s shots by zone: 2025-26 (1,080 shots) vs 2026-27 through Nov 15 (275 shots)</caption><thead><tr><th>Zone</th><th>2025-26 share</th><th>2026-27 share</th><th>Change (pp)</th><th>× wobble</th><th>2026-27 FG%</th><th>League FG%</th></tr></thead><tbody><tr><td>Rim</td><td>35.7%</td><td>40.7%</td><td>+5.0</td><td>1.5</td><td>79.5%</td><td>65.8%</td></tr><tr><td>Paint</td><td>14.6%</td><td>12.4%</td><td>−2.3</td><td>1.0</td><td>52.9%</td><td>44.5%</td></tr><tr><td>Midrange</td><td>17.2%</td><td>16.0%</td><td>−1.2</td><td>0.5</td><td>29.5%</td><td>40.4%</td></tr><tr><td>Corner 3</td><td>2.7%</td><td>1.5%</td><td>−1.2</td><td>1.3</td><td>25.0%</td><td>36.2%</td></tr><tr><td>Above-break 3</td><td>29.7%</td><td>29.5%</td><td>−0.3</td><td>0.1</td><td>32.1%</td><td>34.8%</td></tr></tbody></table></div></details>
@@ -431,7 +431,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     <div class="prose">
       <h2>How well does Wembanyama finish at the rim?</h2>
       <p>Very well, and that part isn't luck. This season he's made 79.5% of his 112 shots at the rim, 13.7 points better than the league's 65.8%. That's far too big to be luck. Last season he made 75.1% of 386 there, 8.0 points above the league, also too big to be luck.</p>
-      <p>Is he finishing better than last year? He's 4.3 points above his own 2025-26 rate, which could easily be luck. Overall, an average player would make 54.9% on his shots (his <button type="button" class="term" data-term="xefg">expected</button> rate), almost exactly last season's 54.8%. His shots aren't much easier than last year; he's simply an elite finisher who's taking a few more of them close in.</p>
+      <p>Is he finishing better than last year? He's 4.3 points above his own 2025-26 rate, which could still be luck. Overall, an average player would make 54.9% on his shots (his <button type="button" class="term" data-term="xefg">expected</button> rate), almost exactly last season's 54.8%. His shots aren't much easier than last year; he's simply an elite finisher who's taking a few more of them close in.</p>
     </div>
     <figure id="chart-wembanyamas-rim-finishing-with-its-luck-range" class="figure" style="margin:0">
       <div class="fig-head"><div>
@@ -440,7 +440,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
       </div></div>
       <div class="chart" id="ranges"></div>
       <p class="source"><span class="amber">Orange dot</span>: the band clears zero, so the gap is too big to be luck.<br>
-        <span style="color:var(--ink-3);font-weight:600">Gray dot</span>: the band crosses zero, so the gap could easily be luck.<br>
+        <span style="color:var(--ink-3);font-weight:600">Gray dot</span>: the band crosses zero, so the gap could still be luck.<br>
         <span style="display:inline-block;width:14px;height:6px;border-radius:3px;background:var(--funnel);vertical-align:middle;margin-right:4px"></span><strong>Band</strong>: the range <button type="button" class="term" data-term="se">luck</button> alone could produce.<br>
         League rim FG%: 67.1% in 2025-26, 65.8% in 2026-27.<br>
         Source: NBA.com statistics (shot locations).</p>
@@ -461,7 +461,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     <ul>
       <li><strong>Data:</strong> NBA.com shot locations via the open-source <code>nba_api</code> client: all of 2025-26 (1,080 shots in 64 games) and 2026-27 through Nov 15, 2026 (275 shots in 14 games). This season's numbers are frozen from the site's <a href="../dashboards/player-profile/">Player Profile</a> dashboard for that date.</li>
       <li><strong>Zones:</strong> the NBA's own shot zones. "Rim" is the restricted area; "Paint" is the rest of the paint. Other sites (including stat.space) draw their rim area differently, so their shares differ.</li>
-      <li><strong>Change in share:</strong> this season's share minus last season's, with a <button type="button" class="term" data-term="se">standard error</button> from both seasons' shot counts (√(p₁(1−p₁)/n₁ + p₀(1−p₀)/n₀), 3.3 pp for the rim, so the +5.0-pp rise is 1.5 standard errors). "Too big to be luck" = more than 2 standard errors; "close to" that line = at least 1.6; anything less "could still be luck".</li>
+      <li><strong>Change in share:</strong> this season's share minus last season's, with a <button type="button" class="term" data-term="se">standard error</button> from both seasons' shot counts (√(p₁(1−p₁)/n₁ + p₀(1−p₀)/n₀), 3.3 pp for the rim, so the +5.0-pp rise is 1.5 standard errors). "Too big to be luck" = more than 2 standard errors; "almost too big to be luck" = at least 1.6; anything less "could still be luck".</li>
       <li><strong>Rim FG%:</strong> vs the league's rim rate each season, with standard error √(p(1−p)/n); vs himself, with both seasons' errors combined (4.4 pp). Against the league that's 3.0 standard errors this season and 3.4 last; against himself, 1.0.</li>
       <li><strong>When we'll know:</strong> the number of shots at which a steady 40.7% vs 35.7% would exceed 2 standard errors, at his current 275 ÷ 14 shots a game.</li>
       <li><strong>Not checked:</strong> paint touches (NBA tracking) and stat.space's numbers.</li>
@@ -519,7 +519,7 @@ function hover(host, g, html, px, py) {
   g.addEventListener("pointermove", tip); g.addEventListener("focus", tip); g.addEventListener("pointerleave", () => hideTip(host)); g.addEventListener("blur", () => hideTip(host));
 }
 const tierVar = t => t === "big" ? "--amber" : t === "near" ? "--edge" : "--ghost";
-const tierWord = t => t === "big" ? "too big to be luck" : t === "near" ? "close to too big to be luck" : "could still be luck";
+const tierWord = t => t === "big" ? "too big to be luck" : t === "near" ? "almost too big to be luck" : "could still be luck";
 const zoneTip = r => `<b>${r.label}</b><br>2025-26: ${r.sharePrev.toFixed(1)}% of his shots (${r.nPrev})<br>2026-27: ${r.share.toFixed(1)}% (${r.n})<br>Change: ${fmt(r.d)} pp, ${(Math.abs(r.d) / r.se).toFixed(1)}× the normal chance wobble (${tierWord(r.tier)})`;
 
 /* ---------- 1a. Half-court zone map (same court as New Spots: baseline at top, hoop at 0,0, units = 0.1 ft) ---------- */

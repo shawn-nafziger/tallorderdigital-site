@@ -378,7 +378,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     <p class="vh">Holds up, on the part we can check</p>
     <ul>
       <li><b>Tough shots</b><span>Opponents get to the rim far less against Miami (18.4% of their shots vs 27.9% league-wide). By location alone, that's the 5th-toughest mix of shots in the league.</span></li>
-      <li><b>Hot shooting</b><span>They're making those shots anyway: 3.7 points of <button type="button" class="term" data-term="efg">shooting percentage</button> better than their shot locations predict. Over just 4 games, a gap that size could easily be luck.</span></li>
+      <li><b>Hot shooting</b><span>They're making those shots anyway: 3.7 points of <button type="button" class="term" data-term="efg">shooting percentage</button> better than their shot locations predict. Over just 4 games, a gap that size could still be luck.</span></li>
       <li><b>Will it last?</b><span>Last season, how well opponents shot in a team's first 4 games said nothing about the rest of the season. Where they shot did.</span></li>
       <li><b>Can't check</b><span>Kram's <button type="button" class="term" data-term="giq">GeniusIQ</button> luck numbers, and how closely each shot was contested.</span></li>
     </ul>
@@ -407,7 +407,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
       <div class="chart" id="mix"></div>
       <p class="source"><strong>Court</strong>: the five shot zones (both corners count as Corner 3). Each label shows Miami's opponents' share, then the league average and the gap in <button type="button" class="term" data-term="pp">percentage points</button>.<br>
         <span class="amber">Orange</span> chip: a gap too big to be <button type="button" class="term" data-term="se">luck</button> on 369 shots.<br>
-        <span style="font-weight:600"><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--edge);margin-right:5px;vertical-align:1px"></i>Light orange</span> chip: close to that line.<br>
+        <span style="font-weight:600"><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--edge);margin-right:5px;vertical-align:1px"></i>Light orange</span> chip: almost too big to be luck.<br>
         No chip: could still be luck.<br>
         <span style="color:var(--navy);font-weight:600">Teal bars</span>: Miami's opponents (4 games).<br>
         <strong>Tick mark</strong>: league average.<br>
@@ -428,7 +428,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
       </div></div>
       <div class="chart" id="luck"></div>
       <p class="source"><span class="amber">Orange</span>: a gap too big to be <button type="button" class="term" data-term="se">luck</button> for that many shots.<br>
-        <span style="font-weight:600"><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--edge);margin-right:5px;vertical-align:1px"></i>Light orange</span>: close to that line.<br>
+        <span style="font-weight:600"><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--edge);margin-right:5px;vertical-align:1px"></i>Light orange</span>: almost too big to be luck.<br>
         <span style="color:var(--ink-3);font-weight:600">Gray</span>: could still be luck. Miami is labeled, whatever its color.<br>
         <span style="display:inline-block;width:14px;height:6px;border-radius:3px;background:var(--funnel);vertical-align:middle;margin-right:4px"></span><strong>Light band</strong>: how far a typical defense can land from the line by luck alone (90% of the time).<br>
         Source: NBA.com shot locations; expected values use 2025-26 league make rates by zone.</p>
@@ -460,7 +460,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     <ul>
       <li><strong>Data:</strong> every regular-season shot from the <a href="https://www.nba.com/stats">NBA.com</a> statistics, via the open-source <code>nba_api</code> client: 2025-26, and 2026-27 through Oct 27 (4 Heat games), matching the games in Kram's article.</li>
       <li><strong>Expected eFG%:</strong> each shot is valued at the league's 2025-26 make rate for its zone (at the rim, rest of the paint, midrange, corner 3, above-the-break 3), times 1.5 for threes. It knows location, not defender distance, shot type or shooter.</li>
-      <li><strong>Chance:</strong> the gap's <button type="button" class="term" data-term="se">standard error</button> comes from the shot-by-shot spread (3.3 points for Miami's opponents). The midrange swing is a 90% range around the league rate on 42 shots. With 30 defenses, two or three will land beyond 2 standard errors by chance alone, so a colored dot this early is a "watch this," not proof. Miami's rim-share gap is 4.1 standard errors; its opponents' shooting gap, 1.1. "Too big to be luck" = more than 2 standard errors; "close to" that line = at least 1.6.</li>
+      <li><strong>Chance:</strong> the gap's <button type="button" class="term" data-term="se">standard error</button> comes from the shot-by-shot spread (3.3 points for Miami's opponents). The midrange swing is a 90% range around the league rate on 42 shots. With 30 defenses, two or three will land beyond 2 standard errors by chance alone, so a colored dot this early is a "watch this," not proof. Miami's rim-share gap is 4.1 standard errors; its opponents' shooting gap, 1.1. "Too big to be luck" = more than 2 standard errors; "almost too big to be luck" = at least 1.6.</li>
       <li><strong>Carry-over:</strong> for each 2025-26 defense, its first 4 games vs the rest of its season, correlated across the 30 teams: −0.11 for opponent midrange percentage, −0.03 for opponent three-point percentage, 0.74 for opponents' share of shots at the rim.</li>
       <li><strong>Not checked:</strong> GeniusIQ's shot-quality and luck model (private tracking data) and Cleaning the Glass's filtered splits; we cite them, we don't reproduce them.</li>
     </ul>

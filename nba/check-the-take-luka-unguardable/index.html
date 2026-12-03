@@ -424,7 +424,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     <div class="prose">
       <h2>He makes shots an average player wouldn't</h2>
       <p>Not all shots are equal: a layup goes in about two times in three, a midrange jumper about two in five. So we value every shot he's taken at what the league makes from that spot this season. That gives what an average shooter would make on the same shots (his <button type="button" class="term" data-term="xefg">expected</button> rate). Dončić makes 11.7 points more than that. On 221 shots, a gap that big is too big to be luck.</p>
-      <p>The midrange is where it shows most. He's made 54.8% of 42 midrange shots; the league makes 39.6%. Half his shots (51.1%) are above-the-break threes, where his 39.8% (league: 34.4%) is good but within chance on 113 attempts. His share of shots from three is up from 47.6% last season to 56.1% now. That's a real change in where he shoots, too big to be luck.</p>
+      <p>The midrange is where it shows most. He's made 54.8% of 42 midrange shots; the league makes 39.6%. Half his shots (51.1%) are above-the-break threes, where his 39.8% (league: 34.4%) is good but could still be luck on 113 attempts. His share of shots from three is up from 47.6% last season to 56.1% now. That's a real change in where he shoots, too big to be luck.</p>
     </div>
     <figure id="chart-don-i-s-shooting-by-zone-through-nov-6" class="figure" style="margin:0">
       <div class="fig-head"><div>
@@ -435,7 +435,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
       <div class="chart" id="zbars"></div>
       <p class="source"><strong>Court</strong>: the five shot zones (both corners count as Corner 3). Each label shows his FG% there, then how many shots and the league's FG%.<br>
         <span class="amber">Orange</span> chip: better than the league by too much to be <button type="button" class="term" data-term="se">luck</button> for that many shots.<br>
-        <span style="font-weight:600"><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--edge);margin-right:5px;vertical-align:1px"></i>Light orange</span> chip: close to that line.<br>
+        <span style="font-weight:600"><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--edge);margin-right:5px;vertical-align:1px"></i>Light orange</span> chip: almost too big to be luck.<br>
         No chip: could still be luck, or fewer than 10 shots.<br>
         <span style="color:var(--navy);font-weight:600">Teal bars</span>: Dončić's FG%.<br>
         <strong>Tick mark</strong>: league FG% in that zone.<br>
@@ -451,7 +451,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
       </div></div>
       <div class="chart" id="board"></div>
       <p class="source"><span class="amber">Orange</span>: too big to be <button type="button" class="term" data-term="se">luck</button> for his number of shots.<br>
-        <span style="font-weight:600"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--edge);margin-right:5px;vertical-align:1px"></i>Light orange</span>: close to that line.<br>
+        <span style="font-weight:600"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--edge);margin-right:5px;vertical-align:1px"></i>Light orange</span>: almost too big to be luck.<br>
         <span style="color:var(--ink-3);font-weight:600">Gray</span>: could still be luck.<br>
         <strong>Dots</strong>: one per player (78); Dončić is labeled.<br>
         Expected values: this season's league make rate in each zone, times 1.5 for threes.<br>
@@ -473,7 +473,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
       </div></div>
       <div class="chart" id="ranges"></div>
       <p class="source"><span class="amber">Orange dot</span>: the band clears zero, so the gap is too big to be luck.<br>
-        <span style="color:var(--ink-3);font-weight:600">Gray dot</span>: the band crosses zero, so the gap could easily be luck.<br>
+        <span style="color:var(--ink-3);font-weight:600">Gray dot</span>: the band crosses zero, so the gap could still be luck.<br>
         <span style="display:inline-block;width:14px;height:6px;border-radius:3px;background:var(--funnel);vertical-align:middle;margin-right:4px"></span><strong>Band</strong>: the range <button type="button" class="term" data-term="se">luck</button> alone could produce.<br>
         Last season: 1,457 shots. This season: 221.<br>
         Each season's shots are valued at that season's own league make rates.</p>
@@ -493,13 +493,13 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
       </div></div>
       <div class="chart" id="oo"></div>
       <p class="source"><span class="amber">Orange</span>: too big to be <button type="button" class="term" data-term="se">luck</button> by the usual math.<br>
-        <span style="font-weight:600"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--edge);margin-right:5px;vertical-align:1px"></i>Light orange</span>: close to that line.<br>
+        <span style="font-weight:600"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--edge);margin-right:5px;vertical-align:1px"></i>Light orange</span>: almost too big to be luck.<br>
         <span style="color:var(--ink-3);font-weight:600">Gray</span>: could still be luck.<br>
         <strong>Dots</strong>: one per qualified player (309); Dončić and the leader are labeled.<br>
         <strong><button type="button" class="term" data-term="onoff">On vs. off</button></strong>: the team's <button type="button" class="term" data-term="net">points scored minus allowed per 100 trips</button> with him on the floor, minus the same without him.<br>
         Source: NBA.com box scores (plus-minus and possessions).</p>
     </figure>
-    <p class="callout">Lowe's take holds up where it matters: Dončić carries more of his offense than anyone and makes shots an average player wouldn't, and he did both last season too. What's not proven is the leap. The jump from 33.5 to 40.1 points a game leans on shooting that's within chance of his own normal, so expect something closer to last year's Luka. That's still the league's heaviest load, carried by an elite shot-maker.</p>
+    <p class="callout">Lowe's take holds up where it matters: Dončić carries more of his offense than anyone and makes shots an average player wouldn't, and he did both last season too. What's not proven is the leap. The jump from 33.5 to 40.1 points a game leans on a jump over his own normal shooting that could still be luck, so expect something closer to last year's Luka. That's still the league's heaviest load, carried by an elite shot-maker.</p>
   </section>
 
   <section class="method">
@@ -508,7 +508,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
       <li><strong>Data:</strong> NBA.com box scores and shot locations via the open-source <code>nba_api</code> client, 2025-26 and 2026-27 through Nov 6. The numbers are frozen at that date from the site's Player Profile and Hot and Cold Shooters dashboards, which use the same data and math.</li>
       <li><strong>Usage:</strong> the NBA's per-game usage (share of team plays a player finishes while on the floor), weighted by minutes. A move of 4+ points counts as a role change.</li>
       <li><strong>Where the points come from:</strong> points = 2 × true shooting × shooting chances (FGA + 0.44 × FTA), all from season totals. Volume = the change in chances at last season's true shooting; shooting = this season's chances times the change in true shooting.</li>
-      <li><strong>Shot making:</strong> actual eFG% minus expected eFG%, where each shot is valued at its own season's league make rate for its zone (rim, rest of paint, midrange, corner 3, above-the-break 3). It knows location, not defender distance or shot type. Its <button type="button" class="term" data-term="se">standard error</button> comes from the shot-by-shot spread (4.3 pp this season, 1.6 last season); the gap with himself combines both (4.6 pp). "Too big to be luck" = more than 2 standard errors; "close to" that line = at least 1.6. His shot making is 2.7 standard errors this season and 3.6 last; the gap with himself, 1.3; the rise in his share of threes, 2.4.</li>
+      <li><strong>Shot making:</strong> actual eFG% minus expected eFG%, where each shot is valued at its own season's league make rate for its zone (rim, rest of paint, midrange, corner 3, above-the-break 3). It knows location, not defender distance or shot type. Its <button type="button" class="term" data-term="se">standard error</button> comes from the shot-by-shot spread (4.3 pp this season, 1.6 last season); the gap with himself combines both (4.6 pp). "Too big to be luck" = more than 2 standard errors; "almost too big to be luck" = at least 1.6. His shot making is 2.7 standard errors this season and 3.6 last; the gap with himself, 1.3; the rise in his share of threes, 2.4.</li>
       <li><strong>On/off:</strong> on = 100 × his plus-minus ÷ his possessions; off = the Lakers' point differential without him, per 100 of their possessions without him. Luck band from a 14.4-point single-game spread in net rating; his 40.2-point gap is 4.1 standard errors. It doesn't adjust for teammates, opponents or garbage time, so it's shown as context, not proof.</li>
       <li><strong>Not checked:</strong> how closely each shot was contested (NBA tracking has defender-distance splits we haven't pulled yet) and private shot-quality models.</li>
     </ul>
@@ -593,7 +593,7 @@ function drawPts() {
     const tips = {
       total: `<b>${r.label}</b><br>${r.txt} points a game`,
       volume: `<b>More shooting chances</b><br>${D.pts.volume.toFixed(1)} points a game: the extra attempts (counting free-throw trips) at last season's efficiency.<br>A choice, not luck.`,
-      shooting: `<b>Better shooting</b><br>${D.pts.shooting.toFixed(1)} points a game: the same attempts at this season's higher true shooting.<br>Within chance of his own normal.`,
+      shooting: `<b>Better shooting</b><br>${D.pts.shooting.toFixed(1)} points a game: the same attempts at this season's higher true shooting.<br>Against his own normal, that could still be luck.`,
     };
     hover(host, g, tips[r.kind], x(r.b), cy);
   });
@@ -619,7 +619,7 @@ function drawZones() {
     const r = Z[k];
     const g = el("g", { tabindex: 0, "aria-label": `${r.label}: ${r.fg}% on ${r.n} shots vs league ${r.lgfg}%` }, s);
     el("path", { d, "fill-rule": "evenodd", fill: css("--funnel"), stroke: css("--surface"), "stroke-width": 4 }, g);
-    hover(host, g, `<b>${r.label}</b><br>Dončić: ${r.fg.toFixed(1)}% on ${r.n} shots (${r.share.toFixed(1)}% of his shots)<br>League: ${r.lgfg.toFixed(1)}%<br>Gap: ${fmt(r.fg - r.lgfg)} pp${r.tier === "few" ? " (under 10 shots: not judged)" : r.tier === "big" ? " (too big to be luck)" : r.tier === "near" ? " (close to too big to be luck)" : " (could still be luck)"}`, 0, 0);
+    hover(host, g, `<b>${r.label}</b><br>Dončić: ${r.fg.toFixed(1)}% on ${r.n} shots (${r.share.toFixed(1)}% of his shots)<br>League: ${r.lgfg.toFixed(1)}%<br>Gap: ${fmt(r.fg - r.lgfg)} pp${r.tier === "few" ? " (under 10 shots: not judged)" : r.tier === "big" ? " (too big to be luck)" : r.tier === "near" ? " (almost too big to be luck)" : " (could still be luck)"}`, 0, 0);
   });
   const line = css("--ink-3"), L = (x1, y1, x2, y2) => el("line", { x1, y1, x2, y2, stroke: line, "stroke-width": 1.5 }, s);
   L(-250, -47.5, 250, -47.5); el("circle", { cx: 0, cy: 0, r: 7.5, fill: "none", stroke: line, "stroke-width": 1.5 }, s); L(-30, -7.5, 30, -7.5);
