@@ -94,6 +94,15 @@ def root_of(html, path):
     return "" if root in ("", "./") else (root if root.endswith("/") else root + "/")
 
 
+SITE_CSS = re.compile(r'<link\b[^>]*href="[^"]*assets/site\.css"', re.I)
+
+
+def uses_site_css(html):
+    """A real link to site.css (which imports colors.css). Stories mention "assets/site.css" in comments
+    copied from the header and Save tools, so the bare text doesn't count."""
+    return bool(SITE_CSS.search(html))
+
+
 def styles(html):
     return re.finditer(r"(<style[^>]*>)(.*?)(</style>)", html, re.S)
 
@@ -102,7 +111,7 @@ def apply(html, path):
     """The page converted, or None if the tool doesn't touch it."""
     if 'http-equiv="refresh"' in html or "<head" not in html:
         return None
-    if "assets/site.css" in html and not any(carries_tokens(m.group(2)) for m in styles(html)):
+    if uses_site_css(html) and not any(carries_tokens(m.group(2)) for m in styles(html)):
         return None  # a site page: site.css imports colors.css
     root = root_of(html, path)
     if root is None:
@@ -124,7 +133,7 @@ def problems(html, path):
     out = []
     if any(carries_tokens(m.group(2)) for m in styles(html)):
         out.append("carries its own copy of the shared colors")
-    if "assets/site.css" not in html and root_of(html, path) is not None and START not in html:
+    if not uses_site_css(html) and root_of(html, path) is not None and START not in html:
         out.append("doesn't link assets/colors.css")
     return out
 
