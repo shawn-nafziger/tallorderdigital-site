@@ -1,0 +1,1955 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem("tod-theme");document.documentElement.dataset.theme=t==="light"||t==="dark"?t:"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<script>try{if(!sessionStorage.getItem("tod-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("tod-intro");setTimeout(function(){if(!window.todIntroStarted)document.documentElement.classList.remove("tod-intro")},2000)}}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Influenced Who in Soul, R&amp;B and Hip-Hop: An Interactive Map · Tall Order Digital</title>
+<meta name="description" content="63 of the 64 R&amp;B and hip-hop artists on this map who started recording since 1978 trace back to 1920s–&#x27;50s gospel, blues or jazz singers in three steps or fewer.">
+<link rel="canonical" href="https://tallorderdigital.com/culture/soul-rnb-influence-map/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tall Order Digital">
+<meta property="og:title" content="Who influenced who in soul, R&amp;B and hip-hop">
+<meta property="og:description" content="63 of the 64 R&amp;B and hip-hop artists on this map who started recording since 1978 trace back to 1920s–&#x27;50s gospel, blues or jazz singers in three steps or fewer.">
+<meta property="og:url" content="https://tallorderdigital.com/culture/soul-rnb-influence-map/">
+<meta property="og:image" content="https://tallorderdigital.com/culture/soul-rnb-influence-map/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A dark circular map of 137 soul, R&amp;B and hip-hop artists as colored dots, 1920s singers at the center and 2010s stars at the edge, joined by hundreds of thin lines that show who drew on whose music.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Who influenced who in soul, R&amp;B and hip-hop">
+<meta name="twitter:description" content="63 of the 64 R&amp;B and hip-hop artists on this map who started recording since 1978 trace back to 1920s–&#x27;50s gospel, blues or jazz singers in three steps or fewer.">
+<meta name="twitter:image" content="https://tallorderdigital.com/culture/soul-rnb-influence-map/share.png">
+<meta name="twitter:image:alt" content="A dark circular map of 137 soul, R&amp;B and hip-hop artists as colored dots, 1920s singers at the center and 2010s stars at the edge, joined by hundreds of thin lines that show who drew on whose music.">
+<meta name="theme-color" content="#141316">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../assets/brand/tod-app-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/brand/tod-app-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Site-shell tokens, dark by default (the site opens dark); the light-frame block below swaps them for light */
+  --ink-2:#c3c2b7;--ink-3:#8d8b85;--rule:#2e2c33;--surface:#1b1a1e;--amber:#e8b04b;--ghost:#4a4750;--navy:#9cc3ff;--funnel:rgba(232,176,75,.25);
+  --logo-2:#7FC4D6;--logo-3:#4F8D9E;--logo-4:#2E6272;--logo-ink:#F3F4EF;--logo-sub:#DDDAD3;
+  --font-body:"Instrument Sans","Segoe UI",system-ui,sans-serif;--font-data:"IBM Plex Mono",ui-monospace,monospace;--font-display:"Barlow Semi Condensed",sans-serif;
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  --bg:#141316;--bg2:#1b1a1e;--line:#2e2c33;--ink:#f0efec;--ink2:#c3c2b7;--ink3:#8d8b85;--hot:#e8b04b;--link:#f0c674;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(1100px 560px at 78% -12%,#2a2112 0%,transparent 60%),var(--bg);color:var(--ink);font:400 16.5px/1.6 var(--font-body);min-height:100vh}
+a{color:var(--link)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.col{max-width:760px}
+h1{font:700 clamp(34px,5.4vw,62px)/1.04 var(--f-display);letter-spacing:-.02em;margin:22px 0 18px;max-width:1040px;text-wrap:balance}
+h1 span{background:linear-gradient(90deg,#f0c674,#e8875a 55%,#b9a2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.answer{font-size:clamp(17px,2vw,19.5px);color:var(--ink);max-width:780px;margin:0 0 12px}
+.deck{font-size:clamp(16px,2vw,18px);color:var(--ink2);max-width:740px;margin:14px 0 18px}
+.deck p{margin:0 0 10px}
+.byline,.meta{font:400 13px var(--font-data);color:var(--ink3);margin:0 0 6px}
+.crumbrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 0}
+.crumbs{font:400 13px var(--font-body);color:var(--ink3)}
+.crumbs a{color:var(--ink2);text-decoration:none}.crumbs a:hover{text-decoration:underline}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.story{background:linear-gradient(180deg,rgba(60,48,26,.45),rgba(30,26,22,.45));border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:22px 0 14px;min-height:118px}
+.story .n{font:500 11px var(--font-data);letter-spacing:.08em;text-transform:uppercase;color:var(--hot)}
+.story p{margin:0;color:var(--ink2);font-size:15.5px;max-width:820px}
+.story p b{color:var(--ink)}
+.story .step h2{font:700 22px/1.2 var(--f-display);margin:4px 0 4px;color:var(--ink)}
+.js .story .step{display:none}.js .story .step.on{display:block}
+.story .step + .step{margin-top:18px}.js .story .step + .step{margin-top:0}
+.stepnav{display:none;align-items:center;gap:8px;margin-top:14px}
+.js .stepnav{display:flex}
+.dots{display:flex;gap:6px;margin-right:6px}
+.dots button{all:unset;cursor:pointer;width:10px;height:10px;border-radius:50%;background:#3a3740;padding:0}
+.dots button[aria-current="true"]{background:var(--hot);box-shadow:0 0 10px rgba(232,176,75,.6)}
+.navbtn{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--ink);font-size:18px;background:var(--bg2)}
+.navbtn:disabled{opacity:.4;cursor:default}
+.navbtn.primary{background:var(--hot);color:#1d1404;border-color:var(--hot);width:auto;padding:0 20px;border-radius:999px;font:600 15px var(--font-body)}
+@media (max-width:720px){.stepnav{justify-content:space-between}}
+h2.sec{font:700 26px/1.2 var(--f-display);margin:46px 0 10px;text-wrap:balance}
+.prose{max-width:720px;color:var(--ink2)}
+.prose b{color:var(--ink)}
+p.prose{margin:0 0 12px}
+.tw{overflow-x:auto}
+.tw.tall{max-height:520px;overflow-y:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0 10px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right}
+th{font:500 11px var(--font-data);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);vertical-align:bottom;position:sticky;top:0;background:var(--bg)}
+th:first-child,td:first-child{text-align:left}
+td{font:400 13px var(--font-data);color:var(--ink2)}
+td.l{text-align:left;font-family:var(--font-body);font-size:14px}
+td:first-child{color:var(--ink);font-family:var(--font-body);font-size:14.5px;white-space:nowrap}
+caption{caption-side:top;text-align:left;font-size:14px;color:var(--ink2);padding:0 0 8px}
+details{border-top:1px solid var(--line);padding:6px 0;margin-top:26px}
+summary{cursor:pointer;font:600 15px var(--font-body);padding:12px 0;min-height:44px}
+.who-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:12px 0;padding:0;list-style:none}
+.who-grid a{display:flex;justify-content:space-between;gap:8px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none;color:var(--ink)}
+.who-grid a small{color:var(--ink3);font:400 12px var(--font-data);align-self:center}
+.who-grid a:hover{border-color:var(--hot)}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0}
+.related a{display:block;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.related a span{display:block;font-size:13.5px;color:var(--ink2);margin-top:4px}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--hot);color:#1d1404;border-radius:999px;padding:11px 20px;font:600 15px var(--font-body);text-decoration:none;margin:10px 0 6px}
+[data-theme="light"] .cta{color:#fff}
+ul.links-list,ol.chain{padding-left:20px;color:var(--ink2);max-width:720px}
+ul.links-list>li,ol.chain>li{margin:0 0 14px}
+ul.links-list b,ol.chain b{color:var(--ink)}
+.src{font-size:13px;color:var(--ink3)}
+.src a{color:var(--ink2)}
+ul.songs{margin:4px 0 0;padding-left:18px;font-size:14px}
+ul.songs a{color:var(--ink2)}
+/* Site chrome: shared with the rest of tallorderdigital.com */
+.site-bar, .site-foot { max-width: 860px; margin: 0 auto; }
+.site-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0 14px; border-bottom: 1px solid var(--rule); }
+.site-bar a { color: inherit; text-decoration: none; }
+.site-bar a:hover { color: var(--amber); }
+.site-bar a:focus-visible, .site-foot a:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 2px; }
+.site-nav { display: flex; gap: 18px; font: 500 12px/1 var(--font-data); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+/* Phone: with three nav items, the header wraps under the logo (same rule as assets/site.css). */
+@media (max-width: 420px) { .site-bar { flex-wrap: wrap; gap: 4px 8px; } .site-nav { gap: 12px; letter-spacing: .08em; margin-left: auto; } }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+.brand .mark { width: 42px; height: 42px; flex: none; }
+.mark .m-o { fill: #f99a2b; }
+.mark .m-2 { fill: var(--logo-2); }
+.mark .m-3 { fill: var(--logo-3); }
+.mark .m-4 { fill: var(--logo-4); }
+.wm { display: grid; line-height: 1; font-family: var(--font-display); text-transform: uppercase; }
+.wm-1 { color: var(--logo-ink); font-weight: 700; font-size: 23px; letter-spacing: .01em; white-space: nowrap; }
+.wm-2 { font-weight: 600; font-size: 8.4px; letter-spacing: .52em; color: var(--logo-sub); margin: 3px 0 0 2px; }
+.site-foot { border-top: 1px solid var(--rule); padding: 20px 0 40px; display: grid; gap: 6px; font: 400 12px/1.5 var(--font-data); color: var(--ink-3); }
+.site-foot a { color: var(--ink-2); }
+/* Showpiece overrides of the shared chrome: wider column, side padding, footer centered */
+.site-bar, .site-foot { max-width: 1136px; padding-left: 22px; padding-right: 22px; box-sizing: content-box; }
+@media (max-width: 1180px) { .site-bar, .site-foot { margin-left: 0; margin-right: 0; max-width: none; } }
+.site-foot { margin-top: 50px; text-align: center; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.subscribe .kicker { font: 500 12px/1.2 var(--font-data); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 0; }
+.subscribe h2 { font: 700 clamp(26px, 4vw, 32px)/.95 var(--font-display); text-transform: uppercase; margin: 0; }
+/* this page's <main> is not a grid, so space the end-of-story parts here (the shared rules assume a 56px grid gap) */
+main .share-row { margin: 44px 0 20px; }
+main .subscribe.sub-end { margin-top: 0; }
+.site-foot p { margin: 0; }
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.explorer{color-scheme: dark; --bg: #141316; --surface: #1b1a1e; --line: #2e2c33; --ink: #f0efec; --ink-2: #c3c2b7; --ink-3: #8d8b85; --accent: #e8b04b; --f-display: "Fraunces", Georgia, "Times New Roman", serif; --f-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif; --c-roots:#3987e5; --c-rnb:#d95926; --c-soul:#199e70; --c-funk:#c98500; --c-smooth:#d55181; --c-nj:#0ca30c; --c-hh:#9085e9; --c-neo:#e66767; --c-prod:#a8a69c;}
+.explorer *{box-sizing: border-box;}
+.explorer{height: 100%; margin: 0;}
+.explorer{background: var(--bg); color: var(--ink); font: 15px/1.5 var(--f-body);}
+.explorer a{color: var(--accent); text-underline-offset: 2px;}
+.explorer button,.explorer input{font: inherit; color: inherit;}
+.explorer :focus-visible{outline: 2px solid var(--accent); outline-offset: 2px;}
+.explorer .xapp{height: 100%; display: grid; grid-template-rows: auto 1fr;}
+.explorer .xhead{display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 12px 20px; border-bottom: 1px solid var(--line);}
+.explorer .brand{display: flex; align-items: baseline; gap: 10px;}
+.explorer .brand .bname{font: 700 22px/1.1 var(--f-display); margin: 0; letter-spacing: -0.01em;}
+.explorer .ctitle{padding: 12px 20px 0;}
+.explorer .ctitle h2{font: 600 17px/1.3 var(--f-body); margin: 0; text-wrap: balance;}
+.explorer .ctitle p{margin: 2px 0 0; font-size: 13px; color: var(--ink-2); max-width: 90ch;}
+.explorer .lede b{color: var(--ink); font-weight: 600;}
+.explorer .xpanel details{margin-top: 24px; font-size: 13px; color: var(--ink-3);}
+.explorer .xpanel summary{cursor: pointer; color: var(--ink-2); font-weight: 600;}
+.explorer .xpanel details p{max-width: 65ch;}
+.explorer .finding{color: var(--ink); font-size: 16px; margin: 10px 0 0; max-width: 65ch;}
+.explorer .brand span{color: var(--ink-3); font-size: 12px; letter-spacing: .08em; text-transform: uppercase;}
+.explorer .trail{display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 13px; color: var(--ink-3); flex: 1 1 280px; min-width: 0;}
+.explorer .trail button{background: none; border: 0; padding: 2px 4px; border-radius: 4px; color: var(--ink-2); cursor: pointer;}
+.explorer .trail button:hover{color: var(--ink); background: var(--line);}
+.explorer .trail button[aria-current="true"]{color: var(--accent); font-weight: 600;}
+.explorer .trail .sep{color: var(--ink-3);}
+.explorer .search{position: relative;}
+.explorer .search input{width: 220px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px;}
+.explorer .search input::placeholder{color: var(--ink-3);}
+.explorer .xmain{display: grid; grid-template-columns: minmax(0,1fr) 380px; min-height: 0;}
+.explorer .xstage{position: relative; min-height: 0; display: grid; grid-template-rows: auto auto 1fr auto;}
+.explorer .key{display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 8px 20px 12px; font-size: 12.5px; color: var(--ink-2); border-top: 1px solid var(--line);}
+.explorer .key .k{display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;}
+.explorer .key .sep{width: 1px; height: 14px; background: var(--line);}
+.explorer .key .hint2{margin-left: auto; color: var(--ink-3); font-size: 12px;}
+.explorer .filters{display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 20px 0; font-size: 13px; color: var(--ink-3);}
+.explorer .chip{display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); border-radius: 999px; padding: 4px 12px 4px 10px; cursor: pointer;}
+.explorer .chip[aria-pressed="false"]{opacity: .45;}
+.explorer .chip svg{display: block;}
+.explorer #reset{margin-left: auto;}
+.explorer .chip.btn{padding: 4px 12px;}
+.explorer svg#chart{width: 100%; height: 100%; display: block; touch-action: none;}
+.explorer .hint{display: none;}
+.explorer .xpanel{border-left: 1px solid var(--line); background: var(--surface); overflow-y: auto; padding: 20px 22px 32px;}
+.explorer .xpanel h1,.explorer .xpanel h2{font: 500 30px/1.1 var(--f-display); margin: 0 0 6px; text-wrap: balance; letter-spacing: -0.01em;}
+.explorer .xpanel h3{font-size: 16px; color: var(--ink); margin: 26px 0 4px; font-weight: 600; text-wrap: balance;}
+.explorer .meta{color: var(--ink-2); font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center;}
+.explorer .dot{width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none;}
+.explorer .desc{color: var(--ink-2); margin: 10px 0 0; max-width: 65ch;}
+.explorer .song{margin-top: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;}
+.explorer .song small{display: block; color: var(--ink-3); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;}
+.explorer .song em{font-family: var(--f-display); font-size: 17px;}
+.explorer .links{display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; font-size: 14px;}
+.explorer .conn{list-style: none; padding: 0; margin: 0; display: grid; gap: 2px;}
+.explorer .conn li{padding: 8px 8px; border-radius: 8px; display: grid; grid-template-columns: 22px 1fr; gap: 2px 8px;}
+.explorer .conn li:hover{background: #24222a;}
+.explorer .conn .who{background: none; border: 0; padding: 0; text-align: left; cursor: pointer; font-weight: 600; color: var(--ink);}
+.explorer .conn .who:hover{color: var(--accent);}
+.explorer .conn .yr{color: var(--ink-3); font-weight: 400; font-variant-numeric: tabular-nums; margin-left: 6px;}
+.explorer .conn .note{grid-column: 2; color: var(--ink-2); font-size: 13px;}
+.explorer .conn .src{grid-column: 2; font-size: 12px; color: var(--ink-3);}
+.explorer .conn .ico{padding-top: 6px;}
+.explorer .tag{display: inline-block; font-size: 11px; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; margin-right: 6px; color: var(--ink-2);}
+.explorer .tag.need{border-style: dashed; color: var(--ink-3);}
+.explorer .evs{grid-column: 2; list-style: none; margin: 4px 0 0; padding: 0; font-size: 13px; color: var(--ink-2); display: grid; gap: 3px;}
+.explorer .evs li{padding: 0; display: block;}
+.explorer .evs a{color: var(--ink-2); text-decoration-color: var(--ink-3);}
+.explorer .evs a:hover{color: var(--accent);}
+.explorer .more{grid-column: 2; font-size: 12px; color: var(--ink-3);}
+.explorer .empty{color: var(--ink-3); font-size: 14px;}
+.explorer .lede{color: var(--ink-2); max-width: 65ch;}
+.explorer .starts{display: flex; flex-wrap: wrap; gap: 8px;}
+.explorer .starts button{border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 6px 12px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center;}
+.explorer .starts button:hover{border-color: var(--accent);}
+.explorer .stats{display: grid; grid-template-columns: repeat(3,1fr); gap: 8px;}
+.explorer .stat{border: 1px solid var(--line); border-radius: 8px; padding: 10px;}
+.explorer .stat b{display: block; font: 600 24px/1.1 var(--f-display); font-variant-numeric: tabular-nums;}
+.explorer .stat span{font-size: 12px; color: var(--ink-3);}
+.explorer .legend{display: grid; gap: 6px; font-size: 13px; color: var(--ink-2);}
+.explorer .legend div{display: flex; align-items: center; gap: 10px;}
+.explorer .fine{font-size: 12.5px; color: var(--ink-3); max-width: 65ch;}
+.explorer .ring{fill: none; stroke: var(--line); stroke-dasharray: 2 4;}
+.explorer .ring-label{fill: var(--ink-3); font-size: 10.5px; font-variant-numeric: tabular-nums;}
+.explorer .sector-label{fill: var(--ink-2); font-size: 12px; font-weight: 600;}
+.explorer .edge{fill: none; stroke-width: 1.2;}
+.explorer .node .mark{stroke: var(--surface); stroke-width: 2; cursor: pointer;}
+.explorer .node text{fill: var(--ink-2); font-size: 11px; pointer-events: none; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round;}
+.explorer .node.big text{fill: var(--ink); font-weight: 600; font-size: 12px;}
+.explorer .node.center text{font: 500 22px var(--f-display); fill: var(--ink); stroke-width: 7px;}
+.explorer .node.center .mark{stroke: var(--accent); stroke-width: 3;}
+.explorer .node:focus{outline: none;}
+.explorer .node:focus-visible .mark{stroke: var(--accent); stroke-width: 3;}
+.explorer .side-label{fill: var(--ink-3); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600;}
+.explorer .tip{position: absolute; pointer-events: none; background: #26242b; border: 1px solid #3a3740; border-radius: 8px; padding: 8px 10px; font-size: 13px; max-width: 280px; color: var(--ink); box-shadow: 0 6px 20px rgba(0,0,0,.4); opacity: 0; transition: opacity .12s;}
+.explorer .tip b{font-weight: 600;}
+.explorer .edge-label{fill: var(--ink-3); font-size: 11.5px; font-weight: 600; letter-spacing: .02em; paint-order: stroke; stroke: var(--bg); stroke-width: 4px;}
+.explorer .pathform{display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px;}
+.explorer .pathform .pick{position: relative; display: grid; gap: 3px;}
+.explorer .pathform label{font-size: 12px; color: var(--ink-3);}
+.explorer .pathform input{width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px;}
+.explorer .pathform input::placeholder{color: var(--ink-3);}
+.explorer .examples{display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;}
+.explorer .examples button{border: 1px dashed var(--line); background: none; border-radius: 999px; padding: 5px 11px; cursor: pointer; color: var(--ink-2); font-size: 13px;}
+.explorer .examples button:hover{border-color: var(--accent); color: var(--ink);}
+.explorer ol.steps{margin: 10px 0 0; padding-left: 22px; display: grid; gap: 14px;}
+.explorer ol.steps li::marker{color: var(--accent); font-weight: 700;}
+.explorer ol.steps .step{font-weight: 600; color: var(--ink);}
+.explorer ol.steps .note,.explorer ol.steps .src{font-size: 13px; color: var(--ink-2); margin-top: 3px;}
+.explorer ol.steps .evs{margin-top: 3px;}
+.explorer .hover-label{fill: var(--ink); font-size: 13px; font-weight: 600; paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round;}
+.explorer .tip .t2{color: var(--ink-2);}
+.explorer .sugg,.explorer #sugg{position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; right: 0; min-width: 240px; margin: 0; padding: 6px; list-style: none; background: #222026; border: 1px solid #3a3740; border-radius: 10px; box-shadow: 0 12px 32px rgba(0,0,0,.5); max-height: 340px; overflow-y: auto;}
+.explorer .sugg li,.explorer #sugg li{display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 7px; cursor: pointer; color: var(--ink);}
+.explorer .sugg li[aria-selected="true"],.explorer .sugg li:hover,.explorer #sugg li[aria-selected="true"],.explorer #sugg li:hover{background: #2f2c35;}
+.explorer .sugg li .yr,.explorer #sugg li .yr{margin-left: auto; color: var(--ink-3); font-size: 13px; font-variant-numeric: tabular-nums;}
+.explorer .sugg li mark,.explorer #sugg li mark{background: none; color: var(--accent); font-weight: 600;}
+.explorer .sugg .none,.explorer #sugg .none{color: var(--ink-3); cursor: default;}
+.explorer .search input::-webkit-search-cancel-button{filter: invert(.7);}
+@media (max-width: 900px){.explorer .xmain{grid-template-columns: 1fr; grid-template-rows: auto auto;}
+.explorer svg#chart{height: min(66vh, 600px);}
+.explorer .xpanel{border-left: 0; border-top: 1px solid var(--line); overflow: visible;}
+.explorer .xapp{height: auto;}
+.explorer .xhead{padding: 10px 16px; gap: 8px 12px;}
+.explorer .brand span{display: none;}
+.explorer .search{flex: 1 1 100%; order: 3;}
+.explorer .search input{width: 100%; font-size: 16px; padding: 10px 12px;}
+.explorer .trail{flex-basis: auto;}
+.explorer .filters{flex-wrap: nowrap; overflow-x: auto; padding: 10px 16px 4px; scrollbar-width: none;}
+.explorer .filters::-webkit-scrollbar{display: none;}
+.explorer .chip{white-space: nowrap; flex: none;}
+.explorer .key{padding: 8px 16px 10px; gap: 6px 12px; font-size: 12px;}
+.explorer .key .hint2{margin-left: 0; flex-basis: 100%;}
+.explorer .xpanel{padding: 18px 16px 32px;}
+.explorer .xpanel h1,.explorer .xpanel h2{font-size: 26px;}
+.explorer svg#chart{touch-action: pan-y;}
+.explorer .node.center text{font-size: 16px; stroke-width: 6px;}
+.explorer .node.big text{font-size: 11px;}
+}
+@media (prefers-reduced-motion: reduce){.explorer .tip{transition: none;}
+}
+
+/* the explorer inside the page: a fixed-height card on wide screens, stacked on phones */
+.explorer{position:relative;background:transparent;font:15px/1.5 var(--f-body)}
+.explorer .xapp{height:min(86vh,880px);min-height:640px;background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.explorer #still{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
+.js .explorer:not(.live) .xapp,html:not(.js) .explorer .xapp{display:none}
+.explorer.live #still{display:none}
+.explorer .xpanel h2.ph{font:500 28px/1.1 var(--f-display);margin:0 0 6px;text-wrap:balance;letter-spacing:-.01em}
+.explorer .credit{font-size:12.5px;color:var(--ink-3);margin:8px 2px 0}
+.explorer .credit a{color:var(--ink-2)}
+@media (max-width:900px){.explorer .xapp{height:auto;min-height:0}.explorer .xpanel h2.ph{font-size:24px}}
+
+/* light-frame:start (Dec 3, 2026): light page around the dark explorer card */
+:root[data-theme="light"]{--ink-2:#4A403A;--ink-3:#6E645D;--rule:#DDDAD3;--surface:#ffffff;--amber:#9A5B00;--ghost:#CDC9C1;--navy:#0A3746;--funnel:rgba(154,91,0,.18);--logo-2:#0A3746;--logo-3:#366F80;--logo-4:#62A8BB;--logo-ink:#201914;--logo-sub:#4A403A;--bg:#F3F4EF;--bg2:#ffffff;--line:#DDDAD3;--ink:#201914;--ink2:#4A403A;--ink3:#6E645D;--hot:#9A5B00;--link:#8A4F00;color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+[data-theme="light"] body{background:var(--bg)}
+[data-theme="light"] h1 span{background:linear-gradient(90deg,#9A5B00,#B8452A 55%,#7A3FB0);-webkit-background-clip:text;background-clip:text}
+[data-theme="light"] .story{background:var(--bg2)}
+[data-theme="light"] .dots button{background:#D8D3CA}
+[data-theme="light"] .dots button[aria-current="true"]{background:var(--hot);box-shadow:none}
+[data-theme="light"] .navbtn.primary{color:#fff}
+[data-theme="light"] .explorer .xapp{box-shadow:0 18px 50px rgba(32,25,20,.18)}
+[data-theme="light"] .explorer .credit{color:var(--ink3)}
+[data-theme="light"] .explorer .credit a{color:var(--ink2)}
+/* light-frame:end */
+/* site-header:start */
+/* Site header (sitewide, Nov 2, 2026): pinned to the top while you scroll.
+   On phones (680px and narrower) it slides away while you scroll down and comes back as soon as you scroll up
+   (assets/site-header.js). Menu (Nov 16, 2026): Data stories ("Stories" on narrow phones), Weather, NBA, each with a
+   faint underline; then About, Subscribe (outlined; an envelope icon on phones), the Saved bookmark (once something
+   is saved), the search icon and the light/dark button. The menu itself is written by tools/apply-header.py.
+   Master copy: tallorderdigital-site/assets/site-header.css. Self-contained pages (stories, dashboards)
+   carry an inline copy written by tools/apply-header.py; edit this file, then re-run that tool. */
+:root { --header-h: 76px; }
+html { scroll-padding-top: calc(var(--header-h) + 12px); }
+.site-bar { position: sticky; top: 0; z-index: 40; background: var(--bg);
+  box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); transition: transform .2s ease; }
+.site-bar.is-away { transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) { .site-bar { transition: none; } }
+.nav-search { display: inline-grid; place-items: center; width: 44px; height: 44px; margin: -12px -10px -12px -6px;
+  border-radius: 50%; color: var(--ink-2); }
+.nav-search svg { width: 20px; height: 20px; }
+.site-bar .nav-search:hover { color: var(--amber); }
+.site-nav .nav-search[aria-current="page"] { color: var(--ink); box-shadow: none; padding-bottom: 0; }
+.site-bar .nav-search:focus-visible { outline: 2px solid var(--amber); outline-offset: -4px; }
+/* Saved (Nov 30, 2026): a bookmark linking to saved/, with how many stories and charts are saved in a small ink badge.
+   Hidden until the reader saves something (the line after it in the menu shows it before the page draws). */
+.site-nav .nav-saved { position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; margin: -12px -10px -12px -6px;
+  border-radius: 50%; color: var(--ink-2); }
+.site-nav .nav-saved[hidden] { display: none; }
+.nav-saved svg { width: 19px; height: 19px; }
+.nav-saved .n { position: absolute; top: 6px; right: 5px; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 8px;
+  background: var(--ink); color: var(--bg); font: 600 9.5px/15px var(--font-data, monospace); letter-spacing: 0; text-align: center; }
+.nav-saved .n:empty { display: none; }
+.site-bar .nav-saved:hover { color: var(--amber); }
+.site-nav .nav-saved[aria-current="page"] { color: var(--ink); box-shadow: none; padding-bottom: 0; }
+.site-nav .nav-saved[aria-current="page"] svg { fill: currentColor; }
+.site-bar .nav-saved:focus-visible { outline: 2px solid var(--amber); outline-offset: -4px; }
+/* The menu drops under the logo whenever it doesn't fit beside it (Nov 30, 2026). Story templates only wrapped at 420px
+   and under, so between about 420 and 600px the menu ran off the right edge, hiding Subscribe, search and the theme button. */
+.site-bar { flex-wrap: wrap; row-gap: 4px; }
+.site-bar .site-nav { margin-left: auto; }
+/* When the menu sits under the logo (under 780px, where it no longer fits beside it; Nov 30, 2026): 12px more space under
+   the logo, so the Saved badge doesn't crowd "DIGITAL", and the menu runs the full width, starting under the left edge
+   of the logo's orange bar and ending at the right margin (spread evenly on phones, 480px and under). */
+@media (max-width: 779px) {
+  .site-bar { row-gap: 16px; }
+  .site-bar .site-nav { flex: 1 1 100%; margin-left: 0; justify-content: space-between; }
+}
+/* Wider than a phone, spreading every item evenly leaves big gaps between the topics: keep the topics together on the
+   left and the site links on the right. */
+@media (min-width: 481px) and (max-width: 779px) {
+  .site-bar .site-nav { justify-content: flex-start; }
+  .site-bar .site-nav .nav-about { margin-left: auto; }
+}
+/* Subscribe (Nov 4, 2026): the one outlined menu item, so the weekly email is easy to find. Ink, never orange
+   (orange is reserved for data meaning). Text on wider screens, an envelope icon on phones. */
+.site-nav .nav-sub { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; margin: -8px 0;
+  border: 1px solid var(--ink-3); border-radius: 999px; color: var(--ink); }
+.nav-sub svg { display: none; width: 20px; height: 20px; }
+.site-bar .nav-sub:hover { color: var(--amber); border-color: var(--amber); }
+.site-nav .nav-sub[aria-current="page"] { box-shadow: none; padding-bottom: 7px; border-color: var(--ink); }
+.site-bar .nav-sub:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+@media (max-width: 680px) {
+  .site-nav .nav-sub { width: 44px; height: 44px; padding: 0; margin: -12px -6px; justify-content: center; border: 0; color: var(--ink-2); }
+  .nav-sub .t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .nav-sub svg { display: block; }
+  .site-nav .nav-sub[aria-current="page"] { color: var(--ink); padding-bottom: 0; }
+}
+/* The three topics (Nov 16, 2026): a faint underline under each, so "Data stories", "Weather" and "NBA" read as three
+   items rather than one run of words. The current section keeps its orange underline (aria-current rule in site.css). */
+.site-nav .nav-topic { padding-bottom: 4px; box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--ink-3) 35%, transparent); }
+.site-bar .site-nav .nav-topic:hover { box-shadow: inset 0 -1px 0 var(--amber); }
+.site-bar .site-nav .nav-topic[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--amber); }
+/* "Data stories" shortens to "Stories" where the menu would otherwise not fit on one line (its aria-label keeps the full name). */
+@media (max-width: 480px) { .nav-long { display: none; } }
+/* Thin divider before About (Nov 9, 2026): topics on the left, then About, Subscribe and the tools. */
+.site-nav .nav-about { position: relative; margin-left: 14px; }
+.site-nav .nav-about::before { content: ""; position: absolute; left: -17px; top: 50%; width: 1px; height: 16px; margin-top: -8px;
+  background: var(--ink-3); opacity: .55; pointer-events: none; }
+@media (max-width: 680px) {
+  .site-nav .nav-about { margin-left: 8px; }
+  .site-nav .nav-about::before { left: -11px; height: 14px; margin-top: -7px; }
+}
+/* Phones (420px and under) get a tighter menu, and the narrowest (360px and under) tighter still, so everything fits
+   on one row with the divider (Nov 23, 2026: tightened again after "Stories / Weather / NBA" ran 18px off a 320px
+   screen; Nov 30, 2026: again for the Saved bookmark). */
+@media (max-width: 420px) {
+  .site-bar .site-nav { gap: 8px; letter-spacing: .02em; }
+}
+@media (max-width: 360px) {
+  .site-bar .site-nav { gap: 6px; letter-spacing: 0; }
+  .site-bar .site-nav .nav-about { margin-left: 4px; }
+  .site-bar .site-nav .nav-about::before { left: -6px; }
+  /* Room for the Saved bookmark (Nov 30, 2026): the four icons get 38px boxes instead of 44px. */
+  .site-bar .site-nav .nav-sub, .site-bar .site-nav .nav-saved, .site-bar .site-nav .nav-search, .site-bar .theme-toggle { width: 38px; }
+}
+@media (max-width: 340px) { .site-bar .site-nav { gap: 4px; } }
+/* Animated logo intro: hide the static logo until assets/site-header.js takes over (home: the hero; elsewhere: the header logo). */
+.tod-intro .hero-logo .mark rect, .tod-intro .hero-logo .wm,
+.tod-intro body:not(:has(.hero-logo)) .site-bar .brand .mark rect,
+.tod-intro body:not(:has(.hero-logo)) .site-bar .brand .wm { opacity: 0; }
+/* First-visit light/dark tip (Dec 1, 2026; script in assets/site-header.js). Paper on dark pages, ink on light ones. */
+.theme-tip { position: fixed; z-index: 60; max-width: 260px; background: #f3f4ef; color: #201914; border-radius: 10px;
+  padding: 10px 34px 10px 13px; font: 500 14px/1.35 "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .35); cursor: pointer; animation: tod-tip-in .25s ease-out both; }
+[data-theme="light"] .theme-tip { background: #201914; color: #f3f4ef; }
+.theme-tip::before { content: ""; position: absolute; top: -7px; right: var(--arrow, 14px); width: 14px; height: 14px;
+  background: inherit; transform: rotate(45deg); border-radius: 2px; }
+.theme-tip .x { position: absolute; top: 6px; right: 9px; font-size: 17px; line-height: 1; opacity: .6; }
+@keyframes tod-tip-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .theme-tip { animation: none; } }
+/* site-header:end */
+/* theme-toggle:start */
+/* Light/dark button. Master copy: tallorderdigital-site/assets/site.css (.theme-toggle). */
+.theme-toggle { display: inline-grid; place-items: center; width: 44px; height: 44px; margin: -12px -12px -12px -6px; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; color: var(--ink-2); cursor: pointer; }
+.theme-toggle:hover { color: var(--amber); }
+.theme-toggle:focus-visible { outline: 2px solid var(--amber); outline-offset: -4px; }
+.theme-toggle svg { width: 20px; height: 20px; }
+.theme-toggle .i-sun { display: none; }
+.theme-toggle[data-showing="dark"] .i-sun { display: block; }
+.theme-toggle[data-showing="dark"] .i-moon { display: none; }
+/* theme-toggle:end */
+/* subscribe:start */
+/* Weekly-email signup (Buttondown). Same markup on the home page, subscribe/ and, later, the end of each story.
+   White card, ink button (orange is reserved for data meaning; the button turns Burnt/Orange on hover only). */
+.subscribe { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 24px; display: grid; gap: 12px; max-width: 640px; }
+.subscribe .kicker { margin: 0; }
+.subscribe h2 { font-size: clamp(26px, 4vw, 32px); }
+.subscribe .sub-dek { color: var(--ink-2); max-width: 34em; }
+.sub-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.sub-form input[type="email"] { flex: 1 1 220px; min-width: 0; min-height: 44px; padding: 10px 12px; font: 400 16px/1.2 var(--font-body);
+  color: var(--ink); background: var(--bg); border: 1px solid var(--ghost); border-radius: 6px; }
+.sub-form input[type="email"]::placeholder { color: var(--ink-3); }
+.sub-form button { min-height: 44px; padding: 10px 20px; font: 600 15px/1 var(--font-body); color: var(--bg); background: var(--ink);
+  border: 0; border-radius: 6px; cursor: pointer; }
+.sub-form button:hover { background: var(--amber); }
+.sub-form input:focus-visible, .sub-form button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.subscribe .sub-note { font: 400 12px/1.5 var(--font-data); color: var(--ink-3); }
+.subscribe .sub-note a { color: var(--ink-2); }
+.subscribe .sub-done { font-weight: 600; }
+.subscribe .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.subscribe.sub-end { margin-top: 8px; width: 100%; }
+.subscribe, .subscribe * { box-sizing: border-box; }
+/* subscribe:end */
+/* share:start */
+/* Share row at the end of each story, just above the subscribe card. Outlined ink button, so it ranks below
+   Subscribe (filled ink); orange only on hover and focus, as with the other buttons. */
+/* Story pages space <main>'s children 40-56px apart; the negative bottom margin keeps the row close to the card. */
+.share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; max-width: 640px; margin: 0 0 -28px; }
+.share-row.share-solo { margin: 0; }
+/* Stories whose sections carry their own side margins (the travel stories: sections with the class wrap and a 760px
+   column inside) leave the main element full width, so the tool wraps the share row and card in this matching column. */
+.story-end { box-sizing: border-box; max-width: 892px; margin: 0 auto; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.story-end .share-row { margin: 0 0 20px; } /* pages with no subscribe card below (the weird stat of the day) */
+.share-row .share-ask { margin: 0; color: var(--ink-2); }
+.share-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px; font: 600 15px/1 var(--font-body);
+  color: var(--ink); background: transparent; border: 1.5px solid var(--ink); border-radius: 6px; cursor: pointer; }
+.share-btn svg { width: 18px; height: 18px; flex: none; }
+.share-btn:hover { border-color: var(--amber); color: var(--amber); }
+.share-btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.share-row .share-msg { flex-basis: 100%; margin: 0; font: 400 13px/1.5 var(--font-data); color: var(--ink-2); overflow-wrap: anywhere; }
+/* Small Share button under a story's intro: reads like the byline it sits under (mono, secondary ink, underlined),
+   with a share icon and a 32px-tall hit area. */
+.share-top { margin: 8px 0 0; }
+.intro .share-top { margin-top: -6px; } /* travel intros lay out in grids with a 14px gap of their own */
+.share-top .share-btn { min-height: 32px; padding: 4px 0; gap: 6px; border: 0; border-radius: 0; font: 400 13px/1.4 var(--font-data);
+  color: var(--ink-3); text-decoration: underline; text-underline-offset: 3px; }
+.share-top .share-btn svg { width: 15px; height: 15px; }
+.share-top .share-btn:hover { color: var(--ink); }
+.share-top .share-msg:not([hidden]) { display: block; margin-top: 2px; font: 400 12px/1.5 var(--font-data); color: var(--ink-2); overflow-wrap: anywhere; }
+/* share:end */
+/* saved:start */
+/* Save buttons (Nov 24, 2026; script assets/saved.js). Under the intro, "Save" sits beside "Share" and reads the same way
+   (mono, secondary ink, underlined). At the end, "Save this story" is an outlined button beside "Share this story".
+   Each chart gets a bookmark icon at its top right (Nov 30, 2026). The bookmark icon fills in once saved.
+   Ink, never orange, except on hover and focus as with the other buttons. */
+.save-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 0; border: 0; border-radius: 0;
+  background: transparent; cursor: pointer; font: 400 13px/1.4 var(--font-data); color: var(--ink-3);
+  text-decoration: underline; text-underline-offset: 3px; }
+.save-btn svg { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.save-btn[aria-pressed="true"] svg { fill: currentColor; }
+.save-btn[aria-pressed="true"] { color: var(--ink-2); }
+.save-btn:hover { color: var(--ink); }
+.save-btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.share-top .save-btn { margin-left: 20px; }
+.share-row .save-btn { gap: 8px; min-height: 44px; padding: 10px 18px; font: 600 15px/1 var(--font-body); color: var(--ink);
+  text-decoration: none; border: 1.5px solid var(--ink); border-radius: 6px; }
+.share-row .save-btn svg { width: 18px; height: 18px; }
+.share-row .save-btn:hover { border-color: var(--amber); color: var(--amber); }
+/* Chart bookmark (Nov 30, 2026): an icon at the top right of each chart, floated beside its title. Hollow until saved,
+   filled once saved; the confirmation shows in a note at the bottom of the screen (.save-toast). */
+.save-btn.save-chart-btn { float: right; position: relative; z-index: 1; display: inline-grid; place-items: center; width: 36px; height: 36px;
+  min-height: 0; margin: -6px -8px 4px 12px; padding: 0; border-radius: 50%; color: var(--ink-3); text-decoration: none; }
+.save-btn.save-chart-btn svg { width: 18px; height: 18px; }
+.save-btn.save-chart-btn.save-corner { position: absolute; float: none; top: 10px; right: 10px; margin: 0; }
+.save-btn.save-chart-btn:hover, .save-btn.save-chart-btn[aria-pressed="true"] { color: var(--ink); }
+.save-btn.save-chart-btn:focus-visible { outline-offset: -4px; }
+.save-toast { position: fixed; z-index: 60; left: 50%; bottom: 20px; max-width: calc(100vw - 32px); margin: 0; padding: 10px 16px;
+  border-radius: 8px; background: var(--ink); color: var(--bg); font: 400 13px/1.45 var(--font-data); box-shadow: 0 6px 24px rgba(0,0,0,.25);
+  transform: translate(-50%, 12px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+.save-toast.on { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+.save-toast a { color: var(--bg); text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .save-toast { transition: none; } }
+.save-msg:not([hidden]) { display: block; margin: 2px 0 0; font: 400 12px/1.5 var(--font-data); color: var(--ink-2); overflow-wrap: anywhere; }
+.share-row .save-msg { flex-basis: 100%; margin: 0; font-size: 13px; }
+.save-msg a { color: var(--ink); text-underline-offset: 3px; }
+/* saved:end */
+</style>
+<!-- seo:start -->
+<meta property="article:published_time" content="2026-12-03">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tallorderdigital.com/culture/soul-rnb-influence-map/#article","headline":"Who influenced who in soul, R&B and hip-hop","description":"63 of the 64 R&B and hip-hop artists on this map who started recording since 1978 trace back to 1920s–&#x27;50s gospel, blues or jazz singers in three steps or fewer.","image":["https://tallorderdigital.com/culture/soul-rnb-influence-map/share.png"],"datePublished":"2026-12-03","dateModified":"2026-12-03","author":{"@id":"https://tallorderdigital.com/#shawn-nafziger"},"publisher":{"@id":"https://tallorderdigital.com/#organization"},"copyrightHolder":{"@id":"https://tallorderdigital.com/#organization"},"isAccessibleForFree":true,"inLanguage":"en-US","mainEntityOfPage":{"@id":"https://tallorderdigital.com/culture/soul-rnb-influence-map/#webpage"}},{"@type":"WebPage","@id":"https://tallorderdigital.com/culture/soul-rnb-influence-map/#webpage","url":"https://tallorderdigital.com/culture/soul-rnb-influence-map/","name":"Who influenced who in soul, R&B and hip-hop","description":"63 of the 64 R&B and hip-hop artists on this map who started recording since 1978 trace back to 1920s–&#x27;50s gospel, blues or jazz singers in three steps or fewer.","inLanguage":"en-US","isPartOf":{"@id":"https://tallorderdigital.com/#website"},"breadcrumb":{"@id":"https://tallorderdigital.com/culture/soul-rnb-influence-map/#breadcrumb"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tallorderdigital.com/"},{"@type":"ListItem","position":2,"name":"Data stories","item":"https://tallorderdigital.com/stories/"},{"@type":"ListItem","position":3,"name":"Who influenced who in soul, R&B and hip-hop","item":"https://tallorderdigital.com/culture/soul-rnb-influence-map/"}],"@id":"https://tallorderdigital.com/culture/soul-rnb-influence-map/#breadcrumb"},{"@type":"Organization","@id":"https://tallorderdigital.com/#organization","name":"Tall Order Digital","legalName":"Tall Order Digital LLC","url":"https://tallorderdigital.com/","logo":{"@type":"ImageObject","url":"https://tallorderdigital.com/assets/brand/tod-app-icon-512.png","width":512,"height":512}},{"@type":"Person","@id":"https://tallorderdigital.com/#shawn-nafziger","name":"Shawn Nafziger"}]}
+</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="site-bar">
+  <a class="brand" href="../../" aria-label="Tall Order Digital, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="6" width="18" height="88" rx="3" class="m-o"/><rect x="30" y="50" width="18" height="44" rx="3" class="m-2"/><rect x="54" y="60" width="18" height="34" rx="3" class="m-3"/><rect x="78" y="70" width="18" height="24" rx="3" class="m-4"/></svg><span class="wm"><span class="wm-1">Tall Order</span><span class="wm-2">Digital</span></span></a>
+  <nav class="site-nav" aria-label="Site"><a class="nav-topic" href="../../stories/" aria-label="Data stories" aria-current="page"><span class="nav-long">Data </span>stories</a><a class="nav-topic" href="../../weather/">Weather</a><a class="nav-topic" href="../../nba/">NBA</a><a class="nav-about" href="../../about/">About</a><a class="nav-sub" href="../../subscribe/"><span class="t">Subscribe</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg></a><a class="nav-saved" href="../../saved/" aria-label="Saved" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.6-6.5 4.6v-16a1 1 0 0 1 1-1z"/></svg><span class="n"></span></a><script>try{var s=JSON.parse(localStorage.getItem("tod-saved")||"[]"),a=document.currentScript.previousElementSibling;if(Array.isArray(s)&&s.length){a.hidden=false;a.querySelector(".n").textContent=s.length;a.setAttribute("aria-label","Saved ("+s.length+")")}}catch(e){}</script><a class="nav-search" href="../../search/" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a><button type="button" class="theme-toggle" aria-label="Switch theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button></nav>
+</header>
+
+<main class="wrap">
+
+  <div class="crumbrow"><nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> › <a href="../../stories/">Data stories</a> › Who influenced who in soul, R&amp;B and hip-hop</nav></div>
+  <h1>Who influenced who in <span>soul, R&amp;B and hip-hop</span></h1>
+  <p class="answer"><b>63 of the 64</b> R&amp;B (rhythm and blues) and hip-hop artists here who started since 1978 trace back to a 1920s–’50s gospel, blues or jazz singer in three steps or fewer. More artists drew on <b>Michael Jackson</b> than on anyone else.</p>
+  <p class="byline">By Shawn Nafziger · Published <time datetime="2026-12-03">Dec. 3, 2026</time> · Song data from <a href="https://genius.com">Genius</a>; influences from Wikipedia and music histories</p>
+  <!-- share-top:start --><p class="share-top"><button type="button" class="share-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share</button><button type="button" class="save-btn" data-save="page" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.6-6.5 4.6v-16a1 1 0 0 1 1-1z"/></svg><span class="save-t">Save</span></button><span class="share-msg" role="status" hidden></span><span class="save-msg" role="status" hidden></span></p><!-- share-top:end -->
+  <div class="deck">
+    <p>This map follows one family tree of Black American music: 137 singers, groups, rappers and producers, joined by 1,199 documented links. It runs from gospel and blues singers of the 1920s to R&amp;B stars of the 2010s.</p>
+    <p>A link can be a song that samples or covers an older record, or a producer or writer credit. It can also be two artists on the same song, family or bandmates, or an artist naming another as an influence. Every link has a source you can check.</p>
+    <p>Search for an artist you love, or tap any dot, and follow the lines back to see where their sound came from.</p>
+  </div>
+
+  <section class="story" aria-live="polite">
+    <div class="steps">
+      <article class="step on">
+        <div class="n">1 of 5</div>
+        <h2>Where does today’s R&amp;B come from?</h2>
+        <p>Mostly from the gospel, blues and jazz singers at the center of this map. Each dot is an artist, placed by the year they started recording: the 1920s in the middle, the 2010s at the edge. Each line is a documented link, so most lines run outward, from an older artist to a newer one. <b>63 of the 64</b> R&amp;B and hip-hop artists here who started since 1978 trace back to those early singers in three steps or fewer. Hover over a dot, or tap it, to see who it is.</p>
+      </article>
+      <article class="step">
+        <div class="n">2 of 5</div>
+        <h2>Who did the most artists draw on?</h2>
+        <p><b>Michael Jackson</b>: 42 other artists on this map drew on his music, more than on anyone else. Stevie Wonder (36) and Marvin Gaye (35) come next. In this view, the older artists he drew on are on the left, and the newer ones who drew on him are on the right. The panel lists the songs and sources behind every link.</p>
+      </article>
+      <article class="step">
+        <div class="n">3 of 5</div>
+        <h2>How does a 1990s star trace back to the 1940s?</h2>
+        <p>For Brandy, in two steps. Ray Charles’s early records copied the sound of <b>Nat King Cole</b>’s trio, and Brandy recorded her own version of “Hit the Road Jack,” a Ray Charles song. Most chains here are that short: <b>58 of the 64</b> newer artists are two steps or fewer from an early singer. To try any other pair, pick two artists in the panel beside the map.</p>
+      </article>
+      <article class="step">
+        <div class="n">4 of 5</div>
+        <h2>Who influenced Luther Vandross?</h2>
+        <p>Sources name six: <b>Smokey Robinson, Aretha Franklin, Diana Ross, Patti LaBelle, Dionne Warwick and Donny Hathaway</b>. As a teenager, he ran fan clubs for the Supremes and for Patti LaBelle. In turn, 22 newer artists on this map drew on Luther. Tap any name to follow the thread from there.</p>
+      </article>
+      <article class="step">
+        <div class="n">5 of 5</div>
+        <h2>Which star doesn’t trace back?</h2>
+        <p><b>Sade</b>, a British band from the 1980s. Its only links here are a Sly and the Family Stone sample and two newer artists who worked on a remix. None of them leads back to the early singers. That’s a gap in the sources, not proof of no influence. Sade’s own songs were sampled or covered by six newer artists here, including 2Pac, Alicia Keys and SZA. Now search for any artist you like.</p>
+      </article>
+    </div>
+    <div class="stepnav">
+      <div class="dots" id="dots"></div>
+      <button class="navbtn" id="prev" type="button" aria-label="Previous step">‹</button>
+      <button class="navbtn primary" id="next" type="button" aria-label="Next step">Next ›</button>
+    </div>
+  </section>
+
+  <div class="explorer" id="explorer">
+    <img id="still" src="map-overview.webp" width="1136" height="774" fetchpriority="high" alt="A dark circular map of 137 soul, R&amp;B and hip-hop artists as colored dots, 1920s singers at the center and 2010s stars at the edge, joined by hundreds of thin lines that show who drew on whose music.">
+<div class="xapp">
+  <div class="xhead">
+    <nav class="trail" id="trail" aria-label="Your path through the artists"></nav>
+    <div class="search">
+      <label for="q" class="sr" style="position:absolute;left:-9999px">Find an artist</label>
+      <input id="q" type="search" placeholder="Find an artist…" autocomplete="off" autocapitalize="words" spellcheck="false">
+      <ul id="sugg" role="listbox" hidden></ul>
+    </div>
+  </div>
+  <div class="xmain">
+    <section class="xstage">
+      <div class="ctitle"><h2 id="ctl"></h2><p id="cnote"></p></div>
+      <div class="filters" id="filters" role="group" aria-label="Kinds of links to show"></div>
+      <svg id="chart" role="img" aria-label="Map of soul, R&amp;B and hip-hop artists, joined to the artists whose music they drew on"></svg>
+      <div class="hint" id="hint">Scroll to zoom · drag to pan · click an artist to explore</div>
+      <div class="key" id="key" aria-label="Color and line key"></div>
+      <div class="tip" id="tip" role="status"></div>
+    </section>
+    <div class="xpanel" id="panel" aria-live="polite"></div>
+  </div>
+</div>
+
+    <p class="credit">Song data from <a href="https://genius.com">Genius</a>. Influences from Wikidata, Wikipedia and music histories. Every link has a source in the panel.</p>
+  </div>
+
+  <h2 class="sec">Which artists did the most others draw on?</h2>
+  <p class="prose">Michael Jackson, with 42 artists on this map drawing on his music through samples, covers, songwriting, production or named influence. Stevie Wonder and Marvin Gaye come next. Producers are left out of this count, because their links are credits on other artists’ songs.</p>
+  <div class="tw"><table><caption>Artists that the most other artists on this map drew on</caption><thead><tr><th>Artist</th><th>Started</th><th>Sound</th><th>Artists who drew on them</th></tr></thead><tbody><tr><td>Michael Jackson</td><td>1964</td><td class="l">&#x27;70s–&#x27;80s soul, disco &amp; slow jams</td><td>42</td></tr><tr><td>Stevie Wonder</td><td>1961</td><td class="l">Classic soul</td><td>36</td></tr><tr><td>Marvin Gaye</td><td>1957</td><td class="l">Classic soul</td><td>35</td></tr><tr><td>Sly and the Family Stone</td><td>1966</td><td class="l">Funk</td><td>29</td></tr><tr><td>James Brown</td><td>1956</td><td class="l">Funk</td><td>26</td></tr><tr><td>George Clinton</td><td>1956</td><td class="l">Funk</td><td>25</td></tr><tr><td>Aretha Franklin</td><td>1956</td><td class="l">Classic soul</td><td>24</td></tr><tr><td>Diana Ross</td><td>1959</td><td class="l">Classic soul</td><td>24</td></tr><tr><td>Luther Vandross</td><td>1975</td><td class="l">&#x27;70s–&#x27;80s soul, disco &amp; slow jams</td><td>22</td></tr><tr><td>Al Green</td><td>1967</td><td class="l">Classic soul</td><td>21</td></tr><tr><td>Curtis Mayfield</td><td>1958</td><td class="l">Classic soul</td><td>21</td></tr><tr><td>Donny Hathaway</td><td>1969</td><td class="l">Classic soul</td><td>21</td></tr></tbody></table></div>
+
+  <h2 class="sec">How many steps back to the early singers?</h2>
+  <p class="prose">For most newer artists, two. Of the 64 R&amp;B and hip-hop artists here who started in 1978 or later, 10 link straight to a 1920s–’50s gospel, blues or jazz singer. Another 48 are two steps away, and 5 are three. Only Sade has no chain back. A step only counts when it runs from an older artist to a newer one.</p>
+  <div class="tw"><table><caption>Steps from each newer artist back to an early gospel, blues or jazz singer</caption><thead><tr><th>Steps back</th><th>Artists</th></tr></thead><tbody><tr><td>1 step</td><td>10</td></tr><tr><td>2 steps</td><td>48</td></tr><tr><td>3 steps</td><td>5</td></tr><tr><td>No link back</td><td>1</td></tr></tbody></table></div>
+  <div class="tw tall"><table><caption>Every artist who started recording in 1978 or later, with one shortest chain back</caption><thead><tr><th>Artist</th><th>Started</th><th>Steps</th><th>One shortest chain</th></tr></thead><tbody><tr><td>New Edition</td><td>1978</td><td>2</td><td class="l">Dinah Washington → James Brown → New Edition</td></tr><tr><td>Prince</td><td>1978</td><td>2</td><td class="l">Sister Rosetta Tharpe → Little Richard → Prince</td></tr><tr><td>Teena Marie</td><td>1979</td><td>2</td><td class="l">Sister Rosetta Tharpe → Al Green → Teena Marie</td></tr><tr><td>The Sugarhill Gang</td><td>1979</td><td>3</td><td class="l">Mahalia Jackson → Aretha Franklin → Isaac Hayes → The Sugarhill Gang</td></tr><tr><td>Janet Jackson</td><td>1982</td><td>2</td><td class="l">Nat King Cole → Michael Jackson → Janet Jackson</td></tr><tr><td>Sade</td><td>1982</td><td>—</td><td class="l">No documented chain back</td></tr><tr><td>Babyface</td><td>1983</td><td>2</td><td class="l">Nat King Cole → Marvin Gaye → Babyface</td></tr><tr><td>Bobby Brown</td><td>1983</td><td>2</td><td class="l">Mahalia Jackson → Aretha Franklin → Bobby Brown</td></tr><tr><td>A Tribe Called Quest</td><td>1985</td><td>2</td><td class="l">Billie Holiday → Stevie Wonder → A Tribe Called Quest</td></tr><tr><td>Dr. Dre</td><td>1985</td><td>2</td><td class="l">Mahalia Jackson → Aretha Franklin → Dr. Dre</td></tr><tr><td>Public Enemy</td><td>1985</td><td>2</td><td class="l">Dinah Washington → James Brown → Public Enemy</td></tr><tr><td>Whitney Houston</td><td>1985</td><td>2</td><td class="l">Mahalia Jackson → Aretha Franklin → Whitney Houston</td></tr><tr><td>Jay-Z</td><td>1986</td><td>2</td><td class="l">Billie Holiday → Nina Simone → Jay-Z</td></tr><tr><td>Raphael Saadiq</td><td>1986</td><td>2</td><td class="l">Dinah Washington → James Brown → Raphael Saadiq</td></tr><tr><td>2Pac</td><td>1987</td><td>2</td><td class="l">Nat King Cole → Michael Jackson → 2Pac</td></tr><tr><td>De La Soul</td><td>1987</td><td>2</td><td class="l">Nat King Cole → Michael Jackson → De La Soul</td></tr><tr><td>Teddy Riley</td><td>1987</td><td>2</td><td class="l">Dinah Washington → James Brown → Teddy Riley</td></tr><tr><td>The Roots</td><td>1987</td><td>2</td><td class="l">Dinah Washington → James Brown → The Roots</td></tr><tr><td>Boyz II Men</td><td>1988</td><td>2</td><td class="l">Nat King Cole → Marvin Gaye → Boyz II Men</td></tr><tr><td>Jodeci</td><td>1988</td><td>2</td><td class="l">Dinah Washington → James Brown → Jodeci</td></tr><tr><td>Mary J. Blige</td><td>1988</td><td>2</td><td class="l">Mahalia Jackson → Aretha Franklin → Mary J. Blige</td></tr><tr><td>Pete Rock</td><td>1989</td><td>1</td><td class="l">Billie Holiday → Pete Rock</td></tr><tr><td>Mariah Carey</td><td>1990</td><td>1</td><td class="l">Sarah Vaughan → Mariah Carey</td></tr><tr><td>SWV</td><td>1990</td><td>2</td><td class="l">Nat King Cole → Michael Jackson → SWV</td></tr><tr><td>Blackstreet</td><td>1991</td><td>2</td><td class="l">Nat King Cole → Michael Jackson → Blackstreet</td></tr><tr><td>Missy Elliott</td><td>1991</td><td>2</td><td class="l">Dinah Washington → Nas → Missy Elliott</td></tr><tr><td>Nas</td><td>1991</td><td>1</td><td class="l">Dinah Washington → Nas</td></tr><tr><td>TLC</td><td>1991</td><td>2</td><td class="l">Nat King Cole → Ray Charles → TLC</td></tr><tr><td>Common</td><td>1992</td><td>1</td><td class="l">Billie Holiday → Common</td></tr><tr><td>J Dilla</td><td>1992</td><td>2</td><td class="l">Billie Holiday → The Isley Brothers → J Dilla</td></tr><tr><td>OutKast</td><td>1992</td><td>2</td><td class="l">Nat King Cole → Marvin Gaye → OutKast</td></tr><tr><td>Snoop Dogg</td><td>1992</td><td>2</td><td class="l">Nat King Cole → Marvin Gaye → Snoop Dogg</td></tr><tr><td>The Notorious B.I.G.</td><td>1992</td><td>2</td><td class="l">Sister Rosetta Tharpe → Al Green → The Notorious B.I.G.</td></tr><tr><td>Toni Braxton</td><td>1992</td><td>3</td><td class="l">Nat King Cole → Marvin Gaye → Babyface → Toni Braxton</td></tr><tr><td>Brandy</td><td>1993</td><td>2</td><td class="l">Nat King Cole → Ray Charles → Brandy</td></tr><tr><td>Usher</td><td>1993</td><td>2</td><td class="l">Nat King Cole → Michael Jackson → Usher</td></tr><tr><td>Aaliyah</td><td>1994</td><td>2</td><td class="l">Nat King Cole → Marvin Gaye → Aaliyah</td></tr><tr><td>Lauryn Hill</td><td>1994</td><td>2</td><td class="l">Nat King Cole → Michael Jackson → Lauryn Hill</td></tr><tr><td>D&#x27;Angelo</td><td>1995</td><td>2</td><td class="l">Sister Rosetta Tharpe → Al Green → D&#x27;Angelo</td></tr><tr><td>Kanye West</td><td>1996</td><td>1</td><td class="l">James Cleveland → Kanye West</td></tr><tr><td>Maxwell</td><td>1996</td><td>2</td><td class="l">Sister Rosetta Tharpe → Al Green → Maxwell</td></tr><tr><td>Beyoncé</td><td>1997</td><td>1</td><td class="l">Mahalia Jackson → Beyoncé</td></tr><tr><td>Erykah Badu</td><td>1997</td><td>2</td><td class="l">Billie Holiday → Common → Erykah Badu</td></tr><tr><td>Jaheim</td><td>2000</td><td>2</td><td class="l">Billie Holiday → The Isley Brothers → Jaheim</td></tr><tr><td>Jill Scott</td><td>2000</td><td>1</td><td class="l">Billie Holiday → Jill Scott</td></tr><tr><td>Musiq Soulchild</td><td>2000</td><td>2</td><td class="l">Billie Holiday → Stevie Wonder → Musiq Soulchild</td></tr><tr><td>Alicia Keys</td><td>2001</td><td>2</td><td class="l">Billie Holiday → Nina Simone → Alicia Keys</td></tr><tr><td>India.Arie</td><td>2001</td><td>1</td><td class="l">Billie Holiday → India.Arie</td></tr><tr><td>Amy Winehouse</td><td>2003</td><td>1</td><td class="l">Billie Holiday → Amy Winehouse</td></tr><tr><td>Janelle Monáe</td><td>2003</td><td>2</td><td class="l">Nat King Cole → Michael Jackson → Janelle Monáe</td></tr><tr><td>Kendrick Lamar</td><td>2003</td><td>2</td><td class="l">Nat King Cole → Ray Charles → Kendrick Lamar</td></tr><tr><td>Ruben Studdard</td><td>2003</td><td>3</td><td class="l">Nat King Cole → Marvin Gaye → Donny Hathaway → Ruben Studdard</td></tr><tr><td>John Legend</td><td>2004</td><td>2</td><td class="l">James Cleveland → Kanye West → John Legend</td></tr><tr><td>Ne-Yo</td><td>2004</td><td>2</td><td class="l">Nat King Cole → Michael Jackson → Ne-Yo</td></tr><tr><td>Drake</td><td>2006</td><td>2</td><td class="l">James Cleveland → Kanye West → Drake</td></tr><tr><td>Childish Gambino</td><td>2008</td><td>2</td><td class="l">Dinah Washington → James Brown → Childish Gambino</td></tr><tr><td>Bruno Mars</td><td>2010</td><td>2</td><td class="l">Dinah Washington → James Brown → Bruno Mars</td></tr><tr><td>The Weeknd</td><td>2010</td><td>2</td><td class="l">Nat King Cole → Michael Jackson → The Weeknd</td></tr><tr><td>Frank Ocean</td><td>2011</td><td>1</td><td class="l">Nat King Cole → Frank Ocean</td></tr><tr><td>Anderson .Paak</td><td>2012</td><td>2</td><td class="l">James Cleveland → Kanye West → Anderson .Paak</td></tr><tr><td>SZA</td><td>2012</td><td>2</td><td class="l">Mahalia Jackson → Beyoncé → SZA</td></tr><tr><td>Sam Smith</td><td>2012</td><td>2</td><td class="l">Mahalia Jackson → Beyoncé → Sam Smith</td></tr><tr><td>Leon Bridges</td><td>2014</td><td>3</td><td class="l">Nat King Cole → Marvin Gaye → Curtis Mayfield → Leon Bridges</td></tr><tr><td>Brent Faiyaz</td><td>2015</td><td>3</td><td class="l">Nat King Cole → Marvin Gaye → Curtis Mayfield → Brent Faiyaz</td></tr></tbody></table></div>
+
+  <h2 class="sec">Who influenced your favorite artist?</h2>
+  <p class="prose">These 39 artists have at least one influence named by a source. Each page lists who influenced them, whose songs they drew on, and how they trace back to gospel, blues and jazz.</p>
+  <ul class="who-grid"><li><a href="al-green/">Al Green<small>1967</small></a></li><li><a href="alicia-keys/">Alicia Keys<small>2001</small></a></li><li><a href="amy-winehouse/">Amy Winehouse<small>2003</small></a></li><li><a href="aretha-franklin/">Aretha Franklin<small>1956</small></a></li><li><a href="beyonce/">Beyoncé<small>1997</small></a></li><li><a href="billie-holiday/">Billie Holiday<small>1933</small></a></li><li><a href="boyz-ii-men/">Boyz II Men<small>1988</small></a></li><li><a href="brandy/">Brandy<small>1993</small></a></li><li><a href="brent-faiyaz/">Brent Faiyaz<small>2015</small></a></li><li><a href="bruno-mars/">Bruno Mars<small>2010</small></a></li><li><a href="childish-gambino/">Childish Gambino<small>2008</small></a></li><li><a href="d-angelo/">D&#x27;Angelo<small>1995</small></a></li><li><a href="dinah-washington/">Dinah Washington<small>1943</small></a></li><li><a href="dr-dre/">Dr. Dre<small>1985</small></a></li><li><a href="drake/">Drake<small>2006</small></a></li><li><a href="frank-ocean/">Frank Ocean<small>2011</small></a></li><li><a href="george-clinton/">George Clinton<small>1956</small></a></li><li><a href="jackie-wilson/">Jackie Wilson<small>1953</small></a></li><li><a href="jaheim/">Jaheim<small>2000</small></a></li><li><a href="james-brown/">James Brown<small>1956</small></a></li><li><a href="john-legend/">John Legend<small>2004</small></a></li><li><a href="little-richard/">Little Richard<small>1951</small></a></li><li><a href="luther-vandross/">Luther Vandross<small>1975</small></a></li><li><a href="mahalia-jackson/">Mahalia Jackson<small>1927</small></a></li><li><a href="mariah-carey/">Mariah Carey<small>1990</small></a></li><li><a href="marvin-gaye/">Marvin Gaye<small>1957</small></a></li><li><a href="mary-j-blige/">Mary J. Blige<small>1988</small></a></li><li><a href="michael-jackson/">Michael Jackson<small>1964</small></a></li><li><a href="musiq-soulchild/">Musiq Soulchild<small>2000</small></a></li><li><a href="ne-yo/">Ne-Yo<small>2004</small></a></li><li><a href="otis-redding/">Otis Redding<small>1960</small></a></li><li><a href="prince/">Prince<small>1978</small></a></li><li><a href="ray-charles/">Ray Charles<small>1949</small></a></li><li><a href="sam-smith/">Sam Smith<small>2012</small></a></li><li><a href="stevie-wonder/">Stevie Wonder<small>1961</small></a></li><li><a href="sza/">SZA<small>2012</small></a></li><li><a href="usher/">Usher<small>1993</small></a></li><li><a href="the-weeknd/">The Weeknd<small>2010</small></a></li><li><a href="whitney-houston/">Whitney Houston<small>1985</small></a></li></ul>
+
+  <h2 class="sec">What kinds of links are on the map?</h2>
+  <p class="prose">Mostly songs. Of the 1,199 links, 764 are samples or covers, where a newer song reuses or re-records an older one. A sample reuses a piece of an old recording; a cover is a new recording of someone else’s song. 1,092 links come from Genius, a song lyrics and credits site, and the rest from Wikipedia, Wikidata and music histories.</p>
+  <div class="tw"><table><caption>Links on the map, by kind</caption><thead><tr><th>Kind of link</th><th>Links</th></tr></thead><tbody><tr><td>An artist named as an influence</td><td>84</td></tr><tr><td>A sample or cover of an older song</td><td>764</td></tr><tr><td>Produced, wrote for or worked with</td><td>267</td></tr><tr><td>Family members or bandmates</td><td>9</td></tr><tr><td>Recorded a song together</td><td>75</td></tr></tbody></table></div>
+
+  <h2 class="sec">What can’t this map tell you?</h2>
+  <p class="prose">How strong any one influence was. A line only means there’s a documented link: a song, a credit, or one artist naming another. The map covers 137 artists, not everyone, and an artist with few lines may simply be less written about.</p>
+
+  <details>
+    <summary>How this was made</summary>
+    <div class="prose">
+      <p>Artists were chosen to follow one lineage, from gospel, blues and jazz through soul, funk, disco, new jack swing, hip-hop and neo-soul. Influence leads came from Wikidata’s “influenced by” statements, which were then checked against both artists’ Wikipedia articles. Only links that a source confirms are kept, and each keeps its source. A few more come from Britannica, the Rock &amp; Roll Hall of Fame, WERS 88.9 (a Boston public radio station), Apple Music and Rated R&amp;B.</p>
+      <p>Song links come from the Genius API: samples, interpolations (a new song re-recording part of an older melody or lyric), covers, and producer and songwriter credits, for about 25 of each artist’s most popular songs. Remixes and alternate versions were merged, only links between artists on the map were kept, and covers recorded before the original were dropped. No lyrics are stored.</p>
+      <p>Years are the year each artist started recording, or roughly when producers started working. “Steps” count the fewest links between an artist and any gospel, blues or jazz singer on the map, through any kind of link except recording a song together, following only links from an older artist to a newer one. R. Kelly is left off the map.</p>
+    </div>
+  </details>
+
+  <h2 class="sec">Related</h2>
+  <div class="related">
+    <a href="../blockbusters-got-longer/">Movies didn’t get longer. Blockbusters did.<span>The running time of every top-10 film since 1980.</span></a>
+    <a href="../../weather/hurricane-tracks-map/">Every hurricane since 1851<span>Another featured visual: every storm path on one map.</span></a>
+    <a href="../../stories/">All data stories<span>Politics, travel, movies and more, told in charts.</span></a>
+  </div>
+  <!-- share:start -->
+  <div class="share-row">
+    <p class="share-ask">Know someone who'd like this?</p>
+    <button type="button" class="share-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share this story</button>
+    <button type="button" class="save-btn" data-save="page" data-off="Save this story" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.6-6.5 4.6v-16a1 1 0 0 1 1-1z"/></svg><span class="save-t">Save this story</span></button>
+    <p class="share-msg" role="status" hidden></p>
+    <p class="save-msg" role="status" hidden></p>
+  </div>
+  <!-- share:end -->
+  <!-- subscribe:start -->
+  <section class="subscribe sub-end" id="subscribe" aria-labelledby="sub-h">
+    <p class="kicker">The weekly email</p>
+    <h2 id="sub-h">Get each new story by email</h2>
+    <p class="sub-dek">One email a week with the newest stories and what they found. Unsubscribe anytime.</p>
+    <form class="sub-form" action="https://buttondown.com/api/emails/embed-subscribe/tallorderdigital" method="post" target="_blank">
+      <label for="sub-email" class="sr-only">Email address</label>
+      <input id="sub-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+      <input type="hidden" name="embed" value="1">
+      <input type="hidden" name="metadata__signup-page" value="">
+      <button type="submit">Subscribe</button>
+    </form>
+    <p class="sub-done" role="status" hidden>Almost done: check your inbox for a confirmation email.</p>
+    <p class="sub-note">Sent with Buttondown. Your address is used only for this email (<a href="../../about/#privacy">privacy</a>).</p>
+  </section>
+  <!-- subscribe:end -->
+</main>
+
+<footer class="site-foot">
+  <p>Data: song links (samples, covers, credits and duets) from <a href="https://genius.com">Genius</a>; influence links from <a href="https://www.wikidata.org/">Wikidata</a> and Wikipedia, checked against Britannica, the Rock &amp; Roll Hall of Fame, WERS 88.9, Apple Music and Rated R&amp;B. Analysis: Tall Order Digital.</p>
+  <p class="sub-foot"><a href="../../subscribe/">Get the weekly email</a></p>
+  <p>© 2026 Tall Order Digital LLC. Charts and text may be shared with credit and a link.</p>
+  <p><a href="../../stories/">More data stories</a></p>
+  <p>No cookies. Visits are counted anonymously (<a href="../../about/#privacy">privacy</a>).</p>
+</footer>
+
+<script src="../../assets/vendor/d3-7.9.0.min.js"></script>
+<script>
+(function(){
+"use strict";
+if (!window.d3 || !window.fetch || !window.ResizeObserver) return;
+document.documentElement.classList.add('js');
+const box = document.getElementById('explorer');
+const inline = document.getElementById('soul-data');
+const load = inline ? Promise.resolve(JSON.parse(inline.textContent)) : fetch('data.json').then(r => r.json());
+// Steps: each one sets the picture; the explorer keeps working however the reader moves around in it.
+const STEPS = [m => m.go(null), m => m.go('Michael Jackson'), m => m.goPath('Nat King Cole', 'Brandy'), m => m.go('Luther Vandross'), m => m.go('Sade')];
+let SOUL = null, k = 0;
+const dots = document.getElementById('dots');
+STEPS.forEach((_, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Step ' + (i + 1)); b.onclick = () => goStep(i); dots.appendChild(b); });
+function showCard(i){
+  k = i;
+  document.querySelectorAll('.story .step').forEach((a, j) => a.classList.toggle('on', j === i));
+  dots.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-current', j === i ? 'true' : 'false'));
+  document.getElementById('prev').disabled = i === 0;
+  document.getElementById('next').textContent = i === STEPS.length - 1 ? 'Start over ↺' : 'Next ›';
+}
+function goStep(i){ showCard(i); if (SOUL) { const t = document.getElementById('tip'); if (t) t.style.opacity = 0; STEPS[i](SOUL); } }
+document.getElementById('prev').onclick = () => goStep(Math.max(0, k - 1));
+document.getElementById('next').onclick = () => goStep(k === STEPS.length - 1 ? 0 : k + 1);
+showCard(0);
+load.then(DATA => {
+  box.classList.add('live');
+  SOUL = (function(){
+const FAMS = Object.keys(DATA.fam).filter(f => f !== 'prod');
+const famColor = f => `var(--c-${f})`;
+const famHex = {roots:'#3987e5',rnb:'#d95926',soul:'#199e70',funk:'#c98500',smooth:'#d55181',nj:'#0ca30c',hh:'#9085e9',neo:'#e66767',prod:'#a8a69c'};
+const TYPES = {
+  influence:{label:'Influenced', verbOut:'influenced', dash:null},
+  sample:{label:'Sampled or covered', verbOut:'was sampled, covered or borrowed from by', dash:'6 4'},
+  collab:{label:'Worked with', verbOut:'produced, wrote for or worked with', dash:'1.5 3.5'},
+  lineage:{label:'Family or bandmate', verbOut:'is family or a bandmate of', dash:'10 3 2 3'},
+  duet:{label:'Recorded together', verbOut:'recorded with', dash:'14 4', noArrow:true},
+};
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DUR = reduce ? 0 : 750;
+const slug = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const A = new Map(DATA.artists.map(a => [a.name, {...a, id: slug(a.name)}]));
+const BYID = new Map([...A.values()].map(a => [a.id, a]));
+const E = DATA.edges.map((e,i) => ({...e, i}));
+for (const a of A.values()) a.deg = E.filter(e => e.s===a.name || e.t===a.name).length;
+
+let activeTypes = new Set(Object.keys(TYPES));
+let focus = null;           // artist name or null
+let trail = [];             // names
+let PATH = null;            // {a, b, nodes, edges} while showing the chain between two artists
+
+/* ---------- source labels ---------- */
+function srcInfo(e){
+  if (e.src) {
+    let host = ''; try { host = new URL(e.src).hostname.replace(/^www\./,''); } catch(_){}
+    const nice = {'rockhall.com':'Rock & Roll Hall of Fame','britannica.com':'Britannica','wers.org':'WERS 88.9','en.wikipedia.org':'Wikipedia','ratedrnb.com':'Rated R&B','music.apple.com':'Apple Music','genius.com':'Genius'}[host] || host;
+    return `<span class="tag">Source</span><a href="${esc(e.src)}" target="_blank" rel="noopener">${esc(nice)}</a>`;
+  }
+  if (e.wd) return `<span class="tag">Source</span>Wikidata, the free database behind Wikipedia`;
+  return `<span class="tag need">No source yet</span>`;
+}
+
+/* ---------- filters ---------- */
+const filtersEl = document.getElementById('filters');
+filtersEl.insertAdjacentHTML('beforeend','<span>Show:</span>');
+for (const [k,t] of Object.entries(TYPES)) {
+  const b = document.createElement('button');
+  b.className = 'chip'; b.setAttribute('aria-pressed','true'); b.dataset.type = k;
+  b.innerHTML = `<svg width="26" height="8"><line x1="1" y1="4" x2="25" y2="4" stroke="#c3c2b7" stroke-width="2" ${t.dash?`stroke-dasharray="${t.dash}"`:''}/></svg>${t.label}`;
+  b.onclick = () => {
+    if (activeTypes.has(k) && activeTypes.size===1) return;
+    activeTypes.has(k) ? activeTypes.delete(k) : activeTypes.add(k);
+    b.setAttribute('aria-pressed', activeTypes.has(k));
+    render(false);
+  };
+  filtersEl.appendChild(b);
+}
+const resetBtn = document.createElement('button');
+resetBtn.id='reset'; resetBtn.className='chip btn'; resetBtn.textContent='Show all artists';
+resetBtn.onclick = () => go(null);
+filtersEl.appendChild(resetBtn);
+
+/* ---------- search ---------- */
+const fold = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,'');
+const NAMES = [...A.values()].map(a => ({a, f: fold(a.name)})).sort((x,y)=>x.a.name.localeCompare(y.a.name));
+function matches(v){
+  const q = fold(v).trim(); if (!q) return [];
+  const score = o => o.f.startsWith(q) ? 0 : o.f.split(' ').some(w => w.startsWith(q)) ? 1 : o.f.includes(q) ? 2 : 9;
+  return NAMES.map(o => [score(o), o]).filter(x => x[0] < 9).sort((x,y)=>x[0]-y[0] || y[1].a.deg-x[1].a.deg).slice(0,8).map(x=>x[1].a);
+}
+function hl(name, v){
+  const i = fold(name).indexOf(fold(v).trim()); const n = fold(v).trim().length;
+  // names fold 1:1 for display only when ASCII; fall back to plain text otherwise
+  return (i < 0 || fold(name).length !== name.length) ? esc(name) : esc(name.slice(0,i)) + '<mark>' + esc(name.slice(i,i+n)) + '</mark>' + esc(name.slice(i+n));
+}
+// one artist picker: type-ahead list with keyboard and tap support. Used by the main search and the connection finder.
+const COMBOS = [];
+function combo(input, list, onPick, prefix, keepValue){
+  for (let i = COMBOS.length-1; i >= 0; i--) if (!COMBOS[i].input.isConnected) COMBOS.splice(i,1);
+  let hits = [], sel = -1;
+  const close = () => { list.hidden = true; input.setAttribute('aria-expanded','false'); input.removeAttribute('aria-activedescendant'); };
+  const open = () => {
+    hits = matches(input.value); sel = hits.length ? 0 : -1;
+    if (!input.value.trim()) return close();
+    list.innerHTML = hits.length ? hits.map((a,i) => `<li role="option" id="${prefix}${i}" aria-selected="${i===sel}" data-n="${esc(a.name)}"><span class="dot" style="background:${famHex[a.fam]}"></span><span class="nm">${hl(a.name, input.value)}</span><span class="yr">${a.year}</span></li>`).join('')
+                                 : `<li class="none" role="option" aria-disabled="true">No artist matches “${esc(input.value.trim())}”</li>`;
+    list.hidden = false; input.setAttribute('aria-expanded','true');
+    input.setAttribute('aria-activedescendant', sel>=0 ? prefix+sel : '');
+  };
+  const pick = name => { close(); input.value = keepValue ? name : ''; input.dataset.n = name; input.blur(); onPick(name); };
+  const move = d => { if (!hits.length) return; sel = (sel + d + hits.length) % hits.length; [...list.children].forEach((li,i)=>li.setAttribute('aria-selected', i===sel)); input.setAttribute('aria-activedescendant', prefix+sel); list.children[sel].scrollIntoView({block:'nearest'}); };
+  input.setAttribute('role','combobox'); input.setAttribute('aria-autocomplete','list'); input.setAttribute('aria-expanded','false'); input.setAttribute('aria-controls', list.id);
+  input.addEventListener('input', () => { delete input.dataset.n; open(); });
+  input.addEventListener('focus', () => { if (input.value.trim() && !input.dataset.n) open(); });
+  input.addEventListener('keydown', ev => {
+    if (ev.key==='ArrowDown') { ev.preventDefault(); move(1); }
+    else if (ev.key==='ArrowUp') { ev.preventDefault(); move(-1); }
+    else if (ev.key==='Enter') { ev.preventDefault(); if (sel>=0 && hits[sel]) pick(hits[sel].name); }
+    else if (ev.key==='Escape') { close(); }
+  });
+  // keep focus in the box while pressing, and select on click so the tap can't fall through to what's underneath
+  list.addEventListener('pointerdown', ev => ev.preventDefault());
+  list.addEventListener('mousedown', ev => ev.preventDefault());
+  list.addEventListener('click', ev => { const li = ev.target.closest('li[data-n]'); if (li) { ev.preventDefault(); ev.stopPropagation(); pick(li.dataset.n); } });
+  COMBOS.push({input, close});
+}
+document.addEventListener('pointerdown', ev => COMBOS.forEach(c => { if (!c.input.parentElement || !c.input.parentElement.contains(ev.target)) c.close(); }));
+combo(document.getElementById('q'), document.getElementById('sugg'), name => { go(name); scrollToChart(); }, 'opt');
+const narrowQ = window.matchMedia('(max-width: 900px)');
+function scrollToChart(){ if (narrowQ.matches) { const st = document.querySelector('.xstage'); const y = st.getBoundingClientRect().top + window.scrollY - 8; if (Math.abs(window.scrollY - y) > 40) window.scrollTo({top: y, behavior: reduce ? 'auto' : 'smooth'}); } }
+
+if (window.matchMedia('(pointer: coarse)').matches) document.getElementById('hint').textContent = 'Pinch to zoom · tap an artist to explore';
+/* ---------- svg scaffolding ---------- */
+const svg = d3.select('#chart');
+const root = svg.append('g');
+const gRings = root.append('g');
+const gEdges = root.append('g');
+const gNodes = root.append('g');
+const gSide = root.append('g');
+const zoom = d3.zoom().scaleExtent([0.5, 5])
+  .filter(ev => ev.type==='touchstart' ? ev.touches.length > 1 : (!ev.ctrlKey || ev.type==='wheel') && !ev.button)
+  .on('zoom', ev => root.attr('transform', ev.transform));
+svg.call(zoom).on('dblclick.zoom', null);
+const defs = svg.append('defs');
+defs.append('marker').attr('id','arrow').attr('viewBox','0 0 10 10').attr('refX',9).attr('refY',5)
+  .attr('markerWidth',7).attr('markerHeight',7).attr('orient','auto-start-reverse')
+  .append('path').attr('d','M0,1 L9,5 L0,9 z').attr('fill','#8d8b85');
+
+let W=0,H=0,CX=0,CY=0,R=0;
+const OVO = 0.07;
+const Y0 = 1915, Y1 = 2016;
+let NARROW = false;
+function measure(){ const r = svg.node().getBoundingClientRect(); W=r.width; H=r.height; NARROW = W < 600; CX=W/2; CY=H/2+6; R = NARROW ? Math.max(110, Math.min(W,H)/2 - 62) : Math.max(140, Math.min(W,H)/2 - 70); }
+
+/* overview positions: angle = family sector, radius = year */
+function overviewPos(){
+  const r0 = R*0.12, sec = 2*Math.PI/FAMS.length, pad = sec*0.08;
+  const rad = y => r0 + (y-Y0)/(Y1-Y0)*(R-r0);
+  FAMS.forEach((f,fi) => {
+    const list = [...A.values()].filter(a=>a.fam===f).sort((a,b)=>a.year-b.year||a.name.localeCompare(b.name));
+    list.forEach((a,i) => {
+      const ang = -Math.PI/2 + fi*sec + pad + (i+0.5)/list.length*(sec-2*pad);
+      const r = rad(a.year);
+      a.ox = CX + r*Math.cos(ang); a.oy = CY + r*Math.sin(ang); a.ang = ang;
+    });
+  });
+  // producers: placed at the average angle of the artists they worked with, radius by year
+  [...A.values()].filter(a=>a.fam==='prod').forEach(a => {
+    let sx=0, sy=0;
+    E.forEach(e => { const o = e.s===a.name ? A.get(e.t) : e.t===a.name ? A.get(e.s) : null; if (o && o.fam!=='prod') { sx+=Math.cos(o.ang); sy+=Math.sin(o.ang); } });
+    a.ang = Math.atan2(sy, sx) + 0.06; const r = rad(a.year);
+    a.ox = CX + r*Math.cos(a.ang); a.oy = CY + r*Math.sin(a.ang);
+  });
+  // spread overlapping dots: nudge each one just enough that no two touch, staying near its year ring
+  const all = [...A.values()];
+  all.forEach(a => { a.x = a.ox; a.y = a.oy; a.tx = a.ox; a.ty = a.oy; });
+  const sim = d3.forceSimulation(all)
+    .force('x', d3.forceX(a => a.tx).strength(0.35))
+    .force('y', d3.forceY(a => a.ty).strength(0.35))
+    .force('c', d3.forceCollide(a => nodeR(a) + 1.6).strength(0.9).iterations(3))
+    .stop();
+  for (let i = 0; i < 160; i++) sim.tick();
+  all.forEach(a => { a.ox = a.x; a.oy = a.y; a.ang = Math.atan2(a.oy - CY, a.ox - CX); });
+  // greedy label placement: biggest hubs first, skip any label that would collide
+  const kept = [];
+  [...A.values()].sort((a,b)=>b.deg-a.deg).forEach(a => {
+    a.lab = false;
+    if (a.deg < 14 || a.fam==='prod') return;
+    const w = a.name.length*6.8, h = 15, r = nodeR(a)+4;
+    const x = Math.cos(a.ang) >= 0 ? a.ox + r : a.ox - r - w, y = a.oy - h/2;
+    if (kept.some(k => x < k.x+k.w+4 && x+w+4 > k.x && y < k.y+k.h && y+h > k.y)) return;
+    kept.push({x,y,w,h}); a.lab = true;
+  });
+  return rad;
+}
+
+/* ---------- graph helpers ---------- */
+const visibleEdges = () => E.filter(e => activeTypes.has(e.type));
+function neighbors(name){
+  const ins = new Map(), outs = new Map(), duets = new Map();
+  const add = (m, k, e) => (m.get(k) || m.set(k,[]).get(k)).push(e);
+  for (const e of visibleEdges()) {
+    if (e.type === 'duet') { if (e.s===name) add(duets, e.t, e); else if (e.t===name) add(duets, e.s, e); continue; }
+    if (e.t===name) add(ins, e.s, e);
+    if (e.s===name) add(outs, e.t, e);
+  }
+  return {ins, outs, duets};
+}
+
+/* ---------- tooltip ---------- */
+const tip = document.getElementById('tip');
+function showTip(html, ev){
+  tip.innerHTML = html; tip.style.opacity = 1;
+  const box = document.querySelector('.xstage').getBoundingClientRect();
+  let x = ev.clientX - box.left + 14, y = ev.clientY - box.top + 14;
+  if (x + 290 > box.width) x -= 300;
+  tip.style.left = x+'px'; tip.style.top = y+'px';
+}
+const hideTip = () => tip.style.opacity = 0;
+
+/* ---------- render ---------- */
+function curve(x1,y1,x2,y2,bend){
+  const mx=(x1+x2)/2, my=(y1+y2)/2, dx=x2-x1, dy=y2-y1;
+  return `M${x1},${y1} Q${mx - dy*bend},${my + dx*bend} ${x2},${y2}`;
+}
+function shorten(x1,y1,x2,y2,r){ const d=Math.hypot(x2-x1,y2-y1)||1; return [x2-(x2-x1)/d*r, y2-(y2-y1)/d*r]; }
+const nodeR = a => 3 + Math.sqrt(a.deg)*0.9;
+const sym = (a, r) => d3.symbol(a.fam==='prod' ? d3.symbolDiamond : d3.symbolCircle, Math.PI*r*r*(a.fam==='prod'?1.15:1))();
+
+function render(resetZoom=true){
+  measure();
+  const rad = overviewPos();
+  if (resetZoom) svg.transition().duration(DUR).call(zoom.transform, d3.zoomIdentity);
+  const T = svg.transition().duration(DUR);
+  hideTip();
+
+  // rings + sector labels (overview only)
+  const decades = d3.range(1920, 2020, 10);
+  gRings.selectAll('*').remove();
+  if (!focus) {
+    decades.forEach(d => {
+      gRings.append('circle').attr('class','ring').attr('cx',CX).attr('cy',CY).attr('r',rad(d));
+      if (d % 20 === 0) gRings.append('text').attr('class','ring-label').attr('x',CX+3).attr('y',CY-rad(d)-3).text(d+'s');
+    });
+    const sec = 2*Math.PI/FAMS.length;
+    if (!NARROW) FAMS.forEach((f,fi) => {
+      const ang = -Math.PI/2 + (fi+0.5)*sec, rr = R + 26;
+      const x = CX + rr*Math.cos(ang), y = CY + rr*Math.sin(ang);
+      const anchor = Math.abs(Math.cos(ang))<0.25 ? 'middle' : (Math.cos(ang)>0?'start':'end');
+      const g = gRings.append('g').attr('transform',`translate(${x},${y})`);
+      const t = g.append('text').attr('class','sector-label').attr('text-anchor',anchor).attr('dy','0.35em').text(DATA.fam[f]);
+      const off = anchor==='start' ? -10 : anchor==='end' ? 10 : 0;
+      if (anchor==='middle') { t.attr('dx',8); g.append('circle').attr('r',4.5).attr('cx',-(t.node().getComputedTextLength()/2)-2).attr('fill',famHex[f]); }
+      else g.append('circle').attr('r',4.5).attr('cx',off).attr('fill',famHex[f]);
+    });
+  }
+  gRings.attr('opacity',0).transition().duration(DUR).attr('opacity',1);
+
+  // layout for focus mode
+  const pos = new Map();
+  let shown = new Set(A.keys());
+  let edgeSet = visibleEdges();
+  gSide.selectAll('*').remove();
+  if (focus && PATH) {
+    const nodes = PATH.nodes || [PATH.a, PATH.b], k = nodes.length;
+    nodes.forEach((n,i) => {
+      const t = k===1 ? 0.5 : i/(k-1);
+      if (NARROW) pos.set(n, {x: W*0.22, y: 64 + t*(H-120), side:'R'});
+      else pos.set(n, {x: W*0.10 + t*W*0.80, y: CY + (k>2 ? (i%2 ? 46 : -46) : 0), side:'B', up: k>2 && i%2===0});
+    });
+    shown = new Set(nodes);
+    edgeSet = PATH.edges || [];
+    edgeSet.forEach(e => {
+      const p1 = pos.get(e.s), p2 = pos.get(e.t);
+      gSide.append('text').attr('class','edge-label').attr('x', NARROW ? p1.x + 14 : (p1.x+p2.x)/2).attr('y', (p1.y+p2.y)/2 + (NARROW ? 4 : -12))
+        .attr('text-anchor', NARROW ? 'start' : 'middle').text(TYPES[e.type].label);
+    });
+    gSide.attr('opacity',0).transition().duration(DUR).attr('opacity',1);
+  } else if (focus) {
+    const f = A.get(focus);
+    const {ins, outs, duets} = neighbors(focus);
+    // columns sort by start year (left: started the same year or earlier); arrows show who drew on whom
+    const left=[], right=[];
+    for (const n of new Set([...ins.keys(), ...outs.keys(), ...duets.keys()])) {
+      const a = A.get(n);
+      (a.year < f.year || (a.year === f.year && a.name < f.name) ? left : right).push(a);
+    }
+    // rank neighbors by strength of evidence; show the strongest per side, list the rest in the panel
+    const CAP = NARROW ? 10 : H < 640 ? 14 : 20;
+    const strength = n => [...(ins.get(n)||[]), ...(outs.get(n)||[]), ...(duets.get(n)||[])].reduce((s,e) => s + (e.ev ? e.ev.length : 1) + (e.type==='influence'||e.type==='lineage' ? 3 : 0) + (e.src && !e.genius ? 2 : 0), 0);
+    const trim = list => { const all = list.length; const kept = list.sort((a,b)=>strength(b.name)-strength(a.name)).slice(0, CAP); kept.sort((a,b)=>a.year-b.year||a.name.localeCompare(b.name)); return [kept, all]; };
+    const [L, nL] = trim(left), [Rr, nR] = trim(right);
+    CAPPED = L.length < nL || Rr.length < nR;
+    const FR = NARROW ? W*0.22 : Math.min(R*1.05, W*0.32);
+    const place = (list, side) => {
+      // evenly spaced, gently curved columns: no two labels share a row
+      const k = list.length, top = 50, bot = H - 34;
+      const span = Math.min(bot - top, Math.max(60, k*40));
+      list.forEach((a,i) => {
+        const t = k===1 ? 0.5 : i/(k-1);
+        const y = CY + (t-0.5)*span;
+        const u = (y - CY) / (span/2 || 1);
+        const x = CX + (side==='L' ? -1 : 1) * FR * (1 - (NARROW ? 0.08 : 0.22)*u*u);
+        pos.set(a.name, {x, y, side});
+      });
+    };
+    place(L,'L'); place(Rr,'R');
+    pos.set(focus, {x: CX, y: CY, side:'C'});
+    shown = new Set(pos.keys());
+    edgeSet = edgeSet.filter(e => (e.s===focus && shown.has(e.t)) || (e.t===focus && shown.has(e.s)));
+    const short = f.name.length > (NARROW ? 10 : 16) ? f.name.split(/[ –-]/)[0] : f.name;
+    const more = (k, all) => k < all ? ' · more in the panel' : '';
+    const sx = NARROW ? W*0.04 : CX - FR, sxr = NARROW ? W*0.96 : CX + FR;
+    gSide.append('text').attr('class','side-label').attr('x', sx).attr('y', 26).attr('text-anchor', NARROW ? 'start' : 'middle')
+      .text(nL ? `Started before ${short}${more(L.length,nL)}` : '');
+    gSide.append('text').attr('class','side-label').attr('x', sxr).attr('y', NARROW ? 42 : 26).attr('text-anchor', NARROW ? 'end' : 'middle')
+      .text(nR ? `Started after ${short}${more(Rr.length,nR)}` : '');
+    gSide.attr('opacity',0).transition().duration(DUR).attr('opacity',1);
+  }
+  const P = a => focus ? (pos.get(a.name) || {x:a.ox, y:a.oy}) : {x:a.ox, y:a.oy};
+  const rOf = a => PATH ? ((a.name===PATH.a || a.name===PATH.b) ? (NARROW ? 13 : 16) : (NARROW ? 9 : 11)) : focus ? (a.name===focus ? (NARROW ? 16 : 20) : (NARROW ? 6 : 8) + Math.min(NARROW ? 3 : 6, Math.sqrt(a.deg))) : nodeR(a);
+
+  // edges
+  const edgeD = e => {
+    const s = A.get(e.s), t = A.get(e.t), ps = P(s), pt = P(t);
+    const [x2,y2] = shorten(ps.x,ps.y,pt.x,pt.y, rOf(t)+3);
+    if (focus) return curve(ps.x,ps.y,x2,y2, 0.12);
+    // overview: bend toward center
+    return `M${ps.x},${ps.y} Q${(ps.x+pt.x)/2*0.6+CX*0.4},${(ps.y+pt.y)/2*0.6+CY*0.4} ${x2},${y2}`;
+  };
+  const ed = gEdges.selectAll('path.edge').data(edgeSet, e => e.i);
+  ed.exit().transition(T).attr('opacity',0).remove();
+  ed.enter().append('path').attr('class','edge').attr('d', edgeD).attr('opacity',0)
+    .merge(ed)
+    .attr('stroke', e => famHex[A.get(e.s).fam])
+    .attr('stroke-dasharray', e => TYPES[e.type].dash)
+    .attr('marker-end', e => focus && !TYPES[e.type].noArrow ? 'url(#arrow)' : null)
+    .attr('stroke-width', focus ? 1.8 : 1.1)
+    .on('mousemove', (ev,e) => showTip(`<b>${esc(e.s)}</b> <span class="t2">${TYPES[e.type].verbOut}</span> <b>${esc(e.t)}</b>${e.note?`<div class="t2" style="margin-top:4px">${esc(e.note)}</div>`:''}`, ev))
+    .on('mouseleave', hideTip)
+    .transition(T).attr('d', edgeD).attr('opacity', focus ? 0.85 : OVO);
+
+  // nodes
+  const nd = gNodes.selectAll('g.node').data([...A.values()], a => a.name);
+  const ne = nd.enter().append('g').attr('class','node').attr('tabindex',0).attr('role','button')
+    .attr('transform', a => `translate(${a.ox},${a.oy})`);
+  ne.append('path').attr('class','mark'); ne.append('text');
+  const all = ne.merge(nd);
+  all.sort((x,y)=>(!focus && x.lab)-(!focus && y.lab) || x.deg-y.deg);  // labeled artists last, so no dot covers a name; then hubs on top
+  all.attr('aria-label', a => `${a.name}, ${a.year}. ${a.deg} connections`)
+    .classed('center', a => a.name===focus && !PATH)
+    .classed('big', a => focus ? a.name!==focus : a.lab)
+    .style('pointer-events', a => shown.has(a.name) ? null : 'none')
+    .attr('tabindex', a => shown.has(a.name) ? 0 : -1)
+    .on('click', (ev,a) => { if (focus) go(a.name); })   // overview clicks go through the nearest-dot layer, so they match the ring
+    .on('keydown', (ev,a) => { if (ev.key==='Enter' || ev.key===' ') { ev.preventDefault(); go(a.name); } })
+    .on('mouseenter', (ev,a) => { if (focus) hover(a, true, ev); })
+    .on('mousemove', (ev,a) => { if (focus) hover(a, true, ev); })
+    .on('mouseleave', (ev,a) => { if (focus) hover(a, false, ev); });
+  // on the overview, edges don't catch the pointer: the nearest-dot layer handles hover and taps
+  gEdges.selectAll('path.edge').style('pointer-events', focus ? null : 'none');
+  buildSnap();
+  all.select('path.mark').attr('fill', a => famHex[a.fam]).transition(T).attr('d', a => sym(a, rOf(a)));
+  all.select('text')
+    .text(a => { if (PATH) return `${a.name}  ${a.year}`; if (!focus || (a.name===focus && !PATH)) return a.name; if (!NARROW) return `${a.name}  ${a.year}`; return a.name.length > 15 ? a.name.slice(0,14).trim()+'…' : a.name; })
+    .transition(T)
+    .attr('text-anchor', a => {
+      if (focus) { const p = pos.get(a.name); return !p ? 'middle' : p.side==='L' ? 'end' : p.side==='R' ? 'start' : 'middle'; }
+      return Math.cos(a.ang) >= 0 ? 'start' : 'end';
+    })
+    .attr('x', a => {
+      if (focus) { const p = pos.get(a.name); return !p || p.side==='C' || p.side==='B' ? 0 : (p.side==='L' ? -1 : 1)*(rOf(a)+6); }
+      return (Math.cos(a.ang) >= 0 ? 1 : -1)*(nodeR(a)+4);
+    })
+    .attr('y', a => { const p = focus && pos.get(a.name); if (p && p.side==='B') return p.up ? -(rOf(a)+12) : rOf(a)+16; return focus && a.name===focus && !PATH ? (NARROW ? 36 : 46) : 0; })
+    .attr('dy','0.35em')
+    .attr('opacity', a => focus ? 1 : (a.lab ? 1 : 0));
+  all.transition(T)
+    .attr('transform', a => { const p = P(a); return `translate(${p.x},${p.y})`; })
+    .attr('opacity', a => shown.has(a.name) ? 1 : 0);
+
+  renderKey(shown, edgeSet);
+  renderTrail(); renderPanel();
+  resetBtn.style.visibility = focus ? 'visible' : 'hidden';
+}
+
+/* ---------- overview: hover and tap snap to the nearest artist ---------- */
+const gHover = root.append('g').style('pointer-events','none');
+let SNAP = null, hov = null;
+const SNAP_PX = 36;   // how close (in screen pixels) the pointer must be to a dot
+function buildSnap(){
+  const pts = [...A.values()];
+  SNAP = { pts, del: d3.Delaunay.from(pts, a=>a.ox, a=>a.oy) };
+  clearHover();
+}
+function nearest(ev){
+  if (focus || !SNAP) return null;
+  // a dot directly under the pointer or finger wins; "nearest" only fills the gaps between dots
+  const hit = ev.target && ev.target.closest ? ev.target.closest('g.node') : null;
+  if (hit && hit.__data__) return hit.__data__;
+  const [x,y] = d3.pointer(ev, root.node());
+  const a = SNAP.pts[SNAP.del.find(x,y)];
+  const k = d3.zoomTransform(svg.node()).k;
+  return Math.hypot(a.ox-x, a.oy-y)*k <= SNAP_PX ? a : null;
+}
+function ring(a){
+  gHover.selectAll('*').remove();
+  if (!a) return;
+  gHover.append('circle').attr('cx',a.ox).attr('cy',a.oy).attr('r', nodeR(a)+5).attr('fill','none').attr('stroke','var(--accent)').attr('stroke-width',2);
+  const right = Math.cos(a.ang) >= 0;
+  gHover.append('text').attr('x', a.ox + (right?1:-1)*(nodeR(a)+9)).attr('y', a.oy).attr('dy','0.35em').attr('text-anchor', right?'start':'end')
+    .attr('class','hover-label').text(a.name);
+}
+function clearHover(){ if (hov) { hov = null; hover(null, false); } ring(null); }
+svg.on('pointermove.snap', ev => {
+  if (focus || ev.pointerType === 'touch') return;
+  const a = nearest(ev);
+  if (a !== hov) { if (!a) return clearHover(); hov = a; hover(a, true, ev); ring(a); svg.style('cursor','pointer'); }
+  else if (a) showTipAt(ev);
+  if (!a) svg.style('cursor', null);
+});
+svg.on('pointerleave.snap', () => { clearHover(); svg.style('cursor', null); });
+svg.on('click.snap', ev => { if (focus) return; const a = hov || nearest(ev); if (a) go(a.name); });
+function showTipAt(ev){
+  const box = document.querySelector('.xstage').getBoundingClientRect();
+  let x = ev.clientX - box.left + 14, y = ev.clientY - box.top + 14;
+  if (x + 290 > box.width) x -= 300;
+  tip.style.left = x+'px'; tip.style.top = y+'px';
+}
+
+function hover(a, on, ev){
+  if (!on) {
+    hideTip();
+    if (!focus) {
+      gNodes.selectAll('g.node').attr('opacity',1).select('text').attr('opacity', d => d.lab ? 1 : 0);
+      gEdges.selectAll('path.edge').attr('opacity',OVO);
+    }
+    return;
+  }
+  const {ins, outs} = neighbors(a.name);
+  showTip(`<b>${esc(a.name)}</b> <span class="t2">${a.year}</span><div class="t2">${esc(DATA.fam[a.fam])}</div><div class="t2" style="margin-top:4px">${a.fam==='prod' ? `Worked with ${plural(outs.size,'artist')}` : `Drew on ${ins.size} · drawn on by ${outs.size}`} · tap to explore</div>`, ev);
+  if (!focus) {
+    const near = new Set([a.name, ...ins.keys(), ...outs.keys()]);
+    gNodes.selectAll('g.node').attr('opacity', d => near.has(d.name) ? 1 : 0.15)
+      .select('text').attr('opacity', d => near.has(d.name) ? 1 : 0);
+    gEdges.selectAll('path.edge').attr('opacity', e => (e.s===a.name || e.t===a.name) ? 0.9 : 0.03);
+  }
+}
+
+/* ---------- key under the chart: only what is on screen ---------- */
+const SHORT_OLD = {roots:'Gospel, blues & jazz roots', rnb:"Early R&B & rock 'n' roll", soul:'Classic soul', funk:'Funk', smooth:"'70s–'80s soul, disco & quiet storm", nj:"New jack & '90s R&B", hh:'Hip-hop', neo:'Neo-soul & modern R&B', prod:'Producers & songwriters'};
+const swatch = f => f==='prod'
+  ? `<svg width="11" height="11" viewBox="-5.5 -5.5 11 11" aria-hidden="true"><path d="M0,-5L5,0L0,5L-5,0Z" fill="${famHex.prod}"/></svg>`
+  : `<span class="dot" style="background:${famHex[f]}"></span>`;
+const lineSw = t => `<svg width="22" height="8" aria-hidden="true"><line x1="1" y1="4" x2="21" y2="4" stroke="#c3c2b7" stroke-width="2" ${t.dash?`stroke-dasharray="${t.dash}"`:''}/></svg>`;
+function renderKey(shown, edgeSet){
+  const fams = [...FAMS, 'prod'].filter(f => [...shown].some(n => A.get(n).fam === f));
+  const types = Object.keys(TYPES).filter(k => edgeSet.some(e => e.type === k));
+  const hint = document.getElementById('hint').textContent;
+  document.getElementById('key').innerHTML =
+    fams.map(f => `<span class="k">${swatch(f)}${esc(DATA.fam[f])}</span>`).join('') +
+    (focus && types.length ? `<span class="sep" aria-hidden="true"></span>` + types.map(k => `<span class="k">${lineSw(TYPES[k])}${esc(TYPES[k].label)}</span>`).join('') + `<span class="k" style="color:var(--ink-3)">Lines take the color of the artist they start from</span>` : '') +
+    `<span class="hint2">${esc(hint)}</span>`;
+}
+
+/* ---------- shortest chain between two artists ---------- */
+// fewest steps first; among equally short chains, prefer sourced influences and family ties over samples
+const STEP_COST = {influence:1, lineage:1, collab:1.05, duet:1.08, sample:1.1};
+function findPath(a, b){
+  const adj = new Map();
+  for (const e of visibleEdges()) {
+    for (const [x,y] of [[e.s,e.t],[e.t,e.s]]) {
+      const m = adj.get(x) || adj.set(x, new Map()).get(x);
+      const c = STEP_COST[e.type] || 1.1, cur = m.get(y);
+      if (!cur || c < cur.c) m.set(y, {c, e});
+    }
+  }
+  const dist = new Map([[a,0]]), prev = new Map(), done = new Set();
+  while (true) {
+    let u = null, du = Infinity;
+    for (const [n,d] of dist) if (!done.has(n) && d < du) { u = n; du = d; }
+    if (u === null || u === b) break;
+    done.add(u);
+    for (const [v,{c,e}] of (adj.get(u) || [])) {
+      const nd = du + c;
+      if (nd < (dist.has(v) ? dist.get(v) : Infinity)) { dist.set(v, nd); prev.set(v, {u, e}); }
+    }
+  }
+  if (!dist.has(b)) return null;
+  const nodes = [b], edges = [];
+  while (nodes[0] !== a) { const p = prev.get(nodes[0]); edges.unshift(p.e); nodes.unshift(p.u); }
+  return {nodes, edges};
+}
+function goPath(a, b, fromHash=false){
+  if (!A.has(a) || !A.has(b) || a === b) return;
+  clearHover();
+  const r = findPath(a, b);
+  PATH = {a, b, nodes: r ? r.nodes : null, edges: r ? r.edges : null};
+  focus = a; trail = [];
+  if (!fromHash) { const h = 'path--' + A.get(a).id + '--' + A.get(b).id; try { history.replaceState(null, '', '#'+h); } catch(_) { location.hash = h; } }
+  render(true);
+}
+function parseHash(){
+  const h = location.hash.slice(1);
+  if (h.startsWith('path--')) { const [x,y] = h.slice(6).split('--'); const a = BYID.get(x), b = BYID.get(y); return a && b ? {path:[a.name, b.name]} : {}; }
+  const a = BYID.get(h); return a ? {artist: a.name} : {};
+}
+
+/* ---------- navigation ---------- */
+function go(name, fromHash=false){
+  if (name === focus && !PATH) return;
+  clearHover();
+  PATH = null;
+  focus = name;
+  if (!name) trail = [];
+  else {
+    const at = trail.indexOf(name);
+    trail = at >= 0 ? trail.slice(0, at+1) : [...trail, name];
+  }
+  if (!fromHash) { try { history.replaceState(null, '', name ? '#'+A.get(name).id : location.pathname); } catch(_) { location.hash = name ? A.get(name).id : ''; } }
+  render(true);
+}
+window.addEventListener('hashchange', () => { const h = parseHash(); if (h.path) goPath(h.path[0], h.path[1], true); else go(h.artist || null, true); });
+
+function renderTrail(){
+  const el = document.getElementById('trail');
+  const parts = [`<button data-n="" aria-current="${!focus}">All artists</button>`];
+  if (PATH) { parts.push(`<span class="sep" aria-hidden="true">›</span><button data-n="" aria-current="true" disabled>${esc(PATH.a)} to ${esc(PATH.b)}</button>`); el.innerHTML = parts.join(''); el.querySelector('button').onclick = () => go(null); return; }
+  trail.forEach(n => parts.push(`<span class="sep" aria-hidden="true">›</span><button data-n="${esc(n)}" aria-current="${n===focus}">${esc(n)}</button>`));
+  el.innerHTML = parts.join('');
+  el.querySelectorAll('button').forEach(b => b.onclick = () => go(b.dataset.n || null));
+}
+
+/* ---------- panel ---------- */
+function evLine(x){
+  // plain sentences: "Kanye West's 'Slow Jamz' samples Luther Vandross's 'A House Is Not a Home'"
+  const pos = n => /s$/.test(n) ? `${esc(n)}'` : `${esc(n)}'s`;
+  // drop catalog clutter from titles: (UK Promotional Single), (Remastered 2003), (Mono), (Single Version)…
+  const clean = s => s.replace(/\s*[\(\[][^\)\]]*\b(promo|promotional|single|version|remaster(ed)?|mono|stereo|edit|demo|mix|take|bonus|deluxe)\b[^\)\]]*[\)\]]/gi,'').trim();
+  const song = s => `‘${esc(clean(s))}’`;
+  const link = (txt) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${txt}</a></li>`;
+  if (x.verb==='duet') return link(`${song(x.b[1])} by ${esc(x.b[0])}`);
+  if (x.verb==='produced') return link(`Produced ${pos(x.b[0])} ${song(x.b[1])}`);
+  if (x.verb==='wrote') return link(`Co-wrote ${pos(x.b[0])} ${song(x.b[1])}`);
+  const v = {sampled:'samples', interpolated:'borrows from', covered:'covers'}[x.verb] || x.verb;
+  return link(`${pos(x.b[0])} ${song(x.b[1])} ${v} ${pos(x.a[0])} ${song(x.a[1])}`);
+}
+function connList(map, dirIn){
+  if (!map.size) return `<p class="empty">${dirIn ? 'None on this map yet.' : 'None on this map yet.'}</p>`;
+  const rows = [...map.entries()].sort((x,y)=>A.get(x[0]).year-A.get(y[0]).year||x[0].localeCompare(y[0])).map(([n, es]) => {
+    const a = A.get(n);
+    const tags = [...new Set(es.map(e=>TYPES[e.type].label))].map(l=>`<span class="tag" style="margin-left:6px">${l}</span>`).join('');
+    const notes = es.filter(e=>e.note).map(e=>`<div class="note">${esc(e.note)}</div><div class="src">${srcInfo(e)}</div>`).join('');
+    const evs = es.flatMap(e => e.ev || []);
+    const shownEv = evs.slice(0,3).map(evLine).join('');
+    const more = evs.length > 3 ? `<div class="more">+ ${evs.length-3} more song${evs.length-3>1?'s':''}</div>` : '';
+    const genius = evs.length ? `<div class="src"><span class="tag">Source</span>Genius, the song lyrics and credits site</div>` : '';
+    return `<li><span class="ico"><span class="dot" style="background:${famHex[a.fam]};${a.fam==='prod'?'border-radius:2px;transform:rotate(45deg) scale(.85)':''}"></span></span>
+      <div><button class="who" data-n="${esc(n)}">${esc(n)}</button><span class="yr">${a.approxYear?'c. ':''}${a.year}</span>${tags}</div>
+      ${notes}${evs.length?`<ul class="evs">${shownEv}</ul>${more}${genius}`:''}</li>`;
+  });
+  return `<ul class="conn">${rows.join('')}</ul>`;
+}
+function legendHTML(){
+  return `<div class="legend">${FAMS.map(f=>`<div><span class="dot" style="background:${famHex[f]}"></span>${esc(DATA.fam[f])}</div>`).join('')}<div><svg width="10" height="10" viewBox="-5 -5 10 10"><path d="M0,-4.6L4.6,0L0,4.6L-4.6,0Z" fill="${famHex.prod}"/></svg>Producers &amp; songwriters (placed near the artists they worked with)</div></div>
+  <div class="desc" style="margin:14px 0 6px;color:var(--ink-2)">Kinds of link</div><div class="legend">${Object.values(TYPES).map(t=>`<div><svg width="30" height="8"><line x1="1" y1="4" x2="29" y2="4" stroke="#c3c2b7" stroke-width="2" ${t.dash?`stroke-dasharray="${t.dash}"`:''}/></svg>${t.label}</div>`).join('')}</div>`;
+}
+const S = DATA.summary;
+const plural = (n, w) => `${n} ${w}${n===1?'':'s'}`;
+function finding(a, ins, outs){
+  if (a.fam==='prod') return `${a.name} produced or wrote songs for ${plural(outs.size,'artist')} on this map.`;
+  const first = ins.size ? `${a.name} drew on ${plural(ins.size,'artist')} on this map` : `${a.name} drew on no other artist on this map`;
+  return first + (outs.size ? `, and ${plural(outs.size,'artist')} drew on ${a.name}.` : '.');
+}
+function influenceLine(a, ins, outs){
+  // "shaped"/"influenced" only where a source says so
+  const iIn = [...ins.values()].filter(es=>es.some(e=>e.type==='influence')).length;
+  const iOut = [...outs.values()].filter(es=>es.some(e=>e.type==='influence')).length;
+  if (iIn && iOut) return `Sources say ${plural(iIn,'artist')} influenced ${a.name}, and ${a.name} influenced ${iOut}.`;
+  if (iIn) return `Sources say ${plural(iIn,'artist')} influenced ${a.name}.`;
+  if (iOut) return `Sources say ${a.name} influenced ${plural(iOut,'artist')}.`;
+  return '';
+}
+function span(map){
+  const xs = [...map.keys()].map(n=>A.get(n)).sort((x,y)=>x.year-y.year);
+  if (!xs.length) return '';
+  if (xs.length===1) return `${esc(xs[0].name)} (${xs[0].year}).`;
+  return `${xs.length} artists, from ${esc(xs[0].name)} (${xs[0].year}) to ${esc(xs[xs.length-1].name)} (${xs[xs.length-1].year}).`;
+}
+let CAPPED = false;
+function renderTitle(){
+  const ctl = document.getElementById('ctl'), cn = document.getElementById('cnote');
+  if (PATH) {
+    const k = PATH.nodes ? PATH.nodes.length - 1 : 0;
+    ctl.textContent = PATH.nodes ? `${PATH.a} and ${PATH.b} are ${plural(k,'step')} apart on this map.` : `No chain of links connects ${PATH.a} and ${PATH.b} on this map yet.`;
+    cn.textContent = (PATH.nodes ? 'Each step is a documented link. Tap any name to explore that artist.' : 'Try another pair.') + (activeTypes.size < Object.keys(TYPES).length ? ' Some kinds of link are switched off above, which can make the chain longer.' : '');
+    return;
+  }
+  if (!focus) {
+    ctl.textContent = 'Each line is a documented link between two artists';
+    cn.textContent = `The 1920s are at the center and the 2010s at the edge, so most lines run outward, from an artist to a newer one who drew on their music. More artists drew on ${S.hubs[0][0]}, ${S.hubs[1][0]} and ${S.hubs[2][0]} than on anyone else.`;
+  } else {
+    const a = A.get(focus), {ins, outs} = neighbors(focus);
+    ctl.textContent = finding(a, ins, outs);
+    cn.textContent = 'Older artists are on the left and newer ones on the right, oldest at the top. Tap any name to follow the thread.' + (CAPPED ? ' Where there are many, the map shows the ones with the most songs or sources behind them; the full list is in the panel.' : '');
+  }
+}
+function stepSentence(e){
+  const s = esc(e.s), u = esc(e.t);
+  return {influence:`${s} influenced ${u}.`, sample:`${u} sampled or covered ${s}.`, collab:`${s} produced, wrote for or worked with ${u}.`,
+          lineage:`${s} and ${u} are family or bandmates.`, duet:`${s} and ${u} recorded together.`}[e.type] || `${s} and ${u} are linked.`;
+}
+const EXAMPLES = [['Mahalia Jackson','Brandy'],['Sister Rosetta Tharpe','Beyoncé'],['Nat King Cole','Musiq Soulchild']];
+function pathForm(from, heading, intro){
+  return `<h3>${heading}</h3><p class="desc">${intro}</p>
+    <div class="pathform">
+      <div class="search pick"><label for="pA">From</label><input id="pA" type="search" placeholder="First artist…" autocomplete="off" value="${esc(from||'')}" ${from?`data-n="${esc(from)}"`:''}><ul id="pAl" class="sugg" role="listbox" hidden></ul></div>
+      <div class="search pick"><label for="pB">To</label><input id="pB" type="search" placeholder="Second artist…" autocomplete="off"><ul id="pBl" class="sugg" role="listbox" hidden></ul></div>
+    </div>
+    <div class="examples">${EXAMPLES.filter(([x,y]) => A.has(x) && A.has(y) && (!from || x===from)).map(([x,y]) => `<button data-pa="${esc(x)}" data-pb="${esc(y)}">${esc(x)} → ${esc(y)}</button>`).join('')}</div>`;
+}
+function wirePathForm(p){
+  const a = p.querySelector('#pA'), b = p.querySelector('#pB');
+  if (!a) return;
+  const tryIt = () => { if (a.dataset.n && b.dataset.n && a.dataset.n !== b.dataset.n) { goPath(a.dataset.n, b.dataset.n); scrollToChart(); } else if (a.dataset.n && !b.dataset.n) b.focus(); };
+  combo(a, p.querySelector('#pAl'), tryIt, 'pa', true);
+  combo(b, p.querySelector('#pBl'), tryIt, 'pb', true);
+  p.querySelectorAll('.examples button').forEach(x => x.onclick = () => { goPath(x.dataset.pa, x.dataset.pb); scrollToChart(); });
+}
+function renderPanel(){
+  const p = document.getElementById('panel');
+  renderTitle();
+  if (PATH) {
+    const k = PATH.nodes ? PATH.nodes.length - 1 : 0;
+    p.innerHTML = `
+      <h2 class="ph">How ${esc(PATH.a)} connects to ${esc(PATH.b)}</h2>
+      <p class="finding">${PATH.nodes ? `They are ${plural(k,'step')} apart on this map. Each step below has a source you can tap.` : `No chain of links connects them on this map yet. That can mean a missing source, not a missing connection.`}</p>
+      ${PATH.nodes ? `<h3>What links them, step by step?</h3><ol class="steps">${PATH.edges.map(e => {
+          const ev = (e.ev||[]).slice(0,1).map(evLine).join('');
+          return `<li><div class="step">${stepSentence(e)}</div>${e.note ? `<div class="note">${esc(e.note)}</div>` : ''}${ev ? `<ul class="evs">${ev}</ul>` : ''}<div class="src">${e.genius && !e.note ? `<span class="tag">Source</span>Genius, the song lyrics and credits site` : srcInfo(e)}</div></li>`;
+        }).join('')}</ol>` : ''}
+      <p class="desc" style="margin-top:14px">Tap any name on the map to explore that artist.</p>
+      ${pathForm('', 'Try another pair?', 'Pick any two artists.')}`;
+    wirePathForm(p);
+    p.querySelectorAll('button[data-n]').forEach(b => b.onclick = () => { go(b.dataset.n); scrollToChart(); });
+    p.scrollTop = 0;
+    return;
+  }
+  if (!focus) {
+    const gen = E.filter(e=>e.genius).length, songs = d3.sum(E, e=>(e.ev||[]).length), wiki = E.filter(e=>!e.genius && e.srcLabel==='Wikipedia').length, cited = E.filter(e=>e.src && !e.genius && e.srcLabel!=='Wikipedia').length, unsourced = E.filter(e=>!e.src && !e.genius).length;
+    p.innerHTML = `
+      <h2 class="ph">${S.within3===S.nModern ? 'Every' : 'Nearly every'} R&amp;B and hip-hop star here traces back to old gospel and blues</h2>
+      <p class="lede">A map of ${S.nArtists} soul, R&amp;B (rhythm and blues) and hip-hop artists. More of them drew on ${S.hubs[0][0]}, ${S.hubs[1][0]} and ${S.hubs[2][0]} than on anyone else.</p>
+      <p class="finding">${S.within3===S.nModern ? `All ${S.nModern}` : `${S.within3} of the ${S.nModern}`} artists here who started recording since ${S.modernFrom} trace back to a gospel, blues or jazz singer of the 1920s to '50s in three steps or fewer.${S.exceptions && S.exceptions.length===1 ? ` The one exception is ${S.exceptions[0]}.` : ''} For example, Brandy idolized Whitney Houston, who was shaped by Aretha Franklin, who named gospel star Mahalia Jackson as an inspiration.</p>
+      <p class="finding">Pick a singer you love and follow the lines back. You'll find where their sound came from, and older records worth a listen.</p>
+      <h3>Where should I start?</h3>
+      <p class="desc">Tap a name below or any dot on the map.</p>
+      <div class="starts">${['Luther Vandross','Aretha Franklin','Prince','James Brown','Lauryn Hill','Sam Cooke'].map(n=>`<button data-n="${esc(n)}"><span class="dot" style="background:${famHex[A.get(n).fam]}"></span>${esc(n)}</button>`).join('')}</div>
+      ${pathForm('', 'How are two artists connected?', 'Pick any two, and the map draws the shortest chain of links between them.')}
+      <h3>How big is this map?</h3>
+      <p class="desc">${S.nArtists} artists and ${S.nEdges.toLocaleString()} links, from singers who started recording in ${S.yMin} to ones who started in ${S.yMax}.</p>
+      <div class="stats"><div class="stat"><b>${S.nArtists}</b><span>artists</span></div><div class="stat"><b>${S.nEdges.toLocaleString()}</b><span>links</span></div><div class="stat"><b>${S.yMin}–${S.yMax}</b><span>first records</span></div></div>
+      <h3>What do the colors and lines mean?</h3>
+      <p class="desc">Each color is a family of sound, and each line style is a kind of link. A sample reuses a piece of an old recording in a new song. A cover is a new recording of someone else's song. “Recorded together” means both artists perform on the same song.</p>
+      ${legendHTML()}
+      <h3>Where do the links come from?</h3>
+      <p class="desc">Every link has a source you can tap. ${gen.toLocaleString()} come from Genius, a song lyrics and credits site: songs that sample or cover an older artist, who produced or wrote them, and who performed on them together. ${wiki} come from the artists' Wikipedia articles, and ${cited} from the Rock &amp; Roll Hall of Fame, Britannica and other sources.${unsourced ? ` ${unsourced} still need a source.` : ''}</p>
+      <h3>What can't this map tell you?</h3>
+      <p class="desc">How strong any one influence was. A line only means there's a documented link: a song, a credit, or one artist naming another. The map covers ${S.nArtists} artists, not everyone, and an artist with few lines may simply be less written about.</p>
+      <details><summary>How this was made</summary>
+        <p>Artists were chosen to follow one lineage, from gospel, blues and jazz through soul, funk, disco, new jack swing, hip-hop and neo-soul. Influence leads came from Wikidata's “influenced by” statements, which were then checked against both artists' Wikipedia articles. Only links where a source says one artist cited, named, worked with or was shaped by the other were kept; critics' comparisons were not counted, and ${22} links that couldn't be backed up were removed.</p>
+        <p>Song links come from the Genius API: samples, interpolations (a new song re-recording part of an older melody or lyric), covers, and producer and songwriter credits, for about 25 of each artist's most popular songs. Remixes and alternate versions were merged, only links between artists on this map were kept, and covers that appear to run backwards in time (an older artist “covering” a newer one, usually a shared standard) were dropped.</p>
+        <p>Years are the year each artist started recording, or roughly when producers started working. “Steps” count the fewest links between an artist and any gospel, blues or jazz singer on the map, through any kind of link, following only links from an older artist to a newer one (or two who started the same year). Sade is the one artist since 1978 with no such path: her only link here is to Sly and the Family Stone, whose own links don't reach back to a gospel, blues or jazz singer. Artist descriptions come from Wikidata.</p>
+      </details>`;
+  } else {
+    const a = A.get(focus);
+    const {ins, outs, duets} = neighbors(focus);
+    const listen = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(a.name + ' ' + (a.song||'').replace(/\s*\(.*\)$/,''));
+    const prod = a.fam==='prod';
+    p.innerHTML = `
+      <h2 class="ph">${esc(a.name)}</h2>
+      <div class="meta"><span class="dot" style="background:${famHex[a.fam]}"></span>${esc(DATA.fam[a.fam])}<span>·</span><span>${prod?'started producing around ':'started recording in '}${a.year}</span></div>
+      <p class="finding">${esc(finding(a, ins, outs))}${!prod && influenceLine(a, ins, outs) ? ' '+esc(influenceLine(a, ins, outs)) : ''}${duets.size ? ` ${esc(a.name)} recorded songs with ${plural(duets.size,'artist')} here.` : ''}</p>
+      ${a.desc ? `<p class="desc">${esc(a.desc.charAt(0).toUpperCase()+a.desc.slice(1))}.</p>` : ''}
+      ${a.song ? `<div class="song"><small>Song to start with</small><em>${esc(a.song)}</em></div>` : ''}
+      <div class="links"><a href="${listen}" target="_blank" rel="noopener">Listen on YouTube ↗</a><a href="${esc(a.wiki)}" target="_blank" rel="noopener">${a.wikiSearch?'Search Wikipedia':'Read on Wikipedia'} ↗</a></div>
+      ${pathForm(a.name, `How is ${esc(a.name)} connected to another artist?`, 'Pick a second artist to see the shortest chain of links between them.')}
+      ${ins.size || !prod ? `<h3>Who did ${esc(a.name)} draw on?</h3><p class="desc">${ins.size ? span(ins) : 'No older artist on this map links to them yet.'}</p>${connList(ins, true)}` : ''}
+      <h3>${prod ? `Whose records did ${esc(a.name)} work on?` : `Who drew on ${esc(a.name)}?`}</h3><p class="desc">${outs.size ? span(outs) : 'No newer artist on this map links back to them yet.'}</p>${connList(outs, false)}
+      ${duets.size ? `<h3>Who did ${esc(a.name)} record with?</h3><p class="desc">${span(duets)}</p>${connList(duets, false)}` : ''}`;
+  }
+  p.querySelectorAll('button[data-n]').forEach(b => b.onclick = () => { go(b.dataset.n); scrollToChart(); });
+  wirePathForm(p);
+  p.scrollTop = 0;
+}
+
+/* ---------- boot ---------- */
+// Wait for a real width: a page loaded in a hidden pane or frame measures 0 px wide (showpiece guide, Testing).
+function boot(){
+  if (!svg.node().getBoundingClientRect().width) {
+    const ro = new ResizeObserver(() => { if (svg.node().getBoundingClientRect().width) { ro.disconnect(); boot(); } });
+    ro.observe(svg.node()); return;
+  }
+  measure();
+  overviewPos();
+  const startH = parseHash();
+  if (startH.artist) { focus = startH.artist; trail = [startH.artist]; }
+  if (startH.path) { const r0 = findPath(startH.path[0], startH.path[1]); PATH = {a: startH.path[0], b: startH.path[1], nodes: r0 && r0.nodes, edges: r0 && r0.edges}; focus = PATH.a; }
+  render(false);
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (svg.node().getBoundingClientRect().width) render(false); }, 150); });
+}
+boot();
+return { go, goPath, hasHash: () => !!location.hash.slice(1) };
+
+  })();
+}).catch(() => { box.classList.remove('live'); });
+})();
+</script>
+<script>
+/* theme-toggle:start */
+/* Tall Order Digital: light/dark toggle.
+   - A first visit opens dark (Dec 1, 2026; it followed the reader's system setting before that).
+   - Clicking a .theme-toggle button switches theme and remembers it (localStorage "tod-theme").
+   - Each page also carries a one-line script in <head> that applies the saved choice
+     before anything draws, so there's no flash of the wrong theme:
+       <script>try{var t=localStorage.getItem("tod-theme");document.documentElement.dataset.theme=t==="light"||t==="dark"?t:"dark"}catch(e){document.documentElement.dataset.theme="dark"}<\/script>
+   - The CSS reads :root[data-theme="light" | "dark"]; story charts already redraw when data-theme changes. */
+(function () {
+  var root = document.documentElement;
+  // Dark unless the reader chose light (the line in <head> normally sets this before the page draws).
+  if (root.dataset.theme !== "light" && root.dataset.theme !== "dark") root.dataset.theme = "dark";
+
+  function current() {
+    return root.dataset.theme === "light" ? "light" : "dark";
+  }
+
+  function sync() {
+    var theme = current();
+    var next = theme === "dark" ? "light" : "dark";
+    document.querySelectorAll(".theme-toggle").forEach(function (btn) {
+      btn.setAttribute("aria-label", "Switch to " + next + " mode");
+      btn.setAttribute("title", "Switch to " + next + " mode");
+      btn.dataset.showing = theme;
+    });
+  }
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest && e.target.closest(".theme-toggle");
+    if (!btn) return;
+    var next = current() === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    try { localStorage.setItem("tod-theme", next); } catch (err) {}
+    sync();
+    if (window.goatcounter && window.goatcounter.count) {
+      try { window.goatcounter.count({ path: "theme/" + next, event: true }); } catch (err) {}
+    }
+  });
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", sync);
+  else sync();
+})();
+/* theme-toggle:end */
+</script>
+<script>
+/* site-header:start */
+/* Site header (sitewide, Nov 2, 2026): keeps --header-h current (for anchor links) and, on phones,
+   slides the pinned header away while the reader scrolls down and brings it back on any scroll up.
+   Master copy: tallorderdigital-site/assets/site-header.js; self-contained pages carry an inline copy
+   written by tools/apply-header.py. */
+(function () {
+  var bar = document.querySelector(".site-bar");
+  if (!bar) return;
+  var root = document.documentElement;
+  var phone = window.matchMedia ? window.matchMedia("(max-width: 680px)") : { matches: false };
+  var last = window.scrollY, away = false;
+  function measure() { root.style.setProperty("--header-h", bar.offsetHeight + "px"); }
+  function set(v) { if (v !== away) { away = v; bar.classList.toggle("is-away", v); } }
+  window.addEventListener("scroll", function () {
+    var y = window.scrollY, d = y - last;
+    if (!phone.matches || y < bar.offsetHeight) { set(false); last = y; return; }
+    if (Math.abs(d) < 8) return;
+    set(d > 0);
+    last = y;
+  }, { passive: true });
+  // Keyboard users tabbing into the header always see it.
+  bar.addEventListener("focusin", function () { set(false); });
+  window.addEventListener("resize", measure);
+  if (phone.addEventListener) phone.addEventListener("change", function () { set(false); measure(); });
+  measure();
+})();
+
+/* Animated logo intro (Nov 9, 2026): sixteen mixed-up dots in the logo's colors swirl about two turns and stretch
+   into the four bars as they land (7 + 4 + 3 + 2 dots for the 88 / 44 / 34 / 24 bars); the orange bar settles with a
+   small bounce, then the wordmark wipes in. About 3.6 s. Plays once per visit, on whichever page the reader lands on
+   (sessionStorage "tod-intro"): the home page's hero logo, or the header logo anywhere else. Never with reduce motion.
+   The one-line script in <head> (written by tools/apply-header.py) adds class "tod-intro" to <html> so the static
+   logo doesn't flash first, and removes it after 2 s if this never runs. Colors come from the m-o / m-2 / m-3 / m-4
+   classes, so it follows light/dark mode. Decision: docs/brand-decisions.md, Animated logo. */
+(function () {
+  var root = document.documentElement;
+  if (!root.classList.contains("tod-intro")) return;
+  // The home page plays it on the big hero logo; every other page on the header logo.
+  var hero = document.querySelector(".hero-logo") || document.querySelector(".site-bar .brand");
+  var svg = hero && hero.querySelector(".mark");
+  if (!svg) { root.classList.remove("tod-intro"); return; }
+  window.todIntroStarted = true;
+  try { sessionStorage.setItem("tod-intro", "1"); } catch (e) {}
+
+  var NS = "http://www.w3.org/2000/svg";
+  var T = 3.6, SW = 1.75;
+  var BAR_X = [6, 30, 54, 78], BAR_W = 18, BASE = 94;
+  var BAR_H = [88, 44, 34, 24], COUNTS = [7, 4, 3, 2];
+  var CLS = ["m-o", "m-2", "m-3", "m-4"];
+  var C = { x: 51, y: 52 }, R0 = 6, R1 = 5.4;
+  var MIX = [0, 1, 0, 2, 3, 0, 2, 0, 0, 2, 0, 1, 1, 0, 3, 1];
+
+  function clamp(v) { return Math.max(0, Math.min(1, v)); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function ioc(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function outBack(t) { var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); }
+  function ang(p) { return Math.atan2(p.y - C.y, p.x - C.x); }
+
+  var grid = [], slots = [], dots = [];
+  for (var r = 0; r < 4; r++) for (var c = 0; c < 4; c++)
+    grid.push({ x: 15 + c * 24, y: 16 + r * 24, row: r, col: c, bar: MIX[r * 4 + c] });
+  BAR_H.forEach(function (h, b) {
+    var n = COUNTS[b], s = h / n;
+    for (var j = 0; j < n; j++) slots.push({ bar: b, s: s, x: BAR_X[b] + BAR_W / 2, y: BASE - s * (j + .5) });
+  });
+  [0, 1, 2, 3].forEach(function (b) {
+    var byAng = function (p, q) { return ang(p) - ang(q); };
+    var gs = grid.filter(function (g) { return g.bar === b; }).sort(byAng);
+    var ss = slots.filter(function (s) { return s.bar === b; }).sort(byAng);
+    gs.forEach(function (g, k) {
+      var s = ss[k], a0 = ang(g), d = ang(s) - a0;
+      while (d < 2.4 * Math.PI) d += 2 * Math.PI;
+      while (d >= 4.4 * Math.PI) d -= 2 * Math.PI;
+      dots.push({ g: g, s: s, a0: a0, d: d, pop: (g.row + g.col) * .045,
+                  r0: Math.hypot(g.x - C.x, g.y - C.y), r1: Math.hypot(s.x - C.x, s.y - C.y) });
+    });
+  });
+  dots.slice().sort(function (p, q) { return p.a0 - q.a0; }).forEach(function (d, k) { d.swirl = .85 + k * .012; });
+  var barEnd = [0, 1, 2, 3].map(function (b) {
+    return Math.max.apply(null, dots.filter(function (d) { return d.s.bar === b; }).map(function (d) { return d.swirl + SW; }));
+  });
+
+  var bars = CLS.map(function (cl) { return svg.querySelector("." + cl); });
+  var layer = document.createElementNS(NS, "g");
+  svg.appendChild(layer);
+  dots.forEach(function (d) {
+    d.el = document.createElementNS(NS, "rect");
+    d.el.setAttribute("class", CLS[d.s.bar]);
+    layer.appendChild(d.el);
+  });
+  var w1 = hero.querySelector(".wm-1"), w2 = hero.querySelector(".wm-2");
+
+  function render(t) {
+    dots.forEach(function (d) {
+      var a = clamp((t - d.pop) / .35);
+      var e = ioc(clamp((t - d.swirl) / SW));
+      var th = d.a0 + d.d * e;
+      var rad = lerp(d.r0, d.r1, e) * (1 - .45 * Math.sin(Math.PI * e));
+      var cx = C.x + rad * Math.cos(th), cy = C.y + rad * Math.sin(th);
+      var m = ioc(clamp((e - .62) / .38));
+      var rr = lerp(R0, R1, e) * (a < 1 ? outBack(a) : 1);
+      var w = Math.max(0, lerp(2 * rr, BAR_W, m)), h = Math.max(0, lerp(2 * rr, d.s.s + .6, m));
+      d.el.setAttribute("x", cx - w / 2); d.el.setAttribute("y", cy - h / 2);
+      d.el.setAttribute("width", w); d.el.setAttribute("height", h);
+      d.el.setAttribute("rx", Math.max(0, lerp(rr, 0, m)));
+      d.el.style.opacity = t >= barEnd[d.s.bar] ? 0 : clamp(a * 1.4);
+    });
+    bars.forEach(function (bar, b) {
+      if (!bar) return;
+      var h = BAR_H[b];
+      if (b === 0) { var p = clamp((t - 2.8) / .35); h *= 1 + .05 * Math.sin(Math.PI * p) * (1 - p * .3); }
+      bar.setAttribute("y", BASE - h); bar.setAttribute("height", h);
+      bar.style.opacity = t >= barEnd[b] ? 1 : 0;
+    });
+    var p1 = ioc(clamp((t - 2.72) / .55)), p2 = ioc(clamp((t - 2.97) / .6));
+    if (w1) { w1.style.opacity = p1; w1.style.transform = "translateX(" + (1 - p1) * -.25 + "em)"; w1.style.clipPath = "inset(-10% " + (1 - p1) * 100 + "% -10% 0)"; }
+    if (w2) { w2.style.opacity = p2; w2.style.letterSpacing = lerp(.95, .52, p2) + "em"; }
+  }
+
+  function finish() {
+    layer.remove();
+    bars.forEach(function (bar, b) { if (bar) { bar.style.opacity = ""; bar.setAttribute("y", BASE - BAR_H[b]); bar.setAttribute("height", BAR_H[b]); } });
+    [w1, w2].forEach(function (el) { if (el) el.removeAttribute("style"); });
+    root.classList.remove("tod-intro");
+  }
+
+  render(0);
+  root.classList.remove("tod-intro"); // inline styles from render() now control visibility
+  var start = null;
+  function frame(now) {
+    if (start === null) start = now;
+    var t = Math.min(T, (now - start) / 1000);
+    render(t);
+    if (t < T) requestAnimationFrame(frame); else finish();
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* First-visit light/dark tip (Dec 1, 2026). The site opens dark; once per browser, on the first page a reader
+   lands on, a small note under the sun/moon button points it out. Not shown to anyone who has already picked
+   light or dark (localStorage "tod-theme"), never shown again once seen ("tod-theme-tip"), and only on pages
+   where the button is visible. Goes away on a tap, on scroll or after 8 s. GoatCounter: theme-tip/shown and
+   theme-tip/switched (the reader pressed the button while the tip was up). */
+(function () {
+  try { if (localStorage.getItem("tod-theme") || localStorage.getItem("tod-theme-tip")) return; } catch (e) { return; }
+  function count(p) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: p, event: true }); } catch (e) {} }
+  function show() {
+    var btn = [].filter.call(document.querySelectorAll(".theme-toggle"), function (b) { return b.offsetParent; })[0];
+    if (!btn) return;
+    try { localStorage.setItem("tod-theme-tip", "1"); } catch (e) {}
+    var light = document.documentElement.dataset.theme === "light";
+    var tip = document.createElement("div");
+    tip.className = "theme-tip"; tip.setAttribute("role", "status");
+    tip.innerHTML = (light ? "Prefer dark mode? Tap the moon." : "Prefer light mode? Tap the sun.") + '<span class="x" aria-hidden="true">×</span>';
+    document.body.appendChild(tip);
+    function place() {
+      var r = btn.getBoundingClientRect(), w = tip.offsetWidth, left = Math.max(8, Math.min(window.innerWidth - w - 8, r.right - w + 6));
+      tip.style.left = left + "px"; tip.style.top = (r.bottom + 10) + "px";
+      tip.style.setProperty("--arrow", Math.max(10, left + w - (r.left + r.width / 2) - 7) + "px");
+    }
+    place(); count("theme-tip/shown");
+    var gone = false;
+    function hide() { if (gone) return; gone = true; tip.remove(); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", place); }
+    function onScroll() { if (window.scrollY > 40) hide(); }
+    tip.addEventListener("click", hide);
+    btn.addEventListener("click", function () { if (!gone) count("theme-tip/switched"); hide(); }, { once: true });
+    window.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("resize", place);
+    setTimeout(hide, 8000);
+  }
+  function later() { setTimeout(show, 900); }
+  if (document.readyState === "complete") later(); else window.addEventListener("load", later);
+})();
+/* site-header:end */
+</script>
+<script>
+/* subscribe:start */
+/* Weekly-email signup: the form posts to Buttondown in a new tab (Buttondown shows its own
+   "check your inbox" page and may ask for a captcha). This script tags each signup with the page
+   it came from, counts it in GoatCounter as subscribe/<page>, and tells the reader what happens next. */
+(function () {
+  var parts = location.pathname.split("/").filter(Boolean);
+  var page = parts.length ? parts[parts.length - 1].replace(/\.html$/, "") : "home";
+  document.querySelectorAll("form.sub-form").forEach(function (form) {
+    var src = form.querySelector('input[name="metadata__signup-page"]');
+    if (src) src.value = page;
+    form.addEventListener("submit", function () {
+      var gc = window.goatcounter;
+      if (gc && gc.count) gc.count({ path: "subscribe/" + page, title: "subscribe/" + page, event: true });
+      var box = form.closest(".subscribe"), done = box && box.querySelector(".sub-done");
+      if (done) setTimeout(function () { done.hidden = false; form.reset(); }, 300);
+    });
+  });
+})();
+/* subscribe:end */
+</script>
+<script>
+/* share:start */
+/* Share button at the end of each story. Phones (and browsers with a share menu) open the device's share sheet;
+   others copy the link. The shared link is the page address plus ?ref=share, so visits from shares show up in
+   GoatCounter as their own referrer. A row marked data-keep-hash also keeps the address's #part (the weird stat of the
+   day uses it, so a share links to the night the reader is looking at). A finished share counts in GoatCounter as share/<page> (cancelling the share
+   sheet doesn't count). Uses the page's own address, not its canonical link, so a page whose canonical points to
+   another site still shares this one.
+   The small Share button under a story's intro (.share-top, added Nov 8, 2026) works the same way; the GoatCounter
+   title says which one was used: share/<page> (top, menu), (end, copy) and so on. */
+(function () {
+  var parts = location.pathname.split("/").filter(Boolean);
+  var page = parts.length ? parts[parts.length - 1].replace(/\.html$/, "") : "home";
+  var base = location.origin + location.pathname + "?ref=share";
+  var og = document.querySelector('meta[property="og:title"]');
+  var title = og ? og.getAttribute("content") : document.title;
+  document.querySelectorAll(".share-row, .share-top").forEach(function (row) {
+    var where = row.classList.contains("share-top") ? "top" : "end";
+    function count(how) {
+      var gc = window.goatcounter;
+      if (gc && gc.count) gc.count({ path: "share/" + page, title: "share/" + page + " (" + where + ", " + how + ")", event: true });
+    }
+    var btn = row.querySelector(".share-btn"), msg = row.querySelector(".share-msg"), url = base;
+    function say(text) { if (msg) { msg.textContent = text; msg.hidden = false; } }
+    function copy() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { say("Link copied. Paste it anywhere to share."); count("copy"); },
+          function () { say("Copy this link: " + url); });
+      } else {
+        say("Copy this link: " + url);
+      }
+    }
+    btn.addEventListener("click", function () {
+      url = base + (row.hasAttribute("data-keep-hash") ? location.hash : "");
+      if (navigator.share) {
+        navigator.share({ title: title, url: url }).then(function () { count("menu"); }, function (err) {
+          if (!err || err.name !== "AbortError") copy();
+        });
+      } else {
+        copy();
+      }
+    });
+  });
+})();
+/* share:end */
+</script>
+<script>
+/* saved:start */
+/* Saved stories and charts (Nov 24, 2026). A reader can save a whole page (the Save button next to Share under the
+   intro, and "Save this story" next to Share at the end) or one chart (a bookmark icon in the top right of each chart,
+   beside its title, added by this script; Nov 30, 2026, replacing a "Save chart" line under the title). A chart save
+   is confirmed in a small note at the bottom of the screen, and the Saved bookmark in the menu (tools/apply-header.py)
+   shows the new count. The list lives only in the reader's browser (localStorage "tod-saved"): no login, no
+   server, nothing sent anywhere. It's shown on saved/, which can also turn the list into a link to open on another
+   device. A save counts in GoatCounter as save/<page> or save/<page>/<chart> (title says top, end or chart); the
+   reader isn't identified.
+   Charts are found by markup, so new stories get the button with no setup: each <figure>, class="figure",
+   <section class="chart"> or element marked data-save-chart inside <main> that has a title (data-save-title,
+   aria-labelledby, .fig-title, figcaption, h2 or h3 inside it, or else the heading of the block just before it, as in
+   the interactive "prose, then figure" pages). A chart with no id gets one from its title ("chart-" + slug), so links to it stay stable while
+   the title does. data-no-save on an element leaves it out.
+   Master copy: tallorderdigital-site/assets/saved.js. Site pages link it; story pages carry an inline copy written by
+   tools/apply-subscribe.py (with the Save buttons themselves). Styles: "saved:start" / "saved:end" in assets/site.css. */
+(function () {
+  var KEY = "tod-saved", MAX = 300;
+  var NS = "http://www.w3.org/2000/svg";
+
+  // The site root: the logo links home ("../../", or the main site's address on Almanac pages).
+  var brand = document.querySelector(".site-bar .brand");
+  var root;
+  try { root = new URL(brand ? brand.getAttribute("href") : "/", location.href); } catch (e) { root = new URL("/", location.href); }
+  // This page's path from the site root, e.g. "nba/role-call-minutes-usage/".
+  function rel(u) {
+    var p = u.pathname.replace(/index\.html$/, "");
+    if (u.origin === root.origin && p.indexOf(root.pathname) === 0) return p.slice(root.pathname.length);
+    return p.replace(/^\//, "");
+  }
+  var here = rel(location);
+  var pageName = (here.split("/").filter(Boolean).pop() || "home");
+
+  function read() {
+    try {
+      var v = JSON.parse(localStorage.getItem(KEY) || "[]");
+      return Array.isArray(v) ? v.filter(function (x) { return x && typeof x.k === "string" && typeof x.p === "string"; }) : [];
+    } catch (e) { return []; }
+  }
+  function write(list) {
+    var ok;
+    try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, MAX))); ok = true; } catch (e) { ok = false; }
+    syncNav();
+    return ok;
+  }
+  // The Saved bookmark in the menu (tools/apply-header.py): shown once anything is saved, with the count.
+  function syncNav() {
+    var n = read().length;
+    document.querySelectorAll(".site-nav .nav-saved").forEach(function (a) {
+      a.hidden = !n;
+      var c = a.querySelector(".n"); if (c) c.textContent = n ? String(n) : "";
+      a.setAttribute("aria-label", n ? "Saved (" + n + ")" : "Saved");
+    });
+  }
+  function keyOf(p, c) { return p + (c ? "#" + c : ""); }
+  function has(k) { return read().some(function (x) { return x.k === k; }); }
+  function add(item) {
+    var list = read().filter(function (x) { return x.k !== item.k; });
+    list.unshift(item);
+    return write(list);
+  }
+  function remove(k) { return write(read().filter(function (x) { return x.k !== k; })); }
+  function count(path, title) {
+    var gc = window.goatcounter;
+    if (gc && gc.count) gc.count({ path: path, title: title || path, event: true });
+  }
+
+  var clean = function (s) { return (s || "").replace(/\s+/g, " ").trim(); };
+  function slug(s) {
+    return clean(s).toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48).replace(/-+$/, "") || "chart";
+  }
+  function metaOf(doc, sel) { var m = doc.querySelector(sel); return m ? clean(m.getAttribute("content")) : ""; }
+  // A page's title, picture and summary (from its link-preview tags).
+  function pageInfo(doc) {
+    var h1 = doc.querySelector("main h1, h1");
+    var t = metaOf(doc, 'meta[property="og:title"]').replace(/\s*·\s*Tall Order Digital$/, "") ||
+            (h1 ? clean(h1.textContent) : "") || clean(doc.title).replace(/\s*·\s*Tall Order Digital$/, "");
+    return { t: t, img: metaOf(doc, 'meta[property="og:image"]'), d: metaOf(doc, 'meta[name="description"]') };
+  }
+
+  // The charts on a page (this one, or one fetched for an imported list), in page order.
+  function findCharts(doc) {
+    var main = doc.querySelector("main") || doc.body;
+    if (!main) return [];
+    var out = [], ids = {};
+    main.querySelectorAll("figure, .figure, section.chart, [data-save-chart]").forEach(function (el) {
+      if (el.closest("[data-no-save], .subscribe, .share-row")) return;
+      for (var i = 0; i < out.length; i++) if (out[i].el.contains(el)) return; // a chart inside a chart counts once
+      var titleEl = null, title = el.getAttribute("data-save-title") || "";
+      var lab = el.getAttribute("aria-labelledby");
+      if (!title && lab && doc.getElementById(lab.split(" ")[0])) titleEl = doc.getElementById(lab.split(" ")[0]);
+      if (!title && !titleEl) titleEl = el.querySelector(".fig-title, figcaption, h2, h3");
+      if (!title && titleEl) title = titleEl.textContent;
+      if (!title) {
+        // No title of its own: the heading just before it ("<div class=prose><h2>…<\/h2><p>…<\/p><\/div>", then the figure).
+        var prev = el.previousElementSibling;
+        var h = prev && (prev.matches("h2, h3") ? prev : prev.querySelector("h2, h3"));
+        if (h && !prev.matches("figure, .figure, section.chart")) title = h.textContent;
+      }
+      title = clean(title);
+      if (!title) return;
+      var id = el.id || "chart-" + slug(title);
+      if (ids[id]) { var n = 2; while (ids[id + "-" + n]) n++; id = id + "-" + n; }
+      ids[id] = true;
+      var sub = el.querySelector(".fig-sub, .sub");
+      out.push({ el: el, id: id, title: title, titleEl: titleEl, sub: sub ? clean(sub.textContent).slice(0, 220) : "" });
+    });
+    return out;
+  }
+
+  function boxed(el) {
+    var cs = getComputedStyle(el), bg = cs.backgroundColor;
+    return (bg && bg !== "transparent" && !/rgba\(.*,\s*0\)$/.test(bg)) || parseFloat(cs.borderTopWidth) > 0 || cs.boxShadow !== "none";
+  }
+  function icon() {
+    var s = document.createElementNS(NS, "svg");
+    s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true");
+    var p = document.createElementNS(NS, "path");
+    p.setAttribute("d", "M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.6-6.5 4.6v-16a1 1 0 0 1 1-1z");
+    s.appendChild(p);
+    return s;
+  }
+  // "Saved. See your list" with a link to saved/. With no message line (chart icons), a note at the bottom of the screen.
+  var toast, toastTimer;
+  function say(msg, text, link) {
+    if (!msg) {
+      if (!toast) {
+        toast = document.createElement("p");
+        toast.className = "save-toast"; toast.setAttribute("role", "status");
+        document.body.appendChild(toast);
+      }
+      msg = toast;
+      clearTimeout(toastTimer);
+      toast.classList.add("on");
+      toastTimer = setTimeout(function () { toast.classList.remove("on"); }, 5000);
+    }
+    msg.textContent = text;
+    if (link) {
+      msg.appendChild(document.createTextNode(" "));
+      var a = document.createElement("a");
+      a.href = new URL("saved/", root).href;
+      a.textContent = "See your saved list";
+      msg.appendChild(a);
+    }
+    msg.hidden = false;
+  }
+
+  // Every Save button on the page, so they all show the same state (the top and end buttons save the same page).
+  var buttons = [];
+  function label(b, on) {
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    if (b.classList.contains("save-chart-btn")) b.title = on ? "Saved. Click to remove" : "Save chart";
+    var t = b.querySelector(".save-t");
+    if (t) t.textContent = on ? (b.getAttribute("data-on") || "Saved") : (b.getAttribute("data-off") || "Save");
+  }
+  function refresh() { buttons.forEach(function (b) { label(b.el, has(b.k)); }); syncNav(); }
+
+  function wire(btn, msg, makeItem, where) {
+    if (!btn.querySelector("svg")) btn.insertBefore(icon(), btn.firstChild);
+    var item = makeItem();
+    buttons.push({ el: btn, k: item.k });
+    label(btn, has(item.k));
+    btn.addEventListener("click", function () {
+      if (has(item.k)) {
+        remove(item.k);
+        say(msg, "Removed from your saved list.");
+      } else {
+        var it = makeItem();
+        it.at = Date.now();
+        if (add(it)) {
+          say(msg, it.c ? "Chart saved on this device." : "Saved on this device.", true);
+          count("save/" + pageName + (it.c ? "/" + it.c : ""), "save/" + pageName + (it.c ? "/" + it.c : "") + " (" + where + ")");
+        } else {
+          say(msg, "This browser isn't letting the site save anything (private browsing can do that).");
+        }
+      }
+      refresh();
+    });
+  }
+
+  function init() {
+    var info = pageInfo(document);
+    function pageItem() { return { k: keyOf(here, ""), p: here, c: "", t: info.t, s: "", d: info.d, img: info.img }; }
+
+    // 1. Whole-page buttons, written into the page by tools/apply-subscribe.py.
+    document.querySelectorAll("button.save-btn[data-save='page']").forEach(function (b) {
+      var box = b.closest(".share-top, .share-row");
+      wire(b, box && box.querySelector(".save-msg"), pageItem, b.closest(".share-top") ? "top" : "end");
+    });
+
+    // 2. A bookmark icon on each chart, beside its title. Only on pages that carry the page buttons (stories), so
+    //    site pages that load this file just for saved/ or the home link don't sprout chart buttons.
+    if (document.querySelector("button.save-btn[data-save='page']")) {
+      var hadHash = location.hash && !document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      findCharts(document).forEach(function (ch) {
+        if (!ch.el.id) ch.el.id = ch.id;
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "save-btn save-chart-btn";
+        b.setAttribute("aria-label", "Save chart: " + ch.title);
+        b.appendChild(icon());
+        // Charts drawn in a card (a background, border or shadow, narrower than the screen) get the icon in the card's top right corner, and their
+        // title keeps clear of it. Charts without a card (full-width sections) get it floated right just before the
+        // title, so the title's first line wraps beside it. Either way it sits outside the title, so scripts that
+        // rewrite a title's text don't remove it.
+        var t = ch.titleEl && ch.el.contains(ch.titleEl) ? ch.titleEl : null;
+        var d = t && getComputedStyle(t.parentNode).display;
+        var card = boxed(ch.el) && ch.el.getBoundingClientRect().width < document.documentElement.clientWidth - 40;  // full-width bands aren't cards
+        if (card || !t || /flex|grid/.test(d)) {
+          if (getComputedStyle(ch.el).position === "static") ch.el.style.position = "relative";
+          b.classList.add("save-corner");
+          ch.el.appendChild(b);
+          // Keep the title (or, with no title, the chart's first block) clear of the icon.
+          var top = t || ch.el.firstElementChild;
+          if (top && top !== b && top.getBoundingClientRect().top - ch.el.getBoundingClientRect().top < 64) top.style.paddingRight = "36px";
+        } else {
+          t.parentNode.insertBefore(b, t);
+        }
+        var msg = null;
+        wire(b, msg, function () {
+          return { k: keyOf(here, ch.id), p: here, c: ch.id, t: ch.title, s: info.t, d: ch.sub, img: info.img };
+        }, "chart");
+      });
+      // A link to a chart whose id was just given out: go to it now that it exists.
+      if (hadHash) {
+        var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (target) target.scrollIntoView();
+      }
+    }
+
+    // 3. Saving in another tab updates these buttons too.
+    window.addEventListener("storage", function (e) { if (e.key === KEY) refresh(); });
+  }
+
+  window.todSaved = { read: read, write: write, add: add, remove: remove, has: has, keyOf: keyOf, rel: rel, root: root,
+                      findCharts: findCharts, pageInfo: pageInfo, count: count };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+/* saved:end */
+</script>
+<!-- Analytics (both cookie-free): GoatCounter counts visits and reader actions; Cloudflare Web Analytics measures page speed. Same block on every page. -->
+<script data-goatcounter="https://tallorderdigital.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5d3a617ba3ea4ca68113ec25a9a48b1b"}'></script>
+<script>
+(function () {
+  // Reader actions sent to GoatCounter as events, at most once per page view each:
+  //   glossary/<page>/<term>  a glossary pop-up was opened
+  //   read-to-end/<page>      the reader scrolled down to the footer
+  var parts = location.pathname.split("/").filter(Boolean);
+  var page = parts.length ? parts[parts.length - 1].replace(/\.html$/, "") : "home";
+  var sent = {};
+  function send(path, tries) {
+    if (sent[path] && tries === undefined) return;
+    sent[path] = true;
+    var gc = window.goatcounter;
+    if (gc && gc.count) { gc.count({ path: path, title: path, event: true }); return; }
+    if ((tries || 0) < 20) setTimeout(function () { send(path, (tries || 0) + 1); }, 500);
+  }
+  // A glossary pop-up counts once it has stayed open for 0.6 s (tap, click, keyboard or hover), so passing the mouse over a term doesn't count.
+  if ("MutationObserver" in window) {
+    new MutationObserver(function (ms) {
+      ms.forEach(function (m) {
+        var t = m.target;
+        if (t.getAttribute("aria-expanded") !== "true" || !t.getAttribute("data-term")) return;
+        setTimeout(function () {
+          if (t.getAttribute("aria-expanded") === "true") send("glossary/" + page + "/" + t.getAttribute("data-term"));
+        }, 600);
+      });
+    }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["aria-expanded"] });
+  }
+  window.addEventListener("load", function () {
+    var foot = document.querySelector("footer");
+    // Only long pages (stories): on short pages the footer is visible without scrolling.
+    if (!foot || !("IntersectionObserver" in window) ||
+        document.documentElement.scrollHeight < 2 * window.innerHeight) return;
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (x) { return x.isIntersecting; })) { send("read-to-end/" + page); io.disconnect(); }
+    });
+    io.observe(foot);
+  });
+})();
+</script>
+</body>
+</html>
