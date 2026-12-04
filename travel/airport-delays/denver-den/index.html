@@ -25,6 +25,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <!-- colors:start --><link rel="stylesheet" href="../../../assets/colors.css"><!-- colors:end -->
+<!-- headline:start -->
+<link rel="stylesheet" href="../../../assets/headline.css">
+<!-- headline:end -->
 <style>
 /* Layout: the site's standard story frame (860px; text 680px; every chart on a card; see chart-card below); phone = single column. Base styles copied from Part 1. */
 :root {
@@ -404,7 +407,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 /* chart-card:start */
 /* Standard story layout (Nov 30, 2026; docs/design-system-and-dataviz-playbook.md, "Story layout"):
    one 860px frame, reading text 680px and left-aligned, every chart on a card. */
-.col, .wide { max-width: 860px; margin: 0 auto; }
+.col, .wide { max-width: 860px; width: 100%; margin: 0 auto; }  /* width: the intro is a grid, where an auto-margin column would shrink to its contents */
 .dek, .sub, .prose p, .method p, .method li, .y-what { max-width: 680px; }
 .chart-card { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 20px 20px 14px; margin-top: 18px; min-width: 0; position: relative; }
 .chart-card > :first-child { margin-top: 0; }

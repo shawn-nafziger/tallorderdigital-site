@@ -3,6 +3,8 @@
  *   1. One frame: the charts span the standard 860px column.
  *   2. One left edge: the headline, the reading text and the charts all start at the same left edge.
  *   3. Every chart on a card (the --surface card the stories use; small multiples may use one card per panel).
+ *   4. One headline style (Dec 4, 2026; playbook section 6, "Headlines"): the story's h1 comes from
+ *      assets/headline.css, so 52px at most and in sentence case (index pages: the smaller "page name" style).
  * Pages that differ on purpose (showpieces, the seaweed story, dashboards, Stats, explained's inline examples) are
  * skipped, with the reason in EXCEPTIONS below. Pages without charts (hubs, About, Search...) are skipped automatically.
  *
@@ -25,7 +27,8 @@ const { chromium } = require("playwright");
 const ROOT = path.resolve(__dirname, "..");
 const FRAME = 860;   // px: the story column (playbook, "Story layout")
 const TEXT = 680;    // px: widest reading text
-const SLACK = 4;     // px of rounding allowed on edges and widths
+const SLACK = 4;
+const HEADLINE = 52; // px: largest story headline (assets/headline.css)     // px of rounding allowed on edges and widths
 
 // Different on purpose (playbook section 6, "Story layout"). Prefix match on the page's folder.
 const EXCEPTIONS = {
@@ -43,6 +46,11 @@ const NARROW = ["explained/true-shooting"];
 
 // Known to break the rule, fix planned: reported, but the check still passes.
 const KNOWN = {
+  // Daily pages built in nba-analytics: the headline style arrives with the first morning publish after the
+  // nba-analytics headline PR is merged (Dec 4, 2026). Remove these three then.
+  "nba/league": "headline style arrives with the next daily publish (nba-analytics dashboards/league/template.html)",
+  "nba/league/four-factors": "headline style arrives with the next daily publish (nba-analytics dashboards/league/template.html)",
+  "nba/league/shot-profile": "headline style arrives with the next daily publish (nba-analytics dashboards/league/template.html)",
 };
 
 function showpieces() {
@@ -137,7 +145,11 @@ function measure(FRAME_PX) {
   const h1 = main.querySelector("h1");
   const prose = [...main.querySelectorAll("p")].find((p) => p.textContent.trim().length > 120 && !p.closest(sel)
     && !p.closest(".subscribe, details, footer, .callout, aside, .card, .melt, .lookup") && !isCard(p));
+  const h1s = h1 ? getComputedStyle(h1) : null;
   return { h1: h1 ? Math.round(box(h1).left) : null,
+    head: h1s ? { size: parseFloat(h1s.fontSize), caps: h1s.textTransform === "uppercase",
+      page: document.documentElement.getAttribute("data-headline") === "page",
+      linked: !!document.querySelector('link[href$="assets/headline.css"]') } : null,
     text: prose ? { left: Math.round(box(prose).left), width: Math.round(box(prose).width), start: prose.textContent.trim().slice(0, 40) } : null,
     charts: out };
 }
@@ -157,6 +169,12 @@ function problems(m, page) {
       // a chart beside another one (a pair shown side by side) starts where its neighbour ends
       && !m.charts.some((o) => o !== c && o.left < c.left && o.top < c.bottom && c.top < o.bottom))
       out.push(`${name} starts ${c.left - edge}px from the headline's left edge`);
+  }
+  if (m.head) {
+    const fix = "link assets/headline.css with python3 tools/apply-headline.py (on the template, in its data repo)";
+    if (!m.head.linked) out.push(`the headline doesn't use the shared headline style: ${fix}`);
+    else if (m.head.size > HEADLINE + 0.5) out.push(`the headline is ${m.head.size}px (the rule is ${HEADLINE}px at most): its page CSS overrides assets/headline.css`);
+    else if (m.head.caps && !m.head.page) out.push(`the headline is in capitals (story headlines are in sentence case)`);
   }
   const widest = Math.max(...m.charts.map((c) => c.right)) - edge;
   if (Math.abs(widest - FRAME) > SLACK && !NARROW.some((k) => page === k || page.startsWith(k + "/"))) out.push(`the charts span ${widest}px (the frame is ${FRAME}px)`);

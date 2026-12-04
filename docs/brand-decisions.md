@@ -139,6 +139,12 @@ Readers come for NBA, for weather, or for everything else, and NBA will publish 
 - **Fixed Dec 1, 2026:** the shortest-day story (weather-intelligence) and the true-shooting explainer (nba-analytics) now put their charts on cards.
 - **Still to fix:** the power-demand story (760px to 860px), in the "Multi-source data viz" project.
 
+## Story headlines: DECIDED (Dec 4, 2026)
+- **One headline style for every story:** sentence case, up to 52px on desktop and 32px on phones, no wider than the 680px reading column, from one shared file (`assets/headline.css`). Shawn chose it ("B") over keeping capitals at 56px ("A") or a quieter 44px ("C"). Rule: the playbook, section 6, "Headlines".
+- **Why:** 14 headline styles had built up, one per template family; the most common (88px capitals in a 680px column, from the first NBA template) was built for short titles, and the plain-language rule made headlines full sentences. The longest ran 7 lines and filled most of a laptop screen; now 3 at most on desktop.
+- **Section headings stay in capitals** (Shawn, Dec 4, 2026). Index and reference pages get a smaller "page name" style, also in capitals. Showpieces and the seaweed story keep their own look.
+- Four weather headlines written in Title Case were changed to sentence case (Thanksgiving, first freeze, record lows, best-weather cities). Their `<title>` tags, used by search engines, are unchanged.
+
 ## Open items
 - Sign a written IP assignment from Shawn to Tall Order Digital LLC covering existing and future site content, charts, code and the logo.
 - Each January, update the footer year (or switch to a range, "© 2026–2027") across the site, the data-repo templates and the Almanac templates.

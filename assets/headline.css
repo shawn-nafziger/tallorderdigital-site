@@ -1,0 +1,31 @@
+/* Tall Order Digital: page headlines, in one place (Dec 4, 2026).
+   Story pages, and the data repos' templates for them, link this file through tools/apply-headline.py, so
+   every story's headline looks the same and a change here reaches every page as soon as it's merged.
+   Never restyle a story's h1 in its own page or template. Rule and reasons: the playbook, section 6, "Headlines".
+
+   Why it overrides: until Dec 4 each template set its own headline (14 styles, 48px to 96px, mostly in capitals).
+   The longest, a full-sentence finding in 88px capitals, ran 7 lines and filled most of a laptop screen.
+   Page rules use different selectors, so these lines win with !important rather than by order. */
+
+/* Story headline: the finding, in the words a reader would use. Sentence case, scaled to the screen,
+   no wider than the 680px reading column (playbook, "Story layout"). */
+main h1 {
+  font-family: "Barlow Semi Condensed", "Arial Narrow", sans-serif !important;
+  font-weight: 700 !important;
+  font-size: clamp(32px, 4.6vw, 52px) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.005em !important;
+  text-transform: none !important;
+  max-width: 680px !important;   /* the reading column: lines up with the summary under it */
+  text-wrap: balance;
+}
+
+/* Page names on index and reference pages (Stats, explained; the chart guide; series lists; League pages):
+   short names, so a smaller size in capitals, like the section headings inside stories. Pages get this by
+   carrying data-headline="page" on <html>, written by tools/apply-headline.py --page. */
+html[data-headline="page"] main h1 {
+  font-size: clamp(30px, 4vw, 44px) !important;
+  line-height: 1.04 !important;
+  letter-spacing: 0 !important;
+  text-transform: uppercase !important;
+}
