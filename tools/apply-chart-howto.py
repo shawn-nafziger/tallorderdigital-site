@@ -36,6 +36,8 @@ LINKS = {
                                         ("Every plant's driest month at home", "beeswarm"),
                                         ("Which one's readership grew the most", "line-chart")],
     "nba/check-the-take-heat-luck": [("Opponent shooting vs what their shot locations predict", "scatter-plot")],
+    "nba/early-season-surprises-held-up": [("Picks about who plays held up best", "dot-plot"),
+                                           ("Only Memphis, Oklahoma City and Charlotte have changed", "dot-plot")],
     "nba/check-the-take-luka-unguardable": [("Shot making, every qualified player", "beeswarm")],
     "nba/check-the-take-wembanyama-rim-shots": [("shoots from, last season vs this season", "dumbbell")],
     "nba/check-the-take-kessler-field-goal-percentage": [("split into shot location and finishing", "waterfall"), ("Finishing: how much better each player shoots", "beeswarm")],

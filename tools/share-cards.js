@@ -271,6 +271,35 @@ ${rows}</svg>
   </div>`;
 }
 
+function surprisesCard(D) {
+  // One row per type of pick: a filled dot for each surprise that held up, a hollow one for each that faded.
+  const rows = D.kept.map((g, i) => { const y = 46 + i * 84, col = g.group === "Who plays" ? C.sky : C.mist;
+    const dots = [...g.rows].sort((a, b) => (b.verdict === "Held up") - (a.verdict === "Held up")).map((r, j) => { const cx = 14 + j * 40;
+      return r.verdict === "Held up" ? `<circle cx="${cx}" cy="${y + 26}" r="13" fill="${col}"/>`
+        : `<circle cx="${cx}" cy="${y + 26}" r="11" fill="none" stroke="${C.sub}" stroke-width="3"/>`; }).join("");
+    return `<text x="0" y="${y}" font-family="IBM Plex Mono" font-size="20" fill="${g.group === "Who plays" ? C.sky : C.sub}">${g.group}: ${g.held} of ${g.n} held up</text>${dots}`; }).join("");
+  const held = D.kept.reduce((a, g) => a + g.held, 0), n = D.kept.reduce((a, g) => a + g.n, 0);
+  return `${base}<style>
+    .wrap { position: absolute; inset: 56px 72px 56px; display: grid; grid-template-columns: 1fr 440px; grid-template-rows: 1fr auto; column-gap: 40px; }
+    .kicker { font: 500 20px "IBM Plex Mono"; letter-spacing: .16em; text-transform: uppercase; color: ${C.orange}; margin-bottom: 18px; }
+    h1 { font: 700 84px/.95 "Barlow Semi Condensed"; text-transform: uppercase; }
+    .dek { font-size: 25px; line-height: 1.35; color: ${C.sub}; margin-top: 20px; }
+    .verdict { font: 600 22px/1.35 "IBM Plex Mono"; color: ${C.mist}; margin-top: 18px; }
+    .chart { align-self: center; }
+    .key { font: 500 18px "IBM Plex Mono"; color: ${C.sub}; margin-top: 6px; }
+    .foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid ${C.rule}; padding-top: 24px; }
+  </style>
+  <div class="wrap">
+    <div><p class="kicker">Check the Take · NBA</p><h1>Most early NBA surprises have faded</h1>
+      <p class="dek">The Athletic named each team's biggest surprise on Nov. 13. Three weeks later, only ${held} of the ${n} we could check kept going.</p>
+      <p class="verdict">Changes in who plays lasted best</p></div>
+    <div class="chart"><svg width="440" height="350" viewBox="0 0 440 350">
+${rows}</svg>
+      <p class="key">Filled = held up · hollow = faded</p></div>
+    <div class="foot">${lockup(64)}<span class="url">tallorderdigital.com</span></div>
+  </div>`;
+}
+
 function takeKesslerCard(D) {
   // eFG% waterfall: league average + shot location (outlined: a choice) + finishing (gray, luck band) = Kessler.
   const P = D.split, W = 470, x = (v) => 10 + v * (W - 90) / 80;
@@ -1107,6 +1136,8 @@ function homeCard() {
   const TH = JSON.parse(th.match(/const D = (\{.*?\});\n/s)[1]);
   const tl = fs.readFileSync(path.join(ROOT, "nba/check-the-take-luka-unguardable/index.html"), "utf8");
   const TL = JSON.parse(tl.match(/const D = (\{.*?\});\n/s)[1]);
+  const es = fs.readFileSync(path.join(ROOT, "nba/early-season-surprises-held-up/index.html"), "utf8");
+  const ES = JSON.parse(es.match(/const D = (\{.*?\});\n/s)[1]);
   const tk = fs.readFileSync(path.join(ROOT, "nba/check-the-take-kessler-field-goal-percentage/index.html"), "utf8");
   const TK = JSON.parse(tk.match(/const D = (\{.*?\});\n/s)[1]);
   const tw = fs.readFileSync(path.join(ROOT, "nba/check-the-take-wembanyama-rim-shots/index.html"), "utf8");
@@ -1150,6 +1181,7 @@ function homeCard() {
     ["nba/ready-now-rookie-age/share.png", readyNowCard(RN)],
     ["nba/check-the-take-heat-luck/share.png", takeHeatCard(TH)],
     ["nba/check-the-take-luka-unguardable/share.png", takeLukaCard(TL)],
+    ["nba/early-season-surprises-held-up/share.png", surprisesCard(ES)],
     ["nba/check-the-take-kessler-field-goal-percentage/share.png", takeKesslerCard(TK)],
     ["nba/check-the-take-wembanyama-rim-shots/share.png", takeWembyCard(TW)],
     ["nba/every-season-starts-fast-pace-fouls/share.png", startsFastCard(SF)],
