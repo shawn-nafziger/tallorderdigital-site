@@ -66,7 +66,7 @@ const dashIndex = read("nba/dashboards/index.html");
 for (const m of dashIndex.matchAll(/<a class="dash" href="([^"]+)">([\s\S]*?)<\/a>/g)) {
   const [, href, body] = m;
   items.push({ type: "Dashboard", topic: "nba", title: pick(body, /<h2>([\s\S]*?)<\/h2>/), sum: pick(body, /<p class="dek">([\s\S]*?)<\/p>/),
-    kw: "dashboard daily " + pick(body, /<p class="kicker">([\s\S]*?)<\/p>/), body: "", url: "nba/dashboards/" + href, date: "" });
+    kw: "dashboard daily " + pick(body, /<p class="kicker">([\s\S]*?)<\/p>/), body: "", url: path.posix.normalize("nba/dashboards/" + href), date: "" });
 }
 
 // Dashboards that live on another site (e.g. the Weather Almanac), from the dashboards hub.

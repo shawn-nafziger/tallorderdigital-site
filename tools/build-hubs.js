@@ -182,7 +182,7 @@ for (const page of PAGES) {
 
   const dash = read("nba/dashboards/index.html");
   const items = [...dash.matchAll(/<a class="dash" href="([^"]+)">([\s\S]*?)<\/a>/g)].map((m) => ({
-    href: "dashboards/" + m[1], k: text(m[2].match(/<p class="kicker">([\s\S]*?)<\/p>/)[1]).split(" · ")[0], t: text(m[2].match(/<h2>([\s\S]*?)<\/h2>/)[1]) }));
+    href: path.posix.normalize("dashboards/" + m[1]), k: text(m[2].match(/<p class="kicker">([\s\S]*?)<\/p>/)[1]).split(" · ")[0], t: text(m[2].match(/<h2>([\s\S]*?)<\/h2>/)[1]) }));
   if (!items.length) throw new Error("nba/dashboards/index.html: no dashboard cards");
   const body = `    <aside class="box" aria-labelledby="dash-h">\n      <p class="kicker" id="dash-h">Dashboards · updated every morning</p>\n` +
     mini(items, "      ").replace('<ul class="mini">', '<ul class="mini tight">') + `\n      <a class="more-link" href="dashboards/">All NBA dashboards →</a>\n    </aside>`;
