@@ -48,7 +48,7 @@ This repo is public. Attach or clone `shawn-nafziger/tallorderdigital-site` if y
 - Pull the data, check it (match rates for joins, sample sizes, the data repo's methods rules), then do the analysis.
 - Every claim in the text is checked by the build script, which stops if a refresh breaks one.
 - Layout follows the playbook's "Story layout" section (`docs/design-system-and-dataviz-playbook.md`), as it stands when you build; don't copy its numbers into the story's notes. Start the page from an existing story template so it inherits the current layout.
-- Fixed `id` on every chart; site header, share row and Save buttons from `tools/apply-header.py` and `tools/apply-subscribe.py`.
+- Fixed `id` on every chart; site header, share row and Save buttons from `tools/apply-header.py` and `tools/apply-subscribe.py`; colors from `tools/apply-colors.py`; the headline style from `tools/apply-headline.py` (never style the `<h1>` in the template itself). Write the headline in sentence case: capital first letter and names only.
 
 ### 3. Before showing Shawn a draft
 Run and report, in a few lines at the top of your message:
