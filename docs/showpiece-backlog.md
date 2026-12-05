@@ -2,18 +2,18 @@
 
 Drafted November 16, 2026; re-ranked the same day. Owner: Shawn Nafziger. **This file is the master copy** (moved here from the Tall Order Digital project on Nov 19, 2026); the live status of each idea is in the "Showpieces" tab of the Story Pipeline sheet. How to build one: `docs/showpiece-build-guide.md`.
 
-**Status (Nov 19, 2026):** "A year of daylight, every minute of it" (`weather/year-of-daylight-hours/`) published Nov 16. Ideas #1–#5 are being built, each in its own session (started Nov 16). Nothing else gets built until Shawn picks it.
+**Status (Dec 5, 2026):** published: "A year of daylight" (`weather/year-of-daylight-hours/`), the aurora forecast (#1), every hurricane (#4) and every day since 1900 (#5). Tornado alley (#2) and moonlight (#3) are being built. Nothing else gets built until Shawn picks it.
 
 A **showpiece** is one big interactive visual with its own look, built with no rules beyond data-viz best practice (see `docs/brand-decisions.md` → Showpieces). **Its job is to show off a remarkable visual, not to tell a long data story or chase a keyword** (Shawn, Nov 16, 2026). Search traffic is a welcome bonus: each showpiece still follows `docs/seo-standards.md` and gets a keyword-checked title, but an idea isn't ranked down for having little search demand. A `/featured/` collection page waits until there are two or three.
 
-There are 23 ideas below, scored and ranked. Keyword data came from Ubersuggest (US) on Nov 16, 2026, the day before the subscription ended; the three newest ideas weren't checked. Three overlap the regular pipeline (T37 national debt, T40 Powerball, T72 permanent DST): build each as either the story or the showpiece, not both.
+There are 27 ideas below, scored and ranked (NBA ideas added and re-scored Dec 5, 2026; see "NBA ideas: scores" below). Keyword data came from Ubersuggest (US) on Nov 16, 2026, the day before the subscription ended; the three newest ideas weren't checked. Three overlap the regular pipeline (T37 national debt, T40 Powerball, T72 permanent DST): build each as either the story or the showpiece, not both.
 
 ## What makes a good showpiece
 
 1. **One picture people stop for.** It works at a glance and rewards ten minutes of exploring.
 2. **Interaction answers "what about me?"** Your city, your sky, your team, your dollar.
 3. **It feels alive:** computed in the browser, or fed by a public feed or a daily build.
-4. **Free, public data.** US government data (NOAA, USGS, BLS, Census, Treasury) is ideal. NBA data waits on the open data-terms item.
+4. **Free, public data.** US government data (NOAA, USGS, BLS, Census, Treasury) is ideal. NBA.com statistics are fine to use (Shawn, Dec 5, 2026): the data terms no longer block NBA showpieces while the site earns nothing from them. Revisit before monetizing the site in any way. Every NBA page keeps the NBA.com credit line.
 5. **Search demand is a bonus**, not a requirement.
 
 ## How ideas were scored
@@ -50,17 +50,37 @@ Volumes are averages: seasonal phrases spike far above them. Navigational phrase
 | 12 | 79 | **Where the clock and the sun disagree** (Weather / sky) | A map colored by how far clock noon is from the sun's noon, with and without daylight saving. Shows why Detroit's sunsets are late and why Indiana fought over time zones. | Computed, plus timezone-boundary-builder boundaries (ODbL: needs attribution). | time zone map (368,000 · 41); time zone map indiana (6,600 · 41); tennessee (5,400 · 32); florida (4,400 · 28) | Any time; spikes at the clock changes. |
 | 13 | 78 | **One in 292 million** (Data stories) | A deep zoom: start on one winning Powerball ticket and zoom out until 292 million dots fill the screen. | Computed from the game's rules. | powerball odds to win (18,100 · 10; 110,000 in Sept. 2025) | Replaces pipeline T40; launch during a big jackpot. |
 | 14 | 77 | **The national debt, live** (Data stories) | A live counter plus scale: per person, against GDP, over time. Nonpartisan, facts only. | Treasury "Debt to the Penny" (daily). | national debt clock (40,500 · 25) | Replaces pipeline T37. |
-| 15 | 77 | **The all-time scoring race** (NBA) | Every player who led the all-time list, as a race through time; active players update nightly. | NBA.com statistics. **Waits on the NBA data terms.** | nba all time scoring list (110,000 · 50) | When the data terms are settled. |
-| 16 | 76 | **Every shot of the season** (NBA) | A league-wide shot cloud that reshapes by team, player or quarter, updated each morning. | NBA.com shot data. **Waits on the data terms.** | nba shot chart (390 · 37) | The NBA side's signature visual. |
+| 15 | 77 | **The all-time scoring race** (NBA) | Career points by age for the top 100 scorers, as rising lines. Dashed lines project each active player forward to the names he could pass. Updates nightly. (Picture updated Dec 5, 2026.) | NBA.com career totals by season (back to 1946-47); game logs where they exist make the lines smoother. | nba all time scoring list (110,000 · 50) | Any time. |
+| 16 | 76 | **How safe is that lead?** (NBA) | A glowing surface: time left across, the lead up, colored by how often the leader went on to win. Hover a square: "Teams up 12 with 6:00 left won 94% of N games." Tonight's games trace their paths across it; the season's biggest comebacks cut through the safe zone. | NBA.com play-by-play. Start with about 10 seasons (tens of thousands of requests, run over several nights). The same pull unlocks garbage-time filtering, clutch stats and lineups. | biggest comeback nba history (5,400 · 29) | Mid-season. Replaces "Every comeback" (Dec 5, 2026). |
 | 17 | 75 | **One day of US flights** (Travel) | Every domestic flight of one day as animated arcs; scrub the clock and watch the country light up. | BTS on-time data, already pulled for the flight-delays story. | Searchers want to track one flight, the wrong intent. | Share-first. |
-| 18 | 73 | **Every rainy day** (Weather) | A city-by-city calendar wall of every day with rain or snow. | NOAA daily precipitation via the Almanac. | rainiest cities in america (2,900 · 25) | Spring. |
-| 19 | 73 | **Every comeback** (NBA) | Every game's score margin as faint lines, the biggest blown leads lit up. | NBA.com play-by-play. **Waits on the data terms.** | biggest comeback nba history (5,400 · 29) | Mid-season. |
+| 18 | 75 | **The great migration: 30 years of shots** (NBA) | A hexagon heat map of the court with a season slider from 1996-97 to today: the midrange fades and the 3-point arc lights up. Team and player pickers show who changed early and who held out. | NBA.com shot locations, grouped into hexagon counts per season, team and player (packed as typed arrays). Grouped hexagons are a design choice: millions of single dots would turn to mush. | nba shot chart (390 · 37) | Any time; this season's hexes update daily. Absorbs "Every shot of the season" (Dec 5, 2026). |
+| 19 | 73 | **Every rainy day** (Weather) | A city-by-city calendar wall of every day with rain or snow. | NOAA daily precipitation via the Almanac. | rainiest cities in america (2,900 · 25) | Spring. |
 | 20 | 70 | **America filling in, 1790–2020** (Data stories) | Every county appearing census by census as the country fills westward. | Census counts; NHGIS boundaries need their citation. | us population by year (3,600 · 37) | Overlaps T66. |
 | 21 | 69 | **Every launch since Sputnik** (Data stories) | Every orbital launch as a dot by year and site; the SpaceX era explodes off the chart. | GCAT (CC-BY, needs credit); Launch Library for upcoming launches. | space x rocket launch schedule (9,900 · 8) | Any time. |
-| 22 | 68 | **Your sunsets with permanent daylight time** (Weather / sky) | Sunrise and sunset for every city under permanent standard vs. permanent daylight time. | Computed. | permanent daylight saving time (2,400 · 64) | Better as a view inside the daylight showpiece (pipeline T72). |
-| 23 | 68 | **How names rise and fall** (Data stories) | Type a name; see its popularity since 1880 against every other name. | Social Security Administration; public domain. | No data returned (a data gap, not proof of no demand). | Any time. |
+| 22 | 69 | **The player galaxy** (NBA) | Every rotation player as a star on a dark sky, placed near the players who play most like him (touches, drives, catch-and-shoot share, paint touches, usage). Clusters get plain names ("rim-running bigs", "movement shooters"). Search a player to draw lines to his five closest matches; a season slider shows players drifting between groups. | NBA.com player tracking, already pulled; earlier seasons (2013-14 on) for the drift view. The public face of the Role Change work. | Not checked. | Any time. |
+| 23 | 68 | **Your sunsets with permanent daylight time** (Weather / sky) | Sunrise and sunset for every city under permanent standard vs. permanent daylight time. | Computed. | permanent daylight saving time (2,400 · 64) | Better as a view inside the daylight showpiece (pipeline T72). |
+| 24 | 68 | **How names rise and fall** (Data stories) | Type a name; see its popularity since 1880 against every other name. | Social Security Administration; public domain. | No data returned (a data gap, not proof of no demand). | Any time. |
+| 25 | 66 | **The grind: every flight of the season** (NBA) | Every team's trips between arenas as arcs on a map of North America; back-to-backs glow. Pick a team for its miles, time-zone changes and record on the second night of back-to-backs. | NBA schedule and results (already pulled) plus arena locations. | Not checked. | Any time. |
+| 26 | 65 | **The standings braid** (NBA) | All 30 teams' net-rating ranks as threads weaving through the season, each with a faint band for the ranks it could still hold by luck. The bands narrow around game 14. | Team game data, already pulled. Shows The Early-Season Mirage finding. The quickest NBA build. | Not checked. | October–December. |
+| 27 | 65 | **Who feeds whom** (NBA) | One chord diagram per team: passes between teammates, sized by passes and colored by how often they led to a basket. | NBA.com player passing dashboards (about one request per player). | Not checked. | Any time. |
 
 **Considered and left out:** a wildfire map. People searching it need official live safety information during an emergency, and a showpiece shouldn't compete for that.
+
+## NBA ideas: scores (Dec 5, 2026)
+
+Seven NBA ideas were scored in the NBA analytics project on Dec 5, 2026. Two replace earlier rows: **How safe is that lead?** replaces "Every comeback" (was #19) and **The great migration** absorbs "Every shot of the season" (was #16), whose picture becomes this season's view inside it. The scoring race keeps its score with an updated picture. Ideas whose phrases weren't checked get D 1 and K 3. L is 2 for NBA ideas because NBA.com data is usable but not public domain (3 for the grind, which leans on schedule facts and arena locations).
+
+| Idea | W | L | A | E | F | D | K | Score |
+|---|---|---|---|---|---|---|---|---|
+| The all-time scoring race | 5 | 2 | 5 | 2 | 3 | 5 | 1 | 77 |
+| How safe is that lead? | 5 | 2 | 4 | 1 | 5 | 3 | 4 | 76 |
+| The great migration: 30 years of shots | 5 | 2 | 4 | 3 | 5 | 1 | 3 | 75 |
+| The player galaxy | 4 | 2 | 4 | 4 | 5 | 1 | 3 | 69 |
+| The grind: every flight of the season | 4 | 3 | 3 | 3 | 4 | 1 | 3 | 66 |
+| The standings braid | 3 | 2 | 5 | 5 | 5 | 1 | 3 | 65 |
+| Who feeds whom | 4 | 2 | 4 | 3 | 4 | 1 | 3 | 65 |
+
+**Suggested NBA order** (independent of the overall rank): the great migration first (the strongest single picture), then the player galaxy (almost no new data), then How safe is that lead? once play-by-play is pulled. The standings braid is the quick filler.
 
 ## Recommendations
 
