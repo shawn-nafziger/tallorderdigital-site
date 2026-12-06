@@ -38,6 +38,7 @@ NAMES = ["bg", "surface", "ink", "ink-2", "ink-3", "rule", "ghost", "navy", "amb
 # Phoenix After Dark (its night palette) and the showpieces, which have their own look outside the
 # playbook (docs/brand-decisions.md -> Showpieces). A new showpiece goes in this list.
 OWN_PALETTE = {
+    "nba/great-migration-shot-chart/index.html",
     "weather/phoenix-after-dark/index.html",
     "weather/every-day-since-1900/index.html",
     "weather/hurricane-tracks-map/index.html",

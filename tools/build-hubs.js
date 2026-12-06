@@ -37,6 +37,8 @@ const SERIES = {
   nba: [
     { key: "check-the-take", name: "Check the Take", one: "Check the Take", dek: "A popular claim about a player or team, tested against the data.", page: "check-the-take/" },
     { key: "focus", name: "Stories", one: "Story", dek: "A longer look at one question, chart by chart." },
+    // NBA's first showpiece (Dec 6, 2026): The great migration, 30 years of shots.
+    { key: "showpiece", name: "Featured visuals", one: "Featured visual", dek: "One big interactive picture that rewards exploring." },
   ],
   weather: [
     { key: "month-in-review", name: "Month in review", one: "Month in review", dek: "How last month ranked against every year on record." },

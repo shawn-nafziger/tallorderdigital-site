@@ -2,7 +2,7 @@
 
 Drafted November 16, 2026; re-ranked the same day. Owner: Shawn Nafziger. **This file is the master copy** (moved here from the Tall Order Digital project on Nov 19, 2026); the live status of each idea is in the "Showpieces" tab of the Story Pipeline sheet. How to build one: `docs/showpiece-build-guide.md`.
 
-**Status (Dec 5, 2026):** published: "A year of daylight" (`weather/year-of-daylight-hours/`), the aurora forecast (#1), every hurricane (#4) and every day since 1900 (#5). Tornado alley (#2) and moonlight (#3) are being built. Nothing else gets built until Shawn picks it.
+**Status (Dec 6, 2026):** published: "A year of daylight" (`weather/year-of-daylight-hours/`), the aurora forecast (#1), every hurricane (#4) and every day since 1900 (#5). The great migration (#18, `nba/great-migration-shot-chart/`) is in review, the first NBA showpiece. Tornado alley (#2) and moonlight (#3) are being built. Nothing else gets built until Shawn picks it.
 
 A **showpiece** is one big interactive visual with its own look, built with no rules beyond data-viz best practice (see `docs/brand-decisions.md` → Showpieces). **Its job is to show off a remarkable visual, not to tell a long data story or chase a keyword** (Shawn, Nov 16, 2026). Search traffic is a welcome bonus: each showpiece still follows `docs/seo-standards.md` and gets a keyword-checked title, but an idea isn't ranked down for having little search demand. A `/featured/` collection page waits until there are two or three.
 

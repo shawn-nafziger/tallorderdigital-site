@@ -32,7 +32,7 @@
 <script src="../assets/topic-filter.js" defer></script>
 <!-- seo:start -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://tallorderdigital.com/nba/#webpage","url":"https://tallorderdigital.com/nba/","name":"NBA","description":"NBA stories, Check the Take, Tall Takes and daily dashboards: what stands out in the 2026-27 season, with every number checked.","inLanguage":"en-US","isPartOf":{"@id":"https://tallorderdigital.com/#website"},"breadcrumb":{"@id":"https://tallorderdigital.com/nba/#breadcrumb"},"dateModified":"2026-12-03"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tallorderdigital.com/"},{"@type":"ListItem","position":2,"name":"NBA","item":"https://tallorderdigital.com/nba/"}],"@id":"https://tallorderdigital.com/nba/#breadcrumb"}]}
+{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://tallorderdigital.com/nba/#webpage","url":"https://tallorderdigital.com/nba/","name":"NBA","description":"NBA stories, Check the Take, Tall Takes and daily dashboards: what stands out in the 2026-27 season, with every number checked.","inLanguage":"en-US","isPartOf":{"@id":"https://tallorderdigital.com/#website"},"breadcrumb":{"@id":"https://tallorderdigital.com/nba/#breadcrumb"},"dateModified":"2026-12-06"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tallorderdigital.com/"},{"@type":"ListItem","position":2,"name":"NBA","item":"https://tallorderdigital.com/nba/"}],"@id":"https://tallorderdigital.com/nba/#breadcrumb"}]}
 </script>
 <!-- seo:end -->
 </head>
@@ -98,10 +98,22 @@
         <button type="button" data-topic="all" aria-pressed="true"><span class="l">All</span></button>
         <button type="button" data-topic="check-the-take" aria-pressed="false"><span class="l">Check the Take</span></button>
         <button type="button" data-topic="focus" aria-pressed="false"><span class="l">Stories</span></button>
+        <button type="button" data-topic="showpiece" aria-pressed="false"><span class="l">Featured visuals</span></button>
       </div>
     </div>
     <p class="topic-status" role="status" aria-live="polite"></p>
     <!-- cards:start -->
+    <a class="story" data-topic="nba" data-series="showpiece" href="great-migration-shot-chart/">
+      <div>
+        <p class="kicker">Featured visual · Dec 6, 2026</p>
+        <h2>In 30 years, NBA teams traded the midrange jumper for the 3</h2>
+        <p class="dek">Midrange 2s fell from 37% of NBA shots in 1997-98 to 10% last season, while 3s rose from 16% to 42%. Every shot since 1996 on one court, for any team or player.</p>
+        <p class="meta">1 interactive court · 5 steps · 4 charts</p>
+      </div>
+      <div class="spark" aria-hidden="true">
+        <svg viewBox="0 0 320 120"><line x1="8" x2="312" y1="98" y2="98" stroke="var(--rule)"/><polyline points="8.0,30.1 18.5,35.4 29.0,35.0 39.4,33.0 49.9,33.5 60.4,34.9 70.9,35.2 81.4,37.4 91.9,37.8 102.3,39.4 112.8,41.9 123.3,42.1 133.8,43.3 144.3,44.6 154.8,45.3 165.2,46.6 175.7,49.9 186.2,52.4 196.7,53.5 207.2,56.2 217.7,60.3 228.1,65.6 238.6,72.2 249.1,75.3 259.6,76.1 270.1,76.3 280.6,77.8 291.0,78.9 301.5,81.4 312.0,80.9" fill="none" stroke="var(--navy)" stroke-width="2.5"/><polyline points="8.0,62.0 18.5,70.9 29.0,69.4 39.4,69.6 49.9,69.1 60.4,67.1 70.9,67.1 81.4,66.2 91.9,64.7 102.3,63.6 112.8,61.9 123.3,60.2 133.8,59.9 144.3,60.3 154.8,60.3 165.2,59.6 175.7,56.6 186.2,53.9 196.7,52.4 207.2,49.6 217.7,44.3 228.1,40.7 238.6,37.0 249.1,32.7 259.6,31.4 270.1,30.1 280.6,32.1 291.0,30.9 301.5,26.4 312.0,27.4" fill="none" stroke="var(--amber)" stroke-width="2.5"/><text x="10" y="24">midrange 2s</text><text x="312" y="21" text-anchor="end">3s</text><text x="8" y="116">1998</text><text x="160" y="116" text-anchor="middle">share of all NBA shots</text><text x="312" y="116" text-anchor="end">2026</text></svg>
+      </div>
+    </a>
     <a class="story" data-topic="nba" data-series="check-the-take" href="early-season-surprises-held-up/">
       <div>
         <p class="kicker">Check the Take · Dec 3, 2026</p>
@@ -278,6 +290,11 @@
         <h3>Stories</h3>
         <p class="dek">A longer look at one question, chart by chart.</p>
         <span class="more-link">All 7 →</span>
+      </a>
+      <a class="series" href="?series=showpiece#latest">
+        <h3>Featured visuals</h3>
+        <p class="dek">One big interactive picture that rewards exploring.</p>
+        <span class="more-link">All 1 →</span>
       </a>
     </div>
   </section>

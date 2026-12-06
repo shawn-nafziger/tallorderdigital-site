@@ -31,6 +31,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 # Their own look, by decision (docs/brand-decisions.md -> Showpieces; the seaweed story is built for
 # shawnnafziger.com). A new showpiece goes here, as in apply-colors.py's OWN_PALETTE.
 EXEMPT = {
+    "nba/great-migration-shot-chart/index.html",
     "weather/every-day-since-1900/index.html",
     "weather/hurricane-tracks-map/index.html",
     "weather/northern-lights-forecast/index.html",
