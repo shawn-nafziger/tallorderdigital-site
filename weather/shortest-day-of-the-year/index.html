@@ -7,11 +7,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>document.documentElement.classList.add("js")</script>
 <title>Shortest Day of the Year 2026: Earliest Sunset in 51 US Cities · Tall Order Digital</title>
-<meta name="description" content="The shortest day of 2026 is Monday, Dec. 21. Sunrise, sunset and daylight for 51 US cities, and why your earliest sunset comes about two weeks earlier.">
+<meta name="description" content="The shortest day of 2026 is Monday, Dec. 21, but the earliest sunset comes about two weeks before. Sunrise, sunset and daylight for 51 US cities.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Tall Order Digital">
-<meta property="og:title" content="The Shortest Day of the Year Isn’t Your Darkest Evening">
-<meta property="og:description" content="The shortest day of 2026 is Monday, Dec. 21. Sunrise, sunset and daylight for 51 US cities, and why your earliest sunset comes about two weeks earlier.">
+<meta property="og:title" content="The shortest day of the year doesn’t have the earliest sunset">
+<meta property="og:description" content="The shortest day of 2026 is Monday, Dec. 21, but the earliest sunset comes about two weeks before. Sunrise, sunset and daylight for 51 US cities.">
 <link rel="canonical" href="https://tallorderdigital.com/weather/shortest-day-of-the-year/">
 <meta property="og:url" content="https://tallorderdigital.com/weather/shortest-day-of-the-year/">
 <meta property="og:image" content="https://tallorderdigital.com/weather/shortest-day-of-the-year/share.png">
@@ -65,7 +65,16 @@ p { margin: 0 0 16px; }
 .stat { background: var(--surface); padding: 16px 18px; }
 .stat .v { font: 700 clamp(28px, 4.5vw, 40px)/1 var(--font-display); }
 .stat .l { font-size: 13.5px; line-height: 1.35; color: var(--ink-2); margin-top: 6px; }
-@media (max-width: 560px) { .stats { grid-template-columns: 1fr; } .stat { display: flex; align-items: baseline; gap: 14px; } .stat .v { min-width: 118px; } }
+.stat .h { font: 500 12px/1.2 var(--font-data); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 8px; }
+.stat .l b { color: var(--ink); font-weight: 600; }
+@media (max-width: 560px) { .stats { grid-template-columns: 1fr; } .stat { display: grid; grid-template-columns: 104px 1fr; column-gap: 14px; align-items: baseline; }
+  .stat .h { grid-column: 1 / -1; margin-bottom: 4px; } .stat .l { margin-top: 0; } }
+/* Week-by-week table for the reader's city: the earliest sunset, least daylight and latest sunrise each marked. */
+.week table { font-variant-numeric: tabular-nums; min-width: 0; }
+@media (max-width: 480px) { .week th, .week td { padding: 7px 6px; font-size: 12px; } .week td.lo small { font-size: 9.5px; letter-spacing: 0; } .week td.lo small { white-space: normal; } }
+.week td.lo { font-weight: 700; }
+.week td.lo small { display: block; font: 500 11px/1.2 var(--font-data); color: var(--amber); letter-spacing: .04em; text-transform: uppercase; }
+.week tr.sol td { background: color-mix(in srgb, var(--navy) 10%, transparent); }
 /* The city picker stays in view under the pinned site header (which slides away on phones while scrolling down). */
 .citybar { position: sticky; top: var(--header-h, 76px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--rule);
   margin: 30px -16px 0; padding: 10px 16px; transition: top .2s ease; }
@@ -149,8 +158,7 @@ figure .midtick.sel { stroke: var(--surface); }
 .hov { fill: var(--ink); }
 .hovline { stroke: var(--ink-3); }
 .readout { font: 500 12px var(--font-data); fill: var(--ink); }
-.panels { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-@media (max-width: 700px) { .panels { grid-template-columns: 1fr; } }
+.panels { display: grid; grid-template-columns: 1fr; gap: 6px; }
 .panel h3 { font: 600 14px var(--font-body); margin: 0 0 2px; }
 .tip { position: fixed; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--rule); border-radius: 8px; padding: 8px 10px;
   font: 400 13px/1.45 var(--font-body); box-shadow: 0 4px 14px rgba(0,0,0,.12); z-index: 20; opacity: 0; transition: opacity .1s; max-width: 240px; }
@@ -180,8 +188,9 @@ summary { cursor: pointer; font: 600 15px var(--font-body); padding: 10px 0; min
 .related { display: grid; gap: 10px; margin: 40px 0; padding: 20px 22px; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; }
 .related h2 { margin: 0; font-size: clamp(22px, 3vw, 26px); }
 .related p { margin: 0; color: var(--ink-2); }
-main > .share-row { margin-top: 56px; }
-main > .subscribe { margin-top: 40px; }
+/* This page's <main> is not a grid (most stories' is, with 56px gaps), so the site's share-row CSS
+   (-28px bottom margin, card 8px below) would pull the signup card over the buttons. 36px matches the other stories. */
+main > .share-row { margin: 56px 0 36px; }
 /* Controls that only work with scripts (picker, slider, play button, chart keys) are hidden when scripts are off;
    the text and tables carry the same numbers. */
 html:not(.js) .js-only { display: none !important; }
@@ -415,7 +424,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 <!-- seo:start -->
 <meta property="article:published_time" content="2026-11-17">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tallorderdigital.com/weather/shortest-day-of-the-year/#article","headline":"The shortest day of the year isn’t your darkest evening","description":"The shortest day of 2026 is Monday, Dec. 21. Sunrise, sunset and daylight for 51 US cities, and why your earliest sunset comes about two weeks earlier.","image":["https://tallorderdigital.com/weather/shortest-day-of-the-year/share.png"],"datePublished":"2026-11-17","dateModified":"2026-11-17","author":{"@id":"https://tallorderdigital.com/#shawn-nafziger"},"publisher":{"@id":"https://tallorderdigital.com/#organization"},"copyrightHolder":{"@id":"https://tallorderdigital.com/#organization"},"isAccessibleForFree":true,"inLanguage":"en-US","mainEntityOfPage":{"@id":"https://tallorderdigital.com/weather/shortest-day-of-the-year/#webpage"}},{"@type":"WebPage","@id":"https://tallorderdigital.com/weather/shortest-day-of-the-year/#webpage","url":"https://tallorderdigital.com/weather/shortest-day-of-the-year/","name":"The shortest day of the year isn’t your darkest evening","description":"The shortest day of 2026 is Monday, Dec. 21. Sunrise, sunset and daylight for 51 US cities, and why your earliest sunset comes about two weeks earlier.","inLanguage":"en-US","isPartOf":{"@id":"https://tallorderdigital.com/#website"},"breadcrumb":{"@id":"https://tallorderdigital.com/weather/shortest-day-of-the-year/#breadcrumb"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tallorderdigital.com/"},{"@type":"ListItem","position":2,"name":"Weather","item":"https://tallorderdigital.com/weather/"},{"@type":"ListItem","position":3,"name":"The shortest day of the year isn’t your darkest evening","item":"https://tallorderdigital.com/weather/shortest-day-of-the-year/"}],"@id":"https://tallorderdigital.com/weather/shortest-day-of-the-year/#breadcrumb"},{"@type":"Organization","@id":"https://tallorderdigital.com/#organization","name":"Tall Order Digital","legalName":"Tall Order Digital LLC","url":"https://tallorderdigital.com/","logo":{"@type":"ImageObject","url":"https://tallorderdigital.com/assets/brand/tod-app-icon-512.png","width":512,"height":512}},{"@type":"Person","@id":"https://tallorderdigital.com/#shawn-nafziger","name":"Shawn Nafziger"}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tallorderdigital.com/weather/shortest-day-of-the-year/#article","headline":"The shortest day of the year doesn’t have the earliest sunset","description":"The shortest day of 2026 is Monday, Dec. 21, but the earliest sunset comes about two weeks before. Sunrise, sunset and daylight for 51 US cities.","image":["https://tallorderdigital.com/weather/shortest-day-of-the-year/share.png"],"datePublished":"2026-11-17","dateModified":"2026-11-17","author":{"@id":"https://tallorderdigital.com/#shawn-nafziger"},"publisher":{"@id":"https://tallorderdigital.com/#organization"},"copyrightHolder":{"@id":"https://tallorderdigital.com/#organization"},"isAccessibleForFree":true,"inLanguage":"en-US","mainEntityOfPage":{"@id":"https://tallorderdigital.com/weather/shortest-day-of-the-year/#webpage"}},{"@type":"WebPage","@id":"https://tallorderdigital.com/weather/shortest-day-of-the-year/#webpage","url":"https://tallorderdigital.com/weather/shortest-day-of-the-year/","name":"The shortest day of the year doesn’t have the earliest sunset","description":"The shortest day of 2026 is Monday, Dec. 21, but the earliest sunset comes about two weeks before. Sunrise, sunset and daylight for 51 US cities.","inLanguage":"en-US","isPartOf":{"@id":"https://tallorderdigital.com/#website"},"breadcrumb":{"@id":"https://tallorderdigital.com/weather/shortest-day-of-the-year/#breadcrumb"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tallorderdigital.com/"},{"@type":"ListItem","position":2,"name":"Weather","item":"https://tallorderdigital.com/weather/"},{"@type":"ListItem","position":3,"name":"The shortest day of the year doesn’t have the earliest sunset","item":"https://tallorderdigital.com/weather/shortest-day-of-the-year/"}],"@id":"https://tallorderdigital.com/weather/shortest-day-of-the-year/#breadcrumb"},{"@type":"Organization","@id":"https://tallorderdigital.com/#organization","name":"Tall Order Digital","legalName":"Tall Order Digital LLC","url":"https://tallorderdigital.com/","logo":{"@type":"ImageObject","url":"https://tallorderdigital.com/assets/brand/tod-app-icon-512.png","width":512,"height":512}},{"@type":"Person","@id":"https://tallorderdigital.com/#shawn-nafziger","name":"Shawn Nafziger"}]}
 </script>
 <!-- seo:end -->
 </head>
@@ -429,21 +438,16 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   <article>
   <header>
   <p class="kicker">Weather · Story · 51 US cities</p>
-  <h1>The shortest day of the year isn’t your <em>darkest evening</em></h1>
-  <p class="deck prose">Monday, Dec. 21, is the shortest day of 2026, with <span class="num">10h 50m</span> of daylight in Honolulu and just <span class="num">3h 41m</span> in Fairbanks. But in most US cities the earliest sunset comes about two weeks before that, so by the shortest day your evenings are already getting a little lighter.</p>
+  <h1>The shortest day of the year doesn’t have the <em>earliest sunset</em></h1>
+  <p class="deck prose">Monday, Dec. 21, has the least daylight of 2026. But in most US cities the sun sets earliest about two weeks before that, because the whole day keeps sliding later on the clock. By the shortest day, your evenings are already getting a little lighter.</p>
   <p class="byline">By Shawn Nafziger · Published <time datetime="2026-11-17">Nov. 17, 2026</time> · Computed from sun equations published by the National Oceanic and Atmospheric Administration (NOAA), the U.S. weather agency</p>
   <!-- share-top:start --><p class="share-top"><button type="button" class="share-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share</button><button type="button" class="save-btn" data-save="page" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.6-6.5 4.6v-16a1 1 0 0 1 1-1z"/></svg><span class="save-t">Save</span></button><span class="share-msg" role="status" hidden></span><span class="save-msg" role="status" hidden></span></p><!-- share-top:end -->
   </header>
 
-  <h2>When is the shortest day of the year?</h2>
-  <div class="prose">
-  <p>In 2026 the shortest day of the year is <b>Monday, Dec. 21</b>, in every US time zone. The winter solstice, the moment the sun is farthest south, comes at <span class="num">3:50 p.m.</span> Eastern, and every one of the 51 cities below gets less daylight that day than on any other. The farther north, the shorter it is: <span class="num">10h 50m</span> in Honolulu, <span class="num">5h 27m</span> in Anchorage and <span class="num">3h 41m</span> in Fairbanks.</p>
-  </div>
-
-  <div class="stats" role="list">
-    <div class="stat" role="listitem"><div class="v" data-k="solLen">9h 15m</div><div class="l">of daylight in <b data-k="cityName">New York</b> on Dec. 21</div></div>
-    <div class="stat" role="listitem"><div class="v" data-k="esDate">Dec. 8</div><div class="l">earliest sunset, <span data-k="esTime">4:28 p.m.</span>: <span data-k="esGap">13 days</span> before the solstice</div></div>
-    <div class="stat" role="listitem"><div class="v" data-k="lrDate">Jan. 4</div><div class="l">latest sunrise, <span data-k="lrTime">7:20 a.m.</span>: mornings keep darkening after the solstice</div></div>
+  <div class="stats" role="list" aria-label="Three different dates">
+    <div class="stat" role="listitem"><div class="h">Shortest day</div><div class="v">Dec. 21</div><div class="l">Fewest hours of light: <b data-k="solLen">9h 15m</b> in <span data-k="cityName">New York</span></div></div>
+    <div class="stat" role="listitem"><div class="h">Earliest sunset</div><div class="v" data-k="esDate">Dec. 8</div><div class="l">The evening ends soonest: <b data-k="esTime">4:28 p.m.</b>, <span data-k="esGap">13 days</span> before Dec. 21</div></div>
+    <div class="stat" role="listitem"><div class="h">Latest sunrise</div><div class="v" data-k="lrDate">Jan. 4</div><div class="l">The morning starts latest: <b data-k="lrTime">7:20 a.m.</b>, <span data-k="lrGap">14 days</span> after Dec. 21</div></div>
   </div>
 
   <div class="citybar js-only"><div class="in">
@@ -451,6 +455,12 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     <select id="city"><option value="New York">New York</option></select>
     <span class="hint"><span class="swatch"></span>Your city is orange in every chart. Tap any row to switch.</span>
   </div></div>
+
+  <h2>When is the shortest day of the year?</h2>
+  <div class="prose">
+  <p>In 2026 the shortest day of the year is <b>Monday, Dec. 21</b>, in every US time zone. The winter solstice, the moment the sun is farthest south, comes at <span class="num">3:50 p.m.</span> Eastern, and every one of the 51 cities below gets less daylight that day than on any other. The farther north, the shorter it is: <span class="num">10h 50m</span> in Honolulu, <span class="num">5h 27m</span> in Anchorage and <span class="num">3h 41m</span> in Fairbanks.</p>
+  </div>
+
 
   <section class="card guess" aria-labelledby="gq">
     <h3 id="gq">Before you look: how much daylight does Anchorage get on Dec. 21?</h3>
@@ -466,46 +476,41 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     <noscript><p style="margin:12px 0 0">Anchorage gets <b>5h 27m</b>. Fairbanks, farther north, gets 3h 41m.</p></noscript>
   </section>
 
-  <h2>What time is sunset on the shortest day of the year?</h2>
-  <div class="prose">
-  <p>On Dec. 21, how far north you are sets how long the day is, and your time zone sets when it ends. Each bar below is one city’s day, from sunrise to sunset on the clock. The farther north, the shorter the bar. That part is geometry.</p>
-  <p>Where the bar sits is politics: time zones. Boston and Detroit get the same <span class="num">9h 05m</span> of light on the solstice, on the same clock, but the sun sets at <span class="num">4:15 p.m.</span> in Boston and <span class="num">5:03 p.m.</span> in Detroit, which sits near the western edge of Eastern time. South Bend (<span class="num">5:18 p.m.</span>) and Indianapolis (<span class="num">5:23 p.m.</span>) sit even farther west, so their sunsets come after 5:15.</p>
-  </div>
-
-  <figure id="heroFig">
-    <p class="fig-title" id="heroTitle">On Dec. 21, the farther north, the shorter the day</p>
-    <p class="fig-sub">On Dec. 21 the day runs from 10h 50m in Honolulu to 3h 41m in Fairbanks; cities farther west in their time zone get later sunsets. Every city’s times are in the table at the end.</p>
-    <div class="scrub js-only">
-      <button class="play" id="playBtn" type="button" aria-label="Play through the season">▶</button>
-      <div class="date" id="dateLabel" aria-live="polite">Dec. 21<small>The shortest day of the year</small></div>
-      <input type="range" id="dayRange" aria-label="Choose a date between the September and March equinoxes">
-    </div>
-    <div class="chips js-only" id="chips"></div>
-    <div class="key js-only"><span><i class="k-day"></i><b>Blue bar:</b> sunrise to sunset</span><span><i class="k-you"></i><b class="c-amber">Orange:</b> your city</span><span><i class="k-tick"></i><b>Short line:</b> sun at its highest</span></div>
-    <div class="chart" id="hero" role="img" aria-label="Horizontal bars showing sunrise to sunset times for 51 US cities, sorted from north to south. Northern cities have far shorter days in winter."></div>
-    <p class="fig-sub" style="margin-top:8px">Local clock time. Clocks fall back on Nov. 1, 2026, and spring forward on March 14, 2027, so the bars jump an hour on those dates. Arizona and Hawaii don’t change their clocks.</p>
-  </figure>
-
   <h2>When is the earliest sunset of the year?</h2>
   <div class="prose">
-  <p>Not on the shortest day. In <b data-k="cityName">New York</b>, the earliest sunset of the year comes on <b data-k="esDate">Dec. 8</b> (<span class="num" data-k="esTime">4:28 p.m.</span>), <span data-k="esGap">13 days</span> before the solstice. Sunrises, meanwhile, keep getting later until <b data-k="lrDate">Jan. 4</b> (<span class="num" data-k="lrTime">7:20 a.m.</span>). For the typical city of the 51, the earliest sunset comes 14 days before Dec. 21; in Boston it’s Dec. 8 (<span class="num">4:11 p.m.</span>).</p>
+  <p>Not on the shortest day. In <b data-k="cityName">New York</b>, the sun sets earliest on <b data-k="esDate">Dec. 8</b>, at <span class="num" data-k="esTime">4:28 p.m.</span>, <span data-k="esGap">13 days</span> before Dec. 21. The darkest morning comes after the shortest day: sunrise is latest on <b data-k="lrDate">Jan. 4</b>, at <span class="num" data-k="lrTime">7:20 a.m.</span>. For the typical city of the 51, the earliest sunset comes 14 days before Dec. 21; in Boston it’s Dec. 8 (<span class="num">4:11 p.m.</span>).</p>
   </div>
 
   <figure id="sunset-sunrise">
-    <p class="fig-title" id="curvesTitle">The earliest sunset comes before Dec. 21 and the latest sunrise after it, in <span data-k="cityName">New York</span></p>
-    <p class="fig-sub">The low point of the sunset line comes <span data-k="esGap">13 days</span> before the solstice; the latest sunrise comes after it. Each city’s dates are in the table at the end.</p>
-    <div class="key js-only"><span><i class="k-line"></i><b>Line:</b> clock time</span><span><i class="k-youdot"></i><b class="c-amber">Orange dot:</b> earliest sunset and latest sunrise</span></div>
+    <p class="fig-title" id="curvesTitle">The earliest sunset, shortest day and latest sunrise fall on three different dates, in <span data-k="cityName">New York</span></p>
+    <p class="fig-sub">In each panel, lower means less light: an earlier sunset, a shorter day or a later sunrise. The sunrise panel is drawn upside down, so later sunrises sit lower.</p>
+    <div class="key js-only"><span><i class="k-line"></i><b>Line:</b> one value a day</span><span><i class="k-youdot"></i><b class="c-amber">Orange dot:</b> each panel’s low point</span><span><i class="k-tick"></i><b>Dashed line:</b> Dec. 21</span></div>
     <div class="panels js-only">
-      <div class="panel"><h3>Sunset</h3><div class="chart" id="setChart" role="img" aria-label="Sunset times from November through January for the selected city"></div></div>
-      <div class="panel"><h3>Sunrise</h3><div class="chart" id="riseChart" role="img" aria-label="Sunrise times from November through January for the selected city"></div></div>
+      <div class="panel"><h3>Sunset</h3><div class="chart" id="setChart" role="img" aria-label="Sunset times from mid-November to late January for the selected city"></div></div>
+      <div class="panel"><h3>Hours of daylight</h3><div class="chart" id="lenChart" role="img" aria-label="Hours of daylight from mid-November to late January for the selected city"></div></div>
+      <div class="panel"><h3>Sunrise (later is lower)</h3><div class="chart" id="riseChart" role="img" aria-label="Sunrise times from mid-November to late January for the selected city, later times lower"></div></div>
     </div>
 <!-- chart-howto:start --><p class="chart-howto" style="margin:14px 0 0;font:500 13px/1.4 var(--font-data, monospace)"><a href="../../explained/charts/line-chart/" style="color:var(--ink-2, inherit);text-underline-offset:2px">How to read a line chart →</a></p><!-- chart-howto:end -->
 </figure>
 
   <h2>Why is the earliest sunset before the solstice?</h2>
   <div class="prose">
-  <p>Because clocks and the sun don’t quite agree. Clocks assume the sun is highest in the sky at the same time every day. In December, that moment (called solar noon) comes about half a minute later each day (23 to 30 seconds). That’s because Earth speeds up as it nears its closest point to the sun in early January, and because of the planet’s tilt. Near the shortest day, the days hardly shrink at all, so the later solar noon wins. Sunsets start getting later before the days start getting longer, and sunrises keep getting later after.</p>
-  <p>How far apart the two dates fall depends on how far north you are. The farther south you are, the less the day length changes near the solstice, so the later solar noon matters more: Honolulu’s earliest sunset comes on Nov. 26 and its latest sunrise on Jan. 16. In Fairbanks, where the days shrink and grow fast, both land within a few days of the solstice (Dec. 18 and Dec. 24).</p>
+  <p>Because the whole day keeps sliding later on the clock. You can see it in <span data-k="cityName">New York</span>’s numbers:</p>
+  </div>
+  <div class="tablewrap week"><table id="weekTbl" aria-label="Sunrise, sunset and daylight around the shortest day">
+    <thead><tr><th>Date</th><th>Sunrise</th><th>Sunset</th><th>Daylight</th></tr></thead>
+    <tbody>
+<tr><td>Dec. 1</td><td>7:01 a.m.</td><td>4:29 p.m.</td><td>9h 29m</td></tr>
+<tr><td>Dec. 8</td><td>7:07 a.m.</td><td class="lo">4:28 p.m.<small>Earliest sunset</small></td><td>9h 21m</td></tr>
+<tr class="sol"><td>Dec. 21</td><td>7:17 a.m.</td><td>4:32 p.m.</td><td class="lo">9h 15m<small>Shortest day</small></td></tr>
+<tr><td>Jan. 4</td><td class="lo">7:20 a.m.<small>Latest sunrise</small></td><td>4:42 p.m.</td><td>9h 22m</td></tr>
+<tr><td>Jan. 11</td><td>7:19 a.m.</td><td>4:49 p.m.</td><td>9h 29m</td></tr>
+    </tbody>
+  </table></div>
+  <div class="prose">
+  <p><span data-k="sameS">Dec. 8 and Jan. 4 get almost exactly the same amount of daylight in New York: 9h 21m and 9h 22m. But on Jan. 4 the whole day sits about 13 minutes later on the clock, so sunrise and sunset both come later.</span></p>
+  <p>In December, the middle of the day, when the sun is highest, comes about half a minute later each day. Early in the month the days are still shrinking faster than that, so sunsets keep getting earlier. Around <span data-k="esDate">Dec. 8</span> the shrinking slows down and the slide wins: sunsets start getting later, even though the days keep getting shorter until Dec. 21. Mornings work the other way. The slide keeps pushing sunrise later until <span data-k="lrDate">Jan. 4</span>, when the days are finally growing fast enough to win.</p>
+  <p>How far apart the two dates fall depends on how far north you are. The farther south you are, the less the day length changes near the solstice, so the slide matters more: Honolulu’s earliest sunset comes on Nov. 26 and its latest sunrise on Jan. 16. In Fairbanks, where the days shrink and grow fast, both land within a few days of the solstice (Dec. 18 and Dec. 24).</p>
   </div>
 
   <figure id="earliest-sunset-by-latitude">
@@ -649,6 +654,26 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     <p><b>What it means for <span data-k="cityName">New York</span>:</b> the earliest sunset is <span data-k="esDate">Dec. 8</span> and the latest sunrise is <span data-k="lrDate">Jan. 4</span>. In between, the evenings are already brightening while the mornings are still darkening. By the spring equinox on March 20, you’ll have <span data-k="eqLen">12h 08m</span> of daylight, <span data-k="eqGain">2h 53m</span> more than on the shortest day.</p>
   </div>
 
+  <h2>What time is sunset on the shortest day of the year?</h2>
+  <div class="prose">
+  <p>On Dec. 21, how far north you are sets how long the day is, and your time zone sets when it ends. Each bar below is one city’s day, from sunrise to sunset on the clock. The farther north, the shorter the bar. That part is geometry.</p>
+  <p>Where the bar sits is politics: time zones. Boston and Detroit get the same <span class="num">9h 05m</span> of light on the solstice, on the same clock, but the sun sets at <span class="num">4:15 p.m.</span> in Boston and <span class="num">5:03 p.m.</span> in Detroit, which sits near the western edge of Eastern time. South Bend (<span class="num">5:18 p.m.</span>) and Indianapolis (<span class="num">5:23 p.m.</span>) sit even farther west, so their sunsets come after 5:15.</p>
+  </div>
+
+  <figure id="heroFig">
+    <p class="fig-title" id="heroTitle">On Dec. 21, the farther north, the shorter the day</p>
+    <p class="fig-sub">On Dec. 21 the day runs from 10h 50m in Honolulu to 3h 41m in Fairbanks; cities farther west in their time zone get later sunsets. Every city’s times are in the table at the end.</p>
+    <div class="scrub js-only">
+      <button class="play" id="playBtn" type="button" aria-label="Play through the season">▶</button>
+      <div class="date" id="dateLabel" aria-live="polite">Dec. 21<small>The shortest day of the year</small></div>
+      <input type="range" id="dayRange" aria-label="Choose a date between the September and March equinoxes">
+    </div>
+    <div class="chips js-only" id="chips"></div>
+    <div class="key js-only"><span><i class="k-day"></i><b>Blue bar:</b> sunrise to sunset</span><span><i class="k-you"></i><b class="c-amber">Orange:</b> your city</span><span><i class="k-tick"></i><b>Short line:</b> sun at its highest</span></div>
+    <div class="chart" id="hero" role="img" aria-label="Horizontal bars showing sunrise to sunset times for 51 US cities, sorted from north to south. Northern cities have far shorter days in winter."></div>
+    <p class="fig-sub" style="margin-top:8px">Local clock time. Clocks fall back on Nov. 1, 2026, and spring forward on March 14, 2027, so the bars jump an hour on those dates. Arizona and Hawaii don’t change their clocks.</p>
+  </figure>
+
   <h2 id="table-h">Sunrise and sunset on the shortest day, city by city</h2>
   <p class="prose" style="color:var(--ink-2);font-size:15px">Clock times on Dec. 21, 2026, with each city’s earliest sunset and latest sunrise of the winter. Tap a column to sort; each city links to its page in the Almanac.</p>
   <div class="tablewrap"><table id="tbl" aria-labelledby="table-h">
@@ -730,6 +755,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
       <li><b>The solstice moment</b>, 3:50 p.m. Eastern on Dec. 21, 2026 (20:50 Coordinated Universal Time), is as published by Royal Museums Greenwich and others; our calculation lands within a minute of it.</li>
       <li><b>Clock times</b> include daylight saving time, which ends Nov. 1, 2026, and starts March 14, 2027. “Daylight gained” is measured in standard time so the clock change isn’t counted as light.</li>
       <li><b>Earliest sunset</b> is the earliest from Nov. 2 to Jan. 31; <b>latest sunrise</b> the latest from Dec. 1 to March 13. Both are the exact turning points; around each, the clock time often holds within a minute for a week or more.</li>
+      <li><b>Why the day slides later in December:</b> Earth moves fastest in its orbit in early January, when it is closest to the sun, and the tilt of its axis adds to the effect. Together they make solar noon, when the sun is highest, come 23 to 30 seconds later each day in December. Clocks don’t follow this: every clock day is exactly 24 hours.</li>
       <li>Farther north than these cities, the sun doesn’t rise at all for a while: in Utqiaġvik, Alaska, it sets on Nov. 18 and doesn’t rise again until Jan. 23.</li>
     </ul>
   </details>
@@ -803,6 +829,20 @@ function fMin(m){ const t = Math.round(Math.abs(m));
   if (t < 60) return t + (t === 1 ? ' minute' : ' minutes');
   const h = Math.floor(t/60), r = t % 60; return h + (h === 1 ? ' hour' : ' hours') + (r ? ' ' + r + ' min' : ''); }
 
+// ---------- the "same daylight, later clock" sentence and the week table (same as analyze.py) ----------
+const len = (c, i) => c.set[i] - c.rise[i];
+function sameSentence(c, s){
+  const shift = Math.round(((c.set[s.lr] + c.rise[s.lr]) - (c.set[s.es] + c.rise[s.es])) / 2);
+  return `${fDate(s.es)} and ${fDate(s.lr)} get almost exactly the same amount of daylight in ${c.name}: ${fDur(len(c, s.es))} and ${fDur(len(c, s.lr))}. `
+       + `But on ${fDate(s.lr)} the whole day sits about ${shift} minute${shift === 1 ? '' : 's'} later on the clock, so sunrise and sunset both come later.`;
+}
+function weekRows(c, s){
+  const rows = [...new Set([s.es - 7, s.es, SOL, s.lr, s.lr + 7])].sort((a, b) => a - b);
+  const td = (txt, lo, tag) => lo ? `<td class="lo">${txt}<small>${tag}</small></td>` : `<td>${txt}</td>`;
+  return rows.map(i => `<tr${i === SOL ? ' class="sol"' : ''}><td>${fDate(i)}</td>${td(fClock(c.rise[i]), i === s.lr, 'Latest sunrise')}`
+    + `${td(fClock(c.set[i]), i === s.es, 'Earliest sunset')}${td(fDur(len(c, i)), i === SOL, 'Shortest day')}</tr>`).join('\n');
+}
+
 // ---------- per-city stats (the turning points come from analyze.py, computed on unrounded times) ----------
 function stats(c){
   if (c._s) return c._s;
@@ -839,12 +879,14 @@ function renderText(){
   const [e, m] = splitRound(s.g31.e, s.g31.m);
   const vals = {
     cityName: city.name, solLen: fDur(s.solLen), esDate: fDate(s.es), esTime: fClock(city.set[s.es]),
-    esGap: (SOL - s.es) + ' days', lrDate: fDate(s.lr), lrTime: fClock(city.rise[s.lr]),
+    esGap: (SOL - s.es) + ' days', lrDate: fDate(s.lr), lrTime: fClock(city.rise[s.lr]), lrGap: (s.lr - SOL) + ' days',
+    sameS: sameSentence(city, s),
     g31s: m > 0 ? `By Jan. 31, ${city.name} gains ${fMin(e + m)} of daylight: ${fMin(e)} at the end of the day and only ${fMin(m)} at the start.`
                 : `By Jan. 31, ${city.name} gains ${fMin(e + m)} of daylight, all of it in the evening: sunsets are ${fMin(e)} later than on the solstice, while sunrises are ${m < 0 ? 'still ' + fMin(m) + ' later' : 'back where they were'}.`,
     eqLen: fDur(s.eqLen), eqGain: fDur(s.eqLen - s.solLen)
   };
   document.querySelectorAll('[data-k]').forEach(el => { const k = el.dataset.k; if (k in vals) el.textContent = vals[k]; });
+  document.querySelector('#weekTbl tbody').innerHTML = weekRows(city, s);
   document.querySelectorAll('#tbl tbody tr').forEach(tr => tr.classList.toggle('sel', tr.dataset.key === city.key));
 }
 
@@ -929,8 +971,8 @@ function lineChart(el, opts){
   const x = d3.scaleUtc([DAYS[opts.from], DAYS[opts.to]], [mL, W - mR]);
   const allV = opts.series.flatMap(s => idx.map(s.v));
   let [lo, hi] = d3.extent(allV); if (opts.zero) { lo = Math.min(lo, 0); hi = Math.max(hi, 0); } if (opts.yMin !== undefined) lo = Math.min(lo, opts.yMin);
-  const pad = Math.max(2, (hi - lo) * 0.12);
-  const y = d3.scaleLinear([lo - pad, hi + pad], [H - mB, mT]);
+  const pad = Math.max(2, (hi - lo) * 0.12), padLo = opts.padLo ? (hi - lo) * opts.padLo : pad;
+  const y = opts.invert ? d3.scaleLinear([lo - pad, hi + padLo], [mT, H - mB]) : d3.scaleLinear([lo - padLo, hi + pad], [H - mB, mT]);
   const svg = d3.select(el).append('svg').attr('width', W).attr('height', H);
   const yt = y.ticks(4);
   const g = svg.append('g').attr('class','ax');
@@ -940,7 +982,7 @@ function lineChart(el, opts){
   g.selectAll('text.xt').data(xt).join('text').attr('class','xt').attr('x', i => x(DAYS[i])).attr('y', H - 8).attr('text-anchor',(d,k) => k === xt.length - 1 ? 'end' : (k === 0 ? 'start' : 'middle')).text(fDate);
   if (opts.zero) svg.append('line').attr('class','zero').attr('x1', mL).attr('x2', W - mR).attr('y1', y(0)).attr('y2', y(0));
   if (opts.sol) { svg.append('line').attr('class','solline').attr('x1', x(DAYS[SOL])).attr('x2', x(DAYS[SOL])).attr('y1', mT - 6).attr('y2', H - mB);
-    svg.append('text').attr('class','ann').attr('x', x(DAYS[SOL]) + 4).attr('y', mT - 8).text('Solstice'); }
+    svg.append('text').attr('class','ann').attr('x', x(DAYS[SOL]) + 4).attr('y', mT - 8).text(opts.solLabel || 'Solstice'); }
   const line = s => d3.line().x(i => x(DAYS[i])).y(i => y(s.v(i))).curve(d3.curveMonotoneX)(idx);
   opts.series.forEach(s => svg.append('path').attr('class', 'ln ' + (s.cls || '')).attr('d', line(s)));
   (opts.marks || []).forEach(m => {
@@ -966,14 +1008,20 @@ function lineChart(el, opts){
 }
 
 function drawCurves(){
-  const s = stats(city), from = I('2026-11-01'), to = I('2027-01-31');
-  const ticks = ['2026-11-01','2026-12-01','2027-01-01','2027-01-31'];
-  lineChart(document.getElementById('setChart'), { from, to, xTicks: ticks, sol: true, yFmt: fClock, mL: 66,
-    series: [{ v: i => city.set[i] }], readout: i => fClock(city.set[i]),
-    marks: [{ i: s.es, v: city.set[s.es], text: ['Earliest: ' + fDate(s.es), fClock(city.set[s.es])], dy: -30 }] });
-  lineChart(document.getElementById('riseChart'), { from, to, xTicks: ticks, sol: true, yFmt: fClock, mL: 66,
-    series: [{ v: i => city.rise[i] }], readout: i => fClock(city.rise[i]),
-    marks: [{ i: s.lr, v: city.rise[s.lr], text: ['Latest: ' + fDate(s.lr), fClock(city.rise[s.lr])], dy: 24 }] });
+  // Three panels on one date axis, each drawn so lower means less light (sunrise upside down): three low points, three dates.
+  const s = stats(city), from = I('2026-11-15'), to = I('2027-01-25');
+  const narrow = document.getElementById('setChart').clientWidth < 480;  // on phones Nov. 15 and Dec. 1 would collide
+  const ticks = narrow ? ['2026-11-15','2027-01-01','2027-01-25'] : ['2026-11-15','2026-12-01','2027-01-01','2027-01-25'];
+  const base = { from, to, xTicks: ticks, sol: true, solLabel: 'Dec. 21', height: 170, mL: 70, padLo: 0.5 };
+  lineChart(document.getElementById('setChart'), { ...base, yFmt: fClock,
+    series: [{ v: i => city.set[i] }], readout: i => 'sunset ' + fClock(city.set[i]),
+    marks: [{ i: s.es, v: city.set[s.es], text: ['Earliest sunset: ' + fDate(s.es), fClock(city.set[s.es])], dy: 20 }] });
+  lineChart(document.getElementById('lenChart'), { ...base, yFmt: fDur,
+    series: [{ v: i => len(city, i) }], readout: i => fDur(len(city, i)) + ' of daylight',
+    marks: [{ i: SOL, v: len(city, SOL), text: ['Shortest day: Dec. 21', fDur(len(city, SOL))], dy: 20 }] });
+  lineChart(document.getElementById('riseChart'), { ...base, invert: true, yFmt: fClock,
+    series: [{ v: i => city.rise[i] }], readout: i => 'sunrise ' + fClock(city.rise[i]),
+    marks: [{ i: s.lr, v: city.rise[s.lr], text: ['Latest sunrise: ' + fDate(s.lr), fClock(city.rise[s.lr])], dy: 20 }] });
 }
 
 function drawGain(){

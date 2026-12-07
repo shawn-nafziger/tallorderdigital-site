@@ -1093,7 +1093,7 @@ function shortestDayCard(D) {
     .foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid ${C.rule}; padding-top: 24px; }
   </style>
   <div class="wrap">
-    <div><p class="kicker">Weather · ${D.cities.length} US cities</p><h1>The shortest day isn't your darkest evening</h1>
+    <div><p class="kicker">Weather · ${D.cities.length} US cities</p><h1>The shortest day doesn't have the earliest sunset</h1>
       <p class="dek">In ${c.name}, the earliest sunset comes <b>${md(c.es)}</b>, ${gap} days before Dec. 21.</p></div>
     <div class="chart"><svg width="${W}" height="${Ht}" viewBox="0 0 ${W} ${Ht}">
       <line x1="${L}" x2="${W - R}" y1="${B + 8}" y2="${B + 8}" stroke="${C.rule}" stroke-width="2"/>${ticks}${mon}
