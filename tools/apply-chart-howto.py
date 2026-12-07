@@ -63,7 +63,7 @@ LINKS = {
     "weather/power-demand-heat-records": [("On a 100-degree day, Texas now needs", "scatter-plot"),
                                           ("Texas grew more than twice as much", "dot-plot"),
                                           ("Power use on a hot day, each year compared with 2019", "line-chart")],
-    "weather/shortest-day-of-the-year": [("The earliest sunset comes before Dec. 21", "line-chart"),
+    "weather/shortest-day-of-the-year": [("The earliest sunset, shortest day and latest sunrise", "line-chart"),
                                          ("The farther south, the earlier the earliest sunset", "dumbbell"),
                                          ("The light comes back in the evening first", "line-chart")],
 }
