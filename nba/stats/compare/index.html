@@ -19,6 +19,8 @@
 #cmp td.l { text-align: left; }
 #cmp td.l label { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
 #cmp td.l input { width: 16px; height: 16px; margin: 0; accent-color: var(--amber); }
+#cmp .info { all: unset; cursor: help; color: var(--ink-3); padding: 0 4px; font-size: 13px; }
+#cmp .info:focus-visible { outline: 2px solid var(--amber); border-radius: 4px; }
 .charts-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .charts-head h2 { margin: 0; }
 .minis { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 12px; }
@@ -155,7 +157,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 <main class="wrap" id="top">
 <p class="crumb"><a href="../">Stats workbench</a> · Compare players</p>
 <h1>Compare players</h1>
-<p class="lede">Up to five player-seasons, from any seasons. Each number has its percentile among that season's regulars, so strengths and weaknesses stand out. Tick several metrics and chart them together, or use <b>Chart</b> on any one row.</p>
+<p class="lede">Hover over (or tap) ⓘ beside any metric for what it's good for and what to watch out for. Up to five player-seasons, from any seasons. Each number has its percentile among that season's regulars, so strengths and weaknesses stand out. Tick several metrics and chart them together, or use <b>Chart</b> on any one row.</p>
 <section class="card">
   <div class="controls" style="position:relative">
     <label class="ctl"><span>Season</span><select id="season"></select></label>
@@ -233,7 +235,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     let body = "", last = "";
     ST.PCOLS.forEach((c, ci) => {
       if (c.group !== last) { body += `<tr><th class="grp" colspan="${ok.length + 2}">${c.group}</th></tr>`; last = c.group; }
-      body += `<tr><td class="l" title="${ST.esc(c.tip || "")}"><label><input type="checkbox" data-m="${c.k}"${sel.has(c.k) ? " checked" : ""}>${ST.esc(c.label)}</label></td>${ok.map(p => {
+      body += `<tr><td class="l"><label><input type="checkbox" data-m="${c.k}"${sel.has(c.k) ? " checked" : ""}>${ST.esc(c.label)}</label>${c.good || c.tip ? ` <button type="button" class="info" data-note="${ST.noteId(c)}" aria-label="About ${ST.esc(c.label)}: ${ST.esc(ST.noteText(c))}">ⓘ</button>` : ""}</td>${ok.map(p => {
         const r = find(p), v = r[c.k], pc = ST.percentile(data[p.season].reg.list, c, v);
         return `<td>${ST.fmt(c, v)}${c.group !== "Basics" ? pctText(c, pc, true) : ""}</td>`; }).join("")}
         <td><button type="button" class="btn small" data-ch="${ci}">Chart</button></td></tr>`;

@@ -170,3 +170,9 @@ table.st td .pc { display: inline-block; min-width: 2.2em; margin-left: 6px; fon
   .chartbox { width: 100%; max-height: none; overflow: visible; border: 0; padding: 0; }
   .chartbox .controls { display: none !important; }
 }
+
+/* ---------- metric notes (hover box and column menu) ---------- */
+.colmenu p { max-width: 320px; color: var(--ink-2); line-height: 1.45; }
+.colmenu p b { color: var(--ink); font-weight: 600; padding: 0; font: inherit; font-weight: 600; }
+.notebox { pointer-events: none; z-index: 35; max-width: 340px; }
+@media print { .notebox { display: none !important; } }
