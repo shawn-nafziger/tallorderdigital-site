@@ -246,9 +246,9 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
       `</tbody></table></div>`;
   }
   async function suggest() {
-    const n = $("#find").value.trim().toLowerCase();
+    const n = ST.fold($("#find").value.trim());
     if (n.length < 2) { $("#sugg").hidden = true; return; }
-    const list = names.filter(x => x.toLowerCase().includes(n)).slice(0, 12);
+    const list = names.filter(x => ST.fold(x).includes(n)).slice(0, 12);
     $("#sugg").innerHTML = list.map(x => `<button type="button" data-open="${ST.esc(x)}">${ST.esc(x)}</button>`).join("") || `<p class="note" style="padding:8px 10px">No player by that name in ${st.season}.</p>`;
     $("#sugg").hidden = false;
   }

@@ -135,17 +135,18 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 <main class="wrap" id="top">
 <p class="crumb"><a href="../">Stats workbench</a> · Lineups and on/off</p>
 <h1>Lineups and on/off</h1>
-<p class="lede">Five-player groups, and how each team did with each player on and off the floor. Scoring margin is points scored minus allowed per 100 possessions. From play-by-play, 2023-24 on.</p>
+<p class="lede">Five-player groups, how each team did with each player on and off the floor, and how a player's usage changes with each teammate. Scoring margin is points scored minus allowed per 100 possessions. From play-by-play, 2023-24 on.</p>
 <section class="card">
   <div class="controls">
     <label class="ctl"><span>Season</span><select id="season"></select></label>
     <label class="ctl"><span>Team</span><select id="team"></select></label>
     <label class="ctl"><span>Player in the group</span><input type="search" id="name" placeholder="Type a name"></label>
-    <label class="ctl"><span>Minutes at least</span><select id="mmin"><option>25</option><option selected>50</option><option>100</option><option>200</option></select></label>
+    <label class="ctl" id="mminl"><span>Minutes at least</span><select id="mmin"><option>25</option><option selected>50</option><option>100</option><option>200</option></select></label>
   </div>
-  <div class="chips"><button type="button" class="chip" data-v="groups" aria-pressed="true">Five-player groups</button><button type="button" class="chip" data-v="onoff" aria-pressed="false">On / off</button></div>
+  <div class="chips"><button type="button" class="chip" data-v="groups" aria-pressed="true">Five-player groups</button><button type="button" class="chip" data-v="onoff" aria-pressed="false">On / off</button><button type="button" class="chip" data-v="usage" aria-pressed="false">Usage with teammates</button></div>
   <p class="count" id="count"></p>
   <div id="tbl"></div>
+  <p class="note" id="unote" hidden>Usage: his share of his team's plays (shots, free throws × 0.44 and turnovers) while he was on the floor, counted from play-by-play. "With" counts only his minutes alongside that teammate, "without" only his minutes while the teammate sat; each side needs 40+ team plays. Verdict: is the change bigger than luck? Standard error = √(p(1 − p) ÷ plays) on each side, combined. In the five-player groups, the number after each name is his usage in that group; the five add up to 100.</p>
   <p class="note">Verdict: is the margin (or, for on/off, the swing) bigger than luck alone would give? More than 2 standard errors from zero = too big to be luck; 1.6 to 2 = almost; below 1.6 = could still be luck. Standard error = 14.4 × √(100 ÷ possessions) (on/off: both sides' possessions). Garbage time included.</p>
 </section>
 </main>
@@ -168,6 +169,9 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     { k: "vsteam", label: "vs team margin", f: "sgn", tip: "The group's margin minus the team's margin in all its minutes." }, { k: "z", label: "Margin ÷ std error", f: "d1" }];
   const OCOLS = [{ k: "g", label: "Games", f: "int" }, { k: "min", label: "Minutes on", f: "d0" }, { k: "net_on", label: "Margin on", f: "sgn" },
     { k: "off_min", label: "Minutes off", f: "d0" }, { k: "net_off", label: "Margin off", f: "sgn" }, { k: "swing", label: "On minus off", f: "sgn" }, { k: "z", label: "Swing ÷ std error", f: "d1" }];
+  const UCOLS = [{ k: "usg_with", label: "Usage with him on", f: "d1", tip: "His usage in the minutes he shared with this teammate." },
+    { k: "plays_with", label: "Team plays with", f: "d0" }, { k: "usg_without", label: "Usage with him off", f: "d1", tip: "His usage in his minutes while this teammate sat." },
+    { k: "plays_without", label: "Team plays without", f: "d0" }, { k: "change", label: "Change (on minus off)", f: "sgn" }, { k: "z", label: "Change ÷ std error", f: "d1" }];
 
   ST.manifest().then(m => { M = m; st.season = ST.seasonSelect($("#season"), m, st.season || m.current, s => s.lineups); load(); })
     .catch(() => { $("#count").textContent = "The data didn't load. Reload the page to try again."; });
@@ -175,10 +179,12 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     D = await ST.load("lineups", st.season);
     const teamNet = {};
     Object.entries(D.team).forEach(([t, [min, poss, pf, pa]]) => { teamNet[t] = 100 * (pf - pa) / poss; });
-    D.G = D.groups.map(([team, ps, min, g, poss, pf, pa]) => {
+    D.G = D.groups.map(([team, ps, min, g, poss, pf, pa, usg]) => {
       const net = 100 * (pf - pa) / poss, se = 14.4 * Math.sqrt(100 / poss);
-      return { team, players: ps.map(i => D.names[i]), min, g, poss, net, ortg: 100 * pf / poss, drtg: 100 * pa / poss, vsteam: net - teamNet[team], z: net / se };
+      return { team, players: ps.map(i => D.names[i]), usg: usg || null, min, g, poss, net, ortg: 100 * pf / poss, drtg: 100 * pa / poss, vsteam: net - teamNet[team], z: net / se };
     });
+    D.U = (D.withoff || []).map(([p, team, mate, plays_with, usg_with, plays_without, usg_without, change, se]) =>
+      ({ name: D.names[p], team, mate: D.names[mate], plays_with, usg_with, plays_without, usg_without, change, z: se ? change / se : null }));
     D.O = D.onoff.map(([p, team, g, min, poss, pf, pa, off_min, off_poss, off_pf, off_pa]) => {
       const net_on = 100 * (pf - pa) / poss, net_off = off_poss > 0 ? 100 * (off_pf - off_pa) / off_poss : null;
       const se = off_poss > 0 ? 14.4 * Math.sqrt(100 / poss + 100 / off_poss) : null;
@@ -191,20 +197,34 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     ST.setQs({ season: st.season, team: st.team, name: st.name, m: st.mmin, view: st.view });
     $("#mmin").value = String(st.mmin); $("#name").value = st.name;
     document.querySelectorAll("[data-v]").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === st.view));
-    const n = st.name.toLowerCase();
+    $("#mminl").hidden = st.view === "usage"; $("#unote").hidden = st.view === "onoff";
+    const n = ST.fold(st.name);
     const s = M.seasons.find(x => x.season === st.season);
     const cov = `${st.season}: lineups from ${s.lineupGames.toLocaleString()} of ${s.games.toLocaleString()} games${st.season === M.current ? `, through the last play-by-play pull` : ""}.`;
     if (st.view === "groups") {
-      let r = D.G.filter(x => x.min >= st.mmin && (!st.team || x.team === st.team) && (!n || x.players.some(p => p.toLowerCase().includes(n))));
+      let r = D.G.filter(x => x.min >= st.mmin && (!st.team || x.team === st.team) && (!n || x.players.some(p => ST.fold(p).includes(n))));
       r = ST.sortRows(r, st.sort.k, st.sort.dir);
       $("#count").textContent = `${r.length} group${r.length === 1 ? "" : "s"}. ${cov}`;
       ST.table($("#tbl"), { lead: ["Team", "Players", "Verdict"], cols: GCOLS, rows: r, sort: st.sort, limit: 150,
-        rowHtml: x => `<td class="l">${x.team}</td><td class="l name" style="white-space:normal;min-width:260px">${x.players.map(ST.esc).join(", ")}</td><td class="l">${VERD(x.z)}</td>`,
+        rowHtml: x => `<td class="l">${x.team}</td><td class="l name" style="white-space:normal;min-width:260px">${x.players.map((p, i) => ST.esc(p) + (x.usg && x.usg[i] != null ? ` <small title="His usage in this group">${x.usg[i].toFixed(1)}%</small>` : "")).join(", ")}</td><td class="l">${VERD(x.z)}</td>`,
         onSort: (k, dir) => { st.sort = { k, dir }; render(); }, onMore: () => {},
         onChart: c => ST.chart({ col: c, cols: GCOLS, items: r.map(x => ({ label: x.players.map(p => p.split(" ").slice(-1)[0]).join(", "), sub: x.team, r: x })),
           note: `${st.season}, groups with ${st.mmin}+ minutes${st.team ? ", " + ST.TEAMS[st.team] : ""}` }) });
+    } else if (st.view === "usage") {
+      if (!D.U.length) {
+        $("#count").textContent = `Usage with teammates needs each play's player, which we have for ${M.seasons.filter(x => x.usagePbp).map(x => x.season).join(", ") || "no season yet"}.`;
+        $("#tbl").innerHTML = ""; return;
+      }
+      let r = D.U.filter(x => (!st.team || x.team === st.team) && (!n || ST.fold(x.name).includes(n)));
+      if (!(st.sort.k in (r[0] || {}))) st.sort = { k: "z", dir: -1 };
+      r = ST.sortRows(r, st.sort.k, st.sort.dir);
+      $("#count").textContent = `${r.length.toLocaleString()} player-and-teammate pairs${n ? "" : ". Type a player's name to see just his"}. ${st.season}.`;
+      ST.table($("#tbl"), { lead: ["Player", "Team", "Teammate", "Verdict"], cols: UCOLS, rows: r, sort: st.sort, limit: 150,
+        rowHtml: x => `<td class="l name">${ST.esc(x.name)}</td><td class="l">${x.team}</td><td class="l name">${ST.esc(x.mate)}</td><td class="l">${x.z == null ? "" : VERD(x.z)}</td>`,
+        onSort: (k, dir) => { st.sort = { k, dir }; render(); }, onMore: () => {},
+        onChart: c => ST.chart({ col: c, cols: UCOLS, items: r.map(x => ({ label: `${x.name} with ${x.mate}`, sub: x.team, r: x })), note: `${st.season}, usage with and without each teammate` }) });
     } else {
-      let r = D.O.filter(x => x.min >= st.mmin && (!st.team || x.team === st.team) && (!n || x.name.toLowerCase().includes(n)));
+      let r = D.O.filter(x => x.min >= st.mmin && (!st.team || x.team === st.team) && (!n || ST.fold(x.name).includes(n)));
       if (!(st.sort.k in (r[0] || {}))) st.sort = { k: "swing", dir: -1 };
       r = ST.sortRows(r, st.sort.k, st.sort.dir);
       $("#count").textContent = `${r.length} player${r.length === 1 ? "" : "s"} with ${st.mmin}+ minutes on the floor. ${cov}`;
@@ -219,7 +239,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   $("#team").onchange = e => { st.team = e.target.value; render(); };
   $("#mmin").onchange = e => { st.mmin = +e.target.value; render(); };
   $("#name").oninput = debounce(e => { st.name = e.target.value.trim(); render(); }, 200);
-  document.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { st.view = b.dataset.v; st.sort = st.view === "groups" ? { k: "min", dir: -1 } : { k: "swing", dir: -1 }; render(); });
+  document.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { st.view = b.dataset.v; st.sort = st.view === "groups" ? { k: "min", dir: -1 } : st.view === "usage" ? { k: "z", dir: -1 } : { k: "swing", dir: -1 }; render(); });
 }
 </script>
 <script>

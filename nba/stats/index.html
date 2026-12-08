@@ -137,10 +137,10 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 <h1>Stats workbench</h1>
 <p class="lede">Every player and team number from class, for every season since 2021-22, in plain tables you can filter, sort and chart. Click any column heading for <b>Chart this</b>.</p>
 <div class="reports">
-  <a href="players/"><b>Player season stats</b><span>Usage, true shooting, assist, turnover, rebound, steal and block percentages, per 36, per 100, PER. Filter by season, team, games, minutes or any stat.</span></a>
+  <a href="players/"><b>Player season stats</b><span>Usage (also by quarter), true shooting, assist, turnover, rebound, steal and block percentages, per 36, per 100, PER. Filter by season, team, games, minutes or any stat.</span></a>
   <a href="compare/"><b>Compare players</b><span>Pick up to five player-seasons (any seasons) and see every metric side by side, with each one's percentile among that season's regulars.</span></a>
   <a href="games/"><b>Game logs and streaks</b><span>Any player's games in any season, and the longest run of games at or above a number (like 7+ assists), for him or for everyone.</span></a>
-  <a href="lineups/"><b>Lineups and on/off</b><span>Five-player groups, and how the team did with each player on and off the floor. From 2023-24.</span></a>
+  <a href="lineups/"><b>Lineups and on/off</b><span>Five-player groups, how the team did with each player on and off the floor, and how a player's usage changes with each teammate. From 2023-24.</span></a>
   <a href="teams/"><b>Team season stats</b><span>Record, offensive, defensive and net rating, pace and the Four Factors for both ends.</span></a>
 </div>
 <section class="card">
@@ -152,7 +152,9 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   <ul class="note" style="display:grid;gap:6px;padding-left:18px;margin:0">
     <li>Every rate comes from season totals, never an average of game numbers. Traded players get one row per team and a combined row.</li>
     <li>Formulas are the class 2 "estimated" ones, which are also Basketball Reference's. Checked against Basketball Reference for Nikola Jokić 2024-25: PER 32.0 (32.0), TS% 66.3 (66.3), AST% 44.0 (44.1), usage 29.5 (29.5), ORB% 9.0 (9.0), TOV% 12.8 (12.8), STL% 2.4 (2.4). The build stops if this check fails.</li>
-    <li>Two differences on purpose. <b>BLK%</b> divides by all opponent shots, as on the class 2 slide; Basketball Reference uses two-point attempts only, so theirs runs higher. <b>Usage (NBA)</b> is the NBA's own number (from possessions on the floor), which we have for 2025-26 and this season only; <b>Usage (estimated)</b> is the box-score formula for every season, so use it to compare seasons.</li>
+    <li>Two differences on purpose. <b>BLK%</b> divides by all opponent shots, as on the class 2 slide; Basketball Reference uses two-point attempts only, so theirs runs higher. <b>Usage (NBA)</b> is NBA.com's official season usage, counted from play-by-play while he was on the floor (fetched once for each finished season; a traded player's one-team rows use his game numbers weighted by minutes). <b>Usage (estimated)</b> is the class 2 box-score formula, which guesses his team's plays from his minutes; it matches Basketball Reference. The two are usually within a point or two.</li>
+    <li><b>Usage by quarter, by lineup and with or without a teammate</b> is counted from play-by-play: his shots, free throws × 0.44 and turnovers over his team's while he was on the floor. It needs each play's player, which we have for the seasons marked above. Checked on 6,262 player-games this season: it's typically within 0.6 points of NBA.com's game number, and about 0.7 higher on average (NBA.com counts a few more team plays while he's on; its exact method isn't published). Splits with under 40 team plays are left blank.</li>
+    <li>Usage and 3PA rate describe a role or style, not quality, so their percentiles say "higher than", with no ▲ or ▼.</li>
     <li>Team possessions: the NBA's own count for 2025-26 and this season; Basketball Reference's estimate for earlier seasons.</li>
     <li>Regulars (for percentiles and medians): 12+ minutes a game in 20+ games (in this season, a quarter of the team's games so far).</li>
     <li>Lineups and on/off come from play-by-play stints (2023-24 on). Games where the play-by-play missed a substitution are left out.</li>
@@ -171,7 +173,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 {
   ST.manifest().then(m => {
     document.getElementById("status").innerHTML = `<ul style="margin:0;padding-left:18px">` + m.seasons.slice().reverse().map(s =>
-      `<li><b>${s.season}</b>: ${s.games.toLocaleString()} games${s.season === m.current ? `, through ${ST.niceDate(s.through)}` : ""}${s.lineups ? `; lineups from ${s.lineupGames.toLocaleString()} games` : "; no lineups (play-by-play starts in 2023-24)"}</li>`).join("") + `</ul>`;
+      `<li><b>${s.season}</b>: ${s.games.toLocaleString()} games${s.season === m.current ? `, through ${ST.niceDate(s.through)}` : ""}${s.lineups ? `; lineups from ${s.lineupGames.toLocaleString()} games` : "; no lineups (play-by-play starts in 2023-24)"}; Usage (NBA): ${s.usageNBA === "season" ? "NBA.com's season number" : s.usageNBA === "games" ? "game numbers weighted by minutes" : "not yet"}${s.usagePbp ? "; usage by quarter and with teammates" : ""}</li>`).join("") + `</ul>`;
   }).catch(() => { document.getElementById("status").textContent = "The data didn't load. Reload the page to try again."; });
 }
 </script>

@@ -33,6 +33,8 @@ const ST = (() => {
     sgn0: v => v == null ? "–" : (v > 0 ? "+" : "") + Math.round(v).toLocaleString(),
     int: v => v == null ? "–" : String(v),
   };
+  /** Lowercase without accents, so "jokic" finds Jokić. */
+  const fold = (x) => String(x).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const fmt = (c, v) => (FMT[c.f || "d1"])(v);
 
   // ---------- regulars and percentiles ----------
@@ -88,7 +90,10 @@ const ST = (() => {
     const body = shown.map(r => `<tr class="${o.hi && o.hi(r) ? "hi" : ""}">${o.rowHtml(r)}${o.cols.map(c => {
       const v = r[c.k]; const p = o.pct ? o.pct(c, r) : null;
       return `<td>${fmt(c, v)}${p != null ? `<span class="pc">${p}</span>` : ""}</td>`; }).join("")}</tr>`).join("");
-    el.innerHTML = `<div class="tbl-wrap"><table class="st"><thead>${head}</thead><tbody>${body}</tbody></table></div>` +
+    el._csv = () => csvFromTable(o);
+    const tools = `<div class="tbl-tools"><button type="button" class="btn small" data-csv>Download CSV</button><button type="button" class="btn small" data-pdf>Save as PDF</button>` +
+      `<span class="note">CSV: all ${o.rows.length.toLocaleString()} rows in your filters. PDF: the rows on screen.</span></div>`;
+    el.innerHTML = tools + `<div class="tbl-wrap"><table class="st"><thead>${head}</thead><tbody>${body}</tbody></table></div>` +
       (o.rows.length > o.limit ? `<button type="button" class="btn more" data-more>Show ${Math.min(100, o.rows.length - o.limit)} more (of ${o.rows.length.toLocaleString()})</button>` : "");
     el.querySelectorAll("th button[data-c]").forEach(b => b.addEventListener("click", () => {
       const c = o.cols[+b.dataset.c];
@@ -99,7 +104,50 @@ const ST = (() => {
       ]);
     }));
     el.querySelector("[data-more]")?.addEventListener("click", () => o.onMore());
+    el.querySelector("[data-csv]").addEventListener("click", () => { const t = el._csv(); downloadCsv(o.csvName || csvName(), t.head, t.rows); });
+    el.querySelector("[data-pdf]").addEventListener("click", printPage);
   }
+
+  // ---------- export: CSV and PDF ----------
+  /** Text of a table's lead cells (rendered by rowHtml), then the raw numbers. Lead columns with a blank heading are left out. */
+  function csvFromTable(o) {
+    const keep = o.lead.map((h, i) => h ? i : -1).filter(i => i >= 0);
+    const tmp = document.createElement("tbody");
+    const rows = o.rows.map(r => {
+      tmp.innerHTML = `<tr>${o.rowHtml(r)}</tr>`;
+      const cells = [...tmp.querySelectorAll("td")].map(td => td.textContent.replace(/\s+/g, " ").trim());
+      return keep.map(i => cells[i] ?? "").concat(o.cols.map(c => r[c.k] ?? ""));
+    });
+    return { head: keep.map(i => o.lead[i]).concat(o.cols.map(c => c.label)), rows };
+  }
+  function csvName(extra) {
+    const page = location.pathname.split("/").filter(Boolean).pop() || "stats";
+    const q = qs();
+    return ["stats", page === "stats" ? "" : page, q.season, q.team, extra].filter(Boolean).join("-") + ".csv";
+  }
+  /** Save rows as a CSV file. The byte-order mark makes Excel read accents (Jokić) correctly. */
+  function downloadCsv(name, head, rows) {
+    const cell = v => { const s = String(v ?? ""); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+    const text = "\ufeff" + [head, ...rows].map(r => r.map(cell).join(",")).join("\r\n") + "\r\n";
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
+    a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+  /** Print in light colors (dark text on white paper), then put the reader's theme back. Ctrl+P does the same. */
+  let savedTheme = null;
+  addEventListener("beforeprint", () => {
+    if (savedTheme == null) savedTheme = document.documentElement.dataset.theme || "";  // once, even if the browser signals twice
+    document.documentElement.dataset.theme = "light";
+    redraw && redraw();
+  });
+  addEventListener("afterprint", () => {
+    if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+    savedTheme = null;
+    redraw && redraw();
+  });
+  function printPage() { window.print(); }
   function sortRows(rows, k, dir) {
     return rows.slice().sort((a, b) => {
       const x = a[k], y = b[k];
@@ -111,8 +159,27 @@ const ST = (() => {
   }
 
   // ---------- Chart this ----------
-  let panel = null;
-  function closeChart() { if (panel) { panel.remove(); panel = null; document.body.style.overflow = ""; } }
+  let panel = null, redraw = null;
+  function closeChart() { if (panel) { panel.remove(); panel = null; redraw = null; document.body.style.overflow = ""; } }
+  /** Show a tooltip for the dot nearest the pointer (within 16 px), with a ring around it. Works with a mouse or a tap. */
+  function hover(svg, tip, dots, W, H, html) {
+    const ring = svg.querySelector(".ring");
+    const at = e => {
+      const r = svg.getBoundingClientRect(), sx = W / r.width, sy = H / r.height;
+      const x = (e.clientX - r.left) * sx, y = (e.clientY - r.top) * sy;
+      let best = null, bd = (16 * sx) ** 2;
+      for (const d of dots) { const dd = (d.x - x) ** 2 + (d.y - y) ** 2; if (dd < bd) { bd = dd; best = d; } }
+      if (!best) { tip.hidden = true; ring.setAttribute("visibility", "hidden"); return; }
+      ring.setAttribute("cx", best.x); ring.setAttribute("cy", best.y); ring.setAttribute("visibility", "visible");
+      tip.innerHTML = html(best); tip.hidden = false;
+      const px = best.x / sx, py = best.y / sy, tw = tip.offsetWidth, th = tip.offsetHeight;
+      tip.style.left = Math.max(0, Math.min(r.width - tw, px + 14 + tw > r.width ? px - 14 - tw : px + 14)) + "px";
+      tip.style.top = Math.max(0, Math.min(r.height - th, py - th / 2)) + "px";
+    };
+    svg.addEventListener("pointermove", at);
+    svg.addEventListener("pointerdown", at);
+    svg.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { tip.hidden = true; ring.setAttribute("visibility", "hidden"); } });
+  }
   /** spec: {title, note, col, items:[{id, label, sub, r (row)}], cols (for "compare with"), refs: [{v, label}], hiFind (row => bool), labelOf(r)} */
   function chart(spec) {
     closeChart();
@@ -120,7 +187,7 @@ const ST = (() => {
     panel = document.createElement("div");
     panel.className = "chartpanel";
     panel.innerHTML = `<div class="chartbox" role="dialog" aria-modal="true" aria-label="Chart">
-      <header><div><h2 class="ct"></h2><p class="note cn"></p></div><button type="button" class="x" aria-label="Close chart">×</button></header>
+      <header><div><h2 class="ct"></h2><p class="note cn"></p></div><div class="cbtns"><button type="button" class="btn small cpdf">Save as PDF</button><button type="button" class="x" aria-label="Close chart">×</button></div></header>
       <div class="controls">
         <label class="ctl"><span>Order</span><select class="co">${spec.keepOrder ? `<option value="keep" selected>${esc(spec.keepOrder)}</option>` : ""}<option value="best">${spec.col.lower ? "Lowest first (best)" : "Highest first"}</option><option value="worst">${spec.col.lower ? "Highest first" : "Lowest first"}</option></select></label>
         <label class="ctl"><span>Show</span><select class="cnum"><option>10</option><option${spec.keepOrder ? "" : " selected"}>25</option><option>50</option><option value="9999"${spec.keepOrder ? " selected" : ""}>All</option></select></label>
@@ -136,12 +203,14 @@ const ST = (() => {
     $(".cnum", panel).onchange = e => { st.n = +e.target.value; draw(); };
     $(".cvs", panel).value = st.vs;
     $(".cvs", panel).onchange = e => { st.vs = e.target.value; draw(); };
-    $(".cq", panel).oninput = e => { st.q = e.target.value.trim().toLowerCase(); draw(); };
+    $(".cpdf", panel).onclick = printPage;
+    redraw = draw;
+    $(".cq", panel).oninput = e => { st.q = fold(e.target.value.trim()); draw(); };
     new ResizeObserver(() => panel && st.vs && draw()).observe($(".cbody", panel));
     draw();
     $(".x", panel).focus();
 
-    function hit(it) { return (st.q && (it.label + " " + (it.sub || "")).toLowerCase().includes(st.q)) || (spec.hiFind && spec.hiFind(it)); }
+    function hit(it) { return (st.q && fold(it.label + " " + (it.sub || "")).includes(st.q)) || (spec.hiFind && spec.hiFind(it)); }
     function draw() {
       const c = spec.col;
       $(".ct", panel).textContent = st.vs ? `${c.label} vs ${spec.cols.find(x => x.k === st.vs).label}` : c.label;
@@ -171,8 +240,9 @@ const ST = (() => {
     function scatter(items, cy, cx) {
       const pts = items.filter(it => it.r[cx.k] != null);
       const host = $(".cbody", panel);
-      host.innerHTML = `<div class="scatter"><svg aria-label="Scatter chart"></svg></div>`;
+      host.innerHTML = `<div class="scatter"><svg aria-label="Scatter chart"></svg><div class="tip" hidden></div></div>`;
       const svg = $("svg", host), W = svg.clientWidth || 800, H = svg.clientHeight || 500, m = { l: 52, r: 16, t: 14, b: 40 };
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);  // scales to fit when printed at another size
       const xs = pts.map(p => p.r[cx.k]), ys = pts.map(p => p.r[cy.k]);
       const pad = (a, b) => { const d = (b - a) || 1; return [a - d * .05, b + d * .05]; };
       const [x0, x1] = pad(Math.min(...xs), Math.max(...xs)), [y0, y1] = pad(Math.min(...ys), Math.max(...ys));
@@ -181,7 +251,7 @@ const ST = (() => {
       const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
       const ticks = (a, b) => { const s = Math.pow(10, Math.floor(Math.log10((b - a) / 4))); const st2 = [1, 2, 5, 10].map(k => k * s).find(k => (b - a) / k <= 6); const out = []; for (let v = Math.ceil(a / st2) * st2; v <= b; v += st2) out.push(+v.toFixed(6)); return out; };
       const hiPts = pts.filter(hit), lo = pts.filter(p => !hit(p));
-      const dot = (p, on) => `<circle cx="${X(p.r[cx.k])}" cy="${Y(p.r[cy.k])}" r="${on ? 6 : 3.5}" fill="${on ? css("--amber") : css("--ghost")}" ${on ? `stroke="${css("--surface")}" stroke-width="1.5"` : `fill-opacity=".75"`}><title>${esc(p.label)}${p.sub ? " · " + esc(p.sub) : ""}: ${fmt(cx, p.r[cx.k])}, ${fmt(cy, p.r[cy.k])}</title></circle>`;
+      const dot = (p, on) => `<circle cx="${X(p.r[cx.k])}" cy="${Y(p.r[cy.k])}" r="${on ? 6 : 3.5}" fill="${on ? css("--amber") : css("--ghost")}" ${on ? `stroke="${css("--surface")}" stroke-width="1.5"` : `fill-opacity=".75"`}/>`;
       svg.innerHTML =
         ticks(x0, x1).map(v => `<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H - m.b}" stroke="${css("--rule")}"/><text x="${X(v)}" y="${H - m.b + 16}" font-size="11" text-anchor="middle" fill="${css("--ink-3")}" font-family="${css("--font-data")}">${v}</text>`).join("") +
         ticks(y0, y1).map(v => `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css("--rule")}"/><text x="${m.l - 6}" y="${Y(v) + 4}" font-size="11" text-anchor="end" fill="${css("--ink-3")}" font-family="${css("--font-data")}">${v}</text>`).join("") +
@@ -190,9 +260,27 @@ const ST = (() => {
          <text x="${(m.l + W - m.r) / 2}" y="${H - 6}" font-size="12" text-anchor="middle" fill="${css("--ink-2")}">${esc(cx.label)}${cx.lower ? " (lower is better)" : ""} →</text>
          <text transform="translate(14 ${(m.t + H - m.b) / 2}) rotate(-90)" font-size="12" text-anchor="middle" fill="${css("--ink-2")}">${esc(cy.label)}${cy.lower ? " (lower is better)" : ""} →</text>` +
         lo.map(p => dot(p, false)).join("") + hiPts.map(p => dot(p, true)).join("") +
-        hiPts.slice(0, 40).map(p => `<text x="${X(p.r[cx.k]) + 9}" y="${Y(p.r[cy.k]) + 4}" font-size="12" font-weight="600" fill="${css("--ink")}" paint-order="stroke" stroke="${css("--surface")}" stroke-width="3">${esc(p.label)}</text>`).join("");
+        (() => {
+          // Picks from more than one season get the season in their label; labels near the right edge go on the dot's left.
+          const multi = new Set(hiPts.map(p => p.season).filter(Boolean)).size > 1;
+          const placed = [];  // nudge a label down (then up) until it clears every label already placed
+          return hiPts.slice(0, 40).map(p => {
+            const txt = p.label + (multi && p.season ? ` (${p.season})` : ""), w = txt.length * 6.8;
+            const px = X(p.r[cx.k]), left = px + 9 + w > W - m.r;
+            const x0 = left ? px - 9 - w : px + 9, y0 = Y(p.r[cy.k]) + 4;
+            let y = y0;
+            const clash = (yy) => placed.some(q => Math.abs(q.y - yy) < 14 && x0 < q.x1 && x0 + w > q.x0);
+            for (let k = 1; clash(y) && k < 12; k++) y = y0 + (k % 2 ? 1 : -1) * 14 * Math.ceil(k / 2);
+            placed.push({ x0, x1: x0 + w, y });
+            return `<text x="${left ? px - 9 : px + 9}" y="${y}" text-anchor="${left ? "end" : "start"}" font-size="12" font-weight="600" fill="${css("--ink")}" paint-order="stroke" stroke="${css("--surface")}" stroke-width="3">${esc(txt)}</text>`; }).join("");
+        })();
+      svg.insertAdjacentHTML("beforeend", `<circle class="ring" r="9" fill="none" stroke="${css("--ink")}" stroke-width="2" visibility="hidden"/>`);
+      hover(svg, $(".tip", host), pts.map(p => ({ p, x: X(p.r[cx.k]), y: Y(p.r[cy.k]) })), W, H, ({ p }) =>
+        `<b>${esc(p.label)}</b>${p.sub ? `<small>${esc(p.sub)}</small>` : ""}` +
+        `<span>${esc(cy.label)}: <b>${fmt(cy, p.r[cy.k])}</b></span><span>${esc(cx.label)}: <b>${fmt(cx, p.r[cx.k])}</b></span>` +
+        (p.r.g != null && cx.k !== "g" && cy.k !== "g" ? `<span class="n">${p.r.g} games${p.r.mpg != null && cx.k !== "mpg" && cy.k !== "mpg" ? `, ${fmt({ f: "d1" }, p.r.mpg)} min a game` : ""}</span>` : ""));
       $(".cleg", panel).innerHTML = `<span>Dashed lines: the middle value (median) of the ${pts.length} shown on each axis, splitting the chart into four corners.</span>
-        <span>Gray dots: every row in your current filters. Orange: highlighted (type a name above${spec.hiFind ? ", or your compare picks" : ""}). Hover a dot for its numbers.</span>`;
+        <span>Gray dots: every row in your current filters. Orange: highlighted (type a name above${spec.hiFind ? ", or your compare picks" : ""}). Hover over (or tap) any dot for its name and numbers.</span>`;
     }
   }
 
@@ -236,10 +324,10 @@ const ST = (() => {
     G("Shooting", [{ k: "fg", label: "FG%", f: "pct" }, { k: "fg3", label: "3P%", f: "pct" }, { k: "ft", label: "FT%", f: "pct" },
       { k: "efg", label: "eFG%", f: "pct", tip: "(FGM + 0.5 × 3PM) ÷ FGA: shooting, with a made 3 worth 1.5 makes." },
       { k: "ts", label: "TS%", f: "pct", tip: "Points ÷ (2 × (FGA + 0.44 × FTA)): scoring efficiency, free throws included." },
-      { k: "par3", label: "3PA rate", f: "pct", tip: "Share of field-goal attempts that are threes (3PA ÷ FGA)." },
+      { k: "par3", label: "3PA rate", f: "pct", style: true, tip: "Share of field-goal attempts that are threes (3PA ÷ FGA). A style, not good or bad: its percentile says \"higher than\"." },
       { k: "ftr", label: "FT rate", f: "pct", tip: "FTr = FTA ÷ FGA (free-throw attempts per shot), not FT ÷ FGA." }]),
-    G("Usage", [{ k: "usg", label: "Usage (NBA)", f: "pct", tip: "The NBA's own usage (possessions he finished while on the floor), minutes-weighted. Only 2025-26 and this season." },
-      { k: "usg_est", label: "Usage (estimated)", f: "pct", tip: "Class 2's box-score estimate: (FGA + 0.44 × FTA + TOV) × (team minutes ÷ 5) ÷ (minutes × team (FGA + 0.44 × FTA + TOV)). Same as Basketball Reference's USG%. Use this one to compare across seasons." }]),
+    G("Usage", [{ k: "usg", label: "Usage (NBA)", f: "pct", style: true, tip: "NBA.com's official season usage: the share of his team's plays he finished (shot, free throws or turnover) while on the floor, counted from play-by-play. A traded player's one-team rows use his game numbers weighted by minutes (2025-26 on). A role, not good or bad." },
+      { k: "usg_est", label: "Usage (estimated)", f: "pct", style: true, tip: "Class 2's box-score estimate: (FGA + 0.44 × FTA + TOV) × (team minutes ÷ 5) ÷ (minutes × team (FGA + 0.44 × FTA + TOV)). Same as Basketball Reference's USG%. Use this one to compare across seasons." }]),
     G("Advanced", [{ k: "ast", label: "AST%", f: "pct", tip: "Share of teammates' made shots he assisted while on the floor (Basketball Reference's formula)." },
       { k: "tov", label: "TOV%", f: "pct", lower: true, tip: "Turnovers ÷ (FGA + 0.44 × FTA + TOV): share of the plays he finishes that end in a turnover. Lower is better." },
       { k: "orb", label: "ORB%", f: "pct", tip: "Share of available offensive rebounds he grabbed while on the floor." },
@@ -253,9 +341,13 @@ const ST = (() => {
       { k: "stl36", label: "Stl / 36" }, { k: "blk36", label: "Blk / 36" }, { k: "tov36", label: "TOV / 36", lower: true }, { k: "fg336", label: "3PM / 36" }]),
     G("Per 100", [{ k: "pts100", label: "Pts / 100", tip: "Per 100 team possessions while he played (team possessions × his share of the minutes)." },
       { k: "reb100", label: "Reb / 100" }, { k: "ast100", label: "Ast / 100" }, { k: "stl100", label: "Stl / 100" },
-      { k: "blk100", label: "Blk / 100" }, { k: "tov100", label: "TOV / 100", lower: true }, { k: "fg3100", label: "3PM / 100" }]));
-  const GROUPS = ["Basics", "Shooting", "Usage", "Advanced", "All-in-one", "Per 36", "Per 100"];
+      { k: "blk100", label: "Blk / 100" }, { k: "tov100", label: "TOV / 100", lower: true }, { k: "fg3100", label: "3PM / 100" }]),
+    G("Usage by quarter", [1, 2, 3, 4].map(n => ({ k: `uq${n}`, label: `Usage Q${n}`, f: "pct", style: true,
+        tip: `His usage in ${["first", "second", "third", "fourth"][n - 1]} quarters: his shots, free throws × 0.44 and turnovers over his team's while he was on the floor, counted from play-by-play. Blank under 40 team plays.` }))
+      .concat([{ k: "upbp", label: "Usage, all game (play-by-play)", f: "pct", style: true,
+        tip: "The same count over every period, overtime included, so the quarters have a like-for-like season number. Typically within a point of NBA.com's." }])));
+  const GROUPS = ["Basics", "Shooting", "Usage", "Usage by quarter", "Advanced", "All-in-one", "Per 36", "Per 100"];
 
-  return { PCOLS, GROUPS, TEAMS, esc, $, manifest, load, objects, fmt, FMT, markMulti, perPlayer, regulars, percentile, median, table, sortRows,
+  return { fold, downloadCsv, csvName, printPage, PCOLS, GROUPS, TEAMS, esc, $, manifest, load, objects, fmt, FMT, markMulti, perPlayer, regulars, percentile, median, table, sortRows,
            chart, closeChart, picks, seasonSelect, teamSelect, qs, setQs, through, niceDate, columnMenu };
 })();

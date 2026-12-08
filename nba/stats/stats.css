@@ -1,3 +1,4 @@
+[hidden] { display: none !important; }
 /* Shawn's stats pages (nba/stats/). Plain, fast tables with "Chart this". Colors come from the site's
    assets/colors.css (linked by each page); this file only lays things out. */
 :root {
@@ -113,6 +114,11 @@ table.st td .pc { display: inline-block; min-width: 2.2em; margin-left: 6px; fon
 .grp h3 { font: 600 14px/1.3 var(--font-body); }
 .scatter { position: relative; height: min(560px, 70vh); }
 .scatter svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.scatter svg { touch-action: manipulation; cursor: crosshair; }
+.scatter .tip { position: absolute; z-index: 2; pointer-events: none; background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; box-shadow: 0 6px 18px rgba(0,0,0,.25); padding: 8px 10px; display: grid; gap: 2px; font-size: 13px; max-width: 260px; }
+.scatter .tip small { color: var(--ink-3); font: 400 11px/1.4 var(--font-data); }
+.scatter .tip span { font-variant-numeric: tabular-nums; }
+.scatter .tip .n { color: var(--ink-3); font-size: 12px; }
 .legend { display: grid; gap: 3px; font-size: 13px; color: var(--ink-2); }
 
 /* Compare */
@@ -138,3 +144,29 @@ table.st td .pc { display: inline-block; min-width: 2.2em; margin-left: 6px; fon
   .chartbox { padding: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ---------- export ---------- */
+.tbl-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.tbl-tools .note { margin: 0; }
+.chartbox .cbtns { display: flex; gap: 8px; align-items: start; }
+.chartbox .cbtns .btn { white-space: nowrap; }
+@page { size: landscape; margin: 12mm; }
+@media print {
+  .site-bar, .theme-tip, .controls, .chips, .tbl-tools, .cbtns, .btn, .more, .sugg, .pick button, #cmp input, #cmp td:last-child, #cmp th:last-child, .colmenu { display: none !important; }
+  .mini, .mrow, table.st tr { break-inside: avoid; }
+  .scatter { height: 120mm; }
+  .chartbox .legend { margin-top: 6px; }
+  .scatter .tip, .scatter .ring { display: none !important; }
+  .card { border: 0; padding: 0; }
+  .tbl-wrap { overflow: visible; }
+  table.st { font-size: 9px; }
+  table.st th { position: static; }
+  table.st th, table.st td { padding: 3px 4px; }
+  .fill, .ref, .neg, svg circle, svg line { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .minis { grid-template-columns: 1fr 1fr; }
+  /* A chart window that's open prints on its own. */
+  body:has(.chartpanel) > *:not(.chartpanel) { display: none !important; }
+  .chartpanel { position: static; background: none; padding: 0; display: block; }
+  .chartbox { width: 100%; max-height: none; overflow: visible; border: 0; padding: 0; }
+  .chartbox .controls { display: none !important; }
+}
