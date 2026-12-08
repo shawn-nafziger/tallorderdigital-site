@@ -17,6 +17,23 @@
 <style>
 /* page */
 #cmp td.l { text-align: left; }
+#cmp td.l label { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+#cmp td.l input { width: 16px; height: 16px; margin: 0; accent-color: var(--amber); }
+.charts-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.charts-head h2 { margin: 0; }
+.minis { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 12px; }
+.mini { margin: 0; border: 1px solid var(--rule); border-radius: 6px; padding: 12px; display: grid; gap: 10px; align-content: start; }
+.mini h3 { margin: 0; font-size: 16px; }
+.mrow { display: grid; grid-template-columns: minmax(0, 1fr) 4.5em; column-gap: 10px; row-gap: 3px; align-items: center; }
+.mrow .who { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 10px; font-size: 13px; }
+.mrow .who b { font-weight: 600; }
+.mrow .who small { color: var(--ink-3); font: 400 11px/1.4 var(--font-data); white-space: nowrap; }
+.mrow .who .pc { white-space: nowrap; text-align: right; }
+.mrow .track { position: relative; height: 14px; }
+.mrow .fill { position: absolute; top: 1px; bottom: 1px; background: var(--ghost); border-radius: 2px; }
+.mrow .ref { position: absolute; top: -3px; bottom: -3px; border-left: 2px dashed var(--navy); }
+.mrow .neg { position: absolute; top: -3px; bottom: -3px; border-left: 1px solid var(--ink-3); }
+.mrow .val { font: 500 13px/1 var(--font-data); text-align: right; }
 #cmp th.grp { text-align: left; font: 600 12px/1.3 var(--font-data); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); padding-top: 14px; }
 #cmp td .p { display: block; font-size: 11px; color: var(--ink-3); }
 #cmp td .p.top, #cmp td .p.low { color: var(--ink); font-weight: 600; }
@@ -138,7 +155,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 <main class="wrap" id="top">
 <p class="crumb"><a href="../">Stats workbench</a> · Compare players</p>
 <h1>Compare players</h1>
-<p class="lede">Up to five player-seasons, from any seasons. Each number has its percentile among that season's regulars, so strengths and weaknesses stand out. Use <b>Chart</b> on any row.</p>
+<p class="lede">Up to five player-seasons, from any seasons. Each number has its percentile among that season's regulars, so strengths and weaknesses stand out. Tick several metrics and chart them together, or use <b>Chart</b> on any one row.</p>
 <section class="card">
   <div class="controls" style="position:relative">
     <label class="ctl"><span>Season</span><select id="season"></select></label>
@@ -148,10 +165,22 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   <div class="picks" id="picks"></div>
   <p class="note" id="share"></p>
 </section>
+<section class="card" id="charts" hidden>
+  <div class="charts-head"><h2>Your charts</h2><button type="button" class="btn small" id="hidecharts">Hide charts</button></div>
+  <p class="note">One chart per ticked metric, your picks in the order you added them.<br>Dashed line on each bar: the middle regular (median) in that player's season.</p>
+  <div class="minis" id="minis"></div>
+</section>
 <section class="card" id="out" hidden>
   <div class="chips">
+    <button type="button" class="btn" id="chartsel" disabled>Chart ticked metrics</button>
+    <button type="button" class="btn small" id="untick" hidden>Untick all</button>
+    <button type="button" class="btn small" id="csv">Download CSV</button>
+    <button type="button" class="btn small" id="pdf">Save as PDF</button>
+  </div>
+  <p class="note">Tick the metrics you want, then <b>Chart ticked metrics</b> to get one chart each.</p>
+  <div class="chips">
     <button type="button" class="chip" id="quad">Usage vs true shooting, every regular</button>
-    <span class="note" style="align-self:center">Percentiles: better than N% of that season's regulars (12+ minutes a game, 20+ games; this season: a quarter of the team's games). For TOV%, lower is better. ▲ = top fifth (a likely strength), ▼ = bottom fifth (a likely weakness).</span>
+    <span class="note" style="align-self:center">Percentiles: better than N% of that season's regulars (12+ minutes a game, 20+ games; this season: a quarter of the team's games). For TOV%, lower is better. ▲ = top fifth (a likely strength), ▼ = bottom fifth (a likely weakness). Usage and 3PA rate describe a role or style, so they say "higher than N%" with no arrows.</span>
   </div>
   <div class="tbl-wrap"><table class="st" id="cmp"></table></div>
 </section>
@@ -169,6 +198,8 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   const $ = ST.$;
   let M, data = {};
   const q = ST.qs();
+  const sel = new Set((q.m || "").split(",").filter(k => ST.PCOLS.some(c => c.k === k)));  // ticked metrics
+  let chartsOn = sel.size > 0 && !!q.m;
   if (q.p) ST.picks.save(q.p.split(";").map(x => { const [season, name, team] = x.split("|"); return { season, name, team }; }));
 
   ST.manifest().then(async m => { M = m; ST.seasonSelect($("#season"), m, m.current); await render(); })
@@ -192,23 +223,60 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     const picks = ST.picks.all();
     for (const p of picks) await season(p.season);
     const ok = picks.filter(p => find(p));
-    ST.setQs({ p: ok.map(p => [p.season, p.name, p.team].join("|")).join(";") });
+    ST.setQs({ p: ok.map(p => [p.season, p.name, p.team].join("|")).join(";"), m: chartsOn ? [...sel].join(",") : "" });
     $("#picks").innerHTML = ok.length ? ok.map((p, i) => `<span class="pick">${ST.esc(p.name)} <span class="note">${ST.esc(find(p).teamLabel)} · ${p.season}</span><button type="button" data-rm="${i}" aria-label="Remove ${ST.esc(p.name)}">×</button></span>`).join("")
       : `<span class="note">No players yet. Pick a season, then type a name. You can also tick + on the Player season stats page.</span>`;
     $("#share").textContent = ok.length ? "This page's address keeps your picks, so you can bookmark it." : "";
     $("#out").hidden = !ok.length;
-    if (!ok.length) return;
+    if (!ok.length) { $("#charts").hidden = true; return; }
     const head = `<tr><th class="l">Metric</th>${ok.map(p => `<th>${ST.esc(p.name)}<br><span class="note">${ST.esc(find(p).teamLabel)} · ${p.season}</span></th>`).join("")}<th></th></tr>`;
     let body = "", last = "";
     ST.PCOLS.forEach((c, ci) => {
       if (c.group !== last) { body += `<tr><th class="grp" colspan="${ok.length + 2}">${c.group}</th></tr>`; last = c.group; }
-      body += `<tr><td class="l" title="${ST.esc(c.tip || "")}">${ST.esc(c.label)}</td>${ok.map(p => {
+      body += `<tr><td class="l" title="${ST.esc(c.tip || "")}"><label><input type="checkbox" data-m="${c.k}"${sel.has(c.k) ? " checked" : ""}>${ST.esc(c.label)}</label></td>${ok.map(p => {
         const r = find(p), v = r[c.k], pc = ST.percentile(data[p.season].reg.list, c, v);
-        const cls = pc == null ? "" : pc >= 80 ? "top" : pc <= 20 ? "low" : "";
-        return `<td>${ST.fmt(c, v)}${pc != null && c.group !== "Basics" ? `<span class="p ${cls}">${cls === "top" ? "▲ " : cls === "low" ? "▼ " : ""}better than ${pc}%</span>` : ""}</td>`; }).join("")}
+        return `<td>${ST.fmt(c, v)}${c.group !== "Basics" ? pctText(c, pc, true) : ""}</td>`; }).join("")}
         <td><button type="button" class="btn small" data-ch="${ci}">Chart</button></td></tr>`;
     });
     $("#cmp").innerHTML = `<thead>${head}</thead><tbody>${body}</tbody>`;
+    tickState();
+    drawCharts(ok);
+  }
+
+  /** "better than 83%" (▲/▼ for the top and bottom fifth), or "higher than 83%" for role and style metrics. */
+  function pctText(c, pc, html) {
+    if (pc == null) return "";
+    if (c.style) return html ? `<span class="p">higher than ${pc}%</span>` : `higher than ${pc}% of regulars`;
+    const cls = pc >= 80 ? "top" : pc <= 20 ? "low" : "";
+    const t = `${cls === "top" ? "▲ " : cls === "low" ? "▼ " : ""}better than ${pc}%`;
+    return html ? `<span class="p ${cls}">${t}</span>` : `${t} of regulars`;
+  }
+  function tickState() {
+    $("#chartsel").disabled = !sel.size;
+    $("#chartsel").textContent = sel.size ? `Chart ticked metrics (${sel.size})` : "Chart ticked metrics";
+    $("#untick").hidden = !sel.size;
+  }
+  /** One small bar chart per ticked metric, in table order. */
+  function drawCharts(ok) {
+    const cols = ST.PCOLS.filter(c => sel.has(c.k));
+    $("#charts").hidden = !(chartsOn && cols.length && ok.length);
+    if ($("#charts").hidden) return;
+    $("#minis").innerHTML = cols.map(c => {
+      const its = ok.map(p => { const r = find(p); return { p, r, v: r[c.k], med: ST.median(data[p.season].reg.list, c.k),
+        pc: ST.percentile(data[p.season].reg.list, c, r[c.k]) }; });
+      const vals = its.flatMap(it => [it.v, it.med]).filter(v => v != null);
+      const lo = Math.min(0, ...vals), hi = Math.max(0, ...vals), span = (hi - lo) || 1, x = v => 100 * (v - lo) / span;
+      const rows = its.map(it => {
+        const who = (pc) => `<div class="who"><span><b>${ST.esc(it.p.name)}</b> <small>${ST.esc(it.r.teamLabel)} · ${it.p.season}</small></span><small class="pc">${pc}</small></div>`;
+        if (it.v == null) return `<div class="mrow">${who("not for this season")}<span class="track"></span><span class="val">–</span></div>`;
+        const a = Math.min(x(0), x(it.v)), w = Math.abs(x(it.v) - x(0));
+        const ref = it.med != null ? `<span class="ref" style="left:${x(it.med)}%" title="${it.p.season} middle regular: ${ST.fmt(c, it.med)}"></span>` : "";
+        return `<div class="mrow">${who(c.group !== "Basics" && it.pc != null ? pctText(c, it.pc, false).replace(" of regulars", "") : "")}
+          <span class="track"><span class="fill" style="left:${a}%;width:${Math.max(.5, w)}%"></span>${lo < 0 ? `<span class="neg" style="left:${x(0)}%"></span>` : ""}${ref}</span>
+          <span class="val">${ST.fmt(c, it.v)}</span></div>`;
+      }).join("");
+      return `<figure class="mini" data-no-save><h3>${ST.esc(c.label)}${c.lower ? " (lower is better)" : ""}</h3><div class="mrows" style="display:grid;gap:10px">${rows}</div></figure>`;
+    }).join("");
   }
 
   function chartRow(c) {
@@ -233,11 +301,11 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 
   // Adding players: suggestions from the chosen season.
   async function suggest() {
-    const s = $("#season").value, n = $("#find").value.trim().toLowerCase();
+    const s = $("#season").value, n = ST.fold($("#find").value.trim());
     if (n.length < 2) { $("#sugg").hidden = true; return; }
     const d = await season(s);
     const list = ST.perPlayer(d.rows).concat(d.rows.filter(r => !r.comb && d.rows.__multi.has(r.p)))
-      .filter(r => r.name.toLowerCase().includes(n)).sort((a, b) => b.min - a.min).slice(0, 12);
+      .filter(r => ST.fold(r.name).includes(n)).sort((a, b) => b.min - a.min).slice(0, 12);
     $("#sugg").innerHTML = list.length ? list.map(r => `<button type="button" data-pick="${ST.esc(r.name)}|${r.team}">${ST.esc(r.name)} <small>${ST.esc(r.comb ? "all teams: " + r.teamLabel : r.team)} · ${r.g} games, ${r.ppg} pts, ${r.mpg} min</small></button>`).join("")
       : `<p class="note" style="padding:8px 10px">No player by that name in ${s}.</p>`;
     $("#sugg").hidden = false;
@@ -254,6 +322,25 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     const ch = e.target.closest("[data-ch]"); if (ch) chartRow(ST.PCOLS[+ch.dataset.ch]);
   });
   $("#clear").onclick = () => { ST.picks.save([]); render(); };
+  document.addEventListener("change", e => {
+    const t = e.target.closest("[data-m]"); if (!t) return;
+    t.checked ? sel.add(t.dataset.m) : sel.delete(t.dataset.m);
+    tickState();
+    if (chartsOn) { if (!sel.size) chartsOn = false; render(); }
+  });
+  $("#chartsel").onclick = () => { chartsOn = true; render().then(() => $("#charts").scrollIntoView({ behavior: "smooth", block: "start" })); };
+  $("#untick").onclick = () => { sel.clear(); chartsOn = false; render(); };
+  $("#hidecharts").onclick = () => { chartsOn = false; render(); };
+  $("#pdf").onclick = ST.printPage;
+  // CSV: one row per metric; for each pick, the value and its percentile among that season's regulars.
+  $("#csv").onclick = () => {
+    const ok = ST.picks.all().filter(p => find(p));
+    const head = ["Metric"].concat(...ok.map(p => { const n = `${p.name} (${find(p).teamLabel}, ${p.season})`; return [n, `${n} percentile`]; }));
+    const rows = ST.PCOLS.map(c => [c.label].concat(...ok.map(p => {
+      const r = find(p), pc = c.group === "Basics" ? null : ST.percentile(data[p.season].reg.list, c, r[c.k]);
+      return [r[c.k] ?? "", pc == null ? "" : `${c.style ? "higher" : "better"} than ${pc}%`]; })));
+    ST.downloadCsv(ST.csvName(), head, rows);
+  };
   $("#quad").onclick = () => allRegulars(ST.PCOLS.find(c => c.k === "ts"), "usg_est");
 }
 </script>

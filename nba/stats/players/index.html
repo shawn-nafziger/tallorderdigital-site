@@ -167,7 +167,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 <script>
 {
   const $ = ST.$, q = ST.qs();
-  const st = { season: q.season || "", team: q.team || "", name: q.name || "", gmin: +(q.g || 0), mmin: +(q.m || 0),
+  const st = { season: q.season || "", team: q.team || "", name: q.name || "", gmin: +(q.g || 0), autoG: q.g == null || q.g === "", mmin: +(q.m || 0),
     split: q.split === "1", pct: q.pct === "1", conds: [], groups: new Set((q.cols || "Basics,Shooting,Usage,Advanced").split(",")),
     sort: { k: q.sort || "ppg", dir: q.dir ? +q.dir : -1 }, limit: 100 };
   (q.c || "").split(";").filter(Boolean).forEach(x => { const [k, op, v] = x.split(","); if (ST.PCOLS.some(c => c.k === k)) st.conds.push({ k, op, v: +v }); });
@@ -185,18 +185,19 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     rows.filter(r => !r.comb).forEach(r => (teamsOf[r.p] = teamsOf[r.p] || []).push(r.team));
     const s = M.seasons.find(x => x.season === st.season);
     reg = ST.regulars(rows, Math.round(2 * s.games / 30));
+    if (st.autoG) st.gmin = reg.gmin;  // default: a regular's games minimum for this season
     ST.teamSelect($("#team"), [...new Set(rows.filter(r => !r.comb).map(r => r.team))], st.team);
     render();
   }
   function teamLabel(r) { return r.comb ? `${teamsOf[r.p].length} teams: ${teamsOf[r.p].join(", ")}` : r.team; }
   function filtered() {
     let r = st.team ? rows.filter(x => !x.comb && x.team === st.team) : st.split ? rows.filter(x => !x.comb) : ST.perPlayer(rows);
-    const n = st.name.toLowerCase();
-    return r.filter(x => (!n || x.name.toLowerCase().includes(n)) && x.g >= st.gmin && x.mpg >= st.mmin &&
+    const n = ST.fold(st.name);
+    return r.filter(x => (!n || ST.fold(x.name).includes(n)) && x.g >= st.gmin && x.mpg >= st.mmin &&
       st.conds.every(c => x[c.k] != null && (c.op === ">=" ? x[c.k] >= c.v : x[c.k] < c.v)));
   }
   function save() {
-    ST.setQs({ season: st.season, team: st.team, name: st.name, g: st.gmin || "", m: st.mmin || "", split: st.split ? 1 : "", pct: st.pct ? 1 : "",
+    ST.setQs({ season: st.season, team: st.team, name: st.name, g: st.autoG ? "" : String(st.gmin), m: st.mmin || "", split: st.split ? 1 : "", pct: st.pct ? 1 : "",
       c: st.conds.map(c => [c.k, c.op, c.v].join(",")).join(";"), cols: [...st.groups].join(","), sort: st.sort.k, dir: st.sort.dir });
   }
   function render() {
@@ -212,6 +213,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     const r = ST.sortRows(filtered(), st.sort.k, st.sort.dir);
     const cols = ST.PCOLS.filter(c => st.groups.has(c.group));
     $("#count").textContent = `${r.length.toLocaleString()} player${r.length === 1 ? "" : "s"}, ${st.season}${st.season === M.current ? ` through ${ST.niceDate(ST.through(M, st.season))}` : ""}.` +
+      (st.autoG ? ` Showing players with ${reg.gmin}+ games (a regular's minimum this season); clear "Games at least" to see everyone.` : "") +
       (ST.picks.all().length ? ` Compare list: ${ST.picks.all().length} (open Compare from the link above).` : "");
     $("#gminreg").textContent = reg.gmin; $("#pctnote").hidden = !st.pct;
     ST.table($("#tbl"), { lead: ["", "Player", "Team"], cols, rows: r, sort: st.sort, limit: st.limit,
@@ -228,14 +230,14 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   $("#season").onchange = e => { st.season = e.target.value; st.team = ""; st.limit = 100; load(); };
   $("#team").onchange = e => { st.team = e.target.value; st.limit = 100; render(); };
   $("#name").oninput = debounce(e => { st.name = e.target.value.trim(); st.limit = 100; render(); }, 200);
-  $("#gmin").oninput = debounce(e => { st.gmin = +e.target.value || 0; render(); }, 250);
+  $("#gmin").oninput = debounce(e => { st.autoG = false; st.gmin = +e.target.value || 0; render(); }, 250);
   $("#mmin").oninput = debounce(e => { st.mmin = +e.target.value || 0; render(); }, 250);
   $("#split").onchange = e => { st.split = e.target.checked; render(); };
   $("#pct").onchange = e => { st.pct = e.target.checked; render(); };
   $("#addcond").onclick = () => { st.conds.push({ k: "ppg", op: ">=", v: 10 }); render(); };
   document.addEventListener("click", e => {
     const g = e.target.closest("[data-g]"); if (g) { st.groups.has(g.dataset.g) ? st.groups.delete(g.dataset.g) : st.groups.add(g.dataset.g); render(); }
-    const p = e.target.closest("[data-p]"); if (p) { st.conds = PRESETS[+p.dataset.p][1].map(c => ({ ...c })); if (st.gmin < 50) st.gmin = 50; render(); }
+    const p = e.target.closest("[data-p]"); if (p) { st.conds = PRESETS[+p.dataset.p][1].map(c => ({ ...c })); if (st.gmin < 50) st.gmin = 50; st.autoG = false; render(); }
     const x = e.target.closest("[data-cx]"); if (x) { st.conds.splice(+x.dataset.cx, 1); render(); }
     const a = e.target.closest("[data-add]"); if (a) { const [n, t] = a.dataset.add.split("|"); ST.picks.toggle(st.season, n, t); render(); }
   });
