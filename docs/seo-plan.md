@@ -203,3 +203,8 @@ AI search leans heavily on what other sites say about you, more than on your own
 ## Decided: `noindex` on the Saved page (Nov 24, 2026)
 
 `saved/` (readers' saved stories and charts, kept in their own browser) carries `noindex`. To a search engine it's an empty page, the same as search results, which the standards already exclude. `tools/sitemap.js`, `structured-data.js` and `indexnow.js` skip it because of the tag. Shawn approved it on Nov 24, 2026, as `docs/seo-standards.md` §2 requires. The Save buttons add no text a crawler reads as content: the page buttons are short labels beside Share, and the "Save chart" buttons are added by script.
+
+## Decided: `noindex` on the stats workbench (Dec 8, 2026)
+
+`nba/stats/` and its pages (`players/`, `compare/`, `games/`, `lineups/`, `teams/`) are Shawn's own reference tables for his basketball analytics course, not reader pages. They carry `noindex, nofollow`, nothing on the site links to them, and `tools/sitemap.js`, `structured-data.js` and `indexnow.js` skip them because of the tag; `tools/search-index.js` never sees them (it reads only story cards, dashboards and reference pages). Shawn asked for them on Dec 8, 2026 ("an orphaned page that only I know the URL for"), which is the OK `docs/seo-standards.md` §2 requires. Unlisted is not private: anyone with the address can open them, so they hold public NBA statistics only. They are built and published each morning by `nba-analytics/dashboards/stats/` (daily-publish exception in `CLAUDE.md`). If the stats hub's Players, Leaders or Teams sections are built later, they are new indexable pages at their own addresses; these stay unlisted.
+
