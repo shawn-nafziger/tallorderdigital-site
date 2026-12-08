@@ -379,7 +379,7 @@ const ST = (() => {
     gmsc: ["AJ: works with any box score, is easy to work out, and reads like points.", "Same weaknesses as PER: weak on defense, kind to high-usage players."],
     pm: ["Says how the team did while he played.", "AJ: mostly noise (\"I'd take it off every box score\"). One player is about 10% of what happens on the floor, so teammates drive it."],
     uq: ["Shows when his role grows or shrinks, e.g. a closer in fourth quarters.", "Smaller samples than the season number (blank under 40 team plays), plus the usual usage caveats."],
-    upbp: ["Counted exactly from play-by-play, so the quarters compare like for like.", "Usually within 0.6 of NBA.com's game number but about 0.7 higher on average (NBA.com counts a few more team plays; its method isn't published)."],
+    upbp: ["Counted exactly from play-by-play, so the quarters compare like for like.", "Usually within 0.5 of NBA.com's game number but about 0.55 higher on average (NBA.com counts a few more team plays; its method isn't published)."],
   };
   PCOLS.forEach(c => {
     const n = NOTES[c.k] || (c.group === "Per 36" ? PER36 : c.group === "Per 100" ? PER100 : c.group === "Usage by quarter" && c.k !== "upbp" ? NOTES.uq : null);
