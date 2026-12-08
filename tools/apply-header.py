@@ -17,7 +17,7 @@ Master copies: assets/site-header.css and assets/site-header.js; for the light/d
   inline copy between "site-header:start" / "site-header:end" markers. Re-running replaces the copy, so to change
   the header: edit the two asset files, then re-run this on the site pages and on the templates.
 Pages without a .site-bar header (404, redirect pages) are skipped, and so are the daily dashboard pages
-(nba/dashboards/<name>/index.html): run this on their templates in nba-analytics instead.
+(nba/dashboards/<name>/index.html) and the unlisted stats workbench (nba/stats/): run this on their templates in nba-analytics instead.
 """
 import pathlib, re, sys
 
@@ -180,7 +180,7 @@ def main(argv):
     if not files:
         # The daily pages (the dashboards and the weird stat of the day) are skipped: they're rebuilt from the
         # nba-analytics templates every morning, so run this on those templates instead.
-        daily = re.compile(r"nba/(dashboards/[^/]+|weird-stat)/index\.html$")
+        daily = re.compile(r"nba/(dashboards/[^/]+|weird-stat|stats(/[^/]+)?)/index\.html$")
         files = sorted(p for p in ROOT.rglob("*.html")
                        if ".git" not in p.parts and not daily.search(p.relative_to(ROOT).as_posix()))
     stale = 0
