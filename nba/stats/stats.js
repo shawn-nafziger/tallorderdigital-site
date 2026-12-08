@@ -71,7 +71,8 @@ const ST = (() => {
     closeMenu();
     menu = document.createElement("div");
     menu.className = "colmenu";
-    menu.innerHTML = `<b>${esc(c.label)}</b>${c.tip ? `<p>${esc(c.tip)}</p>` : ""}` +
+    hoverBox?.remove(); hoverBox = null;
+    menu.innerHTML = `<b>${esc(c.label)}</b>${noteHtml(c)}` +
       actions.map((a, i) => `<button type="button" data-i="${i}">${esc(a[0])}</button>`).join("");
     document.body.appendChild(menu);
     const r = btn.getBoundingClientRect();
@@ -85,7 +86,7 @@ const ST = (() => {
   /** Renders rows into el. opts: cols, rows, sort {k, dir}, onSort, onChart, rowHtml (first cells), limit, hi (row => bool), pct (col => percentile fn). */
   function table(el, o) {
     const head = `<tr>${o.lead.map(h => `<th class="l">${h}</th>`).join("")}${o.cols.map((c, i) =>
-      `<th class="${o.sort.k === c.k ? "on" : ""}"><button type="button" data-c="${i}" title="${esc(c.tip || c.label)}">${esc(c.label)}${o.sort.k === c.k ? (o.sort.dir < 0 ? " ↓" : " ↑") : ""}</button></th>`).join("")}</tr>`;
+      `<th class="${o.sort.k === c.k ? "on" : ""}"><button type="button" data-c="${i}" data-note="${noteId(c)}" aria-label="${esc(c.label)}. ${esc(noteText(c) || "")}">${esc(c.label)}${o.sort.k === c.k ? (o.sort.dir < 0 ? " ↓" : " ↑") : ""}</button></th>`).join("")}</tr>`;
     const shown = o.rows.slice(0, o.limit);
     const body = shown.map(r => `<tr class="${o.hi && o.hi(r) ? "hi" : ""}">${o.rowHtml(r)}${o.cols.map(c => {
       const v = r[c.k]; const p = o.pct ? o.pct(c, r) : null;
@@ -346,8 +347,72 @@ const ST = (() => {
         tip: `His usage in ${["first", "second", "third", "fourth"][n - 1]} quarters: his shots, free throws × 0.44 and turnovers over his team's while he was on the floor, counted from play-by-play. Blank under 40 team plays.` }))
       .concat([{ k: "upbp", label: "Usage, all game (play-by-play)", f: "pct", style: true,
         tip: "The same count over every period, overtime included, so the quarters have a like-for-like season number. Typically within a point of NBA.com's." }])));
+  // ---------- what each metric is good for, and what to watch out for ----------
+  // "AJ" points come from class 2 (Fundamental Basketball Statistics, Dec 3, 2026); the rest is general practice.
+  const PER36 = ["Evens out minutes, so starters and bench players can be compared. AJ: it shows what he does per minute, not what he'd do if he played 36.",
+    "Players with few minutes swing a lot. It doesn't adjust for pace (use per 100 for that), and minutes, pace and team style all shape raw numbers (AJ)."];
+  const PER100 = ["Evens out both minutes and pace (AJ: per possession), so a slow team's players aren't undersold.",
+    "Players with few minutes still swing a lot, and team style still matters (a pressing team piles up steals)."];
+  const NOTES = {
+    g: ["Shows how much of a sample sits behind every other number.", "Assignment 1 needs 50+ games (NBA). Under about 20 games, rates are still settling."],
+    mpg: ["Shows his role size.", "AJ: minutes are themselves a contribution, so read rates with them."],
+    min: ["Total sample behind his rates.", "Not a skill on its own: injuries and the depth chart drive it."],
+    ppg: ["Everyone understands it.", "AJ: minutes, pace and team style all distort raw stats. Check per 36 or per 100, and how efficiently he scored (TS%)."],
+    rpg: ["Easy to read.", "Mixes offensive and defensive boards, which AJ says to always split, and depends on minutes, pace and team style. Use ORB% and DRB%."],
+    apg: ["Easy to read.", "Assists are partly subjective (AJ: no dribble rule; Stockton got more at home). Volume-bound too: AST% corrects for it."],
+    fg: ["Simple.", "Treats a 3 like a 2 and ignores free throws. Use eFG% or TS% for efficiency."],
+    fg3: ["Shooting touch from deep.", "AJ: read it with its volume (attempts). On few attempts it swings a lot."],
+    ft: ["Pure shooting with no defense: a good sign of touch.", "Few attempts make it noisy."],
+    efg: ["Credits a made 3 as 1.5 makes, so shooters aren't undersold.", "Ignores free throws. AJ: eFG% is mostly a team stat (one of the Four Factors); TS% is the player one."],
+    ts: ["AJ's main player efficiency stat: points per shot attempt, free throws included.", "The 0.44 is an estimate of free-throw trips. Since 2024-25 the NBA leaves out missed heaves but counts made ones. Read it with usage: efficiency usually falls as usage rises."],
+    par3: ["Describes his shot diet.", "A style, not good or bad, and often the coach's system (a \"rim or three\" coach removes midrange shots)."],
+    ftr: ["How often he gets to the line per shot, a real scoring skill.", "FTr = FTA ÷ FGA, not FT ÷ FGA. It depends on the whistle and his role."],
+    usg: ["NBA.com counts his plays from play-by-play while he's on the floor: the exact version.", "AJ: usage isn't \"ball in his hands\" (passes and assists don't count). League average is always 20%. Usually efficiency falls as usage rises, so read it with TS%."],
+    usg_est: ["Works from any box score and any season; matches Basketball Reference (class 2's estimated formula).", "It guesses his team's plays from his minutes, and the 0.44 is an estimate (AJ: some leagues use 0.4). Same \"not ball in his hands\" caveat."],
+    ast: ["AJ: corrects for volume (a player who shoots 30 times has fewer chances to assist).", "Assists are partly subjective, and it misses hockey assists and screen assists."],
+    tov: ["Turnovers relative to how much he uses (AJ: peak Harden led his team in turnovers but not in TOV%).", "Turnovers can be subjective (AJ's clip poll split 57/43). Team turnovers like shot-clock violations go to nobody."],
+    orb: ["AJ: always split rebounding; offensive and defensive boards are different skills.", "Team style matters (\"get back\" coaches kill offensive rebounds). A teammate's missed shots can pad it."],
+    drb: ["AJ: always split rebounding; this is the defensive skill.", "Defensive boards are far more available (AJ: the best offensive rebounding teams never reach 40%), so values run higher. Teammates can take each other's."],
+    stl: ["Steals per opponent possession while he's on, so minutes and pace are evened out.", "AJ: a pressing team piles up steals (style). Steals can be subjective, and deflections aren't counted."],
+    blk: ["Blocks per opponent shot while he's on.", "Our version uses all opponent shots, as on the class slide; Basketball Reference uses only two-point attempts, so theirs runs higher. Blocks can be subjective."],
+    per: ["One number from any box score, per minute and pace-adjusted (Hollinger).", "AJ: weak on defense (only steals, blocks and fouls), overrates high-usage players, and small differences aren't significant."],
+    gmsc: ["AJ: works with any box score, is easy to work out, and reads like points.", "Same weaknesses as PER: weak on defense, kind to high-usage players."],
+    pm: ["Says how the team did while he played.", "AJ: mostly noise (\"I'd take it off every box score\"). One player is about 10% of what happens on the floor, so teammates drive it."],
+    uq: ["Shows when his role grows or shrinks, e.g. a closer in fourth quarters.", "Smaller samples than the season number (blank under 40 team plays), plus the usual usage caveats."],
+    upbp: ["Counted exactly from play-by-play, so the quarters compare like for like.", "Usually within 0.6 of NBA.com's game number but about 0.7 higher on average (NBA.com counts a few more team plays; its method isn't published)."],
+  };
+  PCOLS.forEach(c => {
+    const n = NOTES[c.k] || (c.group === "Per 36" ? PER36 : c.group === "Per 100" ? PER100 : c.group === "Usage by quarter" && c.k !== "upbp" ? NOTES.uq : null);
+    if (n) { c.good = n[0]; c.watch = n[1]; }
+  });
+  /** Plain-text version of a column's notes (for hover and screen readers). */
+  const noteText = c => [c.tip, c.good && `Good for: ${c.good}`, c.watch && `Watch out: ${c.watch}`].filter(Boolean).join("\n\n");
+  /** The same notes as HTML, for the column menu and hover boxes. */
+  const noteHtml = c => (c.tip ? `<p>${esc(c.tip)}</p>` : "") + (c.good ? `<p><b>Good for:</b> ${esc(c.good)}</p>` : "") + (c.watch ? `<p><b>Watch out:</b> ${esc(c.watch)}</p>` : "");
+
+  // Instant hover box for anything with data-note="<column key>" (column headings, Compare's metric names).
+  let hoverBox = null;
+  const NOTE_COLS = [];
+  /** data-note value for a column: its place in NOTE_COLS (registered once). */
+  function noteId(c) { let i = NOTE_COLS.indexOf(c); if (i < 0) i = NOTE_COLS.push(c) - 1; return i; }
+  document.addEventListener("mouseover", e => {
+    const el = e.target.closest("[data-note]");
+    if (!el) { if (hoverBox) { hoverBox.remove(); hoverBox = null; } return; }
+    const c = NOTE_COLS[+el.dataset.note];
+    if (!c || (!c.tip && !c.good)) return;
+    if (hoverBox && hoverBox.dataset.k === c.k) return;
+    hoverBox?.remove();
+    hoverBox = document.createElement("div");
+    hoverBox.className = "colmenu notebox"; hoverBox.dataset.k = c.k;
+    hoverBox.innerHTML = `<b>${esc(c.label)}</b>` + noteHtml(c);
+    document.body.appendChild(hoverBox);
+    const r = el.getBoundingClientRect();
+    hoverBox.style.left = Math.max(8, Math.min(scrollX + r.left, scrollX + innerWidth - hoverBox.offsetWidth - 8)) + "px";
+    hoverBox.style.top = (scrollY + r.bottom + 4) + "px";
+  });
+  addEventListener("scroll", () => { hoverBox?.remove(); hoverBox = null; }, { passive: true });
   const GROUPS = ["Basics", "Shooting", "Usage", "Usage by quarter", "Advanced", "All-in-one", "Per 36", "Per 100"];
 
-  return { fold, downloadCsv, csvName, printPage, PCOLS, GROUPS, TEAMS, esc, $, manifest, load, objects, fmt, FMT, markMulti, perPlayer, regulars, percentile, median, table, sortRows,
+  return { noteId, noteText, noteHtml, fold, downloadCsv, csvName, printPage, PCOLS, GROUPS, TEAMS, esc, $, manifest, load, objects, fmt, FMT, markMulti, perPlayer, regulars, percentile, median, table, sortRows,
            chart, closeChart, picks, seasonSelect, teamSelect, qs, setQs, through, niceDate, columnMenu };
 })();
