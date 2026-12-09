@@ -135,12 +135,13 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 <main class="wrap" id="top">
 <p class="crumb">NBA · Stats workbench · unlisted</p>
 <h1>Stats workbench</h1>
-<p class="lede">Every player and team number from class, for every season since 2021-22, in plain tables you can filter, sort and chart. Click any column heading for <b>Chart this</b>.</p>
+<p class="lede">Every player and team number from class, for every season since 1983-84, in plain tables you can filter, sort and chart. Click any column heading for <b>Chart this</b>.</p>
 <div class="reports">
   <a href="players/"><b>Player season stats</b><span>Usage (also by quarter), true shooting, assist, turnover, rebound, steal and block percentages, per 36, per 100, PER. Filter by season, team, games, minutes or any stat.</span></a>
   <a href="compare/"><b>Compare players</b><span>Pick up to five player-seasons (any seasons) and see every metric side by side, with each one's percentile among that season's regulars.</span></a>
   <a href="games/"><b>Game logs and streaks</b><span>Any player's games in any season, and the longest run of games at or above a number (like 7+ assists), for him or for everyone.</span></a>
   <a href="lineups/"><b>Lineups and on/off</b><span>Five-player groups, how the team did with each player on and off the floor, and how a player's usage changes with each teammate. From 2023-24.</span></a>
+  <a href="league/"><b>League by season</b><span>The whole NBA since 1983-84, one row per season: scoring, pace, efficiency, the Four Factors and the shot diet. Chart any of them across the years.</span></a>
   <a href="teams/"><b>Team season stats</b><span>Record, offensive, defensive and net rating, pace and the Four Factors for both ends.</span></a>
 </div>
 <section class="card">
@@ -173,7 +174,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 {
   ST.manifest().then(m => {
     document.getElementById("status").innerHTML = `<ul style="margin:0;padding-left:18px">` + m.seasons.slice().reverse().map(s =>
-      `<li><b>${s.season}</b>: ${s.games.toLocaleString()} games${s.season === m.current ? `, through ${ST.niceDate(s.through)}` : ""}${s.lineups ? `; lineups from ${s.lineupGames.toLocaleString()} games` : "; no lineups (play-by-play starts in 2023-24)"}; Usage (NBA): ${s.usageNBA === "season" ? "NBA.com's season number" : s.usageNBA === "games" ? "game numbers weighted by minutes" : "not yet"}${s.usagePbp ? "; usage by quarter and with teammates" : ""}</li>`).join("") + `</ul>`;
+      `<li><b>${s.season}</b>: ${s.games.toLocaleString()} games${s.season === m.current ? `, through ${ST.niceDate(s.through)}` : ""}${s.lineups ? `; lineups from ${s.lineupGames.toLocaleString()} games` : "; no lineups (play-by-play starts in 2023-24)"}; Usage (NBA): ${s.usageNBA === "season" ? "NBA.com's season number" : s.usageNBA === "games" ? "game numbers weighted by minutes" : s.usageNBA === "old" ? "not pulled (use Usage (estimated))" : "not yet"}${s.usagePbp ? "; usage by quarter and with teammates" : ""}</li>`).join("") + `</ul>`;
   }).catch(() => { document.getElementById("status").textContent = "The data didn't load. Reload the page to try again."; });
 }
 </script>
