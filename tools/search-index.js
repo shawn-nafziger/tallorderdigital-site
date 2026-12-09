@@ -36,8 +36,11 @@ const items = [];
 const stories = [];
 for (const [file, dir] of [["nba/index.html", "nba/"], ["weather/index.html", "weather/"], ["stories/index.html", "stories/"]]) {
   const h = read(file);
-  for (const m of h.matchAll(/<a class="story" data-topic="([a-z-]+)"(?: data-series="[a-z-]+")? href="([^"]+)">([\s\S]*?)<\/a>\s*(?=<a class="story"|<!-- cards:end -->)/g)) {
-    const [, topic, rel, body] = m;
+  // Cards may carry other attributes too (data-published and data-evergreen, added Nov 16, 2026), in any order.
+  for (const m of h.matchAll(/<a class="story"((?: data-[a-z-]+(?:="[^"]*")?)*) href="([^"]+)">([\s\S]*?)<\/a>\s*(?=<a class="story"|<!-- cards:end -->)/g)) {
+    const [, attrs, rel, body] = m;
+    const topic = (attrs.match(/data-topic="([a-z-]+)"/) || [])[1];
+    if (!topic) continue;
     const href = path.posix.normalize(dir + rel);
     const kicker = pick(body, /<p class="kicker">([\s\S]*?)<\/p>/);
     const date = (kicker.match(/[A-Z][a-z]{2} \d{1,2}, \d{4}/) || [""])[0];
