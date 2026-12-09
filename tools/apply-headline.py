@@ -36,6 +36,7 @@ EXEMPT = {
     "weather/northern-lights-forecast/index.html",
     "weather/year-of-daylight-hours/index.html",
     "weather/year-of-moonlight-moon-phases/index.html",
+    "weather/night-sky-tonight/index.html",
     "travel/seaweed-beaches-sargassum/index.html",
 }
 # Index and reference pages: short page names, the smaller style. Prefix match on the page's folder.
