@@ -21,6 +21,7 @@ a { color: inherit; }
 .private { font-size: 12px; color: var(--ink-3); }
 .card { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 16px; display: grid; gap: 12px; }
 button, select, input { font: inherit; color: inherit; }
+b, strong { font-weight: 600; }
 :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 
 
