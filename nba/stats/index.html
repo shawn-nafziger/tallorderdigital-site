@@ -136,6 +136,14 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 <p class="crumb">NBA · Stats workbench · unlisted</p>
 <h1>Stats workbench</h1>
 <p class="lede">Every player and team number from class, for every season since 1983-84, in plain tables you can filter, sort and chart. Click any column heading for <b>Chart this</b>.</p>
+<div class="reports">
+  <a href="players/"><b>Player season stats</b><span>Usage (also by quarter), true shooting, assist, turnover, rebound, steal and block percentages, per 36, per 100, PER. Filter by season, team, games, minutes or any stat.</span></a>
+  <a href="compare/"><b>Compare players</b><span>Pick up to five player-seasons (any seasons) and see every metric side by side, with each one's percentile among that season's regulars.</span></a>
+  <a href="games/"><b>Game logs and streaks</b><span>Any player's games in any season, and the longest run of games at or above a number (like 7+ assists), for him or for everyone.</span></a>
+  <a href="lineups/"><b>Lineups and on/off</b><span>Five-player groups, how the team did with each player on and off the floor, and how a player's usage changes with each teammate. From 2023-24.</span></a>
+  <a href="league/"><b>League by season</b><span>The whole NBA since 1983-84, one row per season: scoring, pace, efficiency, the Four Factors and the shot diet. Chart any of them across the years.</span></a>
+  <a href="teams/"><b>Team season stats</b><span>Record, offensive, defensive and net rating, pace and the Four Factors for both ends.</span></a>
+</div>
 <section class="card qmap" id="map">
   <h2>Where to find an answer</h2>
   <p class="note">Every question on our list, from the kind of question (left) to the page that answers it today (right). Thicker lines carry more questions; dashed lines go to questions nothing answers yet. Click a group, a page or a line to list its questions with links. Built each morning from <code>knowledge/questions/finder_questions.md</code>.</p>
@@ -146,14 +154,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   <div id="q-map" class="qsvg">Loading…</div>
   <div id="q-pick" class="qpick" aria-live="polite"></div>
 </section>
-<div class="reports">
-  <a href="players/"><b>Player season stats</b><span>Usage (also by quarter), true shooting, assist, turnover, rebound, steal and block percentages, per 36, per 100, PER. Filter by season, team, games, minutes or any stat.</span></a>
-  <a href="compare/"><b>Compare players</b><span>Pick up to five player-seasons (any seasons) and see every metric side by side, with each one's percentile among that season's regulars.</span></a>
-  <a href="games/"><b>Game logs and streaks</b><span>Any player's games in any season, and the longest run of games at or above a number (like 7+ assists), for him or for everyone.</span></a>
-  <a href="lineups/"><b>Lineups and on/off</b><span>Five-player groups, how the team did with each player on and off the floor, and how a player's usage changes with each teammate. From 2023-24.</span></a>
-  <a href="league/"><b>League by season</b><span>The whole NBA since 1983-84, one row per season: scoring, pace, efficiency, the Four Factors and the shot diet. Chart any of them across the years.</span></a>
-  <a href="teams/"><b>Team season stats</b><span>Record, offensive, defensive and net rating, pace and the Four Factors for both ends.</span></a>
-</div>
+
 <section class="card">
   <h2>What's in the data</h2>
   <div id="status" class="note">Loading…</div>
@@ -235,9 +236,9 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     let yR = top; const clusterY = {};
     dests.forEach((d, i) => { if (i && dests[i - 1].cluster !== d.cluster) yR += gapC - gapN; if (!(d.cluster in clusterY)) clusterY[d.cluster] = yR;
       d.h = d.n * unit; d.s = Math.max(d.h, slot); d.y = yR + (d.s - d.h) / 2; d.mid = yR + d.s / 2; yR += d.s + gapN; });
-    const hL = secs.reduce((a, s) => a + s.n * unit, 0) + gapL * (secs.length - 1);
+    const hL = secs.reduce((a, s) => a + Math.max(s.n * unit, 40), 0) + gapL * (secs.length - 1);
     let yL = top + Math.max(0, (yR - gapN - top - hL) / 2);
-    secs.forEach(s => { s.y = yL; s.h = s.n * unit; yL += s.h + gapL; });
+    secs.forEach(s => { s.h = s.n * unit; s.s = Math.max(s.h, 40); s.y = yL + (s.s - s.h) / 2; s.mid = yL + s.s / 2; yL += s.s + gapL; });
     const H = Math.max(yR, yL) + 8;
     const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Question groups linked to the pages that answer them" }, svgBox);
     // Ribbons: one per group -> page pair. Slots ordered so lines cross as little as possible.
@@ -261,9 +262,9 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     secs.forEach(s => {
       const g = el("g", { class: "node" + (pick && pick.sec === s.id && !pick.dest ? " on" : ""), tabindex: 0, role: "button" }, svg);
       el("rect", { x: xL, y: s.y, width: bar, height: s.h, rx: 2 }, g);
-      const t = el("text", { x: xL - 10, y: s.y + s.h / 2 - 8, "text-anchor": "end", "dominant-baseline": "middle", class: "lab" }, g);
+      const t = el("text", { x: xL - 10, y: s.mid - 8, "text-anchor": "end", "dominant-baseline": "middle", class: "lab" }, g);
       t.textContent = SEC[s.id];
-      const c = el("text", { x: xL - 10, y: s.y + s.h / 2 + 10, "text-anchor": "end", "dominant-baseline": "middle", class: "cnt" }, g);
+      const c = el("text", { x: xL - 10, y: s.mid + 10, "text-anchor": "end", "dominant-baseline": "middle", class: "cnt" }, g);
       c.textContent = `${s.n} question${s.n === 1 ? "" : "s"}`;
       g.addEventListener("click", () => select({ sec: s.id }));
       g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select({ sec: s.id }); } });
