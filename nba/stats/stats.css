@@ -73,6 +73,9 @@ input[type=search] { width: 220px; }
 
 /* Tables */
 .tbl-wrap { overflow-x: auto; border-top: 2px solid var(--ink); }
+.top-scroll { overflow-x: auto; overflow-y: hidden; height: 16px; margin-bottom: 2px; }
+.top-scroll > div { height: 1px; }
+.top-scroll, .tbl-wrap { scrollbar-color: var(--ink-3) transparent; }
 table.st { border-collapse: collapse; width: 100%; font: 400 13px/1.3 var(--font-data); font-variant-numeric: tabular-nums; }
 table.st th, table.st td { padding: 6px 8px; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
 table.st th { position: sticky; top: 0; background: var(--surface); z-index: 1; vertical-align: bottom; font: 600 12px/1.25 var(--font-data); color: var(--ink-2); }
@@ -155,7 +158,7 @@ table.st td .pc { display: inline-block; min-width: 2.2em; margin-left: 6px; fon
 .chartbox .cbtns .btn { white-space: nowrap; }
 @page { size: landscape; margin: 12mm; }
 @media print {
-  .site-bar, .theme-tip, .controls, .chips, .tbl-tools, .cbtns, .btn, .more, .sugg, .pick button, #cmp input, #cmp td:last-child, #cmp th:last-child, .colmenu { display: none !important; }
+  .top-scroll, .site-bar, .theme-tip, .controls, .chips, .tbl-tools, .cbtns, .btn, .more, .sugg, .pick button, #cmp input, #cmp td:last-child, #cmp th:last-child, .colmenu { display: none !important; }
   .mini, .mrow, table.st tr { break-inside: avoid; }
   .scatter { height: 120mm; }
   .chartbox .legend { margin-top: 6px; }
