@@ -236,9 +236,9 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     let yR = top; const clusterY = {};
     dests.forEach((d, i) => { if (i && dests[i - 1].cluster !== d.cluster) yR += gapC - gapN; if (!(d.cluster in clusterY)) clusterY[d.cluster] = yR;
       d.h = d.n * unit; d.s = Math.max(d.h, slot); d.y = yR + (d.s - d.h) / 2; d.mid = yR + d.s / 2; yR += d.s + gapN; });
-    const hL = secs.reduce((a, s) => a + s.n * unit, 0) + gapL * (secs.length - 1);
+    const hL = secs.reduce((a, s) => a + Math.max(s.n * unit, 40), 0) + gapL * (secs.length - 1);
     let yL = top + Math.max(0, (yR - gapN - top - hL) / 2);
-    secs.forEach(s => { s.y = yL; s.h = s.n * unit; yL += s.h + gapL; });
+    secs.forEach(s => { s.h = s.n * unit; s.s = Math.max(s.h, 40); s.y = yL + (s.s - s.h) / 2; s.mid = yL + s.s / 2; yL += s.s + gapL; });
     const H = Math.max(yR, yL) + 8;
     const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Question groups linked to the pages that answer them" }, svgBox);
     // Ribbons: one per group -> page pair. Slots ordered so lines cross as little as possible.
@@ -262,9 +262,9 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     secs.forEach(s => {
       const g = el("g", { class: "node" + (pick && pick.sec === s.id && !pick.dest ? " on" : ""), tabindex: 0, role: "button" }, svg);
       el("rect", { x: xL, y: s.y, width: bar, height: s.h, rx: 2 }, g);
-      const t = el("text", { x: xL - 10, y: s.y + s.h / 2 - 8, "text-anchor": "end", "dominant-baseline": "middle", class: "lab" }, g);
+      const t = el("text", { x: xL - 10, y: s.mid - 8, "text-anchor": "end", "dominant-baseline": "middle", class: "lab" }, g);
       t.textContent = SEC[s.id];
-      const c = el("text", { x: xL - 10, y: s.y + s.h / 2 + 10, "text-anchor": "end", "dominant-baseline": "middle", class: "cnt" }, g);
+      const c = el("text", { x: xL - 10, y: s.mid + 10, "text-anchor": "end", "dominant-baseline": "middle", class: "cnt" }, g);
       c.textContent = `${s.n} question${s.n === 1 ? "" : "s"}`;
       g.addEventListener("click", () => select({ sec: s.id }));
       g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select({ sec: s.id }); } });
