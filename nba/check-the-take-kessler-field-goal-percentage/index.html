@@ -485,7 +485,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
         <strong>Dots</strong>: one per player (143); Kessler is outlined and labeled.<br>
         With 143 players, about 7 would land in orange by luck alone; 13 did.<br>
         Source: NBA.com statistics (shot locations).</p>
-      <details><summary>Show the numbers</summary><div class="tablewrap"><table><caption>Shot making, top 5 of 143 players with 100+ shots, plus Kessler</caption><thead><tr><th>Rank</th><th>Player</th><th>Team</th><th>Shots</th><th>Shot making (pp)</th><th>× wobble</th></tr></thead><tbody><tr><td>1</td><td>Toumani Camara</td><td>POR</td><td>107</td><td>+13.5</td><td>2.0</td></tr><tr><td>2</td><td>Stephen Curry</td><td>GSW</td><td>160</td><td>+12.3</td><td>2.4</td></tr><tr><td>3</td><td>Jamal Murray</td><td>DEN</td><td>187</td><td>+11.1</td><td>2.5</td></tr><tr><td>4</td><td>Klay Thompson</td><td>MIA</td><td>143</td><td>+10.7</td><td>1.8</td></tr><tr><td>5</td><td>Domantas Sabonis</td><td>SAC</td><td>105</td><td>+10.5</td><td>2.2</td></tr><tr><td>26</td><td>Walker Kessler</td><td>LAL</td><td>125</td><td>+5.7</td><td>1.4</td></tr></tbody></table></div></details>
+      <details><summary>Show the numbers</summary><div class="tablewrap"><table><caption>Shot making, top 5 of 143 players with 100+ shots, plus Kessler</caption><thead><tr><th>Rank</th><th>Player</th><th>Team</th><th>Shots</th><th>Shot making (pp)</th><th>× normal bounce</th></tr></thead><tbody><tr><td>1</td><td>Toumani Camara</td><td>POR</td><td>107</td><td>+13.5</td><td>2.0</td></tr><tr><td>2</td><td>Stephen Curry</td><td>GSW</td><td>160</td><td>+12.3</td><td>2.4</td></tr><tr><td>3</td><td>Jamal Murray</td><td>DEN</td><td>187</td><td>+11.1</td><td>2.5</td></tr><tr><td>4</td><td>Klay Thompson</td><td>MIA</td><td>143</td><td>+10.7</td><td>1.8</td></tr><tr><td>5</td><td>Domantas Sabonis</td><td>SAC</td><td>105</td><td>+10.5</td><td>2.2</td></tr><tr><td>26</td><td>Walker Kessler</td><td>LAL</td><td>125</td><td>+5.7</td><td>1.4</td></tr></tbody></table></div></details>
 <!-- chart-howto:start --><p class="chart-howto" style="margin:14px 0 0;font:500 13px/1.4 var(--font-data, monospace)"><a href="../../explained/charts/beeswarm/" style="color:var(--ink-2, inherit);text-underline-offset:2px">How to read a beeswarm →</a></p><!-- chart-howto:end -->
 </figure>
   </section>
@@ -733,14 +733,14 @@ function drawX() {
 
 function drawBoard() {
   const s = strip("board", D.board, "make", "pp", "Points better than an average player on the same shots →",
-    r => `<b>${r.name}</b> · ${r.team}<br>${r.n} shots · ${fmt(r.make)} pp vs an average player<br>${Math.abs(r.z).toFixed(1)}× the normal chance wobble`,
+    r => `<b>${r.name}</b> · ${r.team}<br>${r.n} shots · ${fmt(r.make)} pp vs an average player<br>${Math.abs(r.z).toFixed(1)}× the normal bounce`,
     { short: "Points above an average player →" });
   s.setAttribute("aria-label", `Finishing above expected for ${D.board.length} players; Kessler's finishing could still be luck.`);
 }
 
 function drawOO() {
   const s = strip("oo", D.ooBoard, "diff", "per 100", "On minus off, points per 100 trips →",
-    r => `<b>${r.name}</b> · ${r.team}<br>On/off ${fmt(r.diff)} per 100 possessions<br>${r.offPoss} team possessions without him<br>${Math.abs(r.z).toFixed(1)}× the normal chance wobble`);
+    r => `<b>${r.name}</b> · ${r.team}<br>On/off ${fmt(r.diff)} per 100 possessions<br>${r.offPoss} team possessions without him<br>${Math.abs(r.z).toFixed(1)}× the normal bounce`);
   s.setAttribute("aria-label", `On/off for ${D.ooBoard.length} qualified players; Kessler's gap is almost too big to be luck.`);
 }
 
@@ -749,7 +749,7 @@ const GLOSSARY = {
   efg: ["Effective FG%", "Field-goal percentage that counts a made three as 1.5 makes, since it's worth 50% more. League average this season is about 53%. For a player with no threes, it equals plain FG%.", "efg"],
   xefg: ["Expected (what an average player would make)", "What an average player would make on the same shots (analysts call it expected eFG%): what a set of shots 'should' produce if each were made at the league's rate for its spot on the floor. Here it uses location only, not how closely the shot was guarded.", "expected"],
   pp: ["Percentage points", "The plain difference between two percentages: 54% to 61% is a 7-point (pp) gap, not 7%.", "pp"],
-  se: ["Luck: how we measure it", "Every number moves a bit by luck alone, as if the same games were replayed. We call that the chance wobble (statisticians call it the standard error), and it shrinks as the number of shots grows. A gap more than twice the wobble is 'too big to be luck'; at least 1.6 times is 'close to' that line; anything smaller 'could still be luck'.", "chance-wobble"],
+  se: ["Luck: how we measure it", "Every number moves a bit by luck alone, as if the same games were replayed. We call that the normal bounce (statisticians call it the standard error), and it shrinks as the number of shots grows. A gap more than twice the normal bounce is 'too big to be luck'; at least 1.6 times is 'close to' that line; anything smaller 'could still be luck'.", "chance-wobble"],
   onoff: ["On the floor vs. off it", "How a team does with a player on the floor minus how it does with him on the bench, per 100 possessions (trips down the floor). Analysts call it on/off. It reflects his teammates and opponents too, so it's noisy until well into the season.", "net-rating"],
   net: ["Net rating", "Points scored minus points allowed per 100 possessions. +10 is elite; 0 is average.", "net-rating"],
 };

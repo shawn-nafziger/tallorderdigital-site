@@ -705,14 +705,14 @@ function strip(hostId, rows, key, unit, label, tipFn, extraLabels) {
 
 function drawBoard() {
   const s = strip("board", D.board, "make", "pp", "Points better than an average shooter on the same shots →",
-    r => `<b>${r.name}</b> · ${r.team}<br>${r.n} shots · ${fmt(r.make)} pp vs an average shooter<br>${Math.abs(r.z).toFixed(1)}× the normal chance wobble`);
+    r => `<b>${r.name}</b> · ${r.team}<br>${r.n} shots · ${fmt(r.make)} pp vs an average shooter<br>${Math.abs(r.z).toFixed(1)}× the normal bounce`);
   s.setAttribute("aria-label", `Shot making for ${D.board.length} qualified players; Dončić is highest.`);
 }
 
 function drawOO() {
   const top = D.ooBoard[0];
   const s = strip("oo", D.ooBoard, "diff", "per 100", "On minus off, points per 100 trips →",
-    r => `<b>${r.name}</b> · ${r.team}<br>On/off ${fmt(r.diff)} per 100 possessions<br>${r.offPoss} team possessions without him<br>${Math.abs(r.z).toFixed(1)}× the normal chance wobble`,
+    r => `<b>${r.name}</b> · ${r.team}<br>On/off ${fmt(r.diff)} per 100 possessions<br>${r.offPoss} team possessions without him<br>${Math.abs(r.z).toFixed(1)}× the normal bounce`,
     r => r.name === top.name);
   s.setAttribute("aria-label", `On/off for ${D.ooBoard.length} qualified players; ${top.name} leads and Dončić is third.`);
 }
@@ -731,7 +731,7 @@ function drawRanges() {
     el("rect", { x: x(r.v - 2 * r.se), y: cy - 7, width: x(r.v + 2 * r.se) - x(r.v - 2 * r.se), height: 14, rx: 7, fill: css("--funnel") }, g);
     el("circle", { cx: x(r.v), cy, r: 7, fill: css(tierVar(r.tier)), stroke: css("--surface"), "stroke-width": 1.5 }, g);
     el("text", { x: x(r.v + 2 * r.se) + 6, y: cy + 4, class: "lbl" }, g, fmt(r.v));
-    hover(host, g, `<b>${r.label}</b><br>${fmt(r.v)} pp on ${r.n.toLocaleString()} shots<br>Luck range: ${fmt(r.v - 2 * r.se)} to ${fmt(r.v + 2 * r.se)}<br>${Math.abs(r.v / r.se).toFixed(1)}× the normal chance wobble`, x(r.v), cy);
+    hover(host, g, `<b>${r.label}</b><br>${fmt(r.v)} pp on ${r.n.toLocaleString()} shots<br>Luck range: ${fmt(r.v - 2 * r.se)} to ${fmt(r.v + 2 * r.se)}<br>${Math.abs(r.v / r.se).toFixed(1)}× the normal bounce`, x(r.v), cy);
   });
   s.setAttribute("role", "img"); s.setAttribute("aria-label", "Dončić's shot making this season and last, and the gap between them, each with its luck range.");
   host.prepend(s);
@@ -744,7 +744,7 @@ const GLOSSARY = {
   ts: ["True shooting", "Scoring efficiency that counts threes and free throws: points ÷ (2 × (field-goal attempts + 0.44 × free-throw attempts)). League average this season is about 57%.", "efg"],
   usg: ["Usage", "The share of his team's plays a player finishes (with a shot, free throws or a turnover) while he's on the floor. 20% is average; 30%+ is a star's load.", "usage"],
   pp: ["Percentage points", "The plain difference between two percentages: 54% to 61% is a 7-point (pp) gap, not 7%.", "pp"],
-  se: ["Luck: how we measure it", "Every number moves a bit by luck alone, as if the same games were replayed. We call that the chance wobble (statisticians call it the standard error), and it shrinks as the number of shots grows. A gap more than twice the wobble is 'too big to be luck'; at least 1.6 times is 'close to' that line; anything smaller 'could still be luck'.", "chance-wobble"],
+  se: ["Luck: how we measure it", "Every number moves a bit by luck alone, as if the same games were replayed. We call that the normal bounce (statisticians call it the standard error), and it shrinks as the number of shots grows. A gap more than twice the normal bounce is 'too big to be luck'; at least 1.6 times is 'close to' that line; anything smaller 'could still be luck'.", "chance-wobble"],
   onoff: ["On the floor vs. off it", "How a team does with a player on the floor minus how it does with him on the bench, per 100 possessions (trips down the floor). Analysts call it on/off. It reflects his teammates and opponents too, so it's noisy until well into the season.", "net-rating"],
   net: ["Net rating", "Points scored minus points allowed per 100 possessions. +10 is elite; 0 is average.", "net-rating"],
 };
