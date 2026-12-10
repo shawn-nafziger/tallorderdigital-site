@@ -95,12 +95,17 @@
       <li><a href="#pp">Percentage points</a></li>
       <li><a href="#per-36">Per 36 &amp; per 100</a></li>
       <li><a href="#pace">Pace</a></li>
+      <li><a href="#ratings">Offensive &amp; defensive rating</a></li>
       <li><a href="#net-rating">Net rating</a></li>
+      <li><a href="#four-factors">The four factors</a></li>
       <li><a href="#efg">eFG% &amp; true shooting</a></li>
       <li><a href="#zones">Shot zones</a></li>
       <li><a href="#three-point-rate">3-point attempt rate</a></li>
       <li><a href="#expected">Expected eFG%</a></li>
       <li><a href="#usage">Usage</a></li>
+      <li><a href="#rates">Player rates</a></li>
+      <li><a href="#all-in-one">PER, PIE &amp; Game Score</a></li>
+      <li><a href="#on-pace">"On pace for" wins</a></li>
       <li><a href="#regression">Regression</a></li>
     </ul>
 
@@ -183,10 +188,25 @@
       <details><summary>The math</summary><p>Pace = 48 × possessions ÷ game minutes, from totals. Possessions are estimated from the box score (shot attempts + 0.44 × free-throw attempts − offensive rebounds + turnovers), averaged over the two teams in a game.</p></details>
     </section>
 
+    <section class="entry" id="ratings">
+      <h2>Offensive and defensive rating</h2>
+      <p class="aka">ORtg and DRtg</p>
+      <p class="short">How many points a team scores (offensive rating) or allows (defensive rating) every 100 trips down the floor.</p>
+      <div class="eg"><b>In basketball</b>Counting per 100 trips takes speed out of it: a fast team scores more points a game without being any better. In 2025-26 the average NBA team scored about 115 points per 100 trips. The Denver Nuggets had the best offense, about 121. The Oklahoma City Thunder had the best defense, allowing about 107. For defense, lower is better. A team's offensive rating minus its defensive rating is its <a href="#net-rating">net rating</a>.</div>
+      <details><summary>The math</summary><p>Offensive rating = 100 × points ÷ possessions. Defensive rating = 100 × points allowed ÷ possessions. Both come from season totals, not averages of game numbers. Possessions are estimated from the box score (see <a href="#per-36">per 100 possessions</a>). A player's offensive or defensive rating in a box score counts only the minutes he was on the floor, so it depends on his teammates too.</p></details>
+    </section>
+
     <section class="entry" id="net-rating">
       <h2>Net rating</h2>
       <p class="short">How many more points a team scores than it allows per 100 possessions. Zero is exactly average.</p>
       <div class="eg"><b>In basketball</b>+5 means a team outscores opponents by 5 every 100 trips down the floor, a solid playoff team. Across the 2025-26 season, each point of net rating was worth about 2.2 wins over 82 games. A player's "on-court" net rating is the same idea, counting only the minutes he played; it's noisy, because it depends on his teammates and opponents too.</div>
+    </section>
+
+    <section class="entry" id="four-factors">
+      <h2>The four factors</h2>
+      <p class="short">The four things that decide most basketball games: shooting, turnovers, offensive rebounds and free throws.</p>
+      <div class="eg"><b>In basketball</b>Every trip down the floor ends in one of a few ways. A team that shoots better, loses the ball less, grabs back more of its own misses and gets to the free-throw line more will usually win. Dean Oliver, an early basketball analyst, named them in the 2000s. They aren't equal. Across every 2025-26 game, a 1-point edge in shooting was worth about 1.5 points per 100 trips. A 1-point edge in turnover rate was worth about 1.2, in offensive rebounding about 0.6, and in free-throw rate about 0.1. That's why our game pages most often say shooting decided a game.</div>
+      <details><summary>The math</summary><p><strong>Shooting</strong>: <a href="#efg">effective field-goal percentage</a> (eFG%). <strong>Turnovers</strong>: turnover rate (TOV%), turnovers ÷ (shot attempts + 0.44 × free-throw attempts + turnovers), the share of plays that end with losing the ball. <strong>Offensive rebounds</strong>: offensive rebound rate (ORB%), offensive rebounds ÷ (offensive rebounds + the opponent's defensive rebounds). <strong>Free throws</strong>: free-throw rate (FTr), free-throw attempts ÷ shot attempts. Each has a defensive version: the same numbers for the opponent. The points each gap is worth come from a regression of every 2025-26 team-game's net rating gap on its four factor gaps (it explains 92% of the differences).</p></details>
     </section>
 
     <section class="entry" id="efg">
@@ -244,6 +264,30 @@
       <h2>Usage</h2>
       <p class="short">The share of his team's possessions a player finishes, with a shot, free throws or a turnover, while he's on the floor.</p>
       <div class="eg"><b>In basketball</b>With five players on the floor, about 20% is average. Stars who run the offense sit around 28–35%. Usage tells you how big a player's role is, not how well he plays it.</div>
+    </section>
+
+    <section class="entry" id="rates">
+      <h2>Assist, turnover, rebound, steal and block rates</h2>
+      <p class="aka">AST%, TOV%, ORB%, DRB%, STL%, BLK%</p>
+      <p class="short">A player's share of what happened while he was on the floor, so players with big and small minutes can be compared.</p>
+      <div class="eg"><b>In basketball</b><strong>Assist rate</strong>: the share of his teammates' baskets he set up while he was on the floor. A typical rotation player sits around 13%; Nikola Jokić was at about 50% in 2025-26. <strong>Rebound rates</strong>: the share of missed shots he grabbed, at his own end (offensive) or the other (defensive). <strong>Turnover rate</strong>: turnovers out of every 100 of his own plays; lower is better, and about 12 is typical. <strong>Steal and block rates</strong>: steals per 100 of the other team's trips, and blocks per 100 of its shots. Victor Wembanyama blocked about 6 of every 100 shots in 2025-26; a typical player blocks about 1.</div>
+      <details><summary>The math</summary><p>The formulas are Basketball Reference's, from season totals. Assist rate = 100 × assists ÷ (the team's made shots while he was on the floor − his own made shots), with "while he was on the floor" estimated from his share of the team's minutes. Rebound rate = 100 × rebounds × (team minutes ÷ 5) ÷ (his minutes × available rebounds). Turnover rate = 100 × turnovers ÷ (shot attempts + 0.44 × free-throw attempts + turnovers). Steal rate = 100 × steals × (team minutes ÷ 5) ÷ (his minutes × opponent possessions). Block rate divides by all of the opponent's shot attempts; Basketball Reference uses only their two-point attempts, so its block rates run higher. "Typical" means the middle of last season's regulars (12+ minutes a game in 20+ games).</p></details>
+    </section>
+
+    <section class="entry" id="all-in-one">
+      <h2>PER, PIE and Game Score</h2>
+      <p class="aka">All-in-one ratings</p>
+      <p class="short">Single numbers that try to sum up a player's box score: everything he scored, rebounded, passed and gave away.</p>
+      <div class="eg"><b>In basketball</b><strong>PER</strong> (player efficiency rating), made by John Hollinger, is set so the league average is 15. Around 20 is an All-Star-level season, and 30 or more is rare, an MVP-level one; Giannis Antetokounmpo led 2025-26 regulars at about 33. <strong>PIE</strong> (player impact estimate) is the NBA's own: roughly his share of everything that happened in the games he played. About 10% is average with ten players on the floor, and Nikola Jokić led at about 21%. <strong>Game Score</strong>, also Hollinger's, does the same for one game, on the scale of points: about 10 is a solid night and 20 or more a big one. All three come from the box score, so they barely see defense beyond steals and blocks.</div>
+      <details><summary>The math</summary><p>PER adds up a player's box-score events with weights, per minute, adjusts for his team's pace, and rescales so the league averages 15. PIE = a weighted count of his points, made shots, rebounds, assists, steals and blocks, minus missed shots, fouls and turnovers, as a share of the same count for both teams in his games (the NBA publishes it; we use its number). Game Score = points + 0.4 × made shots − 0.7 × shot attempts − 0.4 × missed free throws + 0.7 × offensive rebounds + 0.3 × defensive rebounds + steals + 0.7 × assists + 0.7 × blocks − 0.4 × fouls − turnovers.</p></details>
+    </section>
+
+    <section class="entry" id="on-pace">
+      <h2>"On pace for" wins</h2>
+      <p class="aka">Expected wins</p>
+      <p class="short">The number of wins a team's point margin usually brings over an 82-game season.</p>
+      <div class="eg"><b>In basketball</b>Close games can swing on a bounce or two, so a team's record can run ahead of or behind how well it has actually played. Its points scored and allowed tell you more. In 2025-26 the Los Angeles Lakers won 53 games with the point margin of a 45-win team, and the Charlotte Hornets won 44 with the margin of a 53-win team. Across the last five seasons, this way of counting misses a team's final win total by about 3 wins.</div>
+      <details><summary>The math</summary><p>Expected wins = 82 × points scored<sup>14</sup> ÷ (points scored<sup>14</sup> + points allowed<sup>14</sup>), from season totals. This is Bill James's "Pythagorean" formula from baseball; the power of 14 fits NBA seasons from 2021-22 to 2025-26 best.</p></details>
     </section>
 
     <section class="entry" id="regression">
