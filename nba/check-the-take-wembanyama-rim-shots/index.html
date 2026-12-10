@@ -425,7 +425,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
         <span style="font-weight:600"><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--edge);margin-right:5px;vertical-align:1px"></i>Light orange</span> chip: a change almost too big to be luck.<br>
         No chip: could still be luck (every zone, so far).<br>
         Source: NBA.com statistics (shot locations).</p>
-      <details><summary>Show the numbers</summary><div class="tablewrap"><table><caption>Victor Wembanyama&#x27;s shots by zone: 2025-26 (1,080 shots) vs 2026-27 through Nov 15 (275 shots)</caption><thead><tr><th>Zone</th><th>2025-26 share</th><th>2026-27 share</th><th>Change (pp)</th><th>× wobble</th><th>2026-27 FG%</th><th>League FG%</th></tr></thead><tbody><tr><td>Rim</td><td>35.7%</td><td>40.7%</td><td>+5.0</td><td>1.5</td><td>79.5%</td><td>65.8%</td></tr><tr><td>Paint</td><td>14.6%</td><td>12.4%</td><td>−2.3</td><td>1.0</td><td>52.9%</td><td>44.5%</td></tr><tr><td>Midrange</td><td>17.2%</td><td>16.0%</td><td>−1.2</td><td>0.5</td><td>29.5%</td><td>40.4%</td></tr><tr><td>Corner 3</td><td>2.7%</td><td>1.5%</td><td>−1.2</td><td>1.3</td><td>25.0%</td><td>36.2%</td></tr><tr><td>Above-break 3</td><td>29.7%</td><td>29.5%</td><td>−0.3</td><td>0.1</td><td>32.1%</td><td>34.8%</td></tr></tbody></table></div></details>
+      <details><summary>Show the numbers</summary><div class="tablewrap"><table><caption>Victor Wembanyama&#x27;s shots by zone: 2025-26 (1,080 shots) vs 2026-27 through Nov 15 (275 shots)</caption><thead><tr><th>Zone</th><th>2025-26 share</th><th>2026-27 share</th><th>Change (pp)</th><th>× normal bounce</th><th>2026-27 FG%</th><th>League FG%</th></tr></thead><tbody><tr><td>Rim</td><td>35.7%</td><td>40.7%</td><td>+5.0</td><td>1.5</td><td>79.5%</td><td>65.8%</td></tr><tr><td>Paint</td><td>14.6%</td><td>12.4%</td><td>−2.3</td><td>1.0</td><td>52.9%</td><td>44.5%</td></tr><tr><td>Midrange</td><td>17.2%</td><td>16.0%</td><td>−1.2</td><td>0.5</td><td>29.5%</td><td>40.4%</td></tr><tr><td>Corner 3</td><td>2.7%</td><td>1.5%</td><td>−1.2</td><td>1.3</td><td>25.0%</td><td>36.2%</td></tr><tr><td>Above-break 3</td><td>29.7%</td><td>29.5%</td><td>−0.3</td><td>0.1</td><td>32.1%</td><td>34.8%</td></tr></tbody></table></div></details>
 <!-- chart-howto:start --><p class="chart-howto" style="margin:14px 0 0;font:500 13px/1.4 var(--font-data, monospace)"><a href="../../explained/charts/dumbbell/" style="color:var(--ink-2, inherit);text-underline-offset:2px">How to read a dumbbell chart →</a></p><!-- chart-howto:end -->
 </figure>
   </section>
@@ -447,7 +447,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
         <span style="display:inline-block;width:14px;height:6px;border-radius:3px;background:var(--funnel);vertical-align:middle;margin-right:4px"></span><strong>Band</strong>: the range <button type="button" class="term" data-term="se">luck</button> alone could produce.<br>
         League rim FG%: 67.1% in 2025-26, 65.8% in 2026-27.<br>
         Source: NBA.com statistics (shot locations).</p>
-      <details><summary>Show the numbers</summary><div class="tablewrap"><table><caption>Wembanyama&#x27;s field-goal percentage at the rim</caption><thead><tr><th>Comparison</th><th>His rim FG%</th><th>Compared with</th><th>Gap (pp)</th><th>× wobble</th></tr></thead><tbody><tr><td>2026-27 vs the league</td><td>79.5% on 112</td><td>league 65.8%</td><td>+13.7</td><td>3.0</td></tr><tr><td>2025-26 vs the league</td><td>75.1% on 386</td><td>league 67.1%</td><td>+8.0</td><td>3.4</td></tr><tr><td>2026-27 vs his 2025-26</td><td>79.5%</td><td>75.1%</td><td>+4.3</td><td>1.0</td></tr></tbody></table></div></details>
+      <details><summary>Show the numbers</summary><div class="tablewrap"><table><caption>Wembanyama&#x27;s field-goal percentage at the rim</caption><thead><tr><th>Comparison</th><th>His rim FG%</th><th>Compared with</th><th>Gap (pp)</th><th>× normal bounce</th></tr></thead><tbody><tr><td>2026-27 vs the league</td><td>79.5% on 112</td><td>league 65.8%</td><td>+13.7</td><td>3.0</td></tr><tr><td>2025-26 vs the league</td><td>75.1% on 386</td><td>league 67.1%</td><td>+8.0</td><td>3.4</td></tr><tr><td>2026-27 vs his 2025-26</td><td>79.5%</td><td>75.1%</td><td>+4.3</td><td>1.0</td></tr></tbody></table></div></details>
     </figure>
   </section>
 
@@ -523,7 +523,7 @@ function hover(host, g, html, px, py) {
 }
 const tierVar = t => t === "big" ? "--amber" : t === "near" ? "--edge" : "--ghost";
 const tierWord = t => t === "big" ? "too big to be luck" : t === "near" ? "almost too big to be luck" : "could still be luck";
-const zoneTip = r => `<b>${r.label}</b><br>2025-26: ${r.sharePrev.toFixed(1)}% of his shots (${r.nPrev})<br>2026-27: ${r.share.toFixed(1)}% (${r.n})<br>Change: ${fmt(r.d)} pp, ${(Math.abs(r.d) / r.se).toFixed(1)}× the normal chance wobble (${tierWord(r.tier)})`;
+const zoneTip = r => `<b>${r.label}</b><br>2025-26: ${r.sharePrev.toFixed(1)}% of his shots (${r.nPrev})<br>2026-27: ${r.share.toFixed(1)}% (${r.n})<br>Change: ${fmt(r.d)} pp, ${(Math.abs(r.d) / r.se).toFixed(1)}× the normal bounce (${tierWord(r.tier)})`;
 
 /* ---------- 1a. Half-court zone map (same court as New Spots: baseline at top, hoop at 0,0, units = 0.1 ft) ---------- */
 function drawZones() {
@@ -605,7 +605,7 @@ function drawRanges() {
     el("rect", { x: x(r.v - 2 * r.se), y: cy - 7, width: x(r.v + 2 * r.se) - x(r.v - 2 * r.se), height: 14, rx: 7, fill: css("--funnel") }, g);
     el("circle", { cx: x(r.v), cy, r: 7, fill: css(tierVar(r.tier)), stroke: css("--surface"), "stroke-width": 1.5 }, g);
     el("text", { x: x(r.v + 2 * r.se) + 6, y: cy + 4, class: "lbl" }, g, fmt(r.v));
-    hover(host, g, `<b>${r.label}</b><br>${fmt(r.v)} pp on ${r.n.toLocaleString()} rim shots<br>Luck range: ${fmt(r.v - 2 * r.se)} to ${fmt(r.v + 2 * r.se)}<br>${Math.abs(r.v / r.se).toFixed(1)}× the normal chance wobble`, x(r.v), cy);
+    hover(host, g, `<b>${r.label}</b><br>${fmt(r.v)} pp on ${r.n.toLocaleString()} rim shots<br>Luck range: ${fmt(r.v - 2 * r.se)} to ${fmt(r.v + 2 * r.se)}<br>${Math.abs(r.v / r.se).toFixed(1)}× the normal bounce`, x(r.v), cy);
   });
   s.setAttribute("role", "img"); s.setAttribute("aria-label", "Wembanyama's rim FG% vs the league this season and last, and vs his own last season, each with its luck range.");
   host.prepend(s);
@@ -615,7 +615,7 @@ function drawRanges() {
 const GLOSSARY = {
   xefg: ["Expected (what an average player would make)", "What an average player would make on the same shots (analysts call it expected eFG%): what a set of shots 'should' produce if each were made at the league's rate for its spot on the floor. Here it uses location only, not how closely the shot was guarded.", "expected"],
   pp: ["Percentage points", "The plain difference between two percentages: 36% to 41% is a 5-point (pp) gap, not 5%.", "pp"],
-  se: ["Luck: how we measure it", "Every number moves a bit by luck alone, as if the same games were replayed. We call that the chance wobble (statisticians call it the standard error), and it shrinks as the number of shots grows. A gap more than twice the wobble is 'too big to be luck'; at least 1.6 times is 'close to' that line; anything smaller 'could still be luck'.", "chance-wobble"],
+  se: ["Luck: how we measure it", "Every number moves a bit by luck alone, as if the same games were replayed. We call that the normal bounce (statisticians call it the standard error), and it shrinks as the number of shots grows. A gap more than twice the normal bounce is 'too big to be luck'; at least 1.6 times is 'close to' that line; anything smaller 'could still be luck'.", "chance-wobble"],
 };
 const pop = document.createElement("div"); pop.className = "term-pop"; pop.id = "term-pop"; pop.setAttribute("role", "tooltip"); pop.hidden = true; document.body.appendChild(pop);
 let popFor = null;

@@ -542,7 +542,7 @@ function drawZones() {
     const r = Z[k];
     const g = el("g", { tabindex: 0, "aria-label": `${r.label}: ${r.team}% of opponents' shots vs league ${r.lg}%` }, s);
     el("path", { d, "fill-rule": "evenodd", fill: css("--funnel"), stroke: css("--surface"), "stroke-width": 4 }, g);
-    hover(host, g, `<b>${r.label}</b><br>vs Miami: ${r.team.toFixed(1)}% of opponents' shots<br>League: ${r.lg.toFixed(1)}%<br>Gap: ${fmt(r.team - r.lg)} pp (normal chance wobble ±${r.wobble})`, 0, 0);
+    hover(host, g, `<b>${r.label}</b><br>vs Miami: ${r.team.toFixed(1)}% of opponents' shots<br>League: ${r.lg.toFixed(1)}%<br>Gap: ${fmt(r.team - r.lg)} pp (normal bounce ±${r.wobble})`, 0, 0);
   });
   const line = css("--ink-3"), L = (x1, y1, x2, y2) => el("line", { x1, y1, x2, y2, stroke: line, "stroke-width": 1.5 }, s);
   L(-250, -47.5, 250, -47.5); el("circle", { cx: 0, cy: 0, r: 7.5, fill: "none", stroke: line, "stroke-width": 1.5 }, s); L(-30, -7.5, 30, -7.5);
@@ -583,7 +583,7 @@ function drawMix() {
     const tx = Math.max(x(r.team), x(r.lg)) + 8;
     if (r.tier !== "noise") el("rect", { x: tx, y: cy - 4.5, width: 9, height: 9, rx: 2, fill: css(r.tier === "big" ? "--amber" : "--edge") }, g);
     el("text", { x: tx + (r.tier !== "noise" ? 14 : 0), y: cy + 4 }, g, `${r.team.toFixed(1)}% (lg ${r.lg.toFixed(1)})`);
-    hover(host, g, `<b>${r.label}</b><br>vs Miami: ${r.team}% of opponents' shots<br>League: ${r.lg}%<br>Normal chance wobble: ±${r.wobble} pp`, x(r.team), cy);
+    hover(host, g, `<b>${r.label}</b><br>vs Miami: ${r.team}% of opponents' shots<br>League: ${r.lg}%<br>Normal normal bounce: ±${r.wobble} pp`, x(r.team), cy);
   });
   s.setAttribute("role", "img"); s.setAttribute("aria-label", "Share of opponents' shots by area against Miami vs league average.");
   host.prepend(s);
@@ -612,7 +612,7 @@ function drawLuck() {
     el("circle", { cx, cy, r: 10, fill: "transparent" }, g);
     el("circle", { cx, cy, r: me ? 7 : 5, fill: css(tier(t.z)), stroke: me ? css("--ink") : css("--surface"), "stroke-width": me ? 2 : 1.5 }, g);
     if (me || Math.abs(t.z) >= 1.6) el("text", { x: cx + (me ? 11 : 8), y: cy - (me ? 8 : 6), class: me ? "lbl-strong" : "lbl" }, g, me ? "Miami" : t.t);
-    hover(host, g, `<b>${t.t} defense</b> · ${t.games} games, ${t.fga} opponent shots<br>Expected eFG% ${t.xefg} · actual ${t.efg}<br>Gap ${fmt(t.gap)} (${Math.abs(t.gap / t.se).toFixed(1)}× the normal chance wobble)<br>Opp. midrange ${t.mid}% on ${t.mid_n} · 3P ${t.fg3}% on ${t.fg3_n}`, cx, cy);
+    hover(host, g, `<b>${t.t} defense</b> · ${t.games} games, ${t.fga} opponent shots<br>Expected eFG% ${t.xefg} · actual ${t.efg}<br>Gap ${fmt(t.gap)} (${Math.abs(t.gap / t.se).toFixed(1)}× the normal bounce)<br>Opp. midrange ${t.mid}% on ${t.mid_n} · 3P ${t.fg3}% on ${t.fg3_n}`, cx, cy);
   });
   s.setAttribute("role", "img"); s.setAttribute("aria-label", "Opponent effective FG% vs location-expected, every defense; Miami labeled.");
   host.prepend(s);
@@ -643,7 +643,7 @@ const GLOSSARY = {
   xefg: ["Expected (what an average team would make)", "What an average team would make on the same shots (analysts call it expected eFG%): what a set of shots 'should' produce if each were made at the league's rate for its spot on the floor. Here it uses location only, not how closely the shot was guarded.", "expected"],
   giq: ["GeniusIQ", "A private tracking model (from the company behind Second Spectrum) that rates every shot's difficulty using player positions. Only its subscribers can see the numbers.", "expected"],
   pp: ["Percentage points", "The plain difference between two percentages: 18% to 28% is a 10-point (pp) gap, not 10%.", "pp"],
-  se: ["Luck: how we measure it", "Every number moves a bit by luck alone, as if the same games were replayed. We call that the chance wobble (statisticians call it the standard error), and it shrinks as the number of shots grows. A gap more than twice the wobble is 'too big to be luck'; at least 1.6 times is 'close to' that line; anything smaller 'could still be luck'.", "chance-wobble"],
+  se: ["Luck: how we measure it", "Every number moves a bit by luck alone, as if the same games were replayed. We call that the normal bounce (statisticians call it the standard error), and it shrinks as the number of shots grows. A gap more than twice the normal bounce is 'too big to be luck'; at least 1.6 times is 'close to' that line; anything smaller 'could still be luck'.", "chance-wobble"],
   r: ["Correlation", "How closely two numbers move together, from 0 (not at all) to 1 (perfectly). Below about 0.2, the first number tells you almost nothing about the second.", "correlation"],
 };
 const pop = document.createElement("div"); pop.className = "term-pop"; pop.id = "term-pop"; pop.setAttribute("role", "tooltip"); pop.hidden = true; document.body.appendChild(pop);

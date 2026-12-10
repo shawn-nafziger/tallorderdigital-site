@@ -99,6 +99,7 @@ Labels we invent while doing the analysis stay out of the story text and chart t
 | median | the typical (middle) value (use "median" only if you explain it) |
 | +5.7 pp | 5.7 points higher (and "from 36% to 41%" when the change is the point) |
 | 1.4 times the normal chance wobble; beyond luck, maybe, at the edge, within chance | one of three verdicts, the same on every page (Dec 2, 2026): "Too big to be luck" (orange), "Almost too big to be luck" (light orange), "Could still be luck" (gray). The multiple goes in the method note |
+| wobble, chance wobble (anywhere a reader can see it, method notes and tooltips included) | "the normal bounce" (how much a number moves by luck alone; defined on Stats, explained, `explained/#chance-wobble`). "Standard error" may follow it in a method note. Never "wobble" (Shawn, Dec 10, 2026: readers won't know what it means) |
 | expected eFG% / expected | what an average player would make on the same shots (explain once) |
 | on/off, per 100 possessions | with him on the floor vs. off it; "points per 100 trips down the floor" the first time |
 | records chance would give, due places, the line moves, the tide | whatever it means in plain words, every time it appears (these are our own shorthand) |
