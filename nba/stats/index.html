@@ -138,15 +138,13 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 <p class="lede">Every player and team number from class, for every season since 1983-84, in plain tables you can filter, sort and chart. Click any column heading for <b>Chart this</b>.</p>
 <section class="card qmap" id="map">
   <h2>Where to find an answer</h2>
-  <p class="note">Every NBA question on our list and the page that answers it today, including the ones only this workbench answers. Built each morning from the question list (<code>knowledge/questions/finder_questions.md</code>). Only you see this map; the public "Find an answer" page will show the public questions.</p>
+  <p class="note">Every question on our list, from the kind of question (left) to the page that answers it today (right). Thicker lines carry more questions; dashed lines go to questions nothing answers yet. Click a group, a page or a line to list its questions with links. Built each morning from <code>knowledge/questions/finder_questions.md</code>.</p>
   <div class="qctl">
-    <label class="ctl"><span>Search</span><input type="search" id="q-find" placeholder="a word, like usage or schedule"></label>
-    <div class="chips" id="q-sec" role="group" aria-label="Section"></div>
-    <div class="chips" id="q-status" role="group" aria-label="Answered or not"></div>
-    <div class="chips" id="q-who" role="group" aria-label="Who sees it"></div>
+    <label class="ctl"><span>Find a question</span><input type="search" id="q-find" placeholder="a word, like usage"></label>
+    <p class="note" id="q-count"></p>
   </div>
-  <p class="note" id="q-count"></p>
-  <div id="q-list">Loading…</div>
+  <div id="q-map" class="qsvg">Loading…</div>
+  <div id="q-pick" class="qpick" aria-live="polite"></div>
 </section>
 <div class="reports">
   <a href="players/"><b>Player season stats</b><span>Usage (also by quarter), true shooting, assist, turnover, rebound, steal and block percentages, per 36, per 100, PER. Filter by season, team, games, minutes or any stat.</span></a>
@@ -184,46 +182,143 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 <script src="./stats.js"></script>
 <script>
 {
-  // The question map
+  // The question map: question groups (left) -> the page that answers each question today (right).
   const SEC = { P: "Players", T: "Teams", G: "Games", L: "League", M: "What it means" };
-  const STATUS = { answered: "Answered", story: "Dated story", workbench: "Workbench only", partly: "Partly", gap: "Not answered yet" };
-  const KIND = { One: "About one", Best: "Who's best", Means: "What it means" };
-  const f = { sec: "all", status: "all", who: "all", text: "" };
-  const chips = (id, key, opts) => {
-    const box = document.getElementById(id);
-    const draw = () => { box.innerHTML = opts.map(([v, l]) => `<button type="button" class="chip" data-v="${v}" aria-pressed="${f[key] === v}">${l}</button>`).join(""); };
-    box.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; f[key] = b.dataset.v; draw(); drawList(); });
-    draw();
-  };
-  let Q = null;
-  const isPrivate = x => /private/i.test(x.who) && !/^public/i.test(x.who);
-  const answeredish = x => x.status !== "gap";
-  function drawList() {
-    if (!Q) return;
-    const t = ST.fold(f.text.trim());
-    const rows = Q.questions.filter(x => (f.sec === "all" || x.section === f.sec)
-      && (f.status === "all" || (f.status === "yes" ? answeredish(x) : !answeredish(x)))
-      && (f.who === "all" || (f.who === "private" ? /private/i.test(x.who) : !isPrivate(x)))
-      && (!t || ST.fold(x.id + " " + x.q + " " + x.answered).includes(t)));
-    document.getElementById("q-count").textContent = `${rows.length} of ${Q.questions.length} questions`;
-    const html = Q.sections.map(s => {
-      const mine = rows.filter(x => x.section === s.id);
-      if (!mine.length) return "";
-      return `<h3>${ST.esc(SEC[s.id] || s.name)}</h3><ul class="qs">` + mine.map(x => `<li class="q st-${x.status}">
-        <span class="qid">${ST.esc(x.id)}</span>
-        <div><p class="qq">${ST.esc(x.q)}</p><p class="qa">${ST.esc(x.answered)}</p>
-        ${x.links.length ? `<p class="ql">${x.links.map(l => `<a href="${ST.esc(l.href)}">${ST.esc(l.label)} →</a>`).join("")}</p>` : ""}</div>
-        <p class="qt"><span class="tag s">${STATUS[x.status]}</span><span class="tag">${ST.esc(KIND[x.kind] || x.kind)}</span>${/private/i.test(x.who) ? `<span class="tag p">${ST.esc(x.who)}</span>` : ""}</p></li>`).join("") + "</ul>";
-    }).join("");
-    document.getElementById("q-list").innerHTML = html || `<p class="note">No questions match.</p>`;
+  // Right-hand nodes, in order, grouped into clusters. test(): does this question's first link land here?
+  const DEST = [
+    ["Dashboards", [["player-profile", "Player Profile", "../dashboards/player-profile/"], ["team-profile", "Team Profile", "../dashboards/team-profile/"],
+      ["game-overview", "Game Overview", "../dashboards/game-overview/"], ["team-ratings", "Team Ratings", "../dashboards/team-ratings/"],
+      ["hot-cold", "Hot and Cold", "../dashboards/hot-cold/"], ["weird-stat", "Weird stat", "../weird-stat/"]]],
+    ["League pages", [["league", "League summary", "../league/"], ["four-factors", "Four factors", "../league/four-factors/"],
+      ["shot-profile", "Shot profile", "../league/shot-profile/"]]],
+    ["Stats, explained", [["explained", "Stats, explained", "../../explained/"], ["true-shooting", "True shooting", "../../explained/true-shooting/"]]],
+    ["Stories", [["stories", "Dated stories", null]]],
+    ["This workbench (private)", [["w-players", "Player season stats", "players/"], ["w-compare", "Compare players", "compare/"],
+      ["w-games", "Game logs and streaks", "games/"], ["w-lineups", "Lineups and on/off", "lineups/"],
+      ["w-teams", "Team season stats", "teams/"], ["w-league", "League by season", "league/"]]],
+    ["Not answered yet", [["gap", "Not answered yet", null]]],
+  ];
+  const NODES = DEST.flatMap(([c, list]) => list.map(([id, name, href]) => ({ id, name, href, cluster: c })));
+  const byHref = new Map(NODES.filter(n => n.href).map(n => [n.href, n.id]));
+  function dest(x) {
+    if (x.status === "gap") return "gap";
+    const h = x.links.length ? x.links[0].href.split("#")[0] : "";
+    if (byHref.has(h)) return byHref.get(h);
+    return h.startsWith("../") ? "stories" : "gap";
   }
-  chips("q-sec", "sec", [["all", "All"], ...Object.entries(SEC)]);
-  chips("q-status", "status", [["all", "Answered or not"], ["yes", "Answered"], ["no", "Not answered yet"]]);
-  chips("q-who", "who", [["all", "Public and private"], ["public", "Public"], ["private", "Private"]]);
-  document.getElementById("q-find").addEventListener("input", e => { f.text = e.target.value; drawList(); });
+  const where = x => x.answered.replace(/\s*\([^()]*\)/g, "").replace(/\s+\./g, ".").trim();
+  const isPrivate = x => /private/i.test(x.who) && !/^public/i.test(x.who);
+  let Q = null, pick = null, text = "";
+  const svgBox = document.getElementById("q-map"), pickBox = document.getElementById("q-pick");
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+  const matches = x => !pick || (pick.sec ? x.section === pick.sec : true) && (pick.dest ? x.dest === pick.dest : true);
+
+  function rows() {
+    const t = ST.fold(text.trim());
+    return Q.questions.filter(x => !t || ST.fold(x.id + " " + x.q + " " + x.answered).includes(t));
+  }
+
+  function draw() {
+    if (!Q) return;
+    const R = rows();
+    document.getElementById("q-count").textContent = text.trim() ? `${R.length} of ${Q.questions.length} questions match` : `${Q.questions.length} questions`;
+    svgBox.innerHTML = "";
+    if (!R.length) { svgBox.innerHTML = `<p class="note">No questions match.</p>`; drawPick(R); return; }
+    if (svgBox.clientWidth < 560) { drawNarrow(R); drawPick(R); return; }
+    const narrow = svgBox.clientWidth < 640;
+    const W = 1200, unit = 6, slot = 22, gapL = 26, gapN = 3, gapC = 30, top = 26;
+    const xL = 170, xR = narrow ? 700 : 780, bar = 10;
+    const secs = Object.keys(SEC).map(id => ({ id, n: R.filter(x => x.section === id).length })).filter(s => s.n);
+    const dests = NODES.map(n => ({ ...n, n: R.filter(x => x.dest === n.id).length })).filter(n => n.n);
+    // Left column, vertically centred against the right one.
+    let yR = top; const clusterY = {};
+    dests.forEach((d, i) => { if (i && dests[i - 1].cluster !== d.cluster) yR += gapC - gapN; if (!(d.cluster in clusterY)) clusterY[d.cluster] = yR;
+      d.h = d.n * unit; d.s = Math.max(d.h, slot); d.y = yR + (d.s - d.h) / 2; d.mid = yR + d.s / 2; yR += d.s + gapN; });
+    const hL = secs.reduce((a, s) => a + s.n * unit, 0) + gapL * (secs.length - 1);
+    let yL = top + Math.max(0, (yR - gapN - top - hL) / 2);
+    secs.forEach(s => { s.y = yL; s.h = s.n * unit; yL += s.h + gapL; });
+    const H = Math.max(yR, yL) + 8;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Question groups linked to the pages that answer them" }, svgBox);
+    // Ribbons: one per group -> page pair. Slots ordered so lines cross as little as possible.
+    const order = Object.fromEntries(dests.map((d, i) => [d.id, i])), sOrder = Object.fromEntries(secs.map((s, i) => [s.id, i]));
+    const pairs = [];
+    secs.forEach(s => dests.forEach(d => { const n = R.filter(x => x.section === s.id && x.dest === d.id).length; if (n) pairs.push({ s, d, n }); }));
+    const offL = {}, offR = {};
+    pairs.slice().sort((a, b) => sOrder[a.s.id] - sOrder[b.s.id] || order[a.d.id] - order[b.d.id]).forEach(p => { offL[p.s.id] = offL[p.s.id] || 0; p.yl = p.s.y + offL[p.s.id]; offL[p.s.id] += p.n * unit; });
+    pairs.slice().sort((a, b) => order[a.d.id] - order[b.d.id] || sOrder[a.s.id] - sOrder[b.s.id]).forEach(p => { offR[p.d.id] = offR[p.d.id] || 0; p.yr = p.d.y + offR[p.d.id]; offR[p.d.id] += p.n * unit; });
+    const gR = el("g", {}, svg);
+    const xa = xL + bar, xb = xR, mid = (xa + xb) / 2;
+    pairs.forEach(p => {
+      const h = p.n * unit, y0 = p.yl, y1 = p.yr;
+      const on = pick && (!pick.sec || pick.sec === p.s.id) && (!pick.dest || pick.dest === p.d.id);
+      const path = el("path", { d: `M${xa},${y0} C${mid},${y0} ${mid},${y1} ${xb},${y1} L${xb},${y1 + h} C${mid},${y1 + h} ${mid},${y0 + h} ${xa},${y0 + h} Z`,
+        class: "rib" + (p.d.id === "gap" ? " gap" : "") + (on ? " on" : pick ? " off" : "") }, gR);
+      el("title", {}, path).textContent = `${SEC[p.s.id]} → ${p.d.name}: ${p.n} question${p.n === 1 ? "" : "s"}`;
+      path.addEventListener("click", () => select({ sec: p.s.id, dest: p.d.id }));
+    });
+    // Left nodes and labels.
+    secs.forEach(s => {
+      const g = el("g", { class: "node" + (pick && pick.sec === s.id && !pick.dest ? " on" : ""), tabindex: 0, role: "button" }, svg);
+      el("rect", { x: xL, y: s.y, width: bar, height: s.h, rx: 2 }, g);
+      const t = el("text", { x: xL - 10, y: s.y + s.h / 2 - 8, "text-anchor": "end", "dominant-baseline": "middle", class: "lab" }, g);
+      t.textContent = SEC[s.id];
+      const c = el("text", { x: xL - 10, y: s.y + s.h / 2 + 10, "text-anchor": "end", "dominant-baseline": "middle", class: "cnt" }, g);
+      c.textContent = `${s.n} question${s.n === 1 ? "" : "s"}`;
+      g.addEventListener("click", () => select({ sec: s.id }));
+      g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select({ sec: s.id }); } });
+    });
+    // Cluster headings and right nodes.
+    Object.entries(clusterY).forEach(([c, y]) => { const t = el("text", { x: xR + bar + 10, y: y - 9, class: "clu" }, svg); t.textContent = c.toUpperCase(); });
+    dests.forEach(d => {
+      const g = el("g", { class: "node" + (d.id === "gap" ? " gap" : "") + (pick && pick.dest === d.id && !pick.sec ? " on" : ""), tabindex: 0, role: "button" }, svg);
+      el("rect", { x: xR, y: d.y, width: bar, height: d.h, rx: 2 }, g);
+      el("rect", { x: xR, y: d.mid - d.s / 2, width: W - xR, height: d.s, class: "hit" }, g);
+      const t = el("text", { x: xR + bar + 10, y: d.mid, "dominant-baseline": "middle", class: "lab" }, g);
+      t.textContent = d.name;
+      const c = el("tspan", { class: "cnt", dx: 8 }, t); c.textContent = d.n;
+      g.addEventListener("click", () => select({ dest: d.id }));
+      g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select({ dest: d.id }); } });
+    });
+    drawPick(R);
+  }
+
+  // Phones: the same map as two tap lists (groups, then pages by cluster), with counts.
+  function drawNarrow(R) {
+    const btn = (p, label, n, gap) => `<button type="button" class="qn${gap ? " gap" : ""}${pick && pick.sec === p.sec && pick.dest === p.dest ? " on" : ""}" data-p='${JSON.stringify(p)}'><span>${ST.esc(label)}</span><b>${n}</b></button>`;
+    let html = `<p class="clu">KIND OF QUESTION</p><div class="qns">` + Object.entries(SEC).map(([id, name]) => { const n = R.filter(x => x.section === id).length; return n ? btn({ sec: id }, name, n) : ""; }).join("") + `</div>`;
+    DEST.forEach(([c, list]) => {
+      const items = list.map(([id, name]) => { const n = R.filter(x => x.dest === id).length; return n ? btn({ dest: id }, name, n, id === "gap") : ""; }).join("");
+      if (items) html += `<p class="clu">${ST.esc(c.toUpperCase())}</p><div class="qns">${items}</div>`;
+    });
+    svgBox.innerHTML = `<div class="qnarrow">${html}</div>`;
+    svgBox.querySelectorAll("button.qn").forEach(b => b.addEventListener("click", () => select(JSON.parse(b.dataset.p))));
+  }
+
+  function drawPick(R) {
+    const list = pick ? R.filter(matches) : (text.trim() ? R : []);
+    if (!list.length) { pickBox.innerHTML = pick || text.trim() ? "" : `<p class="note">Click a group, a page or a line above to list its questions.</p>`; return; }
+    const name = !pick ? `Questions matching "${ST.esc(text.trim())}"`
+      : [pick.sec && SEC[pick.sec], pick.dest && NODES.find(n => n.id === pick.dest).name].filter(Boolean).join(" → ");
+    pickBox.innerHTML = `<div class="qpick-h"><h3>${name}</h3><span class="note">${list.length} question${list.length === 1 ? "" : "s"}</span>${pick ? `<button type="button" class="chip" id="q-clear">Show all</button>` : ""}</div>
+      <ul class="qs">` + list.map(x => `<li class="q${x.status === "gap" ? " st-gap" : ""}"><span class="qid">${ST.esc(x.id)}</span>
+        <div><p class="qq">${ST.esc(x.q)}${isPrivate(x) ? ` <span class="tag p">Private</span>` : ""}</p><p class="qa">${ST.esc(where(x))}</p></div>
+        <p class="ql">${x.links.map((l, i) => `<a href="${ST.esc(l.href)}">${i ? "also →" : x.status === "gap" ? "Closest page →" : "Go →"}</a>`).join("")}</p></li>`).join("") + "</ul>";
+    const c = document.getElementById("q-clear"); if (c) c.addEventListener("click", () => select(null));
+  }
+
+  function select(p) {
+    const same = p && pick && p.sec === pick.sec && p.dest === pick.dest;
+    pick = same ? null : p;
+    draw();
+    if (pick) pickBox.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
+  document.getElementById("q-find").addEventListener("input", e => { text = e.target.value; pick = null; draw(); });
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(draw, 150); });
   fetch((document.documentElement.dataset.statsRoot || "./") + "data/questions.json").then(r => { if (!r.ok) throw new Error(); return r.json(); })
-    .then(d => { Q = d; drawList(); })
-    .catch(() => { document.getElementById("q-list").textContent = "The question list didn't load. Reload the page to try again."; });
+    .then(d => { d.questions.forEach(x => { x.dest = dest(x); }); Q = d; draw(); })
+    .catch(() => { svgBox.textContent = "The question list didn't load. Reload the page to try again."; });
 }
 {
   ST.manifest().then(m => {
