@@ -183,22 +183,49 @@ table.st td .pc { display: inline-block; min-width: 2.2em; margin-left: 6px; fon
 .notebox { pointer-events: none; z-index: 35; max-width: 340px; }
 @media print { .notebox { display: none !important; } }
 
-/* The question map (workbench home) */
+/* The question map (workbench home): groups -> pages, drawn as an SVG */
 .qctl { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; }
-.qctl .ctl { min-width: 220px; flex: 1 1 220px; }
-.qmap h3 { font-size: 20px; margin: 10px 0 0; }
-.qs { list-style: none; margin: 0; padding: 0; display: grid; }
+.qctl .ctl { min-width: 220px; flex: 0 1 320px; }
+.qctl .note { margin: 0 0 8px; }
+.qsvg { margin-top: 10px; overflow-x: auto; }
+.qsvg svg { display: block; width: 100%; min-width: 620px; height: auto; font-family: var(--font-body); }
+.qsvg .rib { fill: var(--ghost); fill-opacity: .45; cursor: pointer; transition: fill-opacity .15s; }
+.qsvg .rib.gap { fill: none; stroke: var(--ghost); stroke-dasharray: 4 3; stroke-width: 1; fill-opacity: 1; }
+.qsvg .rib.gap:hover, .qsvg .rib.gap.on { fill: var(--ghost); fill-opacity: .25; }
+.qsvg .rib:hover { fill-opacity: .8; }
+.qsvg .rib.on { fill: var(--navy); fill-opacity: .75; }
+.qsvg .rib.off { fill-opacity: .15; }
+.qsvg .rib.gap.off { stroke-opacity: .4; }
+.qsvg .node { cursor: pointer; outline: none; }
+.qsvg .node rect { fill: var(--ink-2); }
+.qsvg .node rect.hit { fill: transparent; }
+.qsvg .node.gap rect:not(.hit) { fill: var(--ghost); }
+.qsvg .node.on rect:not(.hit), .qsvg .node:focus-visible rect:not(.hit) { fill: var(--navy); }
+.qsvg .node:hover .lab, .qsvg .node:focus-visible .lab { text-decoration: underline; }
+.qsvg .lab { fill: var(--ink); font-size: 16px; font-weight: 600; }
+.qsvg .cnt { fill: var(--ink-3); font: 500 13px var(--font-data); }
+.qsvg .clu { fill: var(--ink-3); font: 600 12px var(--font-data); letter-spacing: .06em; }
+.qnarrow .clu { font: 600 12px var(--font-data); letter-spacing: .06em; color: var(--ink-3); margin: 14px 0 6px; }
+.qns { display: grid; gap: 4px; }
+.qn { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; text-align: left; font: 600 15px var(--font-body); color: var(--ink); background: none; border: 1px solid var(--rule); border-left: 4px solid var(--ink-2); border-radius: 4px; padding: 8px 10px; cursor: pointer; }
+.qn b { font: 500 13px var(--font-data); color: var(--ink-3); }
+.qn.gap { border-left: 4px dashed var(--ghost); }
+.qn.on { border-left-color: var(--navy); background: color-mix(in srgb, var(--navy) 18%, transparent); }
+.qpick { margin-top: 6px; }
+.qpick-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; border-top: 1px solid var(--rule); padding-top: 12px; }
+.qpick-h h3 { font-size: 20px; margin: 0; }
+.qpick-h .chip { margin-left: auto; }
+.qs { list-style: none; margin: 6px 0 0; padding: 0; display: grid; }
 .q { display: grid; grid-template-columns: 44px 1fr auto; gap: 4px 12px; padding: 10px 0; border-top: 1px solid var(--rule); }
+.q:first-child { border-top: 0; }
 .q p { margin: 0; }
 .qid { font: 600 12px/1.6 var(--font-data); color: var(--ink-3); }
 .qq { font-weight: 600; }
 .qa { font-size: 13px; color: var(--ink-2); }
-.ql { display: flex; flex-wrap: wrap; gap: 4px 14px; font: 12px/1.6 var(--font-data); margin-top: 2px !important; }
+.ql { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font: 600 13px/1.6 var(--font-data); white-space: nowrap; }
 .ql a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
 .ql a:hover { color: var(--amber); }
-.qt { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
-.tag { font: 500 11px/1.4 var(--font-data); color: var(--ink-2); border: 1px solid var(--rule); border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
-.tag.s { color: var(--ink); }
-.st-gap .tag.s { border-style: dashed; color: var(--ink-3); }
+.st-gap .ql a { font-weight: 500; color: var(--ink-2); }
+.tag { font: 500 11px/1.4 var(--font-data); color: var(--ink-2); border: 1px solid var(--rule); border-radius: 999px; padding: 1px 8px; white-space: nowrap; vertical-align: 2px; }
 .tag.p { color: var(--ink); border-color: var(--ink-3); }
-@media (max-width: 600px) { .q { grid-template-columns: 34px 1fr; } .qt { grid-column: 2; flex-direction: row; flex-wrap: wrap; align-items: flex-start; } }
+@media (max-width: 600px) { .q { grid-template-columns: 34px 1fr; } .ql { grid-column: 2; align-items: flex-start; } }
