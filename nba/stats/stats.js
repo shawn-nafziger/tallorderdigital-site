@@ -416,3 +416,30 @@ const ST = (() => {
   return { noteId, noteText, noteHtml, fold, downloadCsv, csvName, printPage, PCOLS, GROUPS, TEAMS, esc, $, manifest, load, objects, fmt, FMT, markMulti, perPlayer, regulars, percentile, median, table, sortRows,
            chart, closeChart, picks, seasonSelect, teamSelect, qs, setQs, through, niceDate, columnMenu };
 })();
+
+/* A second sideways scrollbar above every wide table (Shawn, Dec 10), so you don't have to
+   scroll to the bottom of a long table to reach its own scrollbar. The two stay in step. */
+(() => {
+  function attach(w) {
+    if (w._topScroll) return w._topScroll();
+    const bar = document.createElement("div"), inner = document.createElement("div");
+    bar.className = "top-scroll"; bar.setAttribute("aria-hidden", "true"); bar.tabIndex = -1;
+    bar.append(inner); w.before(bar);
+    const follow = (from, to) => () => { if (to.scrollLeft !== from.scrollLeft) to.scrollLeft = from.scrollLeft; };
+    bar.addEventListener("scroll", follow(bar, w), { passive: true });
+    w.addEventListener("scroll", follow(w, bar), { passive: true });
+    const size = () => {
+      if (!bar.isConnected) return;
+      inner.style.width = w.scrollWidth + "px";
+      bar.hidden = w.scrollWidth <= w.clientWidth + 1;
+      bar.scrollLeft = w.scrollLeft;
+    };
+    w._topScroll = size;
+    if (window.ResizeObserver) new ResizeObserver(size).observe(w);
+    size();
+  }
+  const scan = () => document.querySelectorAll(".tbl-wrap").forEach(attach);
+  new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+  window.addEventListener("resize", scan);
+  scan();
+})();
