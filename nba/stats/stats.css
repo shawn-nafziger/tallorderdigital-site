@@ -64,7 +64,7 @@ input[type=search] { width: 220px; }
 .btn.primary { background: var(--ink); color: var(--surface); border-color: var(--ink); }
 .btn.small { min-height: 30px; padding: 0 10px; font-size: 13px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { min-height: 30px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--rule); background: transparent; cursor: pointer; font-size: 13px; color: var(--ink-2); }
+.chip { min-height: 30px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--ink-3); background: transparent; cursor: pointer; font-size: 13px; color: var(--ink-2); }
 .chip[aria-pressed=true] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
 .conds { display: grid; gap: 6px; }
 .cond { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
@@ -86,7 +86,7 @@ table.st td.name small { color: var(--ink-3); font-size: 11px; margin-left: 4px;
 table.st tr.hi td { background: color-mix(in srgb, var(--amber) 14%, transparent); }
 table.st td.dim { color: var(--ink-3); }
 table.st td .pc { display: inline-block; min-width: 2.2em; margin-left: 6px; font-size: 11px; color: var(--ink-3); }
-.addc { all: unset; cursor: pointer; font: 600 12px/1 var(--font-data); color: var(--ink-3); padding: 3px 6px; border: 1px solid var(--rule); border-radius: 4px; }
+.addc { all: unset; cursor: pointer; font: 600 12px/1 var(--font-data); color: var(--ink-3); padding: 3px 6px; border: 1px solid var(--ink-3); border-radius: 4px; }
 .addc[aria-pressed=true] { color: var(--surface); background: var(--amber); border-color: var(--amber); }
 .more { justify-self: start; }
 
