@@ -51,13 +51,15 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline
 /* Controls */
 .controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; }
 .ctl { display: grid; gap: 3px; }
+.ctl.num input { width: 100%; }
+.ctl.num { width: 11.5em; }
 .ctl > span { font: 500 11px/1.2 var(--font-data); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
 select, input[type=search], input[type=number] { min-height: 38px; padding: 0 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); font-size: 15px; }
 input[type=number] { width: 84px; }
 input[type=search] { width: 220px; }
 .chk { display: inline-flex; gap: 7px; align-items: center; min-height: 38px; font-size: 14px; cursor: pointer; }
 .chk input { width: 17px; height: 17px; accent-color: var(--amber); }
-.btn { min-height: 38px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 6px; background: transparent; cursor: pointer; font-size: 14px; }
+.btn { min-height: 38px; padding: 0 14px; border: 1px solid var(--ink-3); border-radius: 6px; background: transparent; cursor: pointer; font-size: 14px; }
 .btn.primary { background: var(--ink); color: var(--surface); border-color: var(--ink); }
 .btn.small { min-height: 30px; padding: 0 10px; font-size: 13px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
