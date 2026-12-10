@@ -105,16 +105,16 @@
   <article class="prose ts">
     <p class="kicker"><a href="../">Stats, explained</a></p>
     <h1>True shooting percentage</h1>
-    <p class="meta">Published <time datetime="2026-11-14">Nov 14, 2026</time> · League numbers through Dec 1, 2026</p>
-    <p class="lede">True shooting percentage (TS%) measures how efficiently a player scores: points per shooting attempt, counting threes at their full value and counting free throws. The NBA average was 58.1% last season (2025-26) and is 57.3% so far this season, through Dec 1, 2026.</p>
+    <p class="meta">Published <time datetime="2026-11-14">Nov 14, 2026</time> · League numbers through Dec 8, 2026</p>
+    <p class="lede">True shooting percentage (TS%) measures how efficiently a player scores: points per shooting attempt, counting threes at their full value and counting free throws. The NBA average was 58.1% last season (2025-26) and is 57.3% so far this season, through Dec 8, 2026.</p>
 
-    <h2>The true shooting formula</h2>
+    <h2 id="formula">The true shooting formula</h2>
     <p class="formula">TS% = points ÷ (2 × (FGA + 0.44 × FTA))</p>
     <p>FGA is field-goal attempts (every two and three) and FTA is free-throw attempts. The bottom of the formula counts a player's shooting attempts, and dividing by 2 puts the result on the same scale as field-goal percentage: a player who only ever shoots twos, and never gets to the line, has a TS% equal to his FG%.</p>
     <p><strong>Why 0.44?</strong> Free throws come in ones, twos and threes. Two free throws use one possession, a fouled three-point shot uses one for three free throws, and an and-one adds a free throw to a shot already counted. Across a season, each free-throw attempt works out to about 0.44 of a shooting attempt, so FGA + 0.44 × FTA is close to the number of times a player tried to score.</p>
     <p>True shooting is always worked out from a player's <a href="../#totals">totals</a> for the season, not by averaging his game-by-game percentages.</p>
 
-    <h2>True shooting percentage calculator</h2>
+    <h2 id="calculator">True shooting percentage calculator</h2>
     <div class="widget calc" id="calc">
       <div class="fields">
         <label>Points<input type="number" inputmode="numeric" min="0" step="1" id="c-pts" value="2117"></label>
@@ -125,7 +125,7 @@
       <p class="note">Filled in with Shai Gilgeous-Alexander's 2025-26 season: 2,117 points, 1,321 field-goal attempts and 614 free-throw attempts. Use season or career totals; a few games of shots swing a lot.</p>
     </div>
 
-    <h2>What is a good true shooting percentage?</h2>
+    <h2 id="good">What is a good true shooting percentage?</h2>
     <p>Among the 138 players who played 40+ games and took 10+ shooting attempts a game in 2025-26, the middle player was at 58.0%, the top quarter were at 60.8% or better and the top 10% at 62.7% or better. Below 56.5% was the bottom quarter. The league average, 58.1%, sits almost exactly in the middle.</p>
     <div class="tbl"><table>
       <caption>True shooting among 2025-26's regulars: 138 players with 40+ games and 10+ shooting attempts (FGA + 0.44 × FTA) a game. From season totals.</caption>
@@ -133,7 +133,7 @@
       <tbody><tr><th scope='row'>Top 10%</th><td>62.7% or better</td></tr><tr><th scope='row'>Top quarter</th><td>60.8% or better</td></tr><tr><th scope='row'>Middle player</th><td>58.0%</td></tr><tr><th scope='row'>Bottom quarter</th><td>below 56.5%</td></tr><tr><th scope='row'>Bottom 10%</th><td>below 54.1%</td></tr></tbody></table></div>
     <p>A rule of thumb for what a point of true shooting is worth: for a player taking 20 shooting attempts a game, each extra percentage point of TS% is worth about 0.4 points a game.</p>
 
-    <h2>True shooting vs field-goal percentage</h2>
+    <h2 id="vs-fg">True shooting vs field-goal percentage</h2>
     <p>In 2025-26, Stephen Curry made 46.8% of his shots and Nikola Jokić 56.9%, a gap of 10.1 percentage points. Count Curry&#x27;s 190 threes and 221 free-throw attempts and the gap in true shooting shrinks to 3.3 (67.0% vs 63.7%). Field-goal percentage treats a three like a two and ignores free throws; true shooting counts both, which is why it's the better single number for scoring efficiency.</p>
     <div class="tbl"><table>
       <caption>Four high-volume scorers, 2025-26 regular season, from season totals.</caption>
@@ -141,8 +141,8 @@
       <tbody><tr><th scope='row'>Nikola Jokić</th><td>1,799</td><td>1,132</td><td>480</td><td>56.9%</td><td>67.0%</td></tr><tr><th scope='row'>Shai Gilgeous-Alexander</th><td>2,117</td><td>1,321</td><td>614</td><td>55.3%</td><td>66.5%</td></tr><tr><th scope='row'>Kevin Durant</th><td>2,026</td><td>1,376</td><td>467</td><td>52.0%</td><td>64.1%</td></tr><tr><th scope='row'>Stephen Curry</th><td>1,142</td><td>799</td><td>221</td><td>46.8%</td><td>63.7%</td></tr></tbody></table></div>
     <p>Effective field-goal percentage (<a href="../#efg">eFG%</a>) sits between the two: it gives threes their extra value but still leaves out free throws.</p>
 
-    <h2>NBA average true shooting by season</h2>
-    <p>League true shooting has stayed between 56.6% and 58.1% in each of the last 5 seasons. This season&#x27;s 57.3% after 311 games is inside that range.</p>
+    <h2 id="by-season">NBA average true shooting by season</h2>
+    <p>League true shooting has stayed between 56.6% and 58.1% in each of the last 5 seasons. This season&#x27;s 57.3% after 342 games is inside that range.</p>
     <figure>
       <svg viewBox="0 0 480 240" role="img" aria-labelledby="trend-cap" style="max-width:640px">
 <line x1="48" x2="464" y1="186.0" y2="186.0" stroke="var(--rule)" stroke-width="1"/><text x="40" y="190.0" text-anchor="end" style="font-size:15px;fill:var(--ink-3)">55%</text>
@@ -151,7 +151,7 @@
 <line x1="48" x2="464" y1="67.5" y2="67.5" stroke="var(--rule)" stroke-width="1"/><text x="40" y="71.5" text-anchor="end" style="font-size:15px;fill:var(--ink-3)">58%</text>
 <line x1="48" x2="464" y1="28.0" y2="28.0" stroke="var(--rule)" stroke-width="1"/><text x="40" y="32.0" text-anchor="end" style="font-size:15px;fill:var(--ink-3)">59%</text>
 <polyline points="82.7,122.8 152.0,62.5 221.3,67.5 290.7,82.6 360.0,62.0" fill="none" stroke="var(--navy)" stroke-width="2"/>
-<line x1="360.0" y1="62.0" x2="429.3" y2="93.7" stroke="var(--navy)" stroke-width="2" stroke-dasharray="4 4"/>
+<line x1="360.0" y1="62.0" x2="429.3" y2="94.6" stroke="var(--navy)" stroke-width="2" stroke-dasharray="4 4"/>
 <circle cx="82.7" cy="122.8" r="6" fill="var(--navy)"><title>2021-22: 56.6%</title></circle>
 <text x="82.7" y="110.8" text-anchor="middle" style="fill:var(--ink);font-weight:500;font-size:15px">56.6%</text>
 <text x="82.7" y="208" text-anchor="middle" style="font-size:15px;fill:var(--ink-3)">21-22</text>
@@ -167,25 +167,25 @@
 <circle cx="360.0" cy="62.0" r="6" fill="var(--navy)"><title>2025-26: 58.1%</title></circle>
 <text x="360.0" y="50.0" text-anchor="middle" style="fill:var(--ink);font-weight:500;font-size:15px">58.1%</text>
 <text x="360.0" y="208" text-anchor="middle" style="font-size:15px;fill:var(--ink-3)">25-26</text>
-<circle cx="429.3" cy="93.7" r="6" fill="var(--surface)" stroke="var(--navy)" stroke-width="2.5"><title>2026-27: 57.3%</title></circle>
-<text x="429.3" y="81.7" text-anchor="middle" style="fill:var(--ink);font-weight:500;font-size:15px">57.3%</text>
+<circle cx="429.3" cy="94.6" r="6" fill="var(--surface)" stroke="var(--navy)" stroke-width="2.5"><title>2026-27: 57.3%</title></circle>
+<text x="429.3" y="82.6" text-anchor="middle" style="fill:var(--ink);font-weight:500;font-size:15px">57.3%</text>
 <text x="429.3" y="208" text-anchor="middle" style="font-size:15px;fill:var(--ink-3)">26-27</text>
 <text x="429.3" y="224" text-anchor="middle" style="font-size:14px;fill:var(--ink-3)">so far</text>
 </svg>
       <figcaption id="trend-cap"><strong>League true shooting, from all teams' totals, 2021-22 to 2026-27.</strong><br>
         Dots: one season each (21-22 is 2021-22).<br>
-        Hollow dot: 2026-27 so far (311 games through Dec 1, 2026).<br>
+        Hollow dot: 2026-27 so far (342 games through Dec 8, 2026).<br>
         The axis starts at 55%, so the gaps look bigger than they are: the full range is 1.5 percentage points.</figcaption>
     </figure>
     <div class="tbl"><table>
       <caption>League true shooting by season, regular season, from team totals.</caption>
       <thead><tr><th scope="col">Season</th><th scope="col">True shooting</th><th scope="col">Games</th></tr></thead>
-      <tbody><tr><th scope='row'>2021-22</th><td>56.6%</td><td>1,230</td></tr><tr><th scope='row'>2022-23</th><td>58.1%</td><td>1,230</td></tr><tr><th scope='row'>2023-24</th><td>58.0%</td><td>1,230</td></tr><tr><th scope='row'>2024-25</th><td>57.6%</td><td>1,230</td></tr><tr><th scope='row'>2025-26</th><td>58.1%</td><td>1,230</td></tr><tr><th scope='row'>2026-27 (so far)</th><td>57.3%</td><td>311</td></tr></tbody></table></div>
+      <tbody><tr><th scope='row'>2021-22</th><td>56.6%</td><td>1,230</td></tr><tr><th scope='row'>2022-23</th><td>58.1%</td><td>1,230</td></tr><tr><th scope='row'>2023-24</th><td>58.0%</td><td>1,230</td></tr><tr><th scope='row'>2024-25</th><td>57.6%</td><td>1,230</td></tr><tr><th scope='row'>2025-26</th><td>58.1%</td><td>1,230</td></tr><tr><th scope='row'>2026-27 (so far)</th><td>57.3%</td><td>342</td></tr></tbody></table></div>
 
-    <h2>How long until a player's true shooting means something?</h2>
+    <h2 id="how-long">How long until a player's true shooting means something?</h2>
     <p>Months. In 2025-26, a player's true shooting over his first 4 games told you very little about how he'd shoot the rest of the season. A few dozen shots is too few to judge: a hot or cold start <a href="../#chance-wobble">could still be luck</a>. That's why our dashboards and stories only call a change in true shooting real once it's too big to be luck.</p>
 
-    <h2>Where to see it</h2>
+    <h2 id="where">Where to see it</h2>
     <p class="related">Every qualified player's true shooting, updated daily: <a href="../../nba/dashboards/player-profile/">Player Profile</a>. Who's shooting hot or cold against the shots they take: <a href="../../nba/dashboards/hot-cold/">Hot and Cold Shooters</a>. The shorter definition, next to eFG%: <a href="../#efg">Stats, explained</a>.</p>
 
     <p class="note" style="font:400 12px/1.6 var(--font-data);color:var(--ink-3)">League averages come from all 30 teams' season totals (regular season).<br>

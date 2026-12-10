@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <title>Stats, Explained · Tall Order Digital</title>
-<meta name="description" content="The numbers behind Tall Order Digital's stories, in plain words: chance wobble, correlation, per-36, net rating, true shooting and more, with basketball examples.">
+<meta name="description" content="The numbers behind Tall Order Digital's stories, in plain words: how we tell real changes from luck, correlation, per-36, net rating, true shooting and more, with basketball examples.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tall Order Digital">
 <meta property="og:title" content="Stats, Explained · Tall Order Digital">
@@ -71,7 +71,7 @@
 </style>
 <!-- seo:start -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://tallorderdigital.com/explained/#webpage","url":"https://tallorderdigital.com/explained/","name":"Stats, explained","description":"The numbers behind Tall Order Digital's stories, in plain words: chance wobble, correlation, per-36, net rating, true shooting and more, with basketball examples.","inLanguage":"en-US","isPartOf":{"@id":"https://tallorderdigital.com/#website"},"breadcrumb":{"@id":"https://tallorderdigital.com/explained/#breadcrumb"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tallorderdigital.com/"},{"@type":"ListItem","position":2,"name":"Stats, explained","item":"https://tallorderdigital.com/explained/"}],"@id":"https://tallorderdigital.com/explained/#breadcrumb"}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://tallorderdigital.com/explained/#webpage","url":"https://tallorderdigital.com/explained/","name":"Stats, explained","description":"The numbers behind Tall Order Digital's stories, in plain words: how we tell real changes from luck, correlation, per-36, net rating, true shooting and more, with basketball examples.","inLanguage":"en-US","isPartOf":{"@id":"https://tallorderdigital.com/#website"},"breadcrumb":{"@id":"https://tallorderdigital.com/explained/#breadcrumb"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tallorderdigital.com/"},{"@type":"ListItem","position":2,"name":"Stats, explained","item":"https://tallorderdigital.com/explained/"}],"@id":"https://tallorderdigital.com/explained/#breadcrumb"}]}
 </script>
 <!-- seo:end -->
 </head>
@@ -87,7 +87,7 @@
     <p class="lede">The numbers behind the stories on this site, in plain words. Each one has a basketball example; the math is tucked away for anyone who wants it.</p>
     <a class="charts-link" href="charts/"><b>Charts, explained →</b><span>Which chart should you use? Every chart type, with a live example drawn from the same data, plus the charts to avoid.</span></a>
     <ul class="toc" aria-label="On this page">
-      <li><a href="#chance-wobble">Chance wobble</a></li>
+      <li><a href="#chance-wobble">Real or luck?</a></li>
       <li><a href="#colors">Orange, light orange, gray</a></li>
       <li><a href="#correlation">Correlation</a></li>
       <li><a href="#totals">Totals, not averages</a></li>
@@ -95,46 +95,55 @@
       <li><a href="#pp">Percentage points</a></li>
       <li><a href="#per-36">Per 36 &amp; per 100</a></li>
       <li><a href="#pace">Pace</a></li>
+      <li><a href="#ratings">Offensive &amp; defensive rating</a></li>
       <li><a href="#net-rating">Net rating</a></li>
+      <li><a href="#four-factors">The four factors</a></li>
       <li><a href="#efg">eFG% &amp; true shooting</a></li>
       <li><a href="#zones">Shot zones</a></li>
       <li><a href="#three-point-rate">3-point attempt rate</a></li>
       <li><a href="#expected">Expected eFG%</a></li>
       <li><a href="#usage">Usage</a></li>
+      <li><a href="#rates">Player rates</a></li>
+      <li><a href="#all-in-one">PER, PIE &amp; Game Score</a></li>
+      <li><a href="#on-pace">"On pace for" wins</a></li>
       <li><a href="#regression">Regression</a></li>
     </ul>
 
     <section class="entry" id="chance-wobble">
       <span id="standard-error"></span>
-      <h2>Chance wobble</h2>
-      <p class="aka">Statisticians call it the standard error</p>
-      <p class="short">How much a percentage would move by luck alone if the same games were played again. The more shots (or games) behind a number, the smaller its wobble.</p>
-      <div class="eg"><b>The coin-flip version</b>Flip a fair coin 100 times. You expect 50 heads, but you'll usually land somewhere between about 45 and 55. That ±5 is the chance wobble. About 3 times in 4 you'll land in that range. Getting 60 or more heads (twice the wobble) happens only about 1 time in 35. Getting 70 or more (four times) happens about 4 times in 100,000: essentially never by luck.</div>
+      <h2>Real or luck? How we tell</h2>
+      <p class="aka">Statisticians call the yardstick the standard error</p>
+      <p class="short">Every percentage bounces around by luck. Every page on this site gives one of three verdicts, depending on how a gap compares with that normal bounce:</p>
+      <p><span class="keyline"><i class="chip" style="background:var(--amber)"></i><strong>Too big to be luck</strong>: more than twice the normal bounce.</span>
+        <span class="keyline"><i class="chip" style="background:var(--edge)"></i><strong>Almost too big to be luck</strong>: at least 1.6 times the normal bounce.</span>
+        <span class="keyline"><i class="chip" style="background:var(--ghost)"></i><strong>Could still be luck</strong>: smaller than that.</span></p>
+      <p>The more shots (or games) behind a number, the smaller its normal bounce, so the same gap can be luck on 40 shots and real on 400.</p>
+      <div class="eg"><b>The coin-flip version</b>Flip a fair coin 100 times. You expect 50 heads, but you'll usually land somewhere between about 45 and 55: that's the normal bounce, 5 heads either way. Getting 60 or more heads happens only about 1 time in 35, so a coin that did that would be too big to be luck. Getting 70 or more happens about 4 times in 100,000.</div>
       <div class="widget" id="coins">
         <div class="btns"><button type="button" data-n="100">Flip 100 coins</button><button type="button" data-n="1000">Flip 1,000 coins</button><button type="button" data-n="reset">Clear</button></div>
         <div class="out" aria-live="polite">Press a button. Each flip adds a dot at the share of heads.</div>
-        <svg id="coin-plot" viewBox="0 0 600 150" role="img" aria-label="Dots showing the share of heads in each set of flips, with the normal chance wobble shaded."></svg>
-        <p class="note"><span style="color:var(--navy);font-weight:600">Teal dot</span>: one set of flips.<br>
-          <span class="amber" style="color:var(--amber);font-weight:600">Orange dot</span>: a rare one, more than twice the wobble from 50%, by pure luck.<br>
-          Shaded: the normal wobble (±1) and twice the wobble (±2) for each number of coins.<br>
-          With 100 coins the wobble is ±5 points; with 1,000 coins it shrinks to about ±1.6.</p>
+        <svg id="coin-plot" viewBox="0 0 600 150" role="img" aria-label="Dots showing the share of heads in each set of flips, with the normal bounce and the luck range shaded."></svg>
+        <p class="note"><span style="color:var(--navy);font-weight:600">Teal dot</span>: one set of flips that could still be luck (all of them are luck here: the coin is fair).<br>
+          <span class="amber" style="color:var(--amber);font-weight:600">Orange dot</span>: a set that looks too big to be luck. It happens about 1 time in 20, even with a fair coin.<br>
+          Darker shading: the normal bounce. Lighter shading: the luck range, twice as wide.<br>
+          With 100 coins the normal bounce is 5 points; with 1,000 coins it shrinks to about 1.6.</p>
       </div>
-      <div class="eg"><b>In basketball</b>On 369 opponent shots against Miami, the share taken at the rim would normally wobble about ±2.3 points. It was 9.5 points below the league average, about four times the wobble, so it's not a fluke. On only 42 midrange shots, though, the wobble is huge (about ±12 points for a 90% range), so a hot opponent midrange percentage over four games means very little.</div>
-      <p>Our rule of thumb: a gap more than <strong>twice</strong> the wobble is "too big to be a fluke." Even then, if you check 30 teams at once, one or two will clear that bar by luck, so an early result is a "watch this," not proof.</p>
+      <div class="eg"><b>In basketball</b>On 369 opponent shots against Miami, the share taken at the rim normally bounces about 2.3 points either way. It was 9.5 points below the league average, about four times that: too big to be luck. On only 42 midrange shots, though, the normal bounce is about 7 points, so a hot opponent midrange percentage over four games could still be luck.</div>
+      <p>One more caution: if you check all 30 teams at once, one or two will look too big to be luck by chance alone. So an early result is a "watch this," not proof.</p>
       <details><summary>The math</summary>
-        <p>For a percentage <span class="f">p</span> based on <span class="f">n</span> tries: wobble = √(p × (1 − p) ÷ n). For 100 coin flips: √(0.5 × 0.5 ÷ 100) = 0.05, or 5 points. Quadruple the tries and the wobble halves.</p>
+        <p>The normal bounce is the standard error. For a percentage <span class="f">p</span> based on <span class="f">n</span> tries: standard error = √(p × (1 − p) ÷ n). For 100 coin flips: √(0.5 × 0.5 ÷ 100) = 0.05, or 5 points. Quadruple the tries and it halves.</p>
         <p>It's related to the standard deviation, which measures how spread out individual results are (one shot is either a make or a miss). The standard error is the standard deviation of an <em>average</em> or <em>percentage</em>: the standard deviation divided by √n.</p>
-        <p>"Twice the wobble" is close to the usual 95% line; 1.645 times the wobble gives a 90% range, which our charts often shade.</p>
+        <p>The verdicts: more than 2 standard errors is "too big to be luck" (close to the usual 95% line); at least 1.6 is "almost too big to be luck"; under 1.6 is "could still be luck". The "luck range" shaded on some charts is ±2 standard errors.</p>
       </details>
     </section>
 
     <section class="entry" id="colors">
       <h2>Orange, light orange, gray</h2>
       <p class="aka">How every chart on this site uses color</p>
-      <p class="short">Color tells you how sure we are, and it means the same thing in every story.</p>
-      <p><span class="keyline"><i class="chip" style="background:var(--amber)"></i><strong>Orange</strong>: the real signal. A change or gap bigger than normal chance wobble.</span>
-        <span class="keyline"><i class="chip" style="background:var(--edge)"></i><strong>Light orange</strong>: at the edge. At least 80% of the way to that bar: worth watching, not yet proven.</span>
-        <span class="keyline"><i class="chip" style="background:var(--ghost)"></i><strong>Gray</strong>: noise. Within what luck alone could produce.</span></p>
+      <p class="short">Color tells you how sure we are, and it means the same thing in every story: the three verdicts in <a href="#chance-wobble">Real or luck?</a></p>
+      <p><span class="keyline"><i class="chip" style="background:var(--amber)"></i><strong>Orange</strong>: too big to be luck.</span>
+        <span class="keyline"><i class="chip" style="background:var(--edge)"></i><strong>Light orange</strong>: almost too big to be luck. Worth watching, not yet proven.</span>
+        <span class="keyline"><i class="chip" style="background:var(--ghost)"></i><strong>Gray</strong>: could still be luck.</span></p>
       <p>Other colors (like teal) are for comparison: last season, the league, another team. Every chart says what its colors mean underneath.</p>
     </section>
 
@@ -183,10 +192,25 @@
       <details><summary>The math</summary><p>Pace = 48 × possessions ÷ game minutes, from totals. Possessions are estimated from the box score (shot attempts + 0.44 × free-throw attempts − offensive rebounds + turnovers), averaged over the two teams in a game.</p></details>
     </section>
 
+    <section class="entry" id="ratings">
+      <h2>Offensive and defensive rating</h2>
+      <p class="aka">ORtg and DRtg</p>
+      <p class="short">How many points a team scores (offensive rating) or allows (defensive rating) every 100 trips down the floor.</p>
+      <div class="eg"><b>In basketball</b>Counting per 100 trips takes speed out of it: a fast team scores more points a game without being any better. In 2025-26 the average NBA team scored about 115 points per 100 trips. The Denver Nuggets had the best offense, about 121. The Oklahoma City Thunder had the best defense, allowing about 107. For defense, lower is better. A team's offensive rating minus its defensive rating is its <a href="#net-rating">net rating</a>.</div>
+      <details><summary>The math</summary><p>Offensive rating = 100 × points ÷ possessions. Defensive rating = 100 × points allowed ÷ possessions. Both come from season totals, not averages of game numbers. Possessions are estimated from the box score (see <a href="#per-36">per 100 possessions</a>). A player's offensive or defensive rating in a box score counts only the minutes he was on the floor, so it depends on his teammates too.</p></details>
+    </section>
+
     <section class="entry" id="net-rating">
       <h2>Net rating</h2>
       <p class="short">How many more points a team scores than it allows per 100 possessions. Zero is exactly average.</p>
       <div class="eg"><b>In basketball</b>+5 means a team outscores opponents by 5 every 100 trips down the floor, a solid playoff team. Across the 2025-26 season, each point of net rating was worth about 2.2 wins over 82 games. A player's "on-court" net rating is the same idea, counting only the minutes he played; it's noisy, because it depends on his teammates and opponents too.</div>
+    </section>
+
+    <section class="entry" id="four-factors">
+      <h2>The four factors</h2>
+      <p class="short">The four things that decide most basketball games: shooting, turnovers, offensive rebounds and free throws.</p>
+      <div class="eg"><b>In basketball</b>Every trip down the floor ends in one of a few ways. A team that shoots better, loses the ball less, grabs back more of its own misses and gets to the free-throw line more will usually win. Dean Oliver, an early basketball analyst, named them in the 2000s. They aren't equal. Across every 2025-26 game, a 1-point edge in shooting was worth about 1.5 points per 100 trips. A 1-point edge in turnover rate was worth about 1.2, in offensive rebounding about 0.6, and in free-throw rate about 0.1. That's why our game pages most often say shooting decided a game.</div>
+      <details><summary>The math</summary><p><strong>Shooting</strong>: <a href="#efg">effective field-goal percentage</a> (eFG%). <strong>Turnovers</strong>: turnover rate (TOV%), turnovers ÷ (shot attempts + 0.44 × free-throw attempts + turnovers), the share of plays that end with losing the ball. <strong>Offensive rebounds</strong>: offensive rebound rate (ORB%), offensive rebounds ÷ (offensive rebounds + the opponent's defensive rebounds). <strong>Free throws</strong>: free-throw rate (FTr), free-throw attempts ÷ shot attempts. Each has a defensive version: the same numbers for the opponent. The points each gap is worth come from a regression of every 2025-26 team-game's net rating gap on its four factor gaps (it explains 92% of the differences).</p></details>
     </section>
 
     <section class="entry" id="efg">
@@ -246,11 +270,35 @@
       <div class="eg"><b>In basketball</b>With five players on the floor, about 20% is average. Stars who run the offense sit around 28–35%. Usage tells you how big a player's role is, not how well he plays it.</div>
     </section>
 
+    <section class="entry" id="rates">
+      <h2>Assist, turnover, rebound, steal and block rates</h2>
+      <p class="aka">AST%, TOV%, ORB%, DRB%, STL%, BLK%</p>
+      <p class="short">A player's share of what happened while he was on the floor, so players with big and small minutes can be compared.</p>
+      <div class="eg"><b>In basketball</b><strong>Assist rate</strong>: the share of his teammates' baskets he set up while he was on the floor. A typical rotation player sits around 13%; Nikola Jokić was at about 50% in 2025-26. <strong>Rebound rates</strong>: the share of missed shots he grabbed, at his own end (offensive) or the other (defensive). <strong>Turnover rate</strong>: turnovers out of every 100 of his own plays; lower is better, and about 12 is typical. <strong>Steal and block rates</strong>: steals per 100 of the other team's trips, and blocks per 100 of its shots. Victor Wembanyama blocked about 6 of every 100 shots in 2025-26; a typical player blocks about 1.</div>
+      <details><summary>The math</summary><p>The formulas are Basketball Reference's, from season totals. Assist rate = 100 × assists ÷ (the team's made shots while he was on the floor − his own made shots), with "while he was on the floor" estimated from his share of the team's minutes. Rebound rate = 100 × rebounds × (team minutes ÷ 5) ÷ (his minutes × available rebounds). Turnover rate = 100 × turnovers ÷ (shot attempts + 0.44 × free-throw attempts + turnovers). Steal rate = 100 × steals × (team minutes ÷ 5) ÷ (his minutes × opponent possessions). Block rate divides by all of the opponent's shot attempts; Basketball Reference uses only their two-point attempts, so its block rates run higher. "Typical" means the middle of last season's regulars (12+ minutes a game in 20+ games).</p></details>
+    </section>
+
+    <section class="entry" id="all-in-one">
+      <h2>PER, PIE and Game Score</h2>
+      <p class="aka">All-in-one ratings</p>
+      <p class="short">Single numbers that try to sum up a player's box score: everything he scored, rebounded, passed and gave away.</p>
+      <div class="eg"><b>In basketball</b><strong>PER</strong> (player efficiency rating), made by John Hollinger, is set so the league average is 15. Around 20 is an All-Star-level season, and 30 or more is rare, an MVP-level one; Giannis Antetokounmpo led 2025-26 regulars at about 33. <strong>PIE</strong> (player impact estimate) is the NBA's own: roughly his share of everything that happened in the games he played. About 10% is average with ten players on the floor, and Nikola Jokić led at about 21%. <strong>Game Score</strong>, also Hollinger's, does the same for one game, on the scale of points: about 10 is a solid night and 20 or more a big one. All three come from the box score, so they barely see defense beyond steals and blocks.</div>
+      <details><summary>The math</summary><p>PER adds up a player's box-score events with weights, per minute, adjusts for his team's pace, and rescales so the league averages 15. PIE = a weighted count of his points, made shots, rebounds, assists, steals and blocks, minus missed shots, fouls and turnovers, as a share of the same count for both teams in his games (the NBA publishes it; we use its number). Game Score = points + 0.4 × made shots − 0.7 × shot attempts − 0.4 × missed free throws + 0.7 × offensive rebounds + 0.3 × defensive rebounds + steals + 0.7 × assists + 0.7 × blocks − 0.4 × fouls − turnovers.</p></details>
+    </section>
+
+    <section class="entry" id="on-pace">
+      <h2>"On pace for" wins</h2>
+      <p class="aka">Expected wins</p>
+      <p class="short">The number of wins a team's point margin usually brings over an 82-game season.</p>
+      <div class="eg"><b>In basketball</b>Close games can swing on a bounce or two, so a team's record can run ahead of or behind how well it has actually played. Its points scored and allowed tell you more. In 2025-26 the Los Angeles Lakers won 53 games with the point margin of a 45-win team, and the Charlotte Hornets won 44 with the margin of a 53-win team. Across the last five seasons, this way of counting misses a team's final win total by about 3 wins.</div>
+      <details><summary>The math</summary><p>Expected wins = 82 × points scored<sup>14</sup> ÷ (points scored<sup>14</sup> + points allowed<sup>14</sup>), from season totals. This is Bill James's "Pythagorean" formula from baseball; the power of 14 fits NBA seasons from 2021-22 to 2025-26 best.</p></details>
+    </section>
+
     <section class="entry" id="regression">
       <h2>Regression</h2>
       <p class="short">A way to compare things while holding something else steady.</p>
       <div class="eg"><b>In basketball</b>Older rookies tend to be drafted later. To ask whether age itself matters, we compared rookies taken at similar draft spots, so "older" doesn't just mean "picked later." A regression does that comparison for every draft spot at once.</div>
-      <details><summary>The math</summary><p>Our stories use ordinary least squares: it finds the straight-line relationship between, say, a rookie's growth and his age, after accounting for draft position. Each estimate comes with its own chance wobble.</p></details>
+      <details><summary>The math</summary><p>Our stories use ordinary least squares: it finds the straight-line relationship between, say, a rookie's growth and his age, after accounting for draft position. Each estimate comes with its own standard error (see <a href="#chance-wobble">Real or luck?</a>).</p></details>
     </section>
   </article>
 </main>
@@ -277,7 +325,7 @@
       el("rect", { x: x(50 - 2 * wob), y: cy - 20, width: x(50 + 2 * wob) - x(50 - 2 * wob), height: 40, rx: 4, fill: css("--funnel"), opacity: 0.55 }, plot);
       el("rect", { x: x(50 - wob), y: cy - 20, width: x(50 + wob) - x(50 - wob), height: 40, rx: 4, fill: css("--funnel") }, plot);
       el("line", { x1: x(50), x2: x(50), y1: cy - 22, y2: cy + 22, stroke: css("--ink-3"), "stroke-dasharray": "3 3" }, plot);
-      el("text", { x: 30, y: cy - 24 }, plot, n.toLocaleString() + " coins · wobble ±" + wob.toFixed(1));
+      el("text", { x: 30, y: cy - 24 }, plot, n.toLocaleString() + " coins · normal bounce ±" + wob.toFixed(1));
       var seen = {};
       results[n].forEach(function (p) {
         var k = Math.round(p * 2) / 2; seen[k] = (seen[k] || 0) + 1;
@@ -294,7 +342,7 @@
       if (n === "reset") { results = { 100: [], 1000: [] }; out.innerHTML = "Cleared. Press a button to flip again."; drawCoins(); return; }
       n = +n; var h = flip(n), p = 100 * h / n, wob = 100 * Math.sqrt(0.25 / n), times = Math.abs(p - 50) / wob;
       results[n].push(p);
-      out.innerHTML = "<b>" + h.toLocaleString() + " heads</b> in " + n.toLocaleString() + " flips (" + p.toFixed(1) + "%): " + (p - 50 >= 0 ? "+" : "−") + Math.abs(p - 50).toFixed(1) + " points from 50%, " + times.toFixed(1) + "× the wobble." + (times > 2 ? " A rare one: more than twice the wobble, by pure luck." : "");
+      out.innerHTML = "<b>" + h.toLocaleString() + " heads</b> in " + n.toLocaleString() + " flips (" + p.toFixed(1) + "%): " + (p - 50 >= 0 ? "+" : "−") + Math.abs(p - 50).toFixed(1) + " points from 50%. " + (times > 2 ? "That looks too big to be luck, yet the coin is fair: it happens about 1 time in 20." : times >= 1.6 ? "Almost too big to be luck, by pure luck." : "Could still be luck, and it is.");
       drawCoins();
     });
   });
