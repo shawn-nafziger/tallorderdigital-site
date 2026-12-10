@@ -159,11 +159,17 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 <main class="wrap" id="top">
 <p class="crumb"><a href="../">Stats workbench</a> · Compare players</p>
 <h1>Compare players</h1>
-<p class="lede">Hover over (or tap) ⓘ beside any metric for what it's good for and what to watch out for. Up to five player-seasons, from any seasons. Each number has its percentile among that season's regulars, so strengths and weaknesses stand out. Tick several metrics and chart them together, or use <b>Chart</b> on any one row.</p>
+<p class="lede">Hover over (or tap) ⓘ beside any metric for what it's good for and what to watch out for. Up to five player-seasons, from any seasons. Each number has its percentile among that season's regulars, or only players in a similar role (<b>Compare against</b>), so strengths and weaknesses stand out. Tick several metrics and chart them together, or use <b>Chart</b> on any one row.</p>
 <section class="card">
   <div class="controls" style="position:relative">
     <label class="ctl"><span>Season</span><select id="season"></select></label>
     <label class="ctl" style="position:relative"><span>Add a player</span><input type="search" id="find" placeholder="Type a name" autocomplete="off"><div class="sugg" id="sugg" hidden></div></label>
+    <label class="ctl"><span>Compare against</span><select id="vs">
+      <option value="">All regulars</option>
+      <option value="usg">Same size of job (usage)</option>
+      <option value="min">Same minutes</option>
+      <option value="pos" disabled>Same position (no position data yet)</option>
+    </select></label>
     <button type="button" class="btn" id="clear">Clear all</button>
   </div>
   <div class="picks" id="picks"></div>
@@ -171,7 +177,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 </section>
 <section class="card" id="charts" hidden>
   <div class="charts-head"><h2>Your charts</h2><button type="button" class="btn small" id="hidecharts">Hide charts</button></div>
-  <p class="note">One chart per ticked metric, your picks in the order you added them.<br>Dashed line on each bar: the middle regular (median) in that player's season.</p>
+  <p class="note">One chart per ticked metric, your picks in the order you added them.<br>Dashed line on each bar: the middle player (median) of that player's comparison group: all regulars that season, or his similar-role group.</p>
   <div class="minis" id="minis"></div>
 </section>
 <section class="card" id="out" hidden>
@@ -184,7 +190,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   <p class="note">Tick the metrics you want, then <b>Chart ticked metrics</b> to get one chart each.</p>
   <div class="chips">
     <button type="button" class="chip" id="quad">Usage vs true shooting, every regular</button>
-    <span class="note" style="align-self:center">Percentiles: better than N% of that season's regulars (12+ minutes a game, 20+ games; this season: a quarter of the team's games). For TOV%, lower is better. ▲ = top fifth (a likely strength), ▼ = bottom fifth (a likely weakness). Usage and 3PA rate describe a role or style, so they say "higher than N%" with no arrows.</span>
+    <span class="note" style="align-self:center">Percentiles: better than N% of that season's regulars (12+ minutes a game, 20+ games; this season: a quarter of the team's games). For TOV%, lower is better. ▲ = top fifth (a likely strength), ▼ = bottom fifth (a likely weakness). Usage and 3PA rate describe a role or style, so they say "higher than N%" with no arrows.<br><b>Compare against</b> a similar role: usage tiers are lead option (28%+ estimated usage), primary scorer (22–28%), secondary (17–22%) and role player (under 17%); minutes are starters (28+ a game), rotation (20–28) and bench (under 20); positions are NBA.com's guard, forward and center (the first one listed, for his whole career). The metric that sets the group gets no percentile. A group with fewer than 25 regulars that season falls back to all regulars (lead options to everyone at 22%+ first), and the line under the player's name says so.</span>
   </div>
   <div class="tbl-wrap"><table class="st" id="cmp"></table></div>
 </section>
@@ -223,23 +229,54 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   }
   const find = (p) => data[p.season].rows.find(r => r.name === p.name && r.team === p.team);
 
+  // ---------- similar-role groups (Shawn, Dec 10) ----------
+  let vs = ["usg", "min", "pos"].includes(q.vs) ? q.vs : "";
+  const MIN_GROUP = 25;
+  const USG = [[28, "lead options"], [22, "primary scorers"], [17, "secondary scorers"], [-1, "role players"]];
+  const usgTier = u => u == null ? null : USG.find(([lo]) => u >= lo)[1];
+  const minTier = m => m >= 28 ? "starters" : m >= 20 ? "rotation players" : "bench players";
+  const POS = { G: "guards", F: "forwards", C: "centers" };
+  const posOf = r => r.pos ? POS[String(r.pos)[0]] || null : null;
+  const DEFINING = { usg: new Set(["usg", "usg_est"]), min: new Set(["mpg", "min"]), pos: new Set() };
+  const hasPos = s => data[s] && data[s].rows.some(r => r.pos);
+  /** The comparison group for one pick: { list, label, note, defining }. */
+  function group(p) {
+    const r = find(p), all = data[p.season].reg.list, every = { list: all, label: "regulars", note: "vs all regulars", defining: new Set() };
+    if (!vs) return every;
+    const key = vs === "usg" ? usgTier(r.usg_est) : vs === "min" ? minTier(r.mpg) : posOf(r);
+    if (!key) return { ...every, note: vs === "pos" ? "no position listed: vs all regulars" : "vs all regulars" };
+    const of = x => vs === "usg" ? usgTier(x.usg_est) : vs === "min" ? minTier(x.mpg) : posOf(x);
+    let list = all.filter(x => of(x) === key), label = key;
+    if (list.length < MIN_GROUP && vs === "usg" && key === "lead options") {
+      list = all.filter(x => x.usg_est != null && x.usg_est >= 22); label = "players at 22%+ usage";
+    }
+    if (list.length < MIN_GROUP) return { ...every, note: `only ${list.length} ${key} that season: vs all regulars` };
+    return { list, label, note: `vs ${list.length} ${label}`, defining: DEFINING[vs] };
+  }
+  const pcFor = (p, c, v) => { const g = group(p); return g.defining.has(c.k) ? null : ST.percentile(g.list, c, v); };
+
   async function render() {
     const picks = ST.picks.all();
     for (const p of picks) await season(p.season);
     const ok = picks.filter(p => find(p));
-    ST.setQs({ p: ok.map(p => [p.season, p.name, p.team].join("|")).join(";"), m: chartsOn ? [...sel].join(",") : "" });
+    ST.setQs({ p: ok.map(p => [p.season, p.name, p.team].join("|")).join(";"), m: chartsOn ? [...sel].join(",") : "", vs });
     $("#picks").innerHTML = ok.length ? ok.map((p, i) => `<span class="pick">${ST.esc(p.name)} <span class="note">${ST.esc(find(p).teamLabel)} · ${p.season}</span><button type="button" data-rm="${i}" aria-label="Remove ${ST.esc(p.name)}">×</button></span>`).join("")
       : `<span class="note">No players yet. Pick a season, then type a name. You can also tick + on the Player season stats page.</span>`;
     $("#share").textContent = ok.length ? "This page's address keeps your picks, so you can bookmark it." : "";
     $("#out").hidden = !ok.length;
     if (!ok.length) { $("#charts").hidden = true; return; }
-    const head = `<tr><th class="l">Metric</th>${ok.map(p => `<th>${ST.esc(p.name)}<br><span class="note">${ST.esc(find(p).teamLabel)} · ${p.season}</span></th>`).join("")}<th></th></tr>`;
+    const posOk = ok.some(p => hasPos(p.season));
+    $("#vs").querySelector('[value="pos"]').disabled = !posOk;
+    $("#vs").querySelector('[value="pos"]').textContent = posOk ? "Same position" : "Same position (no position data yet)";
+    if (vs === "pos" && !posOk) vs = "";
+    $("#vs").value = vs;
+    const head = `<tr><th class="l">Metric</th>${ok.map(p => `<th>${ST.esc(p.name)}<br><span class="note">${ST.esc(find(p).teamLabel)} · ${p.season}</span>${vs ? `<br><span class="note vs">${ST.esc(group(p).note)}</span>` : ""}</th>`).join("")}<th></th></tr>`;
     let body = "", last = "";
     ST.PCOLS.forEach((c, ci) => {
       if (c.group !== last) { body += `<tr><th class="grp" colspan="${ok.length + 2}">${c.group}</th></tr>`; last = c.group; }
       body += `<tr><td class="l"><label><input type="checkbox" data-m="${c.k}"${sel.has(c.k) ? " checked" : ""}>${ST.esc(c.label)}</label>${c.good || c.tip ? ` <button type="button" class="info" data-note="${ST.noteId(c)}" aria-label="About ${ST.esc(c.label)}: ${ST.esc(ST.noteText(c))}">ⓘ</button>` : ""}</td>${ok.map(p => {
-        const r = find(p), v = r[c.k], pc = ST.percentile(data[p.season].reg.list, c, v);
-        return `<td>${ST.fmt(c, v)}${c.group !== "Basics" ? pctText(c, pc, true) : ""}</td>`; }).join("")}
+        const r = find(p), v = r[c.k], pc = pcFor(p, c, v);
+        return `<td>${ST.fmt(c, v)}${c.group !== "Basics" ? pctText(c, pc, true, group(p).label) : ""}</td>`; }).join("")}
         <td><button type="button" class="btn small" data-ch="${ci}">Chart</button></td></tr>`;
     });
     $("#cmp").innerHTML = `<thead>${head}</thead><tbody>${body}</tbody>`;
@@ -248,12 +285,12 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   }
 
   /** "better than 83%" (▲/▼ for the top and bottom fifth), or "higher than 83%" for role and style metrics. */
-  function pctText(c, pc, html) {
+  function pctText(c, pc, html, of = "regulars") {
     if (pc == null) return "";
-    if (c.style) return html ? `<span class="p">higher than ${pc}%</span>` : `higher than ${pc}% of regulars`;
+    if (c.style) return html ? `<span class="p">higher than ${pc}%</span>` : `higher than ${pc}% of ${of}`;
     const cls = pc >= 80 ? "top" : pc <= 20 ? "low" : "";
     const t = `${cls === "top" ? "▲ " : cls === "low" ? "▼ " : ""}better than ${pc}%`;
-    return html ? `<span class="p ${cls}">${t}</span>` : `${t} of regulars`;
+    return html ? `<span class="p ${cls}">${t}</span>` : `${t} of ${of}`;
   }
   function tickState() {
     $("#chartsel").disabled = !sel.size;
@@ -266,8 +303,8 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     $("#charts").hidden = !(chartsOn && cols.length && ok.length);
     if ($("#charts").hidden) return;
     $("#minis").innerHTML = cols.map(c => {
-      const its = ok.map(p => { const r = find(p); return { p, r, v: r[c.k], med: ST.median(data[p.season].reg.list, c.k),
-        pc: ST.percentile(data[p.season].reg.list, c, r[c.k]) }; });
+      const its = ok.map(p => { const r = find(p), g = group(p); return { p, r, v: r[c.k], med: ST.median(g.list, c.k), of: g.label,
+        pc: pcFor(p, c, r[c.k]) }; });
       const vals = its.flatMap(it => [it.v, it.med]).filter(v => v != null);
       const lo = Math.min(0, ...vals), hi = Math.max(0, ...vals), span = (hi - lo) || 1, x = v => 100 * (v - lo) / span;
       const rows = its.map(it => {
@@ -275,7 +312,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
         if (it.v == null) return `<div class="mrow">${who("not for this season")}<span class="track"></span><span class="val">–</span></div>`;
         const a = Math.min(x(0), x(it.v)), w = Math.abs(x(it.v) - x(0));
         const ref = it.med != null ? `<span class="ref" style="left:${x(it.med)}%" title="${it.p.season} middle regular: ${ST.fmt(c, it.med)}"></span>` : "";
-        return `<div class="mrow">${who(c.group !== "Basics" && it.pc != null ? pctText(c, it.pc, false).replace(" of regulars", "") : "")}
+        return `<div class="mrow">${who(c.group !== "Basics" && it.pc != null ? pctText(c, it.pc, false, it.of) : "")}
           <span class="track"><span class="fill" style="left:${a}%;width:${Math.max(.5, w)}%"></span>${lo < 0 ? `<span class="neg" style="left:${x(0)}%"></span>` : ""}${ref}</span>
           <span class="val">${ST.fmt(c, it.v)}</span></div>`;
       }).join("");
@@ -288,8 +325,8 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     ST.columnMenu(document.querySelector(`[data-ch="${ST.PCOLS.indexOf(c)}"]`), c, [
       ["Your picks side by side", () => ST.chart({ col: c, keepOrder: "Your picks, in order",
         items: ok.map(p => ({ label: p.name, sub: `${find(p).teamLabel} · ${p.season}`, r: find(p),
-          refs: [{ v: ST.median(data[p.season].reg.list, c.k), label: `${p.season} middle regular` }] })),
-        legend: ["Dashed line on each bar: the middle regular (median) in that player's season."], note: "Your compare picks" })],
+          refs: [{ v: ST.median(group(p).list, c.k), label: `${p.season} middle of ${group(p).label}` }] })),
+        legend: ["Dashed line on each bar: the middle player (median) of that player's comparison group (all regulars that season, or his similar-role group)."], note: "Your compare picks" })],
       ["Your picks among every regular", () => allRegulars(c)],
     ]);
   }
@@ -336,13 +373,14 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   $("#untick").onclick = () => { sel.clear(); chartsOn = false; render(); };
   $("#hidecharts").onclick = () => { chartsOn = false; render(); };
   $("#pdf").onclick = ST.printPage;
+  $("#vs").onchange = () => { vs = $("#vs").value; render(); };
   // CSV: one row per metric; for each pick, the value and its percentile among that season's regulars.
   $("#csv").onclick = () => {
     const ok = ST.picks.all().filter(p => find(p));
     const head = ["Metric"].concat(...ok.map(p => { const n = `${p.name} (${find(p).teamLabel}, ${p.season})`; return [n, `${n} percentile`]; }));
     const rows = ST.PCOLS.map(c => [c.label].concat(...ok.map(p => {
-      const r = find(p), pc = c.group === "Basics" ? null : ST.percentile(data[p.season].reg.list, c, r[c.k]);
-      return [r[c.k] ?? "", pc == null ? "" : `${c.style ? "higher" : "better"} than ${pc}%`]; })));
+      const r = find(p), pc = c.group === "Basics" ? null : pcFor(p, c, r[c.k]);
+      return [r[c.k] ?? "", pc == null ? "" : `${c.style ? "higher" : "better"} than ${pc}% of ${group(p).label}`]; })));
     ST.downloadCsv(ST.csvName(), head, rows);
   };
   $("#quad").onclick = () => allRegulars(ST.PCOLS.find(c => c.k === "ts"), "usg_est");
