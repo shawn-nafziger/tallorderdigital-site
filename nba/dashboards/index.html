@@ -29,14 +29,14 @@
 <style>
 /* Dashboards index: one card per dashboard, no chart preview (the dashboards change every day). */
 .dash { display: grid; gap: 10px; padding: 24px 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
-.dash:hover h2 { color: var(--amber); }
+.dash:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .dash .dek { color: var(--ink-2); max-width: 34em; }
 .dash .meta { font: 400 12px/1.4 var(--font-data); color: var(--ink-3); }
-.dash .go { font: 500 12px/1 var(--font-data); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); margin-top: 4px; }
-.dash:hover .go { color: var(--amber); }
-.crumb { font: 500 12px/1 var(--font-data); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 22px; }
+.dash .go { font: 600 15px/1 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; margin-top: 4px; }
+.dash:hover .go { text-decoration-thickness: 2px; }
+.crumb { font: 500 15px/1 var(--font-body); letter-spacing: 0; text-transform: none; margin-bottom: 18px; }
 .crumb a { color: var(--ink-2); text-decoration: none; display: inline-block; padding: 10px 0; margin: -10px 0; }
-.crumb a:hover { color: var(--amber); }
+.crumb a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 .note { color: var(--ink-3); font-size: 15px; max-width: 34em; }
 </style>
 <script src="../../assets/theme.js" defer></script>
