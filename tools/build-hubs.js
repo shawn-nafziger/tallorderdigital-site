@@ -174,7 +174,8 @@ for (const page of PAGES) {
   const tDate = (text(tk[2].match(/<p class="kicker">([\s\S]*?)<\/p>/)[1]).match(/[A-Z][a-z]{2} \d{1,2}, \d{4}/) || [""])[0];
   const tTitle = text(tk[2].match(/<h2>([\s\S]*?)<\/h2>/)[1]);
   const tDek = text((tk[2].match(/<p class="dek">([\s\S]*?)<\/p>/) || [])[1] || "");
-  // The two boxes sit side by side near the top of the page (Nov 8, 2026), so neither is buried under the story list.
+  // The two boxes sit side by side near the top of the page (Nov 8, 2026), so neither is buried under the story list; Dashboards on the
+  // left since Dec 11, 2026 (Shawn).
   const take = `    <aside class="box" aria-labelledby="lt-h">\n      <p class="kicker" id="lt-h">Latest Tall Take · ${tDate}</p>\n` +
     `      <a class="box-title" href="takes/${tk[1]}">${tTitle}</a>\n` + (tDek ? `      <p class="dek">${tDek}</p>\n` : "") +
     `      <a class="more-link" href="takes/">All Tall Takes →</a>\n    </aside>`;
@@ -185,7 +186,9 @@ for (const page of PAGES) {
     href: path.posix.normalize("dashboards/" + m[1]), k: text(m[2].match(/<p class="kicker">([\s\S]*?)<\/p>/)[1]).split(" · ")[0], t: text(m[2].match(/<h2>([\s\S]*?)<\/h2>/)[1]) }));
   if (!items.length) throw new Error("nba/dashboards/index.html: no dashboard cards");
   const body = `    <aside class="box" aria-labelledby="dash-h">\n      <p class="kicker" id="dash-h">Dashboards · updated every morning</p>\n` +
-    mini(items, "      ").replace('<ul class="mini">', '<ul class="mini tight">') + `\n      <a class="more-link" href="dashboards/">All NBA dashboards →</a>\n    </aside>`;
+    // Names only, no labels (Shawn, Dec 11, 2026: "if we're going to have a description, let's make it descriptive", and space matters
+    // more). The order is the cards' order on nba/dashboards/: last night, the league, teams, then players.
+    `      <ul class="mini tight">\n` + items.map((x) => `        <li><a href="${x.href}"><span class="t">${x.t}</span></a></li>`).join("\n") + `\n      </ul>` + `\n      <a class="more-link" href="dashboards/">All NBA dashboards →</a>\n    </aside>`;
   out[f] = fill(h, "dashboards", body, "    ");
 }
 
