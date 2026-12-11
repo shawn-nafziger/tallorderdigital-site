@@ -6,7 +6,11 @@
    Dec 2, 2026: --ghost (gray, noise) and --edge (light orange, "at the edge") made stronger, because
    since Nov 30 every chart sits on a card, where the old values were about 1.65:1 and hard to see.
    Now: dark gray 3.2:1 and light orange 3.6:1 on the dark card; light gray 2.45:1 and light orange
-   2.2:1 on the white card. */
+   2.2:1 on the white card.
+   Dec 11, 2026: dark --rule raised from #1e3a44 to #26505e. The old value was 1.06:1 on the dark card,
+   so chart baselines and gridlines vanished, and card borders were 1.37:1 against the page. Now 1.45:1
+   on the card (gridlines) and 1.9:1 against the page (card borders). New --axis for chart baselines
+   and axes, a step stronger than gridlines: 3.7:1 on the white card, 2.7:1 on the dark card. */
 :root {
   --bg: #f3f4ef;
   --surface: #ffffff;
@@ -14,6 +18,7 @@
   --ink-2: #4a403a;
   --ink-3: #6e645d;
   --rule: #dddad3;
+  --axis: #8c857c;
   --ghost: #aaa59c;
   --navy: #0a3746;
   --amber: #b36000;
@@ -35,7 +40,8 @@
     --ink: #f3f4ef;
     --ink-2: #dddad3;
     --ink-3: #9fb1b8;
-    --rule: #1e3a44;
+    --rule: #26505e;
+    --axis: #557885;
     --ghost: #64848f;
     --navy: #7fc4d6;
     --amber: #f99a2b;
@@ -57,7 +63,8 @@
   --ink: #f3f4ef;
   --ink-2: #dddad3;
   --ink-3: #9fb1b8;
-  --rule: #1e3a44;
+  --rule: #26505e;
+  --axis: #557885;
   --ghost: #64848f;
   --navy: #7fc4d6;
   --amber: #f99a2b;

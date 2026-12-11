@@ -2,7 +2,7 @@
 
 *The shared design rules for everything Tall Order Digital publishes: the website, weather and NBA stories, the live weather page, and Power BI dashboards. Read it before designing any page, chart, story or Power BI visual. Adopted October 29, 2026. Owner: Shawn Nafziger.*
 
-***Master copy: this file, `docs/design-system-and-dataviz-playbook.md` in the `tallorderdigital-site` repo.** Changes arrive as pull requests like any other site change. The Claude Projects "Tall Order Digital", "Weather intelligence" and "NBA analytics" may hold reference copies; if a copy disagrees with this file, this file wins. Last updated December 2, 2026 (the three luck verdicts, §1 color rule 1).*
+***Master copy: this file, `docs/design-system-and-dataviz-playbook.md` in the `tallorderdigital-site` repo.** Changes arrive as pull requests like any other site change. The Claude Projects "Tall Order Digital", "Weather intelligence" and "NBA analytics" may hold reference copies; if a copy disagrees with this file, this file wins. Last updated December 11, 2026 (dark `--rule` raised and `--axis` added, §1 tokens by role).*
 
 ---
 
@@ -55,7 +55,8 @@ Shawn's palette (12 swatches, adopted Oct 29, 2026; Sky added the same day) is t
 | Primary text | Ink `#201914` (15.7:1) | Paper `#F3F4EF` (15:1) | |
 | Secondary text | Bark `#4A403A` (9.1:1) | Stone `#DDDAD3` (11.9:1) | |
 | Small labels (axes, captions, meta) | `#6E645D`† | `#9FB1B8`† | 4.5:1 or better on the page background |
-| Rules, gridlines, borders | Stone `#DDDAD3` | `#1E3A44`† | Recessive |
+| Rules, gridlines, borders | Stone `#DDDAD3` | `#26505E`† | Recessive. Dark changed Dec 11, 2026 from `#1E3A44`, which was 1.06:1 on the dark card, so gridlines and baselines vanished. Now 1.45:1 on the card and 1.9:1 against the page, so card edges show |
+| **Axis** (chart baselines, zero lines, axes) | `#8C857C`† (3.7:1 on white) | `#557885`† (2.7:1 on the card) | Added Dec 11, 2026. A step stronger than gridlines, quieter than noise marks. Checked on the card |
 | **Signal** (the one thing that matters) | **Burnt `#B36000`** | **Orange `#F99A2B`** | Orange is too light on Paper for text or thin marks (1.96:1); Burnt carries the signal in light mode |
 | **At the edge** | `#D9A46D`† (2.2:1 on white) | `#B47C40`† (3.6:1 on the card) | A tint of Burnt / Orange, weaker than the signal (changed from Orange on Oct 29, 2026; made stronger Dec 2, 2026, from Peach `#E3B88A` / `#8F6230`) |
 | **Noise** (ordinary marks) | `#AAA59C`† (2.45:1 on white) | `#64848F`† (3.2:1 on the card) | Visible but quiet. Made stronger Dec 2, 2026 (from `#CDC9C1` / `#3A5762`, about 1.65:1): since Nov 30 every chart sits on a card, where the old gray nearly vanished. Checked on the card, not the page |
@@ -136,7 +137,7 @@ What the checks found (Nov 2, 2026; OKLab ΔE×100, worst of normal vision and t
 
 ### Website tokens (as live)
 
-The site's CSS names these roles as: `--amber` signal, `--edge` at the edge, `--ghost` noise, `--navy` comparison, `--funnel` bands, `--ink` / `--ink-2` / `--ink-3` text, `--rule` gridlines, `--logo-*` logo bars. **They live in one file, `assets/colors.css`, and every page takes them from it (Dec 2, 2026).** Site pages get it through `site.css`; stories, dashboards and data pages link it (written by `tools/apply-colors.py`). Never copy these tokens into a page or template: change a color in `assets/colors.css` and every page follows as soon as the change is merged. The **Check colors** workflow fails any pull request with a page that carries its own copy. Pages with their own palette on purpose (Phoenix After Dark, the showpieces) are listed in the tool and keep their own colors.
+The site's CSS names these roles as: `--amber` signal, `--edge` at the edge, `--ghost` noise, `--navy` comparison, `--funnel` bands, `--ink` / `--ink-2` / `--ink-3` text, `--rule` gridlines, `--axis` chart baselines and axes, `--logo-*` logo bars. **They live in one file, `assets/colors.css`, and every page takes them from it (Dec 2, 2026).** Site pages get it through `site.css`; stories, dashboards and data pages link it (written by `tools/apply-colors.py`). Never copy these tokens into a page or template: change a color in `assets/colors.css` and every page follows as soon as the change is merged. The **Check colors** workflow fails any pull request with a page that carries its own copy. Pages with their own palette on purpose (Phoenix After Dark, the showpieces) are listed in the tool and keep their own colors.
 
 ### Rollout
 
