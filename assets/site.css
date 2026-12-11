@@ -78,6 +78,8 @@ h2 { font-size: clamp(24px, 4.2vw, 34px); }
 
 .prose { display: grid; gap: 16px; max-width: 640px; }
 .prose h2 { margin-top: 8px; }
+/* Date line under a page's summary (trivia pages, true shooting; Dec 11, 2026): small and quiet, like a story's date line. */
+.prose > .meta { font: 400 14px/1.5 var(--font-body); color: var(--ink-3); margin-top: -4px; }
 
 /* Home hero: the full logo, large */
 .hero-logo { display: flex; align-items: center; gap: calc(var(--m) * .24); --m: clamp(64px, 19vw, 168px); margin: 0; }
