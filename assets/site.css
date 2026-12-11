@@ -72,28 +72,12 @@ h2 { font-size: clamp(24px, 4.2vw, 34px); }
 @media (max-width: 680px) { .topic-filter button { min-height: 44px; } }
 .topic-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-.story { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
-.story:hover h2 { color: var(--amber); }
-.story .dek { color: var(--ink-2); margin-top: 12px; max-width: 30em; }
-/* Latest Tall Take (home page, Nov 5, 2026; NBA filter only since Nov 7): a compact strip at the top of the story list, shown only while the NBA topic is chosen. Ink text; orange only on hover. */
-.latest-take[hidden] { display: none; }
-.latest-take { margin: 22px 0 6px; display: grid; gap: 6px; padding: 14px 18px; background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--ink); border-radius: 6px; max-width: 680px; }
-.latest-take .kicker { margin: 0; }
-.latest-take .lt-title { font: 700 clamp(24px, 3.6vw, 30px)/1.05 var(--font-display); text-transform: uppercase; color: var(--ink); text-decoration: none; }
-.latest-take .lt-title::after { content: " →"; }
-.latest-take .lt-title:hover { color: var(--amber); }
-.latest-take .lt-dek { font-size: 15px; color: var(--ink-2); margin: 0; }
-.latest-take .lt-dek a { color: var(--ink-2); }
-.latest-take a:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 2px; }
-.story .meta { font: 400 12px/1.4 var(--font-data); color: var(--ink-3); margin-top: 14px; }
-.spark { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 12px; }
 .spark svg { display: block; width: 100%; height: auto; }
 .spark text { font: 400 10px var(--font-data); fill: var(--ink-3); }
 .soon { color: var(--ink-3); font-size: 15px; padding-top: 14px; }
 
 .prose { display: grid; gap: 16px; max-width: 640px; }
 .prose h2 { margin-top: 8px; }
-@media (max-width: 680px) { .story { grid-template-columns: 1fr; } }
 
 /* Home hero: the full logo, large */
 .hero-logo { display: flex; align-items: center; gap: calc(var(--m) * .24); --m: clamp(64px, 19vw, 168px); margin: 0; }
@@ -141,22 +125,6 @@ h2 { font-size: clamp(24px, 4.2vw, 34px); }
 .mini a:hover .t { text-decoration: underline; text-underline-offset: 4px; }
 .mini .k { font: 400 13px/1.3 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--ink-3); }
 .mini .t { font: 600 17px/1.35 var(--font-body); color: var(--ink); }
-/* By series: one block per series, newest two pieces each. */
-.series-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px; }
-.series { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 20px 20px 8px; display: grid; align-content: start; gap: 8px; text-decoration: none; color: inherit; }
-.series:hover { border-color: var(--ink-3); }
-.series:hover h3, .series:hover .more-link { color: var(--amber); }
-.series h3 { font: 700 26px/1 var(--font-display); text-transform: uppercase; margin: 0; }
-.series .dek { color: var(--ink-2); font-size: 15px; margin-bottom: 4px; }
-/* Home: one door per topic (NBA, Weather, More stories). */
-
-/* Weather page: the Almanac, first thing under the title. */
-.almanac { display: grid; gap: 10px; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 22px 22px 20px; text-decoration: none; max-width: 680px; }
-.almanac:hover h2 { color: var(--amber); }
-.almanac .kicker { margin: 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.almanac .dek { color: var(--ink-2); }
-.almanac .go { font: 500 12px/1 var(--font-data); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); margin-top: 4px; }
-.almanac:hover .go { color: var(--amber); }
 /* Status tag: ink text in an outline, never colored. */
 .tag { font: 500 10px/1 var(--font-data); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2);
   border: 1px solid var(--ink-3); border-radius: 3px; padding: 4px 6px 3px; }
@@ -165,15 +133,6 @@ h2 { font-size: clamp(24px, 4.2vw, 34px); }
 .steps li { counter-increment: step; display: grid; grid-template-columns: 32px 1fr; gap: 0 12px; color: var(--ink-2); font-size: 15px; }
 .steps li::before { content: counter(step); grid-row: span 2; width: 32px; height: 32px; border: 1px solid var(--ink-3); border-radius: 50%; display: grid; place-items: center; font: 500 14px/1 var(--font-data); color: var(--ink); }
 .steps b { color: var(--ink); font-size: 17px; }
-/* NBA page top (Nov 8, 2026): Latest Tall Take and Dashboards side by side right under the intro (stacked on phones),
-   so neither sits below the story list. Pulled up a little so the intro and the boxes read as one block. */
-.top-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: start; margin-top: -24px; }
-.box { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 18px 20px 8px; display: grid; gap: 8px; }
-.box .kicker { margin: 0; }
-.box-title { font: 700 clamp(24px, 3.4vw, 28px)/1.05 var(--font-display); text-transform: uppercase; color: var(--ink); text-decoration: none; }
-.box-title::after { content: " →"; }
-.box-title:hover { color: var(--amber); }
-.box .dek { color: var(--ink-2); font-size: 15px; }
 .mini.tight a { padding: 8px 0; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 12px; }
 .mini.tight .t { font-size: 16px; grid-column: 1; grid-row: 1; }
 .mini.tight .k { grid-column: 2; grid-row: 1; text-align: right; }
@@ -185,25 +144,59 @@ h2 { font-size: clamp(24px, 4.2vw, 34px); }
 .show-all:hover { text-decoration-thickness: 2px; }
 .show-all:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .show-all[hidden] { display: none; }
-.story:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
-/* NBA page feature (Nov 8, 2026): the weird stat of the day, a full-width card first under the intro. Ink edge and an
-   ink button so it stands out without orange (orange is reserved for data meaning). Button drops under the text on phones. */
-.feature { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: -24px;
-  padding: 20px 22px; background: var(--surface); border: 1px solid var(--rule); border-left: 4px solid var(--ink); border-radius: 8px; text-decoration: none; }
-.feature-text { display: grid; gap: 6px; flex: 1 1 320px; min-width: 0; }
-.feature .kicker { margin: 0; }
-.feature-title { font: 700 clamp(30px, 5vw, 40px)/1 var(--font-display); text-transform: uppercase; color: var(--ink); }
-.feature .dek { color: var(--ink-2); font-size: 15px; max-width: 34em; }
-.feature-go { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 6px; background: var(--ink); color: var(--bg);
-  font: 600 15px/1 var(--font-body); white-space: nowrap; }
-.feature:hover .feature-title { color: var(--amber); }
-.feature:hover .feature-go { background: var(--amber); }
-.feature:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
-/* Home: "Featured visual" pill under the intro (Nov 16, 2026), linking the newest showpiece (tools/build-hubs.js).
-   Thin orange outline (Shawn's call, Nov 16): the one decorative use of the signal color, so the featured piece stands out.
-   Text stays ink; on hover the title and arrow turn orange too. */
 
-
+/* Topic pages (redesign, Dec 11, 2026; playbook §6.7 "Topic pages"): nba/, weather/ and stories/ carry class="topic" on
+   <main>. The intro, then a band of two columns divided by a rule (no filled cards): the weird stat and NBA trivia,
+   the Almanac and weather trivia, the chart guide; then the story list as rows, each with its chart on a small card.
+   Sentence case, Barlow headings, body-font labels; ink on hover, never orange (orange is for data). */
+main.topic { gap: 56px; }
+.topic > header .kicker { font: 500 15px/1.3 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--ink-3); margin: 0 0 8px; }
+.topic > header h1 { font-size: clamp(38px, 5.4vw, 56px); line-height: 1.02; letter-spacing: -.005em; text-transform: none; }
+.topic > header .lede { font-size: 19px; margin-top: 14px; max-width: 36em; }
+.band { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 2px solid var(--ink); margin-top: -24px; }
+.band-one { grid-template-columns: minmax(0, 1fr); }
+.band > * { padding: 20px 32px 4px 0; display: grid; gap: 8px; align-content: start; text-decoration: none; color: inherit; }
+.band > * + * { padding: 20px 0 4px 32px; border-left: 1px solid var(--rule); }
+.band + .band { margin-top: -32px; }
+.feature-text { display: grid; gap: 8px; }
+.band .kicker { font: 400 14px/1.3 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--ink-3); margin: 0; }
+.feature-title, .band h2, .box-title { display: block; font: 700 clamp(26px, 3vw, 32px)/1.08 var(--font-display); letter-spacing: -.005em; text-transform: none; color: var(--ink); text-decoration: none; }
+.band .dek { color: var(--ink-2); font-size: 15px; max-width: 34em; margin: 0; }
+.feature-go, .band .go { display: inline-flex; align-items: center; min-height: 44px; font: 600 15px/1 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--ink);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+a.feature:hover .feature-title, a.almanac:hover h2, .box-title:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+a.feature:hover .feature-go, a.almanac:hover .go { text-decoration-thickness: 2px; }
+.band > a:focus-visible, .box-title:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.box .mini { margin-top: 2px; }
+.topic .section-head { border-bottom: 0; border-top: 2px solid var(--ink); padding: 16px 0 0; margin-bottom: 4px; align-items: center; gap: 12px 20px; }
+.topic .section-head .kicker { font: 700 30px/1.1 var(--font-display); letter-spacing: -.005em; text-transform: none; color: var(--ink); }
+/* Story rows (topic pages and series lists). a.story only: showpieces use section.story for their own steps. */
+a.story { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 32px; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--rule); text-decoration: none; color: inherit; }
+a.story .kicker { font: 400 13px/1.3 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--ink-3); margin: 0 0 8px; }
+a.story h2 { font: 700 clamp(23px, 2.7vw, 28px)/1.12 var(--font-display); letter-spacing: -.003em; text-transform: none; }
+a.story:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+a.story .dek { color: var(--ink-2); font-size: 16px; margin-top: 8px; max-width: 36em; }
+a.story .meta { font: 400 13px/1.4 var(--font-body); color: var(--ink-3); margin-top: 10px; }
+a.story:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.spark { background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 12px; }
+/* Browse by series: columns divided by rules, like the home page's topic columns. */
+.series-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.series-grid .series { display: grid; align-content: start; gap: 6px; padding: 18px 28px 4px 0; text-decoration: none; color: inherit; }
+.series-grid .series + .series { padding-left: 28px; border-left: 1px solid var(--rule); }
+.series h3 { font: 700 24px/1.1 var(--font-display); letter-spacing: -.003em; text-transform: none; margin: 0; }
+.series .dek { color: var(--ink-2); font-size: 15px; margin: 0; }
+.series:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+.series:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+@media (max-width: 760px) {
+  .band { grid-template-columns: minmax(0, 1fr); }
+  .band > *, .band > * + * { padding: 18px 0 4px; border-left: 0; }
+  .band > * + * { border-top: 1px solid var(--rule); margin-top: 14px; }
+}
+@media (max-width: 680px) {
+  a.story { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .series-grid .series, .series-grid .series + .series { padding: 16px 0 4px; border-left: 0; }
+  .series-grid .series + .series { border-top: 1px solid var(--rule); }
+}
 
 /* Home (redesign, Dec 11, 2026; playbook §6.7 "Home page"): a wider page, the lead (newest Featured visual, its chart
    drawn large) beside "Also new" (five newest, numbered), then one column per topic in menu order, divided by rules
