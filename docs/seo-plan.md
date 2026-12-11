@@ -70,6 +70,10 @@ The plan is an NBA reference built like the Almanac:
 - Proposal and mock-ups: "NBA team, player and game pages: SEO proposal" and "NBA team and player pages: mock-ups" (private claude.ai artifacts).
 - **Stories:** phrase Check the Take titles and section headings as the question people ask ("Are the Pacers really a top-10 defense?") and answer it in the first sentence.
 
+## Done: NBA team pages (Dec 11, 2026)
+
+`nba/teams/` (the Teams page) and 30 team pages at `nba/teams/<team-name>/`, built every morning in nba-analytics and copied in by the publish workflow from the public `nba-pages` repo (`pages-build` branch, one commit, no history), as decided on Nov 14. Each page: a searchable `<title>` from a keyword check on Dec 11 ("<Team> Stats, Injuries and Schedule, 2026-27": "pacers schedule" 201,000/mo · 22, "pacers injury report" 14,800 · 27, "pacers stats" 4,400 · 47); the finding in the subtitle, every section heading a question the reader asks, answered in its first sentence; charts drawn as SVG in the HTML with their tables under "Show the numbers"; JSON-LD `WebPage`, `SportsTeam`, `Dataset` and breadcrumbs (the Teams page is a `CollectionPage`); plain links between division rivals, to the Teams page, the League pages and the dashboards; NBA.com credit in every footer and chart note, plus the NBA's injury reports. Their own sitemap is `nba/teams/sitemap.xml` (in `robots.txt`; add it to Search Console). Share image: the League pages' for now (a per-team card is an open item). Player and game pages come next (stats hub plan, steps 5 and 7).
+
 ## Done: structured data and sitemap dates (PR, Nov 9, 2026)
 
 `node tools/structured-data.js` writes a JSON-LD block before `</head>` on every indexable page, between `<!-- seo:start -->` / `<!-- seo:end -->`:

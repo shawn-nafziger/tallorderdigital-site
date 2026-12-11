@@ -5,7 +5,9 @@ name: Publish site
 # it is built every day in shawn-nafziger/weather-live, which pushes the pages to its
 # almanac-build branch and then asks this workflow to run (repository_dispatch
 # "almanac-updated"). This workflow copies that branch into weather/almanac/, so the
-# Almanac is an ordinary folder of the site: same hosting, same certificate.
+# Almanac is an ordinary folder of the site: same hosting, same certificate. The NBA team pages
+# (nba/teams/, Dec 11, 2026) come in the same way, from shawn-nafziger/nba-pages (branch pages-build),
+# pushed there each morning by nba-analytics.
 #
 # Runs on every push to main (PR merges and the morning dashboard commits), when
 # the Almanac is rebuilt, and by hand. If any step fails, nothing is published and
@@ -61,6 +63,23 @@ jobs:
           test -f weather/almanac/index.html
           test -f weather/almanac/sitemap.xml
           echo "Almanac: $(find weather/almanac -name index.html | wc -l) pages"
+
+      # NBA team pages (Dec 11, 2026): built every morning in shawn-nafziger/nba-analytics (dashboards/teams/) and pushed
+      # to the public shawn-nafziger/nba-pages repo's pages-build branch as one commit (pipeline/54_publish_pages.py).
+      # Same pattern as the Almanac: copied in here, never stored in this repo.
+      - name: Add the NBA team pages
+        run: |
+          if [ -e nba/teams ]; then
+            echo "::error::nba/teams/ must not exist in this repo; it comes from nba-pages."; exit 1
+          fi
+          git clone -q --depth 1 --branch pages-build https://github.com/shawn-nafziger/nba-pages.git "$RUNNER_TEMP/nba-pages"
+          # A missing or half-built set stops the publish; the live site keeps the last good one.
+          test -f "$RUNNER_TEMP/nba-pages/teams/index.html"
+          test -f "$RUNNER_TEMP/nba-pages/teams/sitemap.xml"
+          n=$(find "$RUNNER_TEMP/nba-pages/teams" -mindepth 2 -name index.html | wc -l)
+          if [ "$n" -ne 30 ]; then echo "::error::expected 30 team pages, found $n"; exit 1; fi
+          mv "$RUNNER_TEMP/nba-pages/teams" nba/teams
+          echo "NBA team pages: $n"
 
       - name: Leave out the repo's own files
         run: rm -rf .git .github
