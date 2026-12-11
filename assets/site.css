@@ -131,14 +131,15 @@ h2 { font-size: clamp(24px, 4.2vw, 34px); }
 .crumb a:hover { color: var(--amber); }
 .note { color: var(--ink-3); font-size: 15px; max-width: 34em; }
 .note.home-links { max-width: none; } /* home page links under the doors: one line each when there's room (Dec 3, 2026) */
-.more-link { display: inline-flex; align-items: center; min-height: 44px; font: 500 12px/1 var(--font-data); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); text-decoration: none; }
-.more-link:hover { color: var(--amber); }
+.more-link { display: inline-flex; align-items: center; min-height: 44px; font: 600 15px/1 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--ink);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.more-link:hover { text-decoration-thickness: 2px; }
 /* Compact list of pieces: kicker (series · date), then the title. Used by series sections, doors and dashboards rows. */
 .mini { list-style: none; margin: 0; padding: 0; }
 .mini li { border-top: 1px solid var(--rule); }
 .mini a { display: grid; gap: 4px; padding: 12px 0; text-decoration: none; }
-.mini a:hover .t { color: var(--amber); }
-.mini .k { font: 400 12px/1.3 var(--font-data); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.mini a:hover .t { text-decoration: underline; text-underline-offset: 4px; }
+.mini .k { font: 400 13px/1.3 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--ink-3); }
 .mini .t { font: 600 17px/1.35 var(--font-body); color: var(--ink); }
 /* By series: one block per series, newest two pieces each. */
 .series-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px; }
@@ -148,13 +149,7 @@ h2 { font-size: clamp(24px, 4.2vw, 34px); }
 .series h3 { font: 700 26px/1 var(--font-display); text-transform: uppercase; margin: 0; }
 .series .dek { color: var(--ink-2); font-size: 15px; margin-bottom: 4px; }
 /* Home: one door per topic (NBA, Weather, More stories). */
-.doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-.door { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 22px 20px 10px; display: grid; align-content: start; gap: 8px; }
-.door h2 { font-size: clamp(32px, 5vw, 40px); }
-.door h2 a { text-decoration: none; }
-.door h2 a:hover { color: var(--amber); }
-.door .dek { color: var(--ink-2); font-size: 15px; margin-bottom: 6px; }
-.door .more-link { margin-top: 2px; }
+
 /* Weather page: the Almanac, first thing under the title. */
 .almanac { display: grid; gap: 10px; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 22px 22px 20px; text-decoration: none; max-width: 680px; }
 .almanac:hover h2 { color: var(--amber); }
@@ -207,32 +202,49 @@ h2 { font-size: clamp(24px, 4.2vw, 34px); }
 /* Home: "Featured visual" pill under the intro (Nov 16, 2026), linking the newest showpiece (tools/build-hubs.js).
    Thin orange outline (Shawn's call, Nov 16): the one decorative use of the signal color, so the featured piece stands out.
    Text stays ink; on hover the title and arrow turn orange too. */
-.featured-pill { display: grid; grid-template-columns: minmax(0, auto) auto; column-gap: 16px; row-gap: 3px; align-items: center;
-  width: fit-content; max-width: 100%; min-height: 44px; box-sizing: border-box;
-  margin-top: 20px; padding: 10px 18px; border: 1px solid var(--amber); border-radius: 14px; text-decoration: none; color: var(--ink); }
-/* Two lines (Nov 23, 2026): label on top, title below, arrow at the right; the pills stack, one per line. */
-.featured-pill .fp-k { grid-column: 1; grid-row: 1; }
-.featured-pill .fp-t { grid-column: 1; grid-row: 2; }
-.featured-pill .fp-go { grid-column: 2; grid-row: 1 / span 2; }
-.featured-pill + .featured-pill { margin-top: 12px; }
-.featured-pill .fp-k { font: 500 11px/1.2 var(--font-data); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
-.featured-pill .fp-t { font: 600 15px/1.3 var(--font-body); }
-.featured-pill:hover { box-shadow: inset 0 0 0 1px var(--amber); }
-.featured-pill:hover .fp-t, .featured-pill:hover .fp-go { color: var(--amber); }
-.featured-pill:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
-/* hubs:end */
-/* Daily trivia links (Nov 17, 2026): a second pill on the home page, a card under the Almanac on the weather page. */
-.featured-pill.trivia-pill { border-color: var(--navy); }
-.featured-pill.trivia-pill:hover { box-shadow: inset 0 0 0 1px var(--navy); }
-.almanac.trivia-card { margin-top: -40px; }
-/* NBA trivia card on nba/ (Nov 24, 2026): the weird stat's card style, with an outlined button so the daily stat stays first. */
-.feature.trivia-feature { margin-top: -40px; }
-.feature.trivia-feature .feature-go { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
-.feature.trivia-feature:hover .feature-go { background: var(--amber); color: var(--bg); box-shadow: none; }
-/* Saved list link (Nov 24, 2026): a quieter pill, shown only when the reader has saved something. */
-.featured-pill[hidden] { display: none; }
-.featured-pill.saved-pill { border-color: var(--ink-3); }
-.featured-pill.saved-pill:hover { box-shadow: inset 0 0 0 1px var(--ink-3); }
+
+
+
+/* Home (redesign, Dec 11, 2026; playbook §6.7 "Home page"): a wider page, the lead (newest Featured visual, its chart
+   drawn large) beside "Also new" (five newest, numbered), then one column per topic in menu order, divided by rules
+   rather than three matching cards. tools/build-hubs.js writes the lead, Also new and the columns. */
+body:has(main.home) .wrap { max-width: 1080px; }
+.home-intro .lede { font-size: 19px; margin-top: 4px; max-width: 40em; }
+.front { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 48px; border-top: 2px solid var(--ink); padding-top: 24px; }
+.lead-k, .also .k { font: 400 13px/1.3 var(--font-body); color: var(--ink-3); margin: 0 0 8px; }
+.lead h2 { font: 700 clamp(32px, 4.4vw, 48px)/1.05 var(--font-display); text-transform: none; letter-spacing: -.005em; margin: 0 0 12px; }
+.lead h2 a { color: var(--ink); text-decoration: none; }
+.lead h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.lead-dek { font-size: 19px; line-height: 1.5; color: var(--ink-2); margin: 0 0 20px; max-width: 36em; }
+.lead-chart { display: block; background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 20px; margin-bottom: 14px; }
+.lead-chart svg { display: block; width: 100%; height: auto; }
+.lead-chart svg text { font: 400 8px var(--font-data); fill: var(--ink-3); }
+.lead .go, .home-more a { font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.also-new .label { font: 600 13px/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 12px; }
+.also { list-style: none; margin: 0; padding: 0; }
+.also li { border-top: 1px solid var(--rule); }
+.also li:last-child { border-bottom: 1px solid var(--rule); }
+.also a { display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 6px; padding: 14px 0; text-decoration: none; color: var(--ink); }
+.also .n { grid-row: 1 / span 3; font: 700 28px/1 var(--font-display); color: var(--ink-3); }
+.also .k { margin: 0 0 4px; }
+.also .t { font: 700 20px/1.15 var(--font-display); }
+.also .d { font-size: 15px; line-height: 1.45; color: var(--ink-2); margin-top: 4px; }
+.also a:hover .t { text-decoration: underline; text-underline-offset: 4px; }
+.topics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+.door { padding: 22px 28px 8px 0; display: grid; align-content: start; gap: 6px; }
+.door + .door { padding-left: 28px; border-left: 1px solid var(--rule); }
+.door h2 { font: 700 30px/1.05 var(--font-display); text-transform: none; }
+.door h2 a { color: var(--ink); text-decoration: none; }
+.door h2 a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.door .dek { color: var(--ink-2); font-size: 15px; margin: 0 0 6px; }
+.home-more { display: grid; gap: 10px; }
+.home-more p { margin: 0; color: var(--ink-2); }
+@media (max-width: 820px) {
+  .front { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .topics { grid-template-columns: minmax(0, 1fr); }
+  .door, .door + .door { padding: 20px 0 8px; border-left: 0; }
+  .door + .door { border-top: 1px solid var(--rule); }
+}
 
 /* Visually hidden, still read by screen readers (form labels, live status). */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
