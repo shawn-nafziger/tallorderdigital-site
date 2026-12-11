@@ -3,3 +3,4 @@ Allow: /
 
 Sitemap: https://tallorderdigital.com/sitemap.xml
 Sitemap: https://tallorderdigital.com/weather/almanac/sitemap.xml
+Sitemap: https://tallorderdigital.com/nba/teams/sitemap.xml
