@@ -28,7 +28,7 @@
     if (!n) { btn.remove(); return; }
     var count = document.createElement("span");
     count.className = "n";
-    count.textContent = n;
+    count.textContent = "(" + n + ")";
     btn.appendChild(count);
   });
   buttons = [].slice.call(group.querySelectorAll("button[data-topic]"));
