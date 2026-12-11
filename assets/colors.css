@@ -10,7 +10,8 @@
    Dec 11, 2026: dark --rule raised from #1e3a44 to #26505e. The old value was 1.06:1 on the dark card,
    so chart baselines and gridlines vanished, and card borders were 1.37:1 against the page. Now 1.45:1
    on the card (gridlines) and 1.9:1 against the page (card borders). New --axis for chart baselines
-   and axes, a step stronger than gridlines: 3.7:1 on the white card, 2.7:1 on the dark card. */
+   and axes, a step stronger than gridlines: 3.7:1 on the white card, 2.7:1 on the dark card.
+   Dec 11, 2026: --sub-* for the teal Subscribe button in the header (playbook §6.7). */
 :root {
   --bg: #f3f4ef;
   --surface: #ffffff;
@@ -19,6 +20,10 @@
   --ink-3: #6e645d;
   --rule: #dddad3;
   --axis: #8c857c;
+  --sub-bg: #0a3746;
+  --sub-fg: #f3f4ef;
+  --sub-line: transparent;
+  --sub-hover: #134b5e;
   --ghost: #aaa59c;
   --navy: #0a3746;
   --amber: #b36000;
@@ -42,6 +47,14 @@
     --ink-3: #9fb1b8;
     --rule: #26505e;
     --axis: #557885;
+  --sub-bg: #123f4e;
+  --sub-fg: #f3f4ef;
+  --sub-line: #7fc4d6;
+  --sub-hover: #1a4c5c;
+    --sub-bg: #123f4e;
+    --sub-fg: #f3f4ef;
+    --sub-line: #7fc4d6;
+    --sub-hover: #1a4c5c;
     --ghost: #64848f;
     --navy: #7fc4d6;
     --amber: #f99a2b;
@@ -65,6 +78,10 @@
   --ink-3: #9fb1b8;
   --rule: #26505e;
   --axis: #557885;
+  --sub-bg: #123f4e;
+  --sub-fg: #f3f4ef;
+  --sub-line: #7fc4d6;
+  --sub-hover: #1a4c5c;
   --ghost: #64848f;
   --navy: #7fc4d6;
   --amber: #f99a2b;
