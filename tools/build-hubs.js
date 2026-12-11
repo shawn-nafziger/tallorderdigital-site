@@ -17,9 +17,10 @@
  *   - nba/check-the-take/: every Check the Take card
  *   - nba/: the Latest Tall Take box (the first card on nba/takes/index.html) and the NBA dashboards list
  *     (from the cards on nba/dashboards/index.html)
- *   - index.html: the three doors (Data stories, Weather, NBA; menu order since Nov 16, 2026), three pieces each, all the same size. The NBA door
- *     shows its two daily pages (game summaries, the weird stat) and the newest focus story; Tall Takes and Check the
- *     Take stay on the NBA page (Nov 8, 2026; "extra" and "homeSeries" in PAGES).
+ *   - index.html (redesign, Dec 11, 2026): the lead (the newest Featured visual, with its chart drawn large), "Also new"
+ *     (the five newest other pieces, numbered), and one column per topic page (Data stories, Weather, NBA; menu order),
+ *     three pieces each. The NBA column shows its two daily pages (game summaries, the weird stat) and the newest focus
+ *     story; Tall Takes and Check the Take stay on the NBA page (Nov 8, 2026; "extra" and "homeSeries" in PAGES).
  * A new series: add it to SERIES below and a button to that page's filter. A new topic page: add it to PAGES.
  * Then run node tools/search-index.js and node tools/sitemap.js.
  */
@@ -195,30 +196,61 @@ for (const page of PAGES) {
 // Home: one door per topic page, newest three pieces each.
 {
   const f = "index.html";
+  // Home lead and "Also new" (redesign, Dec 11, 2026; replaces the Featured visual pill). The lead is the newest
+  // showpiece ("Featured visual") on any topic page, with its headline, summary and its card's chart drawn large. Beside it,
+  // "Also new": the five newest other pieces from every topic page, numbered, newest first. Once a /featured/ collection
+  // page exists (decided for when there are two or three showpieces), add a link to it under the lead.
+  const link = (p, c) => (p.key === "stories" ? c.href.replace(/^\.\.\//, "") : p.dir + c.href);
+  const label = (p, c) => {
+    const series = Object.fromEntries((SERIES[p.key] || []).map((x) => [x.key, x.one]));
+    const topic = p.key === "stories" ? (TOPIC_NAMES[c.topic] || c.topic) : p.name;
+    const one = series[c.series];
+    return `${one && one !== "Story" ? `${topic} · ${one}` : topic} · ${c.evergreen ? "Updated " : ""}${c.date}`;
+  };
+  // The summary's first sentence. A period after an abbreviation ("Dec. 21", "Nov. 13", "U.S.") doesn't end it.
+  const firstSentence = (h) => {
+    const d = text((h.match(/<p class="dek">([\s\S]*?)<\/p>/) || [])[1] || "");
+    const re = /[.?!](?=\s+\S|$)/g; let m;
+    while ((m = re.exec(d))) {
+      const before = d.slice(0, m.index).split(/\s+/).pop();
+      if (m[0] === "." && /^(Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec|St|Mr|Mrs|Dr|vs|U\.S|No)$/i.test(before)) continue;
+      return d.slice(0, m.index + 1);
+    }
+    return d;
+  };
+  const all = PAGES.flatMap((p) => lists[p.key].map((c) => ({ p, c }))).sort((x, y) => y.c.t - x.c.t);
+  const leadItem = all.find((x) => x.c.series === "showpiece") || all[0];
+  let lead = "";
+  if (leadItem) {
+    const { p, c } = leadItem;
+    const spark = (c.html.match(/<div class="spark"[^>]*>\s*(<svg[\s\S]*?<\/svg>)\s*<\/div>/) || [])[1] || "";
+    const dek = text((c.html.match(/<p class="dek">([\s\S]*?)<\/p>/) || [])[1] || "");
+    lead = `    <article class="lead">\n      <p class="lead-k">${c.series === "showpiece" ? "Featured visual" : label(p, c)} · ${c.date}</p>\n` +
+      `      <h2><a href="${link(p, c)}">${c.title}</a></h2>\n      <p class="lead-dek">${dek}</p>\n` +
+      (spark ? `      <a class="lead-chart" href="${link(p, c)}" aria-hidden="true" tabindex="-1">${spark}</a>\n` : "") +
+      `      <a class="go" href="${link(p, c)}">Open it →</a>\n    </article>`;
+  }
+  out[f] = fill(get(f), "featured", lead, "    ");
+  const top = all.filter((x) => x !== leadItem).slice(0, 5);
+  // Nothing listed twice (Nov 8, 2026 rule): the topic columns below skip what the lead and Also new already show.
+  const onTop = new Set([leadItem, ...top].filter(Boolean).map((x) => x.c));
+  const news = top.map(({ p, c }, i) =>
+    `      <li><a href="${link(p, c)}"><span class="n" aria-hidden="true">${i + 1}</span><span class="k">${label(p, c)}</span><span class="t">${c.title}</span><span class="d">${firstSentence(c.html)}</span></a></li>`).join("\n");
+  out[f] = fill(out[f], "also-new", `    <ol class="also">\n${news}\n    </ol>`, "    ");
   const doors = PAGES.map((p) => {
     const series = Object.fromEntries((SERIES[p.key] || []).map((s) => [s.key, s.one]));
     // Three pieces per door, counting its daily pages (game summaries, weird stat, Almanac), so the doors stay even. homeSeries limits a
     // door to the series that draw new readers (NBA: focus stories, not Check the Take; Nov 8, 2026).
-    const pool = p.homeSeries ? lists[p.key].filter((c) => p.homeSeries.includes(c.series)) : lists[p.key];
+    const pool = (p.homeSeries ? lists[p.key].filter((c) => p.homeSeries.includes(c.series)) : lists[p.key]).filter((c) => !onTop.has(c));
     const extras = [].concat(p.extra || []);
     const items = pool.slice(0, 3 - extras.length).map((c) => ({
       href: p.key === "stories" ? c.href.replace(/^\.\.\//, "") : p.dir + c.href,
       k: `${series[c.series] || TOPIC_NAMES[c.topic] || c.topic} · ${c.evergreen ? "Updated " : ""}${c.date}`, t: c.title }));
     items.unshift(...extras);
-    return `    <div class="door">\n      <h2><a href="${p.dir}">${p.name}</a></h2>\n      <p class="dek">${p.dek}</p>\n` +
-      mini(items, "      ") + `\n      <a class="more-link" href="${p.dir}">All ${p.name === "Data stories" ? "data stories" : p.name} →</a>\n    </div>`;
+    return `    <section class="door">\n      <h2><a href="${p.dir}">${p.name}</a></h2>\n      <p class="dek">${p.dek}</p>\n` +
+      mini(items, "      ") + `\n      <a class="more-link" href="${p.dir}">All ${p.key === "nba" ? "NBA" : p.name.toLowerCase()} →</a>\n    </section>`;
   }).join("\n");
-  out[f] = fill(get(f), "doors", doors, "    ");
-
-  // Featured visual (Nov 16, 2026): a pill under the home intro pointing to the newest showpiece on any topic page.
-  // Once a /featured/ collection page exists (decided for when there are two or three), point the pill there instead.
-  const shows = PAGES.flatMap((p) => lists[p.key].filter((c) => c.series === "showpiece")
-    .map((c) => ({ ...c, link: p.key === "stories" ? c.href.replace(/^\.\.\//, "") : p.dir + c.href })))
-    .sort((a, b) => b.t - a.t);
-  const pill = shows.length
-    ? `    <a class="featured-pill" href="${shows[0].link}"><span class="fp-k">Featured visual</span><span class="fp-t">${shows[0].title}</span><span class="fp-go" aria-hidden="true">→</span></a>`
-    : "";
-  out[f] = fill(out[f], "featured", pill, "    ");
+  out[f] = fill(out[f], "doors", doors, "    ");
 }
 
 let stale = 0;
