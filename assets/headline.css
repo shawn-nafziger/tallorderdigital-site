@@ -21,11 +21,11 @@ main h1 {
 }
 
 /* Page names on index and reference pages (Stats, explained; the chart guide; series lists; League pages):
-   short names, so a smaller size in capitals, like the section headings inside stories. Pages get this by
+   short names, so a smaller size, in sentence case like everything else (capitals until Dec 11, 2026). Pages get this by
    carrying data-headline="page" on <html>, written by tools/apply-headline.py --page. */
 html[data-headline="page"] main h1 {
   font-size: clamp(30px, 4vw, 44px) !important;
   line-height: 1.04 !important;
-  letter-spacing: 0 !important;
-  text-transform: uppercase !important;
+  letter-spacing: -0.005em !important;
+  text-transform: none !important;
 }

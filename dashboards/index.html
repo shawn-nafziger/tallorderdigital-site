@@ -32,17 +32,17 @@
 .hub-card { display: grid; grid-template-rows: auto 1fr; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px;
   overflow: hidden; text-decoration: none; }
 .hub-card:hover { border-color: var(--ink-3); }
-.hub-card:hover h2 { color: var(--amber); }
+.hub-card:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .hub-card .pv { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--rule); background: var(--bg); }
 .hub-card .body { display: grid; align-content: start; gap: 10px; padding: 20px 20px 22px; }
 .hub-card .kicker { margin: 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .hub-card h2 { font-size: clamp(26px, 4vw, 34px); }
 .hub-card .dek { color: var(--ink-2); }
 .hub-card .meta { font: 400 12px/1.5 var(--font-data); color: var(--ink-3); }
-.hub-card .go { font: 500 12px/1 var(--font-data); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); margin-top: 6px; }
-.hub-card:hover .go { color: var(--amber); }
+.hub-card .go { font: 600 15px/1 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; margin-top: 6px; }
+.hub-card:hover .go { text-decoration-thickness: 2px; }
 /* Status tag (e.g. "Preview"): ink text in an outline, never colored. */
-.tag { font: 500 10px/1 var(--font-data); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2);
+.tag { font: 600 12px/1 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--ink-2);
   border: 1px solid var(--ink-3); border-radius: 3px; padding: 4px 6px 3px; }
 @media (max-width: 680px) { .hub { grid-template-columns: 1fr; } }
 </style>
