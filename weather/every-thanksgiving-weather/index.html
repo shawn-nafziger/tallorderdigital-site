@@ -301,21 +301,22 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 .linkish:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 
 /* subscribe:start */
-/* Weekly-email signup (Buttondown). Same markup on the home page, subscribe/ and, later, the end of each story.
-   White card, ink button (orange is reserved for data meaning; the button turns Burnt/Orange on hover only). */
-.subscribe { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 24px; display: grid; gap: 12px; max-width: 640px; }
+/* Email signup (Buttondown; restyled Dec 11, 2026, playbook §6.7). One block, same words everywhere: "Get new stories by
+   email. Be the first to see what's new. Unsubscribe anytime." It promises no schedule or contents. White card, 4px corners,
+   Barlow heading in sentence case, teal Subscribe button (the --sub-* colors, as in the header). Never orange. */
+.subscribe { background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 24px 28px; display: grid; gap: 10px; max-width: 680px; }
 .subscribe .kicker { margin: 0; }
-.subscribe h2 { font-size: clamp(26px, 4vw, 32px); }
-.subscribe .sub-dek { color: var(--ink-2); max-width: 34em; }
-.sub-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-.sub-form input[type="email"] { flex: 1 1 220px; min-width: 0; min-height: 44px; padding: 10px 12px; font: 400 16px/1.2 var(--font-body);
-  color: var(--ink); background: var(--bg); border: 1px solid var(--ghost); border-radius: 6px; }
+.subscribe h2 { font: 700 clamp(26px, 4vw, 32px)/1.05 "Barlow Semi Condensed", "Arial Narrow", sans-serif; text-transform: none; letter-spacing: 0; margin: 0; }
+.subscribe .sub-dek { color: var(--ink-2); max-width: 34em; margin: 0; }
+.sub-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.sub-form input[type="email"] { flex: 1 1 220px; min-width: 0; min-height: 48px; padding: 10px 14px; font: 400 16px/1.2 var(--font-body);
+  color: var(--ink); background: var(--bg); border: 1px solid var(--ink-3); border-radius: 2px; }
 .sub-form input[type="email"]::placeholder { color: var(--ink-3); }
-.sub-form button { min-height: 44px; padding: 10px 20px; font: 600 15px/1 var(--font-body); color: var(--bg); background: var(--ink);
-  border: 0; border-radius: 6px; cursor: pointer; }
-.sub-form button:hover { background: var(--amber); }
-.sub-form input:focus-visible, .sub-form button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
-.subscribe .sub-note { font: 400 12px/1.5 var(--font-data); color: var(--ink-3); }
+.sub-form button { min-height: 48px; padding: 10px 22px; font: 600 16px/1 var(--font-body); color: var(--sub-fg, #f3f4ef); background: var(--sub-bg, #0a3746);
+  box-shadow: inset 0 0 0 1.5px var(--sub-line, transparent); border: 0; border-radius: 2px; cursor: pointer; }
+.sub-form button:hover { background: var(--sub-hover, #134b5e); }
+.sub-form input:focus-visible, .sub-form button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.subscribe .sub-note { font: 400 12px/1.5 var(--font-data); color: var(--ink-3); margin: 0; }
 .subscribe .sub-note a { color: var(--ink-2); }
 .subscribe .sub-done { font-weight: 600; }
 .subscribe .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -334,10 +335,10 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 .story-end .share-row { margin: 0 0 20px; } /* pages with no subscribe card below (the weird stat of the day) */
 .share-row .share-ask { margin: 0; color: var(--ink-2); }
 .share-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px; font: 600 15px/1 var(--font-body);
-  color: var(--ink); background: transparent; border: 1.5px solid var(--ink); border-radius: 6px; cursor: pointer; }
+  color: var(--ink); background: transparent; border: 1.5px solid var(--ink); border-radius: 2px; cursor: pointer; }
 .share-btn svg { width: 18px; height: 18px; flex: none; }
-.share-btn:hover { border-color: var(--amber); color: var(--amber); }
-.share-btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.share-btn:hover { background: var(--chip); }
+.share-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .share-row .share-msg { flex-basis: 100%; margin: 0; font: 400 13px/1.5 var(--font-data); color: var(--ink-2); overflow-wrap: anywhere; }
 /* Small Share button under a story's intro: reads like the byline it sits under (mono, secondary ink, underlined),
    with a share icon and a 32px-tall hit area. */
@@ -346,7 +347,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 .share-top .share-btn { min-height: 32px; padding: 4px 0; gap: 6px; border: 0; border-radius: 0; font: 400 13px/1.4 var(--font-data);
   color: var(--ink-3); text-decoration: underline; text-underline-offset: 3px; }
 .share-top .share-btn svg { width: 15px; height: 15px; }
-.share-top .share-btn:hover { color: var(--ink); }
+.share-top .share-btn:hover { color: var(--ink); background: transparent; }
 .share-top .share-msg:not([hidden]) { display: block; margin-top: 2px; font: 400 12px/1.5 var(--font-data); color: var(--ink-2); overflow-wrap: anywhere; }
 /* share:end */
 /* saved:start */
@@ -496,9 +497,8 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   <!-- share:end -->
   <!-- subscribe:start -->
   <section class="subscribe sub-end" id="subscribe" aria-labelledby="sub-h">
-    <p class="kicker">The weekly email</p>
-    <h2 id="sub-h">Get each new story by email</h2>
-    <p class="sub-dek">One email a week with the newest stories and what they found. Unsubscribe anytime.</p>
+    <h2 id="sub-h">Get new stories by email</h2>
+    <p class="sub-dek">Be the first to see what's new. Unsubscribe anytime.</p>
     <form class="sub-form" action="https://buttondown.com/api/emails/embed-subscribe/tallorderdigital" method="post" target="_blank">
       <label for="sub-email" class="sr-only">Email address</label>
       <input id="sub-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
@@ -514,7 +514,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 
 <footer class="site-foot">
   <p>Data: NOAA National Weather Service and Regional Climate Centers (RCC-ACIS). Analysis: Tall Order Digital.</p>
-  <p class="sub-foot"><a href="../../subscribe/">Get the weekly email</a></p>
+  <p class="sub-foot"><a href="../../about/">About</a> · <a href="../../subscribe/">Get new stories by email</a></p>
   <p>© 2026 Tall Order Digital LLC. Charts and text may be shared with credit and a link.</p>
   <p><a href="../../">More stories</a></p>
   <p>No cookies. Visits are counted anonymously (<a href="../../about/#privacy">privacy</a>).</p>

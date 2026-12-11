@@ -31,7 +31,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 # The shared tokens. Every one of them lives in assets/colors.css and nowhere else.
-NAMES = ["bg", "surface", "ink", "ink-2", "ink-3", "rule", "axis", "sub-bg", "sub-fg", "sub-line", "sub-hover", "ghost", "navy", "amber", "edge", "funnel",
+NAMES = ["bg", "surface", "ink", "ink-2", "ink-3", "rule", "axis", "sub-bg", "sub-fg", "sub-line", "sub-hover", "chip", "chip-h", "ghost", "navy", "amber", "edge", "funnel",
          "s1", "s2", "s3", "logo-2", "logo-3", "logo-4", "logo-ink", "logo-sub"]
 
 # Pages with their own palette on purpose. They keep their own colors and this file doesn't reach them:

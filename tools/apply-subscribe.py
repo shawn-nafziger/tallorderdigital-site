@@ -1,4 +1,4 @@
-"""Puts the share row and the weekly-email signup card at the end of story pages, plus a "Get the weekly email" footer link.
+"""Puts the share row and the email signup card at the end of story pages, plus an "About · Get new stories by email" footer line.
 Since Nov 24, 2026 it also writes the Save buttons beside both Share buttons and the inline copy of assets/saved.js (which
 adds a "Save chart" button under each chart's title and keeps the reader's list for saved/).
 Claude runs this; Shawn doesn't need to.
@@ -81,9 +81,8 @@ FOOT_RE = re.compile(r'[ \t]*<p class="sub-foot">.*?</p>\n?', re.S)
 def card(root):
     return f'''  <!-- subscribe:start -->
   <section class="subscribe sub-end" id="subscribe" aria-labelledby="sub-h">
-    <p class="kicker">The weekly email</p>
-    <h2 id="sub-h">Get each new story by email</h2>
-    <p class="sub-dek">One email a week with the newest stories and what they found. Unsubscribe anytime.</p>
+    <h2 id="sub-h">Get new stories by email</h2>
+    <p class="sub-dek">Be the first to see what's new. Unsubscribe anytime.</p>
     <form class="sub-form" action="{FORM_ACTION}" method="post" target="_blank">
       <label for="sub-email" class="sr-only">Email address</label>
       <input id="sub-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
@@ -160,12 +159,12 @@ def apply(html, path):
     foot = html.index("<footer")
     c = html.find("<p>©", foot)
     if c >= 0:
-        html = html[:c] + f'<p class="sub-foot"><a href="{root}subscribe/">Get the weekly email</a></p>\n  ' + html[c:]
+        html = html[:c] + f'<p class="sub-foot"><a href="{root}about/">About</a> · <a href="{root}subscribe/">Get new stories by email</a></p>\n  ' + html[c:]
     else:
         # No "<p>©" line (the Almanac's footer is spans): last line of the footer, on a line of its own.
         c = html.index("</footer>", foot)
         c = html.rindex("\n", 0, c) + 1
-        html = html[:c] + f'  <p class="sub-foot"><a href="{root}subscribe/">Get the weekly email</a></p>\n' + html[c:]
+        html = html[:c] + f'  <p class="sub-foot"><a href="{root}about/">About</a> · <a href="{root}subscribe/">Get new stories by email</a></p>\n' + html[c:]
 
     # 3. Styles, inside the page's last <style>.
     head_end = html.index("</head>")

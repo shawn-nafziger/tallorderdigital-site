@@ -57,7 +57,7 @@ const HUBS = {
 const UNDER_STORIES = /^(politics|travel|numbers|culture|nature)\//;
 // Breadcrumb names for site pages that aren't topic pages.
 const NAMES = {
-  "about/": "About", "subscribe/": "The weekly email", "explained/": "Stats, explained", "dashboards/": "Dashboards",
+  "about/": "About", "subscribe/": "Get new stories by email", "explained/": "Stats, explained", "dashboards/": "Dashboards",
   "nba/dashboards/": "NBA dashboards", "nba/check-the-take/": "Check the Take", "explained/charts/": "Types of charts", "trivia/": "Trivia", "trivia/weather/": "Weather trivia", "trivia/nba/": "NBA trivia",
 };
 
