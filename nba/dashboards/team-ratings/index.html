@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>try{var t=localStorage.getItem("tod-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem("tod-theme");document.documentElement.dataset.theme=t==="light"||t==="dark"?t:"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <script>try{if(!sessionStorage.getItem("tod-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("tod-intro");setTimeout(function(){if(!window.todIntroStarted)document.documentElement.classList.remove("tod-intro")},2000)}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NBA Net Rating Rankings, 2026-27 · Tall Order Digital</title>
@@ -70,8 +70,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline
 .site-foot a { color: var(--ink-2); }
 
 main { padding-block: 40px 64px; display: grid; gap: 36px; }
-.kicker { font: 500 12px/1.2 var(--font-data); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 12px; }
-h1 { font: 700 clamp(40px, 7vw, 64px)/.95 var(--font-display); text-transform: uppercase; margin: 0; text-wrap: balance; }
+.kicker { font: 500 14px/1.2 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--ink-3); margin: 0 0 12px; }
+h1 { font: 700 clamp(40px, 7vw, 64px)/.95 var(--font-display); text-transform: none; margin: 0; text-wrap: balance; }
 .updated { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 16px; font: 400 13px/1.4 var(--font-data); color: var(--ink-3); }
 .live { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); }
 .live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--navy); }
@@ -81,7 +81,7 @@ h1 { font: 700 clamp(40px, 7vw, 64px)/.95 var(--font-display); text-transform: u
 .strip { display: grid; grid-template-columns: 1.35fr 1fr 1fr; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
 .cell { padding: 16px 18px 16px 0; display: grid; gap: 6px; align-content: start; min-width: 0; }
 .cell + .cell { padding-left: 18px; border-left: 1px solid var(--rule); }
-.cell .lbl { font: 500 11px/1.2 var(--font-data); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.cell .lbl { font: 500 13px/1.2 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--ink-3); }
 .cell b { font: 700 clamp(30px, 5vw, 42px)/.95 var(--font-display); font-variant-numeric: tabular-nums; }
 .cell b small { font-size: .5em; font-weight: 600; color: var(--ink-2); margin-left: 4px; }
 .cell .note { font-size: 14px; line-height: 1.4; color: var(--ink-2); }
@@ -97,7 +97,7 @@ h1 { font: 700 clamp(40px, 7vw, 64px)/.95 var(--font-display); text-transform: u
 .panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 18px 18px 14px; display: grid; gap: 14px; min-width: 0; }
 .controls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
 .group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.group > .glbl { font: 500 11px/1 var(--font-data); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin-right: 4px; }
+.group > .glbl { font: 500 13px/1 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--ink-3); margin-right: 4px; }
 .seg button { font: 500 12px/1 var(--font-data); min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--rule); background: transparent; color: var(--ink-2); cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .seg button:disabled { cursor: not-allowed; color: var(--ink-3); border-style: dashed; }
@@ -132,7 +132,7 @@ h1 { font: 700 clamp(40px, 7vw, 64px)/.95 var(--font-display); text-transform: u
 .term:hover, .term[aria-expanded="true"] { text-decoration-color: var(--amber); }
 .term-pop { position: absolute; z-index: 5; max-width: min(300px, calc(100vw - 32px)); background: var(--ink); color: var(--bg);
   font: 400 14px/1.5 var(--font-body); padding: 10px 12px; border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
-.term-pop b { display: block; font: 600 12px/1.3 var(--font-data); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; opacity: .8; }
+.term-pop b { display: block; font: 600 14px/1.3 var(--font-body); letter-spacing: 0; text-transform: none; margin-bottom: 4px; opacity: .8; }
 
 details { border-top: 1px solid var(--rule); padding-top: 12px; }
 summary { cursor: pointer; font: 500 13px/1.4 var(--font-data); color: var(--ink-2); min-height: 28px; }
@@ -144,7 +144,7 @@ th { color: var(--ink-3); font-weight: 500; }
 td.rk { color: var(--ink-3); padding-left: 2px; }
 
 .read { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.read h2 { font: 600 13px/1.3 var(--font-data); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px; }
+.read h2 { font: 600 15px/1.3 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--ink-3); margin: 0 0 8px; }
 .read p, .read li { font-size: 15px; color: var(--ink-2); }
 .read ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
 .read a { color: var(--ink); text-decoration-color: var(--amber); text-underline-offset: 3px; }
@@ -154,9 +154,9 @@ td.rk { color: var(--ink-3); padding-left: 2px; }
 /* site-header:start */
 /* Site header (sitewide, Nov 2, 2026): pinned to the top while you scroll.
    On phones (680px and narrower) it slides away while you scroll down and comes back as soon as you scroll up
-   (assets/site-header.js). Menu (Nov 16, 2026): Data stories ("Stories" on narrow phones), Weather, NBA, each with a
-   faint underline; then About, Subscribe (outlined; an envelope icon on phones), the Saved bookmark (once something
-   is saved), the search icon and the light/dark button. The menu itself is written by tools/apply-header.py.
+   (assets/site-header.js). Menu (Nov 16, 2026; restyled Dec 11, 2026): Data stories ("Stories" on narrow phones), Weather,
+   NBA, a thin divider, About, Subscribe (a small teal button), the Saved bookmark (once something is saved), the search
+   icon and the light/dark button. Under 780px it becomes two rows (see below). The menu itself is written by tools/apply-header.py.
    Master copy: tallorderdigital-site/assets/site-header.css. Self-contained pages (stories, dashboards)
    carry an inline copy written by tools/apply-header.py; edit this file, then re-run that tool. */
 :root { --header-h: 76px; }
@@ -168,9 +168,9 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 .nav-search { display: inline-grid; place-items: center; width: 44px; height: 44px; margin: -12px -10px -12px -6px;
   border-radius: 50%; color: var(--ink-2); }
 .nav-search svg { width: 20px; height: 20px; }
-.site-bar .nav-search:hover { color: var(--amber); }
+.site-bar .nav-search:hover { color: var(--ink); }
 .site-nav .nav-search[aria-current="page"] { color: var(--ink); box-shadow: none; padding-bottom: 0; }
-.site-bar .nav-search:focus-visible { outline: 2px solid var(--amber); outline-offset: -4px; }
+.site-bar .nav-search:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
 /* Saved (Nov 30, 2026): a bookmark linking to saved/, with how many stories and charts are saved in a small ink badge.
    Hidden until the reader saves something (the line after it in the menu shows it before the page draws). */
 .site-nav .nav-saved { position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; margin: -12px -10px -12px -6px;
@@ -180,74 +180,90 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 .nav-saved .n { position: absolute; top: 6px; right: 5px; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 8px;
   background: var(--ink); color: var(--bg); font: 600 9.5px/15px var(--font-data, monospace); letter-spacing: 0; text-align: center; }
 .nav-saved .n:empty { display: none; }
-.site-bar .nav-saved:hover { color: var(--amber); }
+.site-bar .nav-saved:hover { color: var(--ink); }
 .site-nav .nav-saved[aria-current="page"] { color: var(--ink); box-shadow: none; padding-bottom: 0; }
 .site-nav .nav-saved[aria-current="page"] svg { fill: currentColor; }
-.site-bar .nav-saved:focus-visible { outline: 2px solid var(--amber); outline-offset: -4px; }
-/* The menu drops under the logo whenever it doesn't fit beside it (Nov 30, 2026). Story templates only wrapped at 420px
-   and under, so between about 420 and 600px the menu ran off the right edge, hiding Subscribe, search and the theme button. */
+.site-bar .nav-saved:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+/* Menu style (redesign, Dec 11, 2026; docs/design-system-and-dataviz-playbook.md §6.7): sentence case in the body font,
+   no monospace capitals. The current section gets a 2px ink underline, never orange (orange is reserved for data);
+   hover darkens to ink. These rules override each page's own .site-nav base rules, so they're one step more specific. */
+.site-bar .site-nav { gap: 22px; font: 500 15px/1.2 var(--font-body, "IBM Plex Sans", "Segoe UI", system-ui, sans-serif);
+  letter-spacing: 0; text-transform: none; color: var(--ink); align-items: center; margin-left: auto; }
+.site-bar .site-nav a { color: var(--ink); }
+.site-bar .site-nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--ink-3); }
+.site-bar .site-nav a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); padding-bottom: 4px; text-decoration: none; }
+.site-bar .site-nav .nav-about { color: var(--ink-3); }
+.site-bar .nav-search:hover, .site-bar .nav-saved:hover, .site-bar .theme-toggle:hover { color: var(--ink); text-decoration: none; }
+.site-bar .nav-search:focus-visible, .site-bar .nav-saved:focus-visible { outline-color: var(--ink); }
 .site-bar { flex-wrap: wrap; row-gap: 4px; }
-.site-bar .site-nav { margin-left: auto; }
-/* When the menu sits under the logo (under 780px, where it no longer fits beside it; Nov 30, 2026): 12px more space under
-   the logo, so the Saved badge doesn't crowd "DIGITAL", and the menu runs the full width, starting under the left edge
-   of the logo's orange bar and ending at the right margin (spread evenly on phones, 480px and under). */
-@media (max-width: 779px) {
-  .site-bar { row-gap: 16px; }
-  .site-bar .site-nav { flex: 1 1 100%; margin-left: 0; justify-content: space-between; }
-}
-/* Wider than a phone, spreading every item evenly leaves big gaps between the topics: keep the topics together on the
-   left and the site links on the right. */
-@media (min-width: 481px) and (max-width: 779px) {
-  .site-bar .site-nav { justify-content: flex-start; }
-  .site-bar .site-nav .nav-about { margin-left: auto; }
-}
-/* Subscribe (Nov 4, 2026): the one outlined menu item, so the weekly email is easy to find. Ink, never orange
-   (orange is reserved for data meaning). Text on wider screens, an envelope icon on phones. */
-.site-nav .nav-sub { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; margin: -8px 0;
-  border: 1px solid var(--ink-3); border-radius: 999px; color: var(--ink); }
-.nav-sub svg { display: none; width: 20px; height: 20px; }
-.site-bar .nav-sub:hover { color: var(--amber); border-color: var(--amber); }
-.site-nav .nav-sub[aria-current="page"] { box-shadow: none; padding-bottom: 7px; border-color: var(--ink); }
-.site-bar .nav-sub:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
-@media (max-width: 680px) {
-  .site-nav .nav-sub { width: 44px; height: 44px; padding: 0; margin: -12px -6px; justify-content: center; border: 0; color: var(--ink-2); }
-  .nav-sub .t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .nav-sub svg { display: block; }
-  .site-nav .nav-sub[aria-current="page"] { color: var(--ink); padding-bottom: 0; }
-}
-/* The three topics (Nov 16, 2026): a faint underline under each, so "Data stories", "Weather" and "NBA" read as three
-   items rather than one run of words. The current section keeps its orange underline (aria-current rule in site.css). */
-.site-nav .nav-topic { padding-bottom: 4px; box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--ink-3) 35%, transparent); }
-.site-bar .site-nav .nav-topic:hover { box-shadow: inset 0 -1px 0 var(--amber); }
-.site-bar .site-nav .nav-topic[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--amber); }
-/* "Data stories" shortens to "Stories" where the menu would otherwise not fit on one line (its aria-label keeps the full name). */
-@media (max-width: 480px) { .nav-long { display: none; } }
-/* Thin divider before About (Nov 9, 2026): topics on the left, then About, Subscribe and the tools. */
-.site-nav .nav-about { position: relative; margin-left: 14px; }
-.site-nav .nav-about::before { content: ""; position: absolute; left: -17px; top: 50%; width: 1px; height: 16px; margin-top: -8px;
+/* Thin divider before About (Nov 9, 2026, kept in the redesign): topics on the left, then About, Subscribe and the tools. */
+.site-bar .site-nav .nav-about { position: relative; margin-left: 14px; }
+.site-bar .site-nav .nav-about::before { content: ""; position: absolute; left: -19px; top: 50%; width: 1px; height: 18px; margin-top: -9px;
   background: var(--ink-3); opacity: .55; pointer-events: none; }
-@media (max-width: 680px) {
-  .site-nav .nav-about { margin-left: 8px; }
-  .site-nav .nav-about::before { left: -11px; height: 14px; margin-top: -7px; }
+/* Subscribe (Dec 11, 2026): a small teal button, the only filled item in the header, because the email list comes first.
+   Logo teal with paper text in light mode; dark teal with a sky outline in dark mode (tokens --sub-* in assets/colors.css). */
+.site-bar .site-nav .nav-sub { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; margin: -6px 0;
+  border: 0; border-radius: 2px; background: var(--sub-bg, #0a3746); color: var(--sub-fg, #f3f4ef);
+  box-shadow: inset 0 0 0 1.5px var(--sub-line, transparent); font-weight: 600; text-decoration: none; }
+.site-bar .site-nav .nav-sub:hover { background: var(--sub-hover, #134b5e); color: var(--sub-fg, #f3f4ef); text-decoration: none; }
+.site-bar .site-nav .nav-sub[aria-current="page"] { box-shadow: inset 0 0 0 1.5px var(--sub-line, transparent); padding-bottom: 0; }
+.site-bar .site-nav .nav-sub:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.site-bar .nav-sub svg { display: none; width: 18px; height: 18px; }
+/* "Data stories" shortens to "Stories" on narrow screens (its aria-label keeps the full name). */
+@media (max-width: 480px) { .nav-long { display: none; } }
+/* Under 780px the header is two rows (Dec 11, 2026): the logo with Saved, search and the light/dark button on the right;
+   then the topics on the left and Subscribe on the right. About sits after the topics (without the divider on phones)
+   until a footer link for it exists. The menu's own box is dropped (display: contents) so its links can sit on both rows. */
+@media (max-width: 779px) {
+  .site-bar { row-gap: 10px; column-gap: 4px; align-items: center; justify-content: flex-start; }
+  .site-bar .site-nav { display: contents; }
+  .site-bar .brand { order: 0; margin-right: auto; }
+  .site-bar .site-nav .nav-saved, .site-bar .site-nav .nav-search, .site-bar .theme-toggle { order: 1; margin: 0; }
+  .site-bar::after { content: ""; order: 2; flex-basis: 100%; height: 0; }
+  .site-bar .site-nav .nav-topic, .site-bar .site-nav .nav-about { order: 3; margin-right: 18px; font-size: 16px; display: inline-block; line-height: 44px; padding-bottom: 0; }
+  /* "stories" alone (with "Data " hidden) still starts with a capital. */
+  .site-bar .site-nav .nav-topic::first-letter { text-transform: uppercase; }
+  .site-bar .site-nav a[aria-current="page"].nav-topic { box-shadow: inset 0 -2px 0 var(--ink); padding-bottom: 0; }
+  .site-bar .site-nav .nav-about { margin-left: 14px; }
+  .site-bar .site-nav .nav-sub { order: 4; margin: 0 0 0 auto; min-height: 38px; padding: 0 12px; }
+  .site-bar .nav-sub svg { display: block; }
 }
-/* Phones (420px and under) get a tighter menu, and the narrowest (360px and under) tighter still, so everything fits
-   on one row with the divider (Nov 23, 2026: tightened again after "Stories / Weather / NBA" ran 18px off a 320px
-   screen; Nov 30, 2026: again for the Saved bookmark). */
-@media (max-width: 420px) {
-  .site-bar .site-nav { gap: 8px; letter-spacing: .02em; }
+/* Phones: About stays after the topics (no divider) wherever it fits, since no footer links it yet; Subscribe drops its
+   envelope to make room. Below 385px About hides; it's still reachable from the footer's privacy link. */
+@media (max-width: 480px) {
+  .site-bar .site-nav .nav-topic, .site-bar .site-nav .nav-about { margin-right: 14px; }
+  .site-bar .site-nav .nav-about { margin-left: 0; }
+  .site-bar .site-nav .nav-about::before { display: none; }
+  .site-bar .nav-sub svg { display: none; }
+}
+@media (max-width: 384px) { .site-bar .site-nav .nav-about { display: none; } }
+@media (max-width: 400px) {
+  .site-bar .brand .mark { width: 34px; height: 34px; }
+  .site-bar .brand .wm-1 { font-size: 21px; }
+  .site-bar .site-nav .nav-topic, .site-bar .site-nav .nav-about { margin-right: 10px; font-size: 15px; }
+  .site-bar .site-nav .nav-sub { padding: 0 10px; }
 }
 @media (max-width: 360px) {
-  .site-bar .site-nav { gap: 6px; letter-spacing: 0; }
-  .site-bar .site-nav .nav-about { margin-left: 4px; }
-  .site-bar .site-nav .nav-about::before { left: -6px; }
-  /* Room for the Saved bookmark (Nov 30, 2026): the four icons get 38px boxes instead of 44px. */
-  .site-bar .site-nav .nav-sub, .site-bar .site-nav .nav-saved, .site-bar .site-nav .nav-search, .site-bar .theme-toggle { width: 38px; }
+  .site-bar .site-nav .nav-topic { margin-right: 10px; font-size: 15px; }
+  .site-bar .site-nav .nav-sub { padding: 0 9px; }
+  .site-bar .site-nav .nav-saved, .site-bar .site-nav .nav-search, .site-bar .theme-toggle { width: 38px; }
+  .site-bar .brand .mark { width: 32px; height: 32px; }
+  .site-bar .brand .wm-1 { font-size: 20px; }
 }
-@media (max-width: 340px) { .site-bar .site-nav { gap: 4px; } }
 /* Animated logo intro: hide the static logo until assets/site-header.js takes over (home: the hero; elsewhere: the header logo). */
 .tod-intro .hero-logo .mark rect, .tod-intro .hero-logo .wm,
 .tod-intro body:not(:has(.hero-logo)) .site-bar .brand .mark rect,
 .tod-intro body:not(:has(.hero-logo)) .site-bar .brand .wm { opacity: 0; }
+/* First-visit light/dark tip (Dec 1, 2026; script in assets/site-header.js). Paper on dark pages, ink on light ones. */
+.theme-tip { position: fixed; z-index: 60; max-width: 260px; background: #f3f4ef; color: #201914; border-radius: 10px;
+  padding: 10px 34px 10px 13px; font: 500 14px/1.35 "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .35); cursor: pointer; animation: tod-tip-in .25s ease-out both; }
+[data-theme="light"] .theme-tip { background: #201914; color: #f3f4ef; }
+.theme-tip::before { content: ""; position: absolute; top: -7px; right: var(--arrow, 14px); width: 14px; height: 14px;
+  background: inherit; transform: rotate(45deg); border-radius: 2px; }
+.theme-tip .x { position: absolute; top: 6px; right: 9px; font-size: 17px; line-height: 1; opacity: .6; }
+@keyframes tod-tip-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .theme-tip { animation: none; } }
 /* site-header:end */
 </style>
 </head>
@@ -357,7 +373,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 
 <script src="../../../assets/theme.js"></script>
 <script>
-const D = {"season":"2026-27","priorSeason":"2025-26","asof":"2026-12-10","asofLabel":"Dec 10, 2026","games":355,"settle":14,"z":2.0,"edgeShare":0.8,"spread":{"net":14.44,"off":11.2,"def":11.23,"pace":4.54},"league":{"net":0.0,"off":113.4,"def":113.4,"pace":98.9},"historySeasons":["2021-22","2022-23","2023-24","2024-25","2025-26"],"teams":[{"t":"SAS","name":"San Antonio Spurs","n":25,"net":{"v":10.8,"rank":1,"band":5.8,"cls":"sig"},"off":{"v":118.4,"rank":2,"band":4.5,"cls":"sig"},"def":{"v":107.7,"rank":4,"band":4.5,"cls":"sig"},"pace":{"v":98.8,"rank":17,"band":1.8,"cls":"noise"},"prior":8.1,"est":{"v":7.6,"lo":1.3,"hi":13.8}},{"t":"HOU","name":"Houston Rockets","n":24,"net":{"v":9.7,"rank":2,"band":5.9,"cls":"sig"},"off":{"v":122.2,"rank":1,"band":4.6,"cls":"sig"},"def":{"v":112.4,"rank":13,"band":4.6,"cls":"noise"},"pace":{"v":97.2,"rank":26,"band":1.9,"cls":"edge"},"prior":5.2,"est":{"v":6.8,"lo":0.7,"hi":13.0}},{"t":"BOS","name":"Boston Celtics","n":24,"net":{"v":8.8,"rank":3,"band":5.9,"cls":"sig"},"off":{"v":114.7,"rank":9,"band":4.6,"cls":"noise"},"def":{"v":105.9,"rank":2,"band":4.6,"cls":"sig"},"pace":{"v":96.7,"rank":27,"band":1.9,"cls":"sig"},"prior":7.8,"est":{"v":6.4,"lo":0.3,"hi":12.6}},{"t":"MIN","name":"Minnesota Timberwolves","n":25,"net":{"v":8.7,"rank":4,"band":5.8,"cls":"sig"},"off":{"v":114.2,"rank":13,"band":4.5,"cls":"noise"},"def":{"v":105.5,"rank":1,"band":4.5,"cls":"sig"},"pace":{"v":100.5,"rank":6,"band":1.8,"cls":"edge"},"prior":3.2,"est":{"v":5.9,"lo":-0.3,"hi":12.2}},{"t":"MEM","name":"Memphis Grizzlies","n":25,"net":{"v":6.4,"rank":5,"band":5.8,"cls":"sig"},"off":{"v":116.1,"rank":6,"band":4.5,"cls":"noise"},"def":{"v":109.7,"rank":6,"band":4.5,"cls":"edge"},"pace":{"v":98.4,"rank":21,"band":1.8,"cls":"noise"},"prior":-5.8,"est":{"v":3.9,"lo":-2.4,"hi":10.1}},{"t":"DET","name":"Detroit Pistons","n":23,"net":{"v":5.6,"rank":6,"band":6.0,"cls":"edge"},"off":{"v":112.8,"rank":18,"band":4.7,"cls":"noise"},"def":{"v":107.2,"rank":3,"band":4.7,"cls":"sig"},"pace":{"v":97.5,"rank":24,"band":1.9,"cls":"noise"},"prior":7.9,"est":{"v":4.3,"lo":-1.7,"hi":10.4}},{"t":"LAL","name":"Los Angeles Lakers","n":24,"net":{"v":5.4,"rank":7,"band":5.9,"cls":"edge"},"off":{"v":117.8,"rank":3,"band":4.6,"cls":"edge"},"def":{"v":112.4,"rank":12,"band":4.6,"cls":"noise"},"pace":{"v":99.4,"rank":13,"band":1.9,"cls":"noise"},"prior":1.7,"est":{"v":3.7,"lo":-2.4,"hi":9.8}},{"t":"POR","name":"Portland Trail Blazers","n":24,"net":{"v":3.8,"rank":8,"band":5.9,"cls":"noise"},"off":{"v":114.2,"rank":12,"band":4.6,"cls":"noise"},"def":{"v":110.4,"rank":7,"band":4.6,"cls":"noise"},"pace":{"v":99.8,"rank":11,"band":1.9,"cls":"noise"},"prior":-0.3,"est":{"v":2.5,"lo":-3.6,"hi":8.7}},{"t":"NYK","name":"New York Knicks","n":24,"net":{"v":3.5,"rank":9,"band":5.9,"cls":"noise"},"off":{"v":114.5,"rank":11,"band":4.6,"cls":"noise"},"def":{"v":111.0,"rank":8,"band":4.6,"cls":"noise"},"pace":{"v":95.3,"rank":29,"band":1.9,"cls":"sig"},"prior":6.3,"est":{"v":2.7,"lo":-3.4,"hi":8.9}},{"t":"ATL","name":"Atlanta Hawks","n":23,"net":{"v":2.6,"rank":10,"band":6.0,"cls":"noise"},"off":{"v":111.8,"rank":22,"band":4.7,"cls":"noise"},"def":{"v":109.3,"rank":5,"band":4.7,"cls":"edge"},"pace":{"v":101.6,"rank":1,"band":1.9,"cls":"sig"},"prior":2.3,"est":{"v":1.9,"lo":-4.2,"hi":7.9}},{"t":"OKC","name":"Oklahoma City Thunder","n":24,"net":{"v":2.4,"rank":11,"band":5.9,"cls":"noise"},"off":{"v":114.7,"rank":10,"band":4.6,"cls":"noise"},"def":{"v":112.3,"rank":10,"band":4.6,"cls":"noise"},"pace":{"v":98.6,"rank":19,"band":1.9,"cls":"noise"},"prior":10.9,"est":{"v":2.3,"lo":-3.8,"hi":8.5}},{"t":"MIA","name":"Miami Heat","n":23,"net":{"v":2.2,"rank":12,"band":6.0,"cls":"noise"},"off":{"v":117.1,"rank":4,"band":4.7,"cls":"noise"},"def":{"v":114.9,"rank":18,"band":4.7,"cls":"noise"},"pace":{"v":101.2,"rank":2,"band":1.9,"cls":"sig"},"prior":2.2,"est":{"v":1.6,"lo":-4.4,"hi":7.7}},{"t":"TOR","name":"Toronto Raptors","n":23,"net":{"v":1.6,"rank":13,"band":6.0,"cls":"noise"},"off":{"v":116.7,"rank":5,"band":4.7,"cls":"noise"},"def":{"v":115.1,"rank":19,"band":4.7,"cls":"noise"},"pace":{"v":97.3,"rank":25,"band":1.9,"cls":"edge"},"prior":2.8,"est":{"v":1.3,"lo":-4.8,"hi":7.4}},{"t":"PHI","name":"Philadelphia 76ers","n":25,"net":{"v":0.9,"rank":14,"band":5.8,"cls":"noise"},"off":{"v":113.3,"rank":15,"band":4.5,"cls":"noise"},"def":{"v":112.4,"rank":11,"band":4.5,"cls":"noise"},"pace":{"v":98.9,"rank":16,"band":1.8,"cls":"noise"},"prior":-0.2,"est":{"v":0.6,"lo":-5.7,"hi":6.8}},{"t":"DAL","name":"Dallas Mavericks","n":23,"net":{"v":0.7,"rank":15,"band":6.0,"cls":"noise"},"off":{"v":112.9,"rank":17,"band":4.7,"cls":"noise"},"def":{"v":112.2,"rank":9,"band":4.7,"cls":"noise"},"pace":{"v":99.7,"rank":12,"band":1.9,"cls":"noise"},"prior":-5.2,"est":{"v":0.1,"lo":-6.0,"hi":6.1}},{"t":"GSW","name":"Golden State Warriors","n":23,"net":{"v":0.3,"rank":16,"band":6.0,"cls":"noise"},"off":{"v":113.1,"rank":16,"band":4.7,"cls":"noise"},"def":{"v":112.8,"rank":14,"band":4.7,"cls":"noise"},"pace":{"v":99.1,"rank":15,"band":1.9,"cls":"noise"},"prior":-0.5,"est":{"v":0.2,"lo":-5.9,"hi":6.2}},{"t":"IND","name":"Indiana Pacers","n":24,"net":{"v":-1.4,"rank":17,"band":5.9,"cls":"noise"},"off":{"v":112.2,"rank":21,"band":4.6,"cls":"noise"},"def":{"v":113.5,"rank":16,"band":4.6,"cls":"noise"},"pace":{"v":100.8,"rank":4,"band":1.9,"cls":"sig"},"prior":-7.7,"est":{"v":-1.4,"lo":-7.6,"hi":4.7}},{"t":"DEN","name":"Denver Nuggets","n":22,"net":{"v":-1.5,"rank":18,"band":6.2,"cls":"noise"},"off":{"v":114.8,"rank":8,"band":4.8,"cls":"noise"},"def":{"v":116.3,"rank":22,"band":4.8,"cls":"noise"},"pace":{"v":98.5,"rank":20,"band":1.9,"cls":"noise"},"prior":5.0,"est":{"v":-0.5,"lo":-6.4,"hi":5.4}},{"t":"ORL","name":"Orlando Magic","n":22,"net":{"v":-1.7,"rank":19,"band":6.2,"cls":"noise"},"off":{"v":111.4,"rank":24,"band":4.8,"cls":"noise"},"def":{"v":113.1,"rank":15,"band":4.8,"cls":"noise"},"pace":{"v":96.6,"rank":28,"band":1.9,"cls":"sig"},"prior":0.6,"est":{"v":-1.1,"lo":-6.9,"hi":4.8}},{"t":"PHX","name":"Phoenix Suns","n":23,"net":{"v":-2.5,"rank":20,"band":6.0,"cls":"noise"},"off":{"v":114.1,"rank":14,"band":4.7,"cls":"noise"},"def":{"v":116.6,"rank":24,"band":4.7,"cls":"noise"},"pace":{"v":97.8,"rank":23,"band":1.9,"cls":"noise"},"prior":1.5,"est":{"v":-1.5,"lo":-7.6,"hi":4.5}},{"t":"CLE","name":"Cleveland Cavaliers","n":24,"net":{"v":-2.7,"rank":21,"band":5.9,"cls":"noise"},"off":{"v":115.1,"rank":7,"band":4.6,"cls":"noise"},"def":{"v":117.8,"rank":26,"band":4.6,"cls":"edge"},"pace":{"v":99.8,"rank":10,"band":1.9,"cls":"noise"},"prior":4.0,"est":{"v":-1.6,"lo":-7.7,"hi":4.6}},{"t":"UTA","name":"Utah Jazz","n":25,"net":{"v":-5.0,"rank":22,"band":5.8,"cls":"edge"},"off":{"v":108.7,"rank":28,"band":4.5,"cls":"sig"},"def":{"v":113.6,"rank":17,"band":4.5,"cls":"noise"},"pace":{"v":100.2,"rank":8,"band":1.8,"cls":"noise"},"prior":-8.0,"est":{"v":-3.7,"lo":-10.0,"hi":2.5}},{"t":"BKN","name":"Brooklyn Nets","n":23,"net":{"v":-5.6,"rank":23,"band":6.0,"cls":"edge"},"off":{"v":112.5,"rank":19,"band":4.7,"cls":"noise"},"def":{"v":118.1,"rank":27,"band":4.7,"cls":"sig"},"pace":{"v":98.0,"rank":22,"band":1.9,"cls":"noise"},"prior":-10.0,"est":{"v":-4.5,"lo":-10.5,"hi":1.6}},{"t":"CHI","name":"Chicago Bulls","n":23,"net":{"v":-5.9,"rank":24,"band":6.0,"cls":"edge"},"off":{"v":112.3,"rank":20,"band":4.7,"cls":"noise"},"def":{"v":118.2,"rank":28,"band":4.7,"cls":"sig"},"pace":{"v":101.2,"rank":3,"band":1.9,"cls":"sig"},"prior":-4.9,"est":{"v":-4.2,"lo":-10.3,"hi":1.8}},{"t":"LAC","name":"LA Clippers","n":23,"net":{"v":-6.0,"rank":25,"band":6.0,"cls":"edge"},"off":{"v":109.7,"rank":27,"band":4.7,"cls":"noise"},"def":{"v":115.6,"rank":20,"band":4.7,"cls":"noise"},"pace":{"v":99.2,"rank":14,"band":1.9,"cls":"noise"},"prior":1.1,"est":{"v":-3.8,"lo":-9.8,"hi":2.3}},{"t":"WAS","name":"Washington Wizards","n":24,"net":{"v":-6.0,"rank":26,"band":5.9,"cls":"sig"},"off":{"v":110.3,"rank":25,"band":4.6,"cls":"noise"},"def":{"v":116.3,"rank":23,"band":4.6,"cls":"noise"},"pace":{"v":98.6,"rank":18,"band":1.9,"cls":"noise"},"prior":-11.5,"est":{"v":-4.8,"lo":-10.9,"hi":1.4}},{"t":"NOP","name":"New Orleans Pelicans","n":25,"net":{"v":-6.2,"rank":27,"band":5.8,"cls":"sig"},"off":{"v":111.5,"rank":23,"band":4.5,"cls":"noise"},"def":{"v":117.6,"rank":25,"band":4.5,"cls":"edge"},"pace":{"v":100.7,"rank":5,"band":1.8,"cls":"edge"},"prior":-4.3,"est":{"v":-4.3,"lo":-10.5,"hi":2.0}},{"t":"CHA","name":"Charlotte Hornets","n":22,"net":{"v":-8.5,"rank":28,"band":6.2,"cls":"sig"},"off":{"v":107.4,"rank":29,"band":4.8,"cls":"sig"},"def":{"v":115.9,"rank":21,"band":4.8,"cls":"noise"},"pace":{"v":95.1,"rank":30,"band":1.9,"cls":"sig"},"prior":4.8,"est":{"v":-5.1,"lo":-11.0,"hi":0.8}},{"t":"MIL","name":"Milwaukee Bucks","n":25,"net":{"v":-9.5,"rank":29,"band":5.8,"cls":"sig"},"off":{"v":109.9,"rank":26,"band":4.5,"cls":"noise"},"def":{"v":119.4,"rank":30,"band":4.5,"cls":"sig"},"pace":{"v":100.3,"rank":7,"band":1.8,"cls":"noise"},"prior":-6.2,"est":{"v":-6.6,"lo":-12.9,"hi":-0.3}},{"t":"SAC","name":"Sacramento Kings","n":23,"net":{"v":-12.3,"rank":30,"band":6.0,"cls":"sig"},"off":{"v":106.5,"rank":30,"band":4.7,"cls":"sig"},"def":{"v":118.8,"rank":29,"band":4.7,"cls":"sig"},"pace":{"v":99.8,"rank":9,"band":1.9,"cls":"noise"},"prior":-9.8,"est":{"v":-8.8,"lo":-14.9,"hi":-2.8}}],"built":"2026-12-11 03:04"};
+const D = {"season":"2026-27","priorSeason":"2025-26","asof":"2026-12-10","asofLabel":"Dec 10, 2026","games":355,"settle":14,"z":2.0,"edgeShare":0.8,"spread":{"net":14.44,"off":11.2,"def":11.23,"pace":4.54},"league":{"net":0.0,"off":113.4,"def":113.4,"pace":98.9},"historySeasons":["2021-22","2022-23","2023-24","2024-25","2025-26"],"teams":[{"t":"SAS","name":"San Antonio Spurs","n":25,"net":{"v":10.8,"rank":1,"band":5.8,"cls":"sig"},"off":{"v":118.4,"rank":2,"band":4.5,"cls":"sig"},"def":{"v":107.7,"rank":4,"band":4.5,"cls":"sig"},"pace":{"v":98.8,"rank":17,"band":1.8,"cls":"noise"},"prior":8.1,"est":{"v":7.6,"lo":1.3,"hi":13.8}},{"t":"HOU","name":"Houston Rockets","n":24,"net":{"v":9.7,"rank":2,"band":5.9,"cls":"sig"},"off":{"v":122.2,"rank":1,"band":4.6,"cls":"sig"},"def":{"v":112.4,"rank":13,"band":4.6,"cls":"noise"},"pace":{"v":97.2,"rank":26,"band":1.9,"cls":"edge"},"prior":5.2,"est":{"v":6.8,"lo":0.7,"hi":13.0}},{"t":"BOS","name":"Boston Celtics","n":24,"net":{"v":8.8,"rank":3,"band":5.9,"cls":"sig"},"off":{"v":114.7,"rank":9,"band":4.6,"cls":"noise"},"def":{"v":105.9,"rank":2,"band":4.6,"cls":"sig"},"pace":{"v":96.7,"rank":27,"band":1.9,"cls":"sig"},"prior":7.8,"est":{"v":6.4,"lo":0.3,"hi":12.6}},{"t":"MIN","name":"Minnesota Timberwolves","n":25,"net":{"v":8.7,"rank":4,"band":5.8,"cls":"sig"},"off":{"v":114.2,"rank":13,"band":4.5,"cls":"noise"},"def":{"v":105.5,"rank":1,"band":4.5,"cls":"sig"},"pace":{"v":100.5,"rank":6,"band":1.8,"cls":"edge"},"prior":3.2,"est":{"v":5.9,"lo":-0.3,"hi":12.2}},{"t":"MEM","name":"Memphis Grizzlies","n":25,"net":{"v":6.4,"rank":5,"band":5.8,"cls":"sig"},"off":{"v":116.1,"rank":6,"band":4.5,"cls":"noise"},"def":{"v":109.7,"rank":6,"band":4.5,"cls":"edge"},"pace":{"v":98.4,"rank":21,"band":1.8,"cls":"noise"},"prior":-5.8,"est":{"v":3.9,"lo":-2.4,"hi":10.1}},{"t":"DET","name":"Detroit Pistons","n":23,"net":{"v":5.6,"rank":6,"band":6.0,"cls":"edge"},"off":{"v":112.8,"rank":18,"band":4.7,"cls":"noise"},"def":{"v":107.2,"rank":3,"band":4.7,"cls":"sig"},"pace":{"v":97.5,"rank":24,"band":1.9,"cls":"noise"},"prior":7.9,"est":{"v":4.3,"lo":-1.7,"hi":10.4}},{"t":"LAL","name":"Los Angeles Lakers","n":24,"net":{"v":5.4,"rank":7,"band":5.9,"cls":"edge"},"off":{"v":117.8,"rank":3,"band":4.6,"cls":"edge"},"def":{"v":112.4,"rank":12,"band":4.6,"cls":"noise"},"pace":{"v":99.4,"rank":13,"band":1.9,"cls":"noise"},"prior":1.7,"est":{"v":3.7,"lo":-2.4,"hi":9.8}},{"t":"POR","name":"Portland Trail Blazers","n":24,"net":{"v":3.8,"rank":8,"band":5.9,"cls":"noise"},"off":{"v":114.2,"rank":12,"band":4.6,"cls":"noise"},"def":{"v":110.4,"rank":7,"band":4.6,"cls":"noise"},"pace":{"v":99.8,"rank":11,"band":1.9,"cls":"noise"},"prior":-0.3,"est":{"v":2.5,"lo":-3.6,"hi":8.7}},{"t":"NYK","name":"New York Knicks","n":24,"net":{"v":3.5,"rank":9,"band":5.9,"cls":"noise"},"off":{"v":114.5,"rank":11,"band":4.6,"cls":"noise"},"def":{"v":111.0,"rank":8,"band":4.6,"cls":"noise"},"pace":{"v":95.3,"rank":29,"band":1.9,"cls":"sig"},"prior":6.3,"est":{"v":2.7,"lo":-3.4,"hi":8.9}},{"t":"ATL","name":"Atlanta Hawks","n":23,"net":{"v":2.6,"rank":10,"band":6.0,"cls":"noise"},"off":{"v":111.8,"rank":22,"band":4.7,"cls":"noise"},"def":{"v":109.3,"rank":5,"band":4.7,"cls":"edge"},"pace":{"v":101.6,"rank":1,"band":1.9,"cls":"sig"},"prior":2.3,"est":{"v":1.9,"lo":-4.2,"hi":7.9}},{"t":"OKC","name":"Oklahoma City Thunder","n":24,"net":{"v":2.4,"rank":11,"band":5.9,"cls":"noise"},"off":{"v":114.7,"rank":10,"band":4.6,"cls":"noise"},"def":{"v":112.3,"rank":10,"band":4.6,"cls":"noise"},"pace":{"v":98.6,"rank":19,"band":1.9,"cls":"noise"},"prior":10.9,"est":{"v":2.3,"lo":-3.8,"hi":8.5}},{"t":"MIA","name":"Miami Heat","n":23,"net":{"v":2.2,"rank":12,"band":6.0,"cls":"noise"},"off":{"v":117.1,"rank":4,"band":4.7,"cls":"noise"},"def":{"v":114.9,"rank":18,"band":4.7,"cls":"noise"},"pace":{"v":101.2,"rank":2,"band":1.9,"cls":"sig"},"prior":2.2,"est":{"v":1.6,"lo":-4.4,"hi":7.7}},{"t":"TOR","name":"Toronto Raptors","n":23,"net":{"v":1.6,"rank":13,"band":6.0,"cls":"noise"},"off":{"v":116.7,"rank":5,"band":4.7,"cls":"noise"},"def":{"v":115.1,"rank":19,"band":4.7,"cls":"noise"},"pace":{"v":97.3,"rank":25,"band":1.9,"cls":"edge"},"prior":2.8,"est":{"v":1.3,"lo":-4.8,"hi":7.4}},{"t":"PHI","name":"Philadelphia 76ers","n":25,"net":{"v":0.9,"rank":14,"band":5.8,"cls":"noise"},"off":{"v":113.3,"rank":15,"band":4.5,"cls":"noise"},"def":{"v":112.4,"rank":11,"band":4.5,"cls":"noise"},"pace":{"v":98.9,"rank":16,"band":1.8,"cls":"noise"},"prior":-0.2,"est":{"v":0.6,"lo":-5.7,"hi":6.8}},{"t":"DAL","name":"Dallas Mavericks","n":23,"net":{"v":0.7,"rank":15,"band":6.0,"cls":"noise"},"off":{"v":112.9,"rank":17,"band":4.7,"cls":"noise"},"def":{"v":112.2,"rank":9,"band":4.7,"cls":"noise"},"pace":{"v":99.7,"rank":12,"band":1.9,"cls":"noise"},"prior":-5.2,"est":{"v":0.1,"lo":-6.0,"hi":6.1}},{"t":"GSW","name":"Golden State Warriors","n":23,"net":{"v":0.3,"rank":16,"band":6.0,"cls":"noise"},"off":{"v":113.1,"rank":16,"band":4.7,"cls":"noise"},"def":{"v":112.8,"rank":14,"band":4.7,"cls":"noise"},"pace":{"v":99.1,"rank":15,"band":1.9,"cls":"noise"},"prior":-0.5,"est":{"v":0.2,"lo":-5.9,"hi":6.2}},{"t":"IND","name":"Indiana Pacers","n":24,"net":{"v":-1.4,"rank":17,"band":5.9,"cls":"noise"},"off":{"v":112.2,"rank":21,"band":4.6,"cls":"noise"},"def":{"v":113.5,"rank":16,"band":4.6,"cls":"noise"},"pace":{"v":100.8,"rank":4,"band":1.9,"cls":"sig"},"prior":-7.7,"est":{"v":-1.4,"lo":-7.6,"hi":4.7}},{"t":"DEN","name":"Denver Nuggets","n":22,"net":{"v":-1.5,"rank":18,"band":6.2,"cls":"noise"},"off":{"v":114.8,"rank":8,"band":4.8,"cls":"noise"},"def":{"v":116.3,"rank":22,"band":4.8,"cls":"noise"},"pace":{"v":98.5,"rank":20,"band":1.9,"cls":"noise"},"prior":5.0,"est":{"v":-0.5,"lo":-6.4,"hi":5.4}},{"t":"ORL","name":"Orlando Magic","n":22,"net":{"v":-1.7,"rank":19,"band":6.2,"cls":"noise"},"off":{"v":111.4,"rank":24,"band":4.8,"cls":"noise"},"def":{"v":113.1,"rank":15,"band":4.8,"cls":"noise"},"pace":{"v":96.6,"rank":28,"band":1.9,"cls":"sig"},"prior":0.6,"est":{"v":-1.1,"lo":-6.9,"hi":4.8}},{"t":"PHX","name":"Phoenix Suns","n":23,"net":{"v":-2.5,"rank":20,"band":6.0,"cls":"noise"},"off":{"v":114.1,"rank":14,"band":4.7,"cls":"noise"},"def":{"v":116.6,"rank":24,"band":4.7,"cls":"noise"},"pace":{"v":97.8,"rank":23,"band":1.9,"cls":"noise"},"prior":1.5,"est":{"v":-1.5,"lo":-7.6,"hi":4.5}},{"t":"CLE","name":"Cleveland Cavaliers","n":24,"net":{"v":-2.7,"rank":21,"band":5.9,"cls":"noise"},"off":{"v":115.1,"rank":7,"band":4.6,"cls":"noise"},"def":{"v":117.8,"rank":26,"band":4.6,"cls":"edge"},"pace":{"v":99.8,"rank":10,"band":1.9,"cls":"noise"},"prior":4.0,"est":{"v":-1.6,"lo":-7.7,"hi":4.6}},{"t":"UTA","name":"Utah Jazz","n":25,"net":{"v":-5.0,"rank":22,"band":5.8,"cls":"edge"},"off":{"v":108.7,"rank":28,"band":4.5,"cls":"sig"},"def":{"v":113.6,"rank":17,"band":4.5,"cls":"noise"},"pace":{"v":100.2,"rank":8,"band":1.8,"cls":"noise"},"prior":-8.0,"est":{"v":-3.7,"lo":-10.0,"hi":2.5}},{"t":"BKN","name":"Brooklyn Nets","n":23,"net":{"v":-5.6,"rank":23,"band":6.0,"cls":"edge"},"off":{"v":112.5,"rank":19,"band":4.7,"cls":"noise"},"def":{"v":118.1,"rank":27,"band":4.7,"cls":"sig"},"pace":{"v":98.0,"rank":22,"band":1.9,"cls":"noise"},"prior":-10.0,"est":{"v":-4.5,"lo":-10.5,"hi":1.6}},{"t":"CHI","name":"Chicago Bulls","n":23,"net":{"v":-5.9,"rank":24,"band":6.0,"cls":"edge"},"off":{"v":112.3,"rank":20,"band":4.7,"cls":"noise"},"def":{"v":118.2,"rank":28,"band":4.7,"cls":"sig"},"pace":{"v":101.2,"rank":3,"band":1.9,"cls":"sig"},"prior":-4.9,"est":{"v":-4.2,"lo":-10.3,"hi":1.8}},{"t":"LAC","name":"LA Clippers","n":23,"net":{"v":-6.0,"rank":25,"band":6.0,"cls":"edge"},"off":{"v":109.7,"rank":27,"band":4.7,"cls":"noise"},"def":{"v":115.6,"rank":20,"band":4.7,"cls":"noise"},"pace":{"v":99.2,"rank":14,"band":1.9,"cls":"noise"},"prior":1.1,"est":{"v":-3.8,"lo":-9.8,"hi":2.3}},{"t":"WAS","name":"Washington Wizards","n":24,"net":{"v":-6.0,"rank":26,"band":5.9,"cls":"sig"},"off":{"v":110.3,"rank":25,"band":4.6,"cls":"noise"},"def":{"v":116.3,"rank":23,"band":4.6,"cls":"noise"},"pace":{"v":98.6,"rank":18,"band":1.9,"cls":"noise"},"prior":-11.5,"est":{"v":-4.8,"lo":-10.9,"hi":1.4}},{"t":"NOP","name":"New Orleans Pelicans","n":25,"net":{"v":-6.2,"rank":27,"band":5.8,"cls":"sig"},"off":{"v":111.5,"rank":23,"band":4.5,"cls":"noise"},"def":{"v":117.6,"rank":25,"band":4.5,"cls":"edge"},"pace":{"v":100.7,"rank":5,"band":1.8,"cls":"edge"},"prior":-4.3,"est":{"v":-4.3,"lo":-10.5,"hi":2.0}},{"t":"CHA","name":"Charlotte Hornets","n":22,"net":{"v":-8.5,"rank":28,"band":6.2,"cls":"sig"},"off":{"v":107.4,"rank":29,"band":4.8,"cls":"sig"},"def":{"v":115.9,"rank":21,"band":4.8,"cls":"noise"},"pace":{"v":95.1,"rank":30,"band":1.9,"cls":"sig"},"prior":4.8,"est":{"v":-5.1,"lo":-11.0,"hi":0.8}},{"t":"MIL","name":"Milwaukee Bucks","n":25,"net":{"v":-9.5,"rank":29,"band":5.8,"cls":"sig"},"off":{"v":109.9,"rank":26,"band":4.5,"cls":"noise"},"def":{"v":119.4,"rank":30,"band":4.5,"cls":"sig"},"pace":{"v":100.3,"rank":7,"band":1.8,"cls":"noise"},"prior":-6.2,"est":{"v":-6.6,"lo":-12.9,"hi":-0.3}},{"t":"SAC","name":"Sacramento Kings","n":23,"net":{"v":-12.3,"rank":30,"band":6.0,"cls":"sig"},"off":{"v":106.5,"rank":30,"band":4.7,"cls":"sig"},"def":{"v":118.8,"rank":29,"band":4.7,"cls":"sig"},"pace":{"v":99.8,"rank":9,"band":1.9,"cls":"noise"},"prior":-9.8,"est":{"v":-8.8,"lo":-14.9,"hi":-2.8}}],"built":"2026-12-11 22:31"};
 const NS = "http://www.w3.org/2000/svg";
 const root = document.documentElement;
 const css = n => getComputedStyle(root).getPropertyValue(n).trim();
@@ -682,6 +698,41 @@ new MutationObserver(draw).observe(root, { attributes: true, attributeFilter: ["
     if (t < T) requestAnimationFrame(frame); else finish();
   }
   requestAnimationFrame(frame);
+})();
+
+/* First-visit light/dark tip (Dec 1, 2026). The site opens dark; once per browser, on the first page a reader
+   lands on, a small note under the sun/moon button points it out. Not shown to anyone who has already picked
+   light or dark (localStorage "tod-theme"), never shown again once seen ("tod-theme-tip"), and only on pages
+   where the button is visible. Goes away on a tap, on scroll or after 8 s. GoatCounter: theme-tip/shown and
+   theme-tip/switched (the reader pressed the button while the tip was up). */
+(function () {
+  try { if (localStorage.getItem("tod-theme") || localStorage.getItem("tod-theme-tip")) return; } catch (e) { return; }
+  function count(p) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: p, event: true }); } catch (e) {} }
+  function show() {
+    var btn = [].filter.call(document.querySelectorAll(".theme-toggle"), function (b) { return b.offsetParent; })[0];
+    if (!btn) return;
+    try { localStorage.setItem("tod-theme-tip", "1"); } catch (e) {}
+    var light = document.documentElement.dataset.theme === "light";
+    var tip = document.createElement("div");
+    tip.className = "theme-tip"; tip.setAttribute("role", "status");
+    tip.innerHTML = (light ? "Prefer dark mode? Tap the moon." : "Prefer light mode? Tap the sun.") + '<span class="x" aria-hidden="true">×</span>';
+    document.body.appendChild(tip);
+    function place() {
+      var r = btn.getBoundingClientRect(), w = tip.offsetWidth, left = Math.max(8, Math.min(window.innerWidth - w - 8, r.right - w + 6));
+      tip.style.left = left + "px"; tip.style.top = (r.bottom + 10) + "px";
+      tip.style.setProperty("--arrow", Math.max(10, left + w - (r.left + r.width / 2) - 7) + "px");
+    }
+    place(); count("theme-tip/shown");
+    var gone = false;
+    function hide() { if (gone) return; gone = true; tip.remove(); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", place); }
+    function onScroll() { if (window.scrollY > 40) hide(); }
+    tip.addEventListener("click", hide);
+    btn.addEventListener("click", function () { if (!gone) count("theme-tip/switched"); hide(); }, { once: true });
+    window.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("resize", place);
+    setTimeout(hide, 8000);
+  }
+  function later() { setTimeout(show, 900); }
+  if (document.readyState === "complete") later(); else window.addEventListener("load", later);
 })();
 /* site-header:end */
 </script>
