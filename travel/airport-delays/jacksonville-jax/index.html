@@ -87,19 +87,19 @@ button, select, input { font: inherit; color: inherit; }
 .term-pop { position: absolute; z-index: 5; max-width: min(300px, calc(100vw - 32px)); background: var(--ink); color: var(--bg);
   font: 400 14px/1.5 var(--font-body); padding: 10px 12px; border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
 .term-pop a.more { display: block; margin-top: 8px; color: inherit; font: 500 12px/1.4 var(--font-data); text-decoration: underline; text-underline-offset: 2px; }
-.term-pop b { display: block; font: 600 12px/1.3 var(--font-data); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; opacity: .8; }
+.term-pop b { display: block; font: 600 14px/1.3 var(--font-body); letter-spacing: 0; text-transform: none; margin-bottom: 4px; opacity: .8; }
 
 /* story */
 .col { max-width: 760px; margin: 0 auto; }
 .wide { max-width: 1080px; margin: 0 auto; }
 .intro { padding-block: 40px 8px; display: grid; gap: 14px; }
-.eyebrow { font-family: var(--font-data); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.eyebrow { font-family: var(--font-data); font-size: 12px; letter-spacing: 0; text-transform: none; color: var(--ink-3); }
 h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(38px, 6.4vw, 68px); line-height: .98; margin: 0; letter-spacing: -.005em; text-wrap: balance; }
 .dek { font-size: clamp(17px, 2.1vw, 20px); color: var(--ink-2); margin: 0; text-wrap: pretty; }
 .meta { font: 400 12px/1.5 var(--font-data); color: var(--ink-3); }
 section.chart { padding-block: 40px 8px; border-top: 1px solid var(--rule); margin-top: 36px; }
 section.chart:first-of-type { border-top: 0; margin-top: 8px; }
-.kicker { font: 500 12px/1.3 var(--font-data); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 8px; }
+.kicker { font: 500 14px/1.3 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--ink-3); margin: 0 0 8px; }
 h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 4vw, 40px); line-height: 1.04; margin: 0 0 10px; text-wrap: balance; }
 .sub { color: var(--ink-2); margin: 0 0 6px; max-width: 44em; }
 .prose p { margin: 14px 0 0; max-width: 40em; }
@@ -129,7 +129,7 @@ svg .axis-base { stroke: var(--ink-3); }
 
 /* tables */
 details.tbl { margin-top: 14px; font-size: 14px; }
-details.tbl summary { cursor: pointer; font: 500 12px/1 var(--font-data); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); padding: 8px 0; min-height: 32px; }
+details.tbl summary { cursor: pointer; font: 500 14px/1 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--ink-3); padding: 8px 0; min-height: 32px; }
 .tbl-scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
 th, td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--rule); white-space: nowrap; }
@@ -222,7 +222,7 @@ td.r, th.r { text-align: right; }
 /* chart 5: your airport */
 .lookup { background: var(--surface); border-radius: 12px; box-shadow: var(--shadow); padding: 20px; margin-top: 18px; display: grid; gap: 18px; }
 .field { display: grid; gap: 4px; max-width: 360px; }
-.field label { font: 500 12px/1.2 var(--font-data); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.field label { font: 500 14px/1.2 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--ink-3); }
 .field select { width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 8px; background: var(--bg); }
 .y-verdict { display: flex; align-items: center; gap: 12px; font: 700 clamp(26px, 4.5vw, 36px)/1.1 var(--font-display); }
 .y-verdict i { flex: none; width: 18px; height: 18px; border-radius: 4px; }

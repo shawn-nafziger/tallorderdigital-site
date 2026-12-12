@@ -52,7 +52,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 v
 a { color: inherit; text-decoration-color: var(--amber); text-underline-offset: 3px; }
 main { max-width: 860px; margin: 0 auto; padding-block: 8px 72px; }
 .prose { max-width: 660px; }
-.kicker { font: 500 13px/1 var(--font-data); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); margin: 40px 0 14px; }
+.kicker { font: 500 15px/1 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--ink-3); margin: 40px 0 14px; }
 h1 { font: 700 clamp(34px, 6vw, 54px)/1.04 var(--font-display); margin: 0 0 18px; letter-spacing: -.005em; max-width: 820px; text-wrap: balance; }
 h1 em { font-style: normal; color: var(--amber); }
 .deck { font-size: clamp(18px, 2.4vw, 21px); line-height: 1.5; color: var(--ink-2); margin: 0 0 14px; }
@@ -65,7 +65,7 @@ p { margin: 0 0 16px; }
 .stat { background: var(--surface); padding: 16px 18px; }
 .stat .v { font: 700 clamp(28px, 4.5vw, 40px)/1 var(--font-display); }
 .stat .l { font-size: 13.5px; line-height: 1.35; color: var(--ink-2); margin-top: 6px; }
-.stat .h { font: 500 12px/1.2 var(--font-data); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 8px; }
+.stat .h { font: 500 14px/1.2 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--ink-2); margin-bottom: 8px; }
 .stat .l b { color: var(--ink); font-weight: 600; }
 @media (max-width: 560px) { .stats { grid-template-columns: 1fr; } .stat { display: grid; grid-template-columns: 104px 1fr; column-gap: 14px; align-items: baseline; }
   .stat .h { grid-column: 1 / -1; margin-bottom: 4px; } .stat .l { margin-top: 0; } }
@@ -73,14 +73,14 @@ p { margin: 0 0 16px; }
 .week table { font-variant-numeric: tabular-nums; min-width: 0; }
 @media (max-width: 480px) { .week th, .week td { padding: 7px 6px; font-size: 12px; } .week td.lo small { font-size: 9.5px; letter-spacing: 0; } .week td.lo small { white-space: normal; } }
 .week td.lo { font-weight: 700; }
-.week td.lo small { display: block; font: 500 11px/1.2 var(--font-data); color: var(--amber); letter-spacing: .04em; text-transform: uppercase; }
+.week td.lo small { display: block; font: 500 11px/1.2 var(--font-data); color: var(--amber); letter-spacing: 0; text-transform: none; }
 .week tr.sol td { background: color-mix(in srgb, var(--navy) 10%, transparent); }
 /* The city picker stays in view under the pinned site header (which slides away on phones while scrolling down). */
 .citybar { position: sticky; top: var(--header-h, 76px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--rule);
   margin: 30px -16px 0; padding: 10px 16px; transition: top .2s ease; }
 .citybar.header-away { top: 0; }
 .citybar .in { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.citybar label { font: 500 13px var(--font-data); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); }
+.citybar label { font: 500 15px var(--font-body); letter-spacing: 0; text-transform: none; color: var(--ink-3); }
 select { font: 500 16px var(--font-body); color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; height: 44px;
   padding: 0 36px 0 12px; appearance: none; -webkit-appearance: none;
   background-image: linear-gradient(45deg, transparent 50%, var(--ink-3) 50%), linear-gradient(135deg, var(--ink-3) 50%, transparent 50%);
