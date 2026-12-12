@@ -1,0 +1,67 @@
+/* Featured visuals (showpieces): the frame around the chart in the site's style (Dec 12, 2026).
+   Each showpiece keeps its own palette, its colored headline words and everything inside the chart (.stage).
+   This file restyles only the frame: headline and step titles in Barlow Semi Condensed, intro text, labels
+   and byline in IBM Plex Sans, sentence case throughout, the switches as the site's stone tags and the
+   step buttons with square corners in ink. It uses each page's own color names (--ink, --ink2, --ink3,
+   --line, --bg, --bg2), so it works in light and dark. Linked last in <head>, after the page's own styles,
+   so equal selectors here win. Decision and details: docs/brand-decisions.md -> Showpieces. */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap");
+
+:root { --sp-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sp-head: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+  --sp-chip: rgba(255, 255, 255, .08); --sp-chip-h: rgba(255, 255, 255, .16); }
+:root[data-theme="light"] { --sp-chip: #e6e3dc; --sp-chip-h: #d6d2c9; }
+
+/* Headline: the site's headline face; the colored words keep their gradient, with room for descenders. */
+:root h1 { font: 700 clamp(40px, 6.2vw, 72px)/1.02 var(--sp-head); letter-spacing: -.005em; text-transform: none; margin: 18px 0 22px; }
+:root h1 span { padding-bottom: .14em; margin-bottom: -.14em; }
+
+/* Intro and body text */
+:root .subtitle { font: 600 clamp(19px, 2.3vw, 22px)/1.4 var(--sp-body); margin: 0 0 20px; }
+:root .answer, :root .deck, :root .prose, :root .story p, :root .step p, :root .newest { font-family: var(--sp-body); }
+:root .answer { margin-bottom: 18px; }
+:root .byline { font: 400 14px/1.5 var(--sp-body); letter-spacing: 0; color: var(--ink3); }
+:root .crumbs { font-family: var(--sp-body); }
+
+/* Section headings and step cards */
+:root h2.sec { font: 700 clamp(26px, 3.4vw, 34px)/1.1 var(--sp-head); letter-spacing: -.005em; text-transform: none; }
+:root .step h2, :root .story h2 { font: 700 clamp(22px, 2.6vw, 26px)/1.15 var(--sp-head); letter-spacing: -.003em; text-transform: none; }
+:root .step-k, :root .story .n { font: 500 13px/1.3 var(--sp-body); letter-spacing: 0; text-transform: none; color: var(--ink3); }
+
+/* Control labels ("Place", "Near", "Years") */
+:root .ctl-label { font: 500 13px/1.3 var(--sp-body); letter-spacing: 0; text-transform: none; color: var(--ink3); }
+
+/* Switches: the site's stone tags */
+:root .seg { background: none; border: 0; border-radius: 0; padding: 0; gap: 6px; height: auto; align-items: center; flex-wrap: wrap; }
+:root .seg button { min-height: 36px; padding: 0 12px; border: 0; border-radius: 2px; background: var(--sp-chip); color: var(--ink);
+  font: 500 16px/1 var(--sp-head); letter-spacing: 0; text-transform: none; box-shadow: none; }
+:root .seg button:hover { background: var(--sp-chip-h); }
+:root .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); font-weight: 600; box-shadow: none; }
+
+/* Step buttons: square corners, ink */
+:root .navbtn { border-radius: 2px; }
+:root .navbtn.primary { background: var(--ink); border-color: var(--ink); color: var(--bg); border-radius: 2px; font: 600 15px/1 var(--sp-body); }
+:root .navbtn.primary:hover { opacity: .9; }
+
+/* Search boxes and focus */
+:root .combo input { border-radius: 2px; font-family: var(--sp-body); }
+:root button:focus-visible, :root .seg button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* Related links and tables under the chart */
+:root .related, :root .related a { font-family: var(--sp-body); }
+:root th { font: 600 13px/1.3 var(--sp-body); letter-spacing: 0; text-transform: none; color: var(--ink3); }
+:root caption { font-family: var(--sp-body); }
+
+/* Every day since 1900 uses .step-nav for its Back / Next buttons */
+:root .step-nav button { border-radius: 2px; font: 600 15px/1 var(--sp-body); background: var(--sp-chip); color: var(--ink); }
+:root .step-nav button#next { background: var(--ink); color: var(--bg); }
+:root .step-nav span { font: 500 13px/1 var(--sp-body); }
+:root .step-nav button:focus-visible { outline: 2px solid var(--ink); }
+
+/* "Live · 6:19 PM" and "NOAA feed offline" status labels */
+:root .live-pill { font: 500 13px/1 var(--sp-body); letter-spacing: 0; text-transform: none; }
+
+@media (max-width: 680px) {
+  :root .seg { gap: 5px; }
+  :root .seg button { min-height: 44px; padding: 0 10px; }
+}
