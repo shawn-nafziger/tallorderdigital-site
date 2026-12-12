@@ -46,10 +46,10 @@ body { background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--font-b
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 main { max-width: 860px; margin: 0 auto; padding-block: 48px 72px; display: grid; gap: 56px; }
 .col { max-width: 680px; }
-h1, h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; text-wrap: balance; margin: 0; line-height: .95; text-transform: uppercase; }
+h1, h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; text-wrap: balance; margin: 0; line-height: .95; text-transform: none; }
 h1 { font-size: clamp(44px, 9vw, 88px); }
 h2 { font-size: clamp(26px, 4.6vw, 38px); }
-.kicker { font: 500 12px/1.2 var(--font-data); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 14px; }
+.kicker { font: 500 14px/1.2 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--ink-3); margin: 0 0 14px; }
 .dek { font-size: 21px; line-height: 1.45; color: var(--ink-2); margin: 20px 0 0; max-width: 34em; }
 p { margin: 0; }
 section { display: grid; gap: 18px; }
@@ -97,7 +97,7 @@ select { font: 500 12px/1 var(--font-data); padding: 6px 8px; border-radius: 6px
 .term-pop { position: absolute; z-index: 5; max-width: min(300px, calc(100vw - 32px)); background: var(--ink); color: var(--bg);
   font: 400 14px/1.5 var(--font-body); padding: 10px 12px; border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
 .term-pop a.more { display: block; margin-top: 8px; color: inherit; font: 500 12px/1.4 var(--font-data); text-decoration: underline; text-underline-offset: 2px; }
-.term-pop b { display: block; font: 600 12px/1.3 var(--font-data); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; opacity: .8; }
+.term-pop b { display: block; font: 600 14px/1.3 var(--font-body); letter-spacing: 0; text-transform: none; margin-bottom: 4px; opacity: .8; }
 .tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); font: 400 12px/1.45 var(--font-body); padding: 8px 10px; border-radius: 6px; max-width: 240px; opacity: 0; transition: opacity .12s; z-index: 2; }
 .tip b { font-weight: 600; }
 .tip.on { opacity: 1; }
@@ -111,7 +111,7 @@ th, td { text-align: right; padding: 5px 10px; border-bottom: 1px solid var(--ru
 th:first-child, td:first-child { text-align: left; }
 th { color: var(--ink-3); font-weight: 500; }
 .method { display: grid; gap: 12px; font-size: 15px; color: var(--ink-2); max-width: 680px; }
-.method h3 { font: 600 13px/1.3 var(--font-data); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0; }
+.method h3 { font: 600 15px/1.3 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--ink-3); margin: 0; }
 .method ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
 @media (prefers-reduced-motion: reduce) { .tip { transition: none; } }
 
@@ -163,7 +163,7 @@ main > section { scroll-margin-top: calc(var(--header-h, 72px) + 12px); }
 }
 .stat small { font: 400 12px/1.3 var(--font-data); color: var(--ink-3); }
 .jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; align-items: center; }
-.jump span { width: 100%; color: var(--ink-3); font: 500 11px/1.2 var(--font-data); text-transform: uppercase; letter-spacing: .12em; }
+.jump span { width: 100%; color: var(--ink-3); font: 500 13px/1.2 var(--font-body); text-transform: none; letter-spacing: 0; }
 .jump a { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border: 1.5px solid var(--ink); border-radius: 999px;
   background: var(--surface); color: var(--ink); font: 600 14px/1 var(--font-body); text-decoration: none; }
 .jump a::after { content: "↓"; font-weight: 400; }
@@ -173,7 +173,7 @@ main > section { scroll-margin-top: calc(var(--header-h, 72px) + 12px); }
 .closer-head { border-top: 2px solid var(--ink); padding-top: 22px; }
 .score { display: grid; gap: 18px; margin-top: 22px; border-top: 2px solid var(--ink); padding-top: 16px; }
 .sc-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; align-items: baseline; }
-.sc-head b { font: 700 24px/1 var(--font-display); text-transform: uppercase; }
+.sc-head b { font: 700 24px/1 var(--font-display); text-transform: none; }
 .sc-head span { font: 400 12px/1.3 var(--font-data); color: var(--ink-3); }
 .sc-bar { position: relative; display: flex; height: 26px; border-radius: 3px; overflow: hidden; margin-top: 8px; background: var(--ghost); }
 .sc-bar i { display: block; height: 100%; }

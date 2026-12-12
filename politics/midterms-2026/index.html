@@ -46,10 +46,10 @@ body { background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--font-b
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 main { max-width: 860px; margin: 0 auto; padding-block: 48px 72px; display: grid; gap: 56px; }
 .col { max-width: 680px; }
-h1, h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; text-wrap: balance; margin: 0; line-height: .95; text-transform: uppercase; }
+h1, h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; text-wrap: balance; margin: 0; line-height: .95; text-transform: none; }
 h1 { font-size: clamp(44px, 9vw, 88px); }
 h2 { font-size: clamp(26px, 4.6vw, 38px); }
-.kicker { font: 500 12px/1.2 var(--font-data); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 14px; }
+.kicker { font: 500 14px/1.2 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--ink-3); margin: 0 0 14px; }
 .dek { font-size: 21px; line-height: 1.45; color: var(--ink-2); margin: 20px 0 0; max-width: 34em; }
 p { margin: 0; }
 section { display: grid; gap: 18px; }
@@ -97,7 +97,7 @@ select { font: 500 12px/1 var(--font-data); padding: 6px 8px; border-radius: 6px
 .term-pop { position: absolute; z-index: 5; max-width: min(300px, calc(100vw - 32px)); background: var(--ink); color: var(--bg);
   font: 400 14px/1.5 var(--font-body); padding: 10px 12px; border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
 .term-pop a.more { display: block; margin-top: 8px; color: inherit; font: 500 12px/1.4 var(--font-data); text-decoration: underline; text-underline-offset: 2px; }
-.term-pop b { display: block; font: 600 12px/1.3 var(--font-data); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; opacity: .8; }
+.term-pop b { display: block; font: 600 14px/1.3 var(--font-body); letter-spacing: 0; text-transform: none; margin-bottom: 4px; opacity: .8; }
 .tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); font: 400 12px/1.45 var(--font-body); padding: 8px 10px; border-radius: 6px; max-width: 240px; opacity: 0; transition: opacity .12s; z-index: 2; }
 .tip b { font-weight: 600; }
 .tip.on { opacity: 1; }
@@ -111,7 +111,7 @@ th, td { text-align: right; padding: 5px 10px; border-bottom: 1px solid var(--ru
 th:first-child, td:first-child { text-align: left; }
 th { color: var(--ink-3); font-weight: 500; }
 .method { display: grid; gap: 12px; font-size: 15px; color: var(--ink-2); max-width: 680px; }
-.method h3 { font: 600 13px/1.3 var(--font-data); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0; }
+.method h3 { font: 600 15px/1.3 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--ink-3); margin: 0; }
 .method ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
 @media (prefers-reduced-motion: reduce) { .tip { transition: none; } }
 
@@ -141,7 +141,7 @@ body { margin: 0; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .legend .dash { width: 18px; height: 0; border-top: 2px dashed var(--ink-3); background: none; }
 .swing-ctl { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; }
-.swing-ctl label { font: 500 12px/1 var(--font-data); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.swing-ctl label { font: 500 14px/1 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--ink-3); }
 .swing-ctl output { font: 500 13px/1.2 var(--font-data); color: var(--ink); min-width: 15ch; text-align: right; font-variant-numeric: tabular-nums; }
 #swing { width: 100%; accent-color: var(--ink); min-width: 0; }
 #swing:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
@@ -167,7 +167,7 @@ body { margin: 0; }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; counter-reset: st; }
 .steps li { counter-increment: st; min-width: 0; }
 .steps button { width: 100%; min-height: 44px; display: grid; gap: 2px; justify-items: start; text-align: left; padding: 8px 10px; border: 0; border-top: 3px solid var(--rule); background: none; color: var(--ink-3); font: 500 13px/1.25 var(--font-body); cursor: pointer; }
-.steps button::before { content: "Step " counter(st); font: 500 11px/1 var(--font-data); letter-spacing: .1em; text-transform: uppercase; }
+.steps button::before { content: "Step " counter(st); font: 500 13px/1 var(--font-body); letter-spacing: 0; text-transform: none; }
 .steps button[aria-current="step"] { border-top-color: var(--ink); color: var(--ink); }
 .steps button:focus-visible, .step-nav button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .step-text { display: grid; gap: 6px; font-size: 16px; line-height: 1.45; color: var(--ink); max-width: 62ch; min-height: 4.5em; }
