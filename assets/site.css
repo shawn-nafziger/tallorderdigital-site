@@ -214,6 +214,7 @@ body:has(main.home) .wrap { max-width: 1080px; }
 .lead-chart { display: block; background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 20px; margin-bottom: 14px; }
 .lead-chart svg { display: block; width: 100%; height: auto; }
 .lead-chart svg text { font: 400 8px var(--font-data); fill: var(--ink-3); }
+.lead-links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; }
 .lead .go, .home-more a { font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .also-new .label { font: 700 22px/1.1 var(--font-display); letter-spacing: -.005em; text-transform: none; color: var(--ink); margin: 0 0 12px; }
 .also { list-style: none; margin: 0; padding: 0; }

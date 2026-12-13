@@ -15,6 +15,7 @@
  *   - "Browse by series" on nba/ and weather/ (only when 2 or more series have pieces): one small card per series
  *     (name, what it is, a link to all of it). It lists no stories, so nothing repeats the Latest list (Nov 8, 2026).
  *   - nba/check-the-take/: every Check the Take card
+ *   - featured/: every showpiece ("Featured visual") card from every topic page, with the still picture of its chart
  *   - nba/: the Latest Tall Take box (the first card on nba/takes/index.html) and the NBA dashboards list
  *     (from the cards on nba/dashboards/index.html)
  *   - index.html (redesign, Dec 11, 2026): the lead (the newest Featured visual, with its chart drawn large), "Also new"
@@ -46,7 +47,7 @@ const SERIES = {
     // Showpieces (Nov 16, 2026): one big interactive visual with its own look, outside the usual playbook style.
     // Readers see them as "Featured visual(s)" (Dec 1, 2026), the same name as the home page pill; "Focus story" became
     // "Story" the same day (plain-language standard). The keys (focus, showpiece) and ?series= links don't change.
-    { key: "showpiece", name: "Featured visuals", one: "Featured visual", dek: "One big interactive picture that rewards exploring." },
+    { key: "showpiece", name: "Featured visuals", one: "Featured visual", dek: "One big interactive picture that rewards exploring.", page: "../featured/" },
   ],
 };
 // How many pieces each topic page's Latest list shows before "Show all" (assets/topic-filter.js reads data-limit).
@@ -198,8 +199,8 @@ for (const page of PAGES) {
   const f = "index.html";
   // Home lead and "Also new" (redesign, Dec 11, 2026; replaces the Featured visual pill). The lead is the newest
   // showpiece ("Featured visual") on any topic page, with its headline, summary and its card's chart drawn large. Beside it,
-  // "Also new": the five newest other pieces from every topic page, numbered, newest first. Once a /featured/ collection
-  // page exists (decided for when there are two or three showpieces), add a link to it under the lead.
+  // "Also new": the five newest other pieces from every topic page, numbered, newest first. A showpiece lead links the
+  // featured/ page under it (Dec 13, 2026).
   const link = (p, c) => (p.key === "stories" ? c.href.replace(/^\.\.\//, "") : p.dir + c.href);
   const label = (p, c) => {
     const series = Object.fromEntries((SERIES[p.key] || []).map((x) => [x.key, x.one]));
@@ -228,7 +229,8 @@ for (const page of PAGES) {
     lead = `    <article class="lead">\n      <p class="lead-k">${c.series === "showpiece" ? "Featured visual" : label(p, c)} · ${c.date}</p>\n` +
       `      <h2><a href="${link(p, c)}">${c.title}</a></h2>\n      <p class="lead-dek">${dek}</p>\n` +
       (spark ? `      <a class="lead-chart" href="${link(p, c)}" aria-hidden="true" tabindex="-1">${spark}</a>\n` : "") +
-      `      <a class="go" href="${link(p, c)}">Open it →</a>\n    </article>`;
+      `      <p class="lead-links"><a class="go" href="${link(p, c)}">Open it →</a>` +
+      (c.series === "showpiece" ? `<a class="go" href="featured/">All featured visuals →</a>` : "") + `</p>\n    </article>`;
   }
   out[f] = fill(get(f), "featured", lead, "    ");
   const top = all.filter((x) => x !== leadItem).slice(0, 5);
@@ -251,6 +253,29 @@ for (const page of PAGES) {
       mini(items, "      ") + `\n      <a class="more-link" href="${p.dir}">All ${p.key === "nba" ? "NBA" : p.name.toLowerCase()} →</a>\n    </section>`;
   }).join("\n");
   out[f] = fill(out[f], "doors", doors, "    ");
+}
+
+// Featured visuals page (featured/, Dec 13, 2026): every showpiece card on any topic page (data-series="showpiece"),
+// newest first, with the still picture of its chart (the page's <img id="still">) and its card's summary. The
+// showpieces stay under their topics; this page only links them. A showpiece on stories/ carries the same data-series.
+{
+  const f = "featured/index.html";
+  const link = (p, c) => (p.key === "stories" ? c.href.replace(/^\.\.\//, "") : p.dir + c.href);
+  const pieces = PAGES.flatMap((p) => lists[p.key].filter((c) => c.series === "showpiece").map((c) => ({ p, c })))
+    .sort((x, y) => y.c.t - x.c.t);
+  if (!pieces.length) throw new Error("featured/index.html: no showpiece cards on the topic pages");
+  const items = pieces.map(({ p, c }, i) => {
+    const href = "../" + link(p, c);
+    const page = read(path.join(link(p, c), "index.html"));
+    const img = page.match(/<img id="still" src="([^"]+)" width="(\d+)" height="(\d+)"/);
+    if (!img) throw new Error(`${link(p, c)}: no <img id="still" src=… width=… height=…> to show on the featured page`);
+    const dek = text((c.html.match(/<p class="dek">([\s\S]*?)<\/p>/) || [])[1] || "");
+    const topic = p.key === "stories" ? (TOPIC_NAMES[c.topic] || c.topic) : p.name;
+    return `      <li class="fv">\n        <a class="fv-pic" href="${href}" aria-hidden="true" tabindex="-1"><img src="${href}${img[1]}" width="${img[2]}" height="${img[3]}" alt=""${i ? ' loading="lazy"' : ""}></a>\n` +
+      `        <div class="fv-text">\n          <p class="kicker">${topic} · ${c.evergreen ? "Updated " : ""}${c.date}</p>\n` +
+      `          <h2><a href="${href}">${c.title}</a></h2>\n          <p class="dek">${dek}</p>\n          <a class="go" href="${href}">Open it →</a>\n        </div>\n      </li>`;
+  });
+  out[f] = fill(get(f), "featured-list", `    <ol class="fv-list">\n${items.join("\n")}\n    </ol>`, "    ");
 }
 
 let stale = 0;

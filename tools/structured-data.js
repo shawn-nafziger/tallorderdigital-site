@@ -58,7 +58,7 @@ const UNDER_STORIES = /^(politics|travel|numbers|culture|nature)\//;
 // Breadcrumb names for site pages that aren't topic pages.
 const NAMES = {
   "about/": "About", "subscribe/": "Get new stories by email", "explained/": "Stats, explained", "dashboards/": "Dashboards",
-  "nba/dashboards/": "NBA dashboards", "nba/check-the-take/": "Check the Take", "explained/charts/": "Types of charts", "trivia/": "Trivia", "trivia/weather/": "Weather trivia", "trivia/nba/": "NBA trivia",
+  "nba/dashboards/": "NBA dashboards", "nba/check-the-take/": "Check the Take", "explained/charts/": "Types of charts", "featured/": "Featured visuals", "trivia/": "Trivia", "trivia/weather/": "Weather trivia", "trivia/nba/": "NBA trivia",
 };
 
 const MONTHS = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
@@ -165,7 +165,7 @@ function graph(p, url) {
       ...(byShawn ? [PERSON] : []),
     ];
   }
-  const type = rel === "about/" ? "AboutPage" : HUBS[rel] || /dashboards\/$|check-the-take\/$|^explained\/charts\/$/.test(rel) ? "CollectionPage" : "WebPage";
+  const type = rel === "about/" ? "AboutPage" : HUBS[rel] || /dashboards\/$|check-the-take\/$|^explained\/charts\/$|^featured\/$/.test(rel) ? "CollectionPage" : "WebPage";
   // A page with no story card can state its own date under the intro (the chart guide): <p class="meta">Published <time datetime>.
   const shown = (html.match(/<p class="meta">Published <time datetime="(\d{4}-\d{2}-\d{2})">/) || [])[1];
   const page = { "@type": type, ...base, breadcrumb: { "@id": url + "#breadcrumb" },
