@@ -9,7 +9,9 @@
 
 :root { --sp-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --sp-head: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
-  --sp-chip: rgba(255, 255, 255, .08); --sp-chip-h: rgba(255, 255, 255, .16); }
+  --sp-chip: rgba(255, 255, 255, .2); --sp-chip-h: rgba(255, 255, 255, .28); }
+/* Dark tags at 20% white: about 1.75:1 against the near-black page and 1.65:1 against the search box and step card
+   (8% was 1.1:1, hard to tell apart; Shawn, Dec 13, 2026). */
 :root[data-theme="light"] { --sp-chip: #e6e3dc; --sp-chip-h: #d6d2c9; }
 
 /* Headline: the site's headline face; the colored words keep their gradient, with room for descenders. */
