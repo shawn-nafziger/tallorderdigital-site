@@ -95,6 +95,21 @@ def menu(root, here):
             f'{TOGGLE}</nav>')
 
 
+# Featured visuals (showpieces): the frame around the chart in the site's style (Dec 12, 2026). Each of these pages,
+# and any page or template that already links the file (the Almanac's "every day" template), gets
+# assets/showpiece-frame.css linked last in <head>, after its own styles, so a rebuilt showpiece keeps it.
+SHOWPIECES = ("weather/every-day-since-1900", "weather/hurricane-tracks-map", "weather/northern-lights-forecast",
+              "weather/year-of-daylight-hours", "weather/year-of-moonlight-moon-phases")
+FRAME = ('<link rel="stylesheet" href="{root}assets/showpiece-frame.css"><!-- showpiece frame: site fonts, sentence case, '
+         'stone tags (Dec 12, 2026); written by tools/apply-header.py, keep it last in <head> -->')
+FRAME_ANY = re.compile(r'<link rel="stylesheet" href="[^"]*assets/showpiece-frame\.css">(<!--.*?-->)?\n?')
+
+
+def is_showpiece(path):
+    p = pathlib.Path(path).resolve().as_posix()
+    return any(p.endswith(s + "/index.html") for s in SHOWPIECES)
+
+
 def apply(html, path):
     if 'class="site-bar' not in html or 'class="site-nav"' not in html:
         return None
@@ -171,6 +186,11 @@ def apply(html, path):
             if j < 0:
                 j = html.rindex("</body>")
             html = html[:j] + tag + html[j:]
+
+    # 5. Showpieces: the frame stylesheet, last in <head>.
+    if is_showpiece(path) or FRAME_ANY.search(html):
+        html = FRAME_ANY.sub("", html)
+        html = html.replace("</head>", FRAME.format(root=root) + "\n</head>", 1)
     return html
 
 
