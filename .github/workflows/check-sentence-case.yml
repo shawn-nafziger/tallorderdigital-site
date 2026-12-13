@@ -1,0 +1,20 @@
+name: Check sentence case
+
+# Sentence case everywhere (Dec 11, 2026; playbook §2). This fails a pull request that brings a page whose own CSS
+# puts text in capitals (`text-transform: uppercase`), for example a story built from an older template.
+# Fix a failing page with: python3 tools/apply-sentence-case.py <page>, then check the text reads in sentence case.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-sentence-case:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: No page puts its text in capitals
+        run: python3 tools/apply-sentence-case.py --check
