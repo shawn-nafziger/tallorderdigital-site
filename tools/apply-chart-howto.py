@@ -32,6 +32,8 @@ LINKS = {
                                         ("Animated hits stay much shorter than live action", "line-chart"),
                                         ("Shared editing rooms aren't new", "stacked-bar")],
     "numbers/state-vs-country-size/alaska": [("Only 18 countries have more land than Alaska", "bar-chart")],
+    "economy/egg-prices-by-year": [("Eggs set a record in 2025", "line-chart"),
+                                   ("Three of the five priciest years for eggs", "bar-chart")],
     "nature/houseplants-native-homes": [("Mexico's Gulf coast is home to the most", "choropleth"),
                                         ("Every plant's driest month at home", "beeswarm"),
                                         ("Which one's readership grew the most", "line-chart")],
