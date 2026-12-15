@@ -1109,6 +1109,51 @@ function shortestDayCard(D) {
   </div>`;
 }
 
+function coldestDayCard(D) {
+  // One dot per city at its typical coldest day, by region: the West sits on the shortest day (dashed line), the rest
+  // weeks later. Sentence case (playbook §2, Dec 11, 2026). Sky dots = cities; the dashed line = Dec. 21.
+  const regs = ["Northeast", "Midwest", "South", "West"];
+  const W = 560, Ht = 380, L = 112, R = 12, x0 = D.x0, x1 = D.x0 + 75;      // Dec. 1 to Feb. 14
+  const X = (i) => L + (Math.min(Math.max(i, x0), x1) - x0) / (x1 - x0) * (W - L - R);
+  const MON = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
+  const fd = (i) => { const d = new Date(Date.UTC(2001, 6, 1 + i)); return MON[d.getUTCMonth()] + " " + d.getUTCDate(); };
+  const rows = [], dots = [];
+  let y = 24;
+  regs.forEach((r) => {
+    const cs = D.cities.filter((c) => c.r === r).sort((a, b) => a.lo - b.lo);
+    const st = {};
+    cs.forEach((c) => { st[c.lo] = (st[c.lo] || 0) + 1; });
+    const h = Math.min(70, Math.max(...Object.values(st)) * 6 + 14), base = y + h;
+    rows.push(`<text x="0" y="${base - 4}" font-family="IBM Plex Sans" font-size="20" fill="${C.sub}">${r}</text>` +
+      `<line x1="${L}" x2="${W - R}" y1="${base + 4}" y2="${base + 4}" stroke="${C.rule}" stroke-width="2"/>`);
+    const seen = {};
+    cs.forEach((c) => { const k = seen[c.lo] || 0; seen[c.lo] = k + 1;
+      if (k < 9) dots.push(`<circle cx="${X(c.lo).toFixed(1)}" cy="${(base - 4 - k * 6).toFixed(1)}" r="2.8" fill="${C.sky}"/>`); });
+    y = base + 14;
+  });
+  const ticks = [[D.x0, "Dec. 1"], [D.x0 + 31, "Jan. 1"], [D.x0 + 62, "Feb. 1"]].map(([i, t]) =>
+    `<text x="${X(i)}" y="${y + 18}" text-anchor="middle" font-family="IBM Plex Mono" font-size="16" fill="${C.sub}">${t}</text>`).join("");
+  const sorted = D.cities.map((c) => c.lo).sort((a, b) => a - b), med = sorted[Math.floor((sorted.length - 1) / 2)];
+  return `${base}<style>
+    .wrap { position: absolute; inset: 56px 72px 56px; display: grid; grid-template-columns: 1fr ${W}px; grid-template-rows: 1fr auto; column-gap: 32px; }
+    .kicker { font: 500 20px "IBM Plex Sans"; color: ${C.orange}; margin-bottom: 18px; }
+    h1 { font: 700 60px/1 "Barlow Semi Condensed"; }
+    .dek { font-size: 24px; line-height: 1.35; color: ${C.sub}; margin-top: 20px; }
+    .dek b { color: ${C.orange}; font-weight: 600; }
+    .chart { align-self: center; }
+    .foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid ${C.rule}; padding-top: 24px; }
+  </style>
+  <div class="wrap">
+    <div><p class="kicker">Weather · ${D.cities.length} US cities</p><h1>The coldest day of the year comes weeks after the shortest, except in the West</h1>
+      <p class="dek">Half of US cities reach their coldest day on <b>${fd(med)}</b> or later.</p></div>
+    <div class="chart"><svg width="${W}" height="${Ht}" viewBox="0 0 ${W} ${Ht}">${rows.join("")}
+      <line x1="${X(D.sol)}" x2="${X(D.sol)}" y1="8" y2="${y}" stroke="${C.mist}" stroke-width="2" stroke-dasharray="5 5"/>
+      <text x="${X(D.sol) - 8}" y="20" text-anchor="end" font-family="IBM Plex Mono" font-size="17" fill="${C.mist}">Dec. 21</text>
+      ${dots.join("")}${ticks}</svg></div>
+    <div class="foot">${lockup(64)}<span class="url">tallorderdigital.com</span></div>
+  </div>`;
+}
+
 function homeCard() {
   return `${base}<style>
     .wrap { position: absolute; inset: 0 96px; display: grid; align-content: center; gap: 46px; }
@@ -1170,6 +1215,8 @@ function homeCard() {
   const FF = JSON.parse(ff.match(/const DATA = (\{.*?\});\n/s)[1]);
   const sd2 = fs.readFileSync(path.join(ROOT, "weather/shortest-day-of-the-year/index.html"), "utf8");
   const SDY = JSON.parse(sd2.match(/const DATA = (\{.*?\});\n/s)[1]);
+  const cd = fs.readFileSync(path.join(ROOT, "weather/coldest-day-of-the-year/index.html"), "utf8");
+  const CD = JSON.parse(cd.match(/const D = (\{.*?\});\n/s)[1]);
   const hp = fs.readFileSync(path.join(ROOT, "nature/houseplants-native-homes/index.html"), "utf8");
   const HP = JSON.parse(hp.match(/const D = (\{.*?\});\n/s)[1]);
   const cards = [
@@ -1208,6 +1255,7 @@ function homeCard() {
     ["weather/first-freeze-running-late/share.png", firstFreezeCard(FF)],
     ["weather/every-thanksgiving-weather/share.png", thanksgivingCard(TG)],
     ["weather/shortest-day-of-the-year/share.png", shortestDayCard(SDY)],
+    ["weather/coldest-day-of-the-year/share.png", coldestDayCard(CD)],
     ["nature/houseplants-native-homes/share.png", houseplantsCard(HP)],
     ["numbers/how-much-is-a-billion/share.png", billionCard()],
     ["assets/share-home.png", homeCard()],
