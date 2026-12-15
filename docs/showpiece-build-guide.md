@@ -54,7 +54,7 @@ A showpiece is one big interactive picture that rewards exploring, with a short 
 - **After publishing, open the live page in the built-in browser** and check the console: that's how the moonlight piece's hidden-load error was found.
 
 ## Shipping
-- One PR per showpiece; run `build-hubs.js`, `search-index.js`, `structured-data.js`, `sitemap.js` in that order.
+- One PR per showpiece; run `build-hubs.js`, `search-index.js`, `structured-data.js`, `sitemap.js` in that order. `build-hubs.js` also adds it to the **Featured visuals page** (`featured/`, Dec 13, 2026), using the page's still picture: give the still `id="still"` with `width` and `height` (the tool stops without it), keep it about 1136 wide, and make it the chart alone, with no headline over it.
 - `gh pr create` fails (GraphQL blocked): open PRs with `gh api repos/shawn-nafziger/tallorderdigital-site/pulls -f title=… -f head=… -f base=main -f body=…` (add `-F draft=true` for a piece with a future publish date).
 - Generated files (`search/index.html`, `sitemap.xml`, topic pages) conflict when two showpiece PRs are open at once: rebuild them from `main` rather than hand-merging. After Shawn merges, never push more to the old branch: start a new branch from `main`.
 - **Build from an up-to-date `main`.** A page that copies the shell from another page (the moonlight build copies the daylight page's header and share blocks) copies whatever that page had in the checkout you built from. Run `apply-header.py --check` and `apply-subscribe.py --check` before every push.
