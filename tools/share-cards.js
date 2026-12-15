@@ -916,6 +916,37 @@ function blockbustersCard(D) {
   </div>`;
 }
 
+function eggCard(D) {
+  // A dozen eggs each month since 1980 in today's money (orange) against the price at the time (sky), with the 2025 record and today's price.
+  const W = 500, Ht = 300, L = 54, R = 20, B = 262, T = 24;
+  const t = (k) => +k.slice(0, 4) + (+k.slice(5) - 1) / 12, t1 = t(D.last);
+  const x = (v) => L + (v - 1980) * (W - L - R) / (t1 - 1980), y = (v) => B - v * (B - T) / 7;
+  const line = (f) => { let d = "", pen = false; for (const [k, p, m] of D.m) { const v = p == null || m == null ? null : f(p, m); if (v == null) { pen = false; continue; } d += (pen ? "L" : "M") + x(t(k)).toFixed(1) + "," + y(v).toFixed(1); pen = true; } return d; };
+  const grid = [0, 2, 4, 6].map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="${C.rule}" stroke-width="2"/><text x="${L - 10}" y="${y(v) + 6}" text-anchor="end" font-family="IBM Plex Mono" font-size="17" fill="${C.sub}">$${v}</text>`).join("");
+  const ticks = [1980, 2000, 2020].map((v) => `<text x="${x(v)}" y="${B + 30}" text-anchor="middle" font-family="IBM Plex Mono" font-size="17" fill="${C.sub}">${v}</text>`).join("");
+  const pk = D.m.find((r) => r[0] === D.peak), last = D.m[D.m.length - 1];
+  return `${base}<style>
+    .wrap { position: absolute; inset: 56px 72px 56px; display: grid; grid-template-columns: 1fr ${W}px; grid-template-rows: 1fr auto; column-gap: 40px; }
+    .kicker { font: 500 20px "IBM Plex Mono"; color: ${C.orange}; margin-bottom: 18px; }
+    h1 { font: 700 64px/.98 "Barlow Semi Condensed"; }
+    .dek { font-size: 24px; line-height: 1.35; color: ${C.sub}; margin-top: 20px; }
+    .chart { align-self: center; }
+    .foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid ${C.rule}; padding-top: 24px; }
+  </style>
+  <div class="wrap">
+    <div><p class="kicker">Economy · Egg prices</p><h1>Eggs hit a record in 2025. Now they cost less than in 1980.</h1>
+      <p class="dek">A dozen eggs each month since 1980: orange in today's money, blue at the time.</p></div>
+    <div class="chart"><svg width="${W}" height="${Ht + 20}" viewBox="0 0 ${W} ${Ht + 20}">${grid}${ticks}
+      <path d="${line((p) => p)}" fill="none" stroke="${C.sky}" stroke-width="3" stroke-linejoin="round"/>
+      <path d="${line((p, m) => p * m)}" fill="none" stroke="${C.orange}" stroke-width="3.5" stroke-linejoin="round"/>
+      <circle cx="${x(t(pk[0]))}" cy="${y(pk[1] * pk[2])}" r="9" fill="${C.orange}" stroke="${C.ink}" stroke-width="3"/>
+      <text x="${x(t(pk[0])) - 16}" y="${y(pk[1] * pk[2]) + 8}" text-anchor="end" font-family="IBM Plex Sans" font-weight="600" font-size="24" fill="${C.mist}">$${pk[1].toFixed(2)}</text>
+      <circle cx="${x(t1)}" cy="${y(last[1])}" r="9" fill="${C.orange}" stroke="${C.ink}" stroke-width="3"/>
+      <text x="${x(t1)}" y="${y(last[1]) + 64}" text-anchor="end" font-family="IBM Plex Sans" font-weight="600" font-size="24" fill="${C.mist}" paint-order="stroke" stroke="${C.ink}" stroke-width="6">now $${last[1].toFixed(2)}</text></svg></div>
+    <div class="foot">${lockup(64)}<span class="url">tallorderdigital.com</span></div>
+  </div>`;
+}
+
 function billionCard() {
   // The story's opening guess, unanswered: a line from 0 to 1 billion with a question mark where readers tend to put a million.
   const W = 500, L = 24, R = 476, Y = 170;
@@ -1171,6 +1202,8 @@ function homeCard() {
   const sd2 = fs.readFileSync(path.join(ROOT, "weather/shortest-day-of-the-year/index.html"), "utf8");
   const SDY = JSON.parse(sd2.match(/const DATA = (\{.*?\});\n/s)[1]);
   const hp = fs.readFileSync(path.join(ROOT, "nature/houseplants-native-homes/index.html"), "utf8");
+  const eg = fs.readFileSync(path.join(ROOT, "economy/egg-prices-by-year/index.html"), "utf8");
+  const EG = JSON.parse(eg.match(/const D = (\{.*?\});\n/s)[1]);
   const HP = JSON.parse(hp.match(/const D = (\{.*?\});\n/s)[1]);
   const cards = [
     ["nba/early-season-mirage-net-rating/share.png", storyCard(D.curve5.avg)],
@@ -1210,6 +1243,7 @@ function homeCard() {
     ["weather/shortest-day-of-the-year/share.png", shortestDayCard(SDY)],
     ["nature/houseplants-native-homes/share.png", houseplantsCard(HP)],
     ["numbers/how-much-is-a-billion/share.png", billionCard()],
+    ["economy/egg-prices-by-year/share.png", eggCard(EG)],
     ["assets/share-home.png", homeCard()],
   ];
   // Only build the cards named on the command line, if any (e.g. node tools/share-cards.js nba/dashboards).
