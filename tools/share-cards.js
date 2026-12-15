@@ -1109,6 +1109,38 @@ function shortestDayCard(D) {
   </div>`;
 }
 
+function daysLongerCard(D) {
+  // The default city's daylight gained each week after Dec. 21 (Sky bars): a slow start, then faster.
+  // The first week's bar is orange (the finding: only a couple of minutes), labeled with the mid-January and fastest weeks.
+  const c = D.cities.find((x) => x.name + ", " + x.st === D.default);
+  const tot = c.e.map((e, k) => e + c.m[k]), n = tot.length, hi = Math.max(...tot);
+  const W = 560, Ht = 360, L = 20, R = 10, T = 50, B = 300, bw = (W - L - R) / n;
+  const X = (k) => L + k * bw, Hh = (v) => v / hi * (B - T);
+  const MON = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
+  const md = (s) => { const [, m, d] = s.split("-").map(Number); return MON[m - 1] + " " + d; };
+  const bars = tot.map((v, k) => `<rect x="${(X(k) + 4).toFixed(1)}" y="${(B - Hh(v)).toFixed(1)}" width="${(bw - 8).toFixed(1)}" height="${Hh(v).toFixed(1)}" rx="2" fill="${k === 0 ? C.orange : C.sky}"/>`).join("");
+  const lab = (k, col) => `<text x="${(X(k) + bw / 2).toFixed(1)}" y="${(B - Hh(tot[k]) - 12).toFixed(1)}" text-anchor="middle" font-family="IBM Plex Mono" font-size="18" fill="${col}">+${Math.round(tot[k])}</text>`;
+  return `${base}<style>
+    .wrap { position: absolute; inset: 56px 72px 56px; display: grid; grid-template-columns: 1fr ${W}px; grid-template-rows: 1fr auto; column-gap: 32px; }
+    .kicker { font: 500 20px "IBM Plex Mono"; letter-spacing: .16em; text-transform: uppercase; color: ${C.orange}; margin-bottom: 18px; }
+    h1 { font: 700 64px/.95 "Barlow Semi Condensed"; text-transform: uppercase; }
+    .dek { font-size: 24px; line-height: 1.35; color: ${C.sub}; margin-top: 20px; }
+    .dek b { color: ${C.orange}; font-weight: 600; }
+    .chart { align-self: center; }
+    .foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid ${C.rule}; padding-top: 24px; }
+  </style>
+  <div class="wrap">
+    <div><p class="kicker">Weather · ${D.cities.length} US cities</p><h1>When do days start getting longer?</h1>
+      <p class="dek">Dec. 22, but slowly. In ${c.name}, the first week adds <b>${Math.round(tot[0])} minutes</b>; by March, ${Math.round(hi)} a week.</p></div>
+    <div class="chart"><svg width="${W}" height="${Ht}" viewBox="0 0 ${W} ${Ht}">
+      <line x1="${L}" x2="${W - R}" y1="${B + 1}" y2="${B + 1}" stroke="${C.rule}" stroke-width="2"/>${bars}${lab(0, C.orange)}${lab(D.wJan, C.mist)}${lab(n - 1, C.mist)}
+      <text x="${L}" y="${B + 34}" font-family="IBM Plex Mono" font-size="17" fill="${C.sub}">${md(D.weeks[0])}</text>
+      <text x="${W - R}" y="${B + 34}" text-anchor="end" font-family="IBM Plex Mono" font-size="17" fill="${C.sub}">${md(D.weeks[n - 1])}</text>
+      <text x="${L}" y="${T - 24}" font-family="IBM Plex Mono" font-size="16" fill="${C.sub}">${c.name}: minutes of daylight gained each week</text></svg></div>
+    <div class="foot">${lockup(64)}<span class="url">tallorderdigital.com</span></div>
+  </div>`;
+}
+
 function homeCard() {
   return `${base}<style>
     .wrap { position: absolute; inset: 0 96px; display: grid; align-content: center; gap: 46px; }
@@ -1170,6 +1202,8 @@ function homeCard() {
   const FF = JSON.parse(ff.match(/const DATA = (\{.*?\});\n/s)[1]);
   const sd2 = fs.readFileSync(path.join(ROOT, "weather/shortest-day-of-the-year/index.html"), "utf8");
   const SDY = JSON.parse(sd2.match(/const DATA = (\{.*?\});\n/s)[1]);
+  const dl = fs.readFileSync(path.join(ROOT, "weather/when-do-days-get-longer/index.html"), "utf8");
+  const DL = JSON.parse(dl.match(/const DATA = (\{.*?\});\n/s)[1]);
   const hp = fs.readFileSync(path.join(ROOT, "nature/houseplants-native-homes/index.html"), "utf8");
   const HP = JSON.parse(hp.match(/const D = (\{.*?\});\n/s)[1]);
   const cards = [
@@ -1208,6 +1242,7 @@ function homeCard() {
     ["weather/first-freeze-running-late/share.png", firstFreezeCard(FF)],
     ["weather/every-thanksgiving-weather/share.png", thanksgivingCard(TG)],
     ["weather/shortest-day-of-the-year/share.png", shortestDayCard(SDY)],
+    ["weather/when-do-days-get-longer/share.png", daysLongerCard(DL)],
     ["nature/houseplants-native-homes/share.png", houseplantsCard(HP)],
     ["numbers/how-much-is-a-billion/share.png", billionCard()],
     ["assets/share-home.png", homeCard()],

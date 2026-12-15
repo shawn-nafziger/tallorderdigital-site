@@ -66,6 +66,8 @@ LINKS = {
     "weather/shortest-day-of-the-year": [("The earliest sunset, shortest day and latest sunrise", "line-chart"),
                                          ("The farther south, the earlier the earliest sunset", "dumbbell"),
                                          ("The light comes back in the evening first", "line-chart")],
+    "weather/when-do-days-get-longer": [("Each week adds more daylight than the last", "bar-chart"),
+                                        ("The farther north, the sooner the extra light adds up", "dumbbell")],
 }
 BLOCK = re.compile(r"<!-- chart-howto:start -->.*?<!-- chart-howto:end -->\n?", re.S)
 OPEN = re.compile(r'<(figure|section|div)\b([^>]*)>', re.I)
