@@ -21,6 +21,13 @@ every morning), redirect pages and the 404 page.
 the day. The page must already carry a <!-- share:start --> ... <!-- share:end --> block where the row should sit (placed
 by hand, once); the tool leaves that block where it is and refreshes the share styles and script.
 Never run this on the travel-analytics template: it builds shawnnafziger.com's copy, which has no Tall Order links.
+
+"Use this chart on your site" (Dec 16, 2026): on pages whose <main> carries data-embed, the tool also writes the inline copy
+of assets/embed.js (after saved.js, which it needs), its styles ("embed:start" / "embed:end" in assets/site.css) and the
+embed-head line before </head>. Embedding is opt-in, because each story's data licence has to allow it: site pages listed
+in EMBED_PAGES get data-embed added here; a story template in a data repo gets it once with
+    python3 tools/apply-subscribe.py --embed-on path/to/template.html
+(after that, normal runs keep it). Pages without data-embed have any embed parts taken out.
 """
 import pathlib, re, sys
 
@@ -42,6 +49,24 @@ SHARE_JS = (ROOT / "assets/share.js").read_text().strip().replace("</", "<\\/")
 SAVED_CSS = re.search(r"/\* saved:start \*/.*?/\* saved:end \*/", _css, re.S).group(0)
 SAVED_JS = (ROOT / "assets/saved.js").read_text().strip().replace("</", "<\\/")
 BOOKMARK = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.6-6.5 4.6v-16a1 1 0 0 1 1-1z"/></svg>')
+# "Use this chart on your site" (Dec 16, 2026). Opt-in: only stories whose data licence allows others to show the charts
+# (public-domain or CC BY data that's credited on the chart's credit line). Not yet: NBA stories (NBA.com's terms),
+# stories using Open-Meteo, IMDb or Queue-Times data, showpieces (each needs its own check), dashboards and daily pages.
+EMBED_PAGES = [
+    "weather/first-freeze-running-late/index.html",  # NOAA (public domain); first test story
+]
+EMBED_CSS = re.search(r"/\* embed:start \*/.*?/\* embed:end \*/", _css, re.S).group(0)
+EMBED_JS = (ROOT / "assets/embed.js").read_text().strip().replace("</", "<\\/")
+# Runs before anything draws: in a frame (?embed=<chart id>) hide the page until embed.js has picked the chart, use the
+# theme the embedding site chose (light unless ?theme=dark; never the reader's saved choice) and let embed.js count the
+# view as embed/<page>/<chart> in place of GoatCounter's normal page count (which also skips frames by default).
+EMBED_HEAD = ('<!-- embed-head:start --><script>(function(){var q=location.search;if(!/[?&]embed=/.test(q))return;'
+              'var r=document.documentElement;r.classList.add("embed");var m=q.match(/[?&]theme=(light|dark)(&|$)/);'
+              'r.dataset.theme=m?m[1]:"light";window.goatcounter={allow_frame:true,no_onload:true}})()</script><!-- embed-head:end -->\n')
+EMBED_CSS_RE = re.compile(r"/\* embed:start \*/.*?/\* embed:end \*/\n?", re.S)
+EMBED_JS_RE = re.compile(r"<script>\s*/\* embed:start \*/.*?/\* embed:end \*/\s*</script>\n?", re.S)
+EMBED_HEAD_RE = re.compile(r"<!-- embed-head:start -->.*?<!-- embed-head:end -->\n?", re.S)
+MAIN_RE = re.compile(r"<main\b[^>]*>")
 SHARE_HTML = '''  <!-- share:start -->
   <div class="share-row">
     <p class="share-ask">Know someone who'd like this?</p>
@@ -112,7 +137,15 @@ def apply_share_only(html, path):
     return html[:j] + tag + html[j:]
 
 
-def apply(html, path):
+def embed_on(html):
+    """Adds data-embed to the page's <main> (the opt-in for "Use this chart on your site")."""
+    m = MAIN_RE.search(html, html.index("<body"))
+    if m and "data-embed" not in m.group(0):
+        html = html[:m.end() - 1] + " data-embed" + html[m.end() - 1:]
+    return html
+
+
+def apply(html, path, embed=False):
     rel = str(path).replace("\\", "/")
     if 'class="site-bar' not in html or "<footer" not in html or "</main>" not in html:
         return None
@@ -166,17 +199,25 @@ def apply(html, path):
         c = html.rindex("\n", 0, c) + 1
         html = html[:c] + f'  <p class="sub-foot"><a href="{root}about/">About</a> · <a href="{root}subscribe/">Get new stories by email</a></p>\n' + html[c:]
 
-    # 3. Styles, inside the page's last <style>.
+    # 2b. "Use this chart on your site": opt-in through data-embed on <main> (EMBED_PAGES, or --embed-on for templates).
+    if embed or any(rel.endswith(p) for p in EMBED_PAGES):
+        html = embed_on(html)
+    m = MAIN_RE.search(html, html.index("<body"))
+    embeds = bool(m and "data-embed" in m.group(0))
+
+    # 3. Styles, inside the page's last <style>; the embed-head line just before </head>.
     head_end = html.index("</head>")
-    head = SAVED_CSS_RE.sub("", SHARE_CSS_RE.sub("", CSS_RE.sub("", html[:head_end])))
+    head = EMBED_HEAD_RE.sub("", EMBED_CSS_RE.sub("", SAVED_CSS_RE.sub("", SHARE_CSS_RE.sub("", CSS_RE.sub("", html[:head_end])))))
     i = head.rindex("</style>")
-    html = head[:i] + CSS + "\n" + SHARE_CSS + "\n" + SAVED_CSS + "\n" + head[i:] + html[head_end:]
+    head = head[:i] + CSS + "\n" + SHARE_CSS + "\n" + SAVED_CSS + "\n" + (EMBED_CSS + "\n" if embeds else "") + head[i:]
+    html = head + (EMBED_HEAD if embeds else "") + html[head_end:]
 
     # 4. Script, before the analytics block (or </body>).
-    html = SAVED_JS_RE.sub("", SHARE_JS_RE.sub("", JS_RE.sub("", html)))
+    html = EMBED_JS_RE.sub("", SAVED_JS_RE.sub("", SHARE_JS_RE.sub("", JS_RE.sub("", html))))
     tag = ("<script>\n/* subscribe:start */\n" + JS + "\n/* subscribe:end */\n</script>\n"
            "<script>\n/* share:start */\n" + SHARE_JS + "\n/* share:end */\n</script>\n"
-           "<script>\n/* saved:start */\n" + SAVED_JS + "\n/* saved:end */\n</script>\n")
+           "<script>\n/* saved:start */\n" + SAVED_JS + "\n/* saved:end */\n</script>\n"
+           + ("<script>\n/* embed:start */\n" + EMBED_JS + "\n/* embed:end */\n</script>\n" if embeds else ""))
     j = html.find("<!-- Analytics")
     if j < 0:
         j = html.rindex("</body>")
@@ -187,6 +228,9 @@ def apply(html, path):
 def main(argv):
     check = "--check" in argv
     share_only = "--share-only" in argv
+    embed = "--embed-on" in argv
+    if embed and not [a for a in argv if not a.startswith("--")]:
+        raise SystemExit("--embed-on needs the template paths")
     if share_only and not [a for a in argv if not a.startswith("--")]:
         raise SystemExit("--share-only needs the page paths")
     files = [pathlib.Path(a) for a in argv if not a.startswith("--")]
@@ -195,7 +239,7 @@ def main(argv):
     stale = 0
     for f in files:
         old = f.read_text()
-        new = (apply_share_only if share_only else apply)(old, f.resolve() if not files else f)
+        new = apply_share_only(old, f) if share_only else apply(old, f.resolve() if not files else f, embed)
         if new is None or new == old:
             continue
         stale += 1

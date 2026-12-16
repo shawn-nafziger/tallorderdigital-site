@@ -137,6 +137,14 @@ Readers come for NBA, for weather, or for everything else, and NBA will publish 
 - **On a story:** "Save" beside the Share button under the intro, and "Save this story" beside "Share this story" at the end.
 - Ink, never orange, like the other buttons (orange is for data).
 
+## Use this chart on your site: DECIDED (Dec 16, 2026)
+- **What:** readers can put one of our charts on their own site, with a credit line linking back to the story. Taken from Flourish (which spreads through embeds that carry its name), built into our own pages instead of using Flourish (Shawn, Dec 13, 2026). Every embed with its credit line is a backlink for the growth plan's link-building track.
+- **How:** a `</>` icon just left of each chart's bookmark, ink like the other icons, never orange; tooltip "Use this chart on your site". Nothing extra above the chart (the Nov 30 rule). The panel offers light or dark, "Copy code" and "Copy a link instead", and one line of terms that matches the footer: free to use with the credit line and link.
+- **The frame shows the chart card only**, light by default (most sites are light), with "From Tall Order Digital: <story> →" and the data credit under it. No header, share row, subscribe card or bookmarks.
+- **Opt-in, story by story:** only stories whose data allows others to show the charts. First: the first-freeze story (NOAA). Left out for now: NBA charts until NBA.com's terms are checked; Open-Meteo, IMDb and Queue-Times data; showpieces (next, one by one, starting with the hurricane map and the aurora page); dashboards and daily pages.
+- **No new pages:** the embed address is the story with `?embed=<chart id>`, so search engines still see one page. Chart ids, already permanent for Saved, now also live on other sites.
+- **Still to do:** add `data-embed` to the first-freeze story's template in weather-intelligence (`--embed-on`), or a re-copied page drops the button; then opt in more stories. Rule and details: `CLAUDE.md` → "Use this chart on your site".
+
 ## Story layout: DECIDED (Nov 30, 2026)
 - **One frame for every story:** 860px column; text 680px, starting at the same left edge as the charts; every chart on a card. Shawn: the chart cards "look so much better", and differences are fine only when there's a reason. Reasons that count: showpieces, the seaweed story, dashboards and the Almanac, small inline examples in reference text. Rule and details: the playbook, section 6, "Story layout".
 - **Travel stories moved onto it** (Shawn chose "match the site" over keeping 1080px-wide maps, Nov 30, 2026). Their maps lost about 20% of their width.
