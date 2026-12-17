@@ -196,7 +196,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   <p class="note">Tick the metrics you want, then <b>Chart ticked metrics</b> to get one chart each.</p>
   <div class="chips">
     <button type="button" class="chip" id="quad">Usage vs true shooting, every regular</button>
-    <span class="note" style="align-self:center">Percentiles: better than N% of that season's regulars (12+ minutes a game, 20+ games; this season: a quarter of the team's games). For TOV%, lower is better. ▲ = top fifth (a likely strength), ▼ = bottom fifth (a likely weakness). Usage and 3PA rate describe a role or style, so they say "higher than N%" with no arrows.<br><b>Compare against</b> a similar role: usage tiers are lead option (28%+ estimated usage), primary scorer (22–28%), secondary (17–22%) and role player (under 17%); minutes are starters (28+ a game), rotation (20–28) and bench (under 20); positions are NBA.com's guard, forward and center (the first one listed, for his whole career). The metric that sets the group gets no percentile. A group with fewer than 25 regulars that season falls back to all regulars (lead options to everyone at 22%+ first), and the line under the player's name says so.</span>
+    <span class="note" style="align-self:center">Percentiles: better than N% of that season's regulars (12+ minutes a game, 20+ games; this season: a quarter of the team's games). For TOV%, lower is better. ▲ = top fifth (a likely strength), ▼ = bottom fifth (a likely weakness). Usage and 3PA rate describe a role or style, so they say "higher than N%" with no arrows.<br><b>Compare against</b> a similar role: usage tiers are lead option (28%+ estimated usage), primary scorer (22–28%), secondary (17–22%) and role player (under 17%); minutes are starters (28+ a game), rotation (20–28) and bench (under 20); positions come from NBA.com's label for his whole career, in five groups: guards (G), wings (G-F or F-G), forwards (F), bigs (F-C or C-F) and centers (C), with a few fixed by hand (Luka Dončić counts as a guard). The metric that sets the group gets no percentile. A group with fewer than 25 regulars that season falls back to a wider one (lead options to everyone at 22%+ usage; wings and bigs add their first-listed position), then to all regulars, and the line under the player's name says so.</span>
   </div>
   <div class="tbl-wrap"><table class="st" id="cmp"></table></div>
 </section>
@@ -241,8 +241,11 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
   const USG = [[28, "lead options"], [22, "primary scorers"], [17, "secondary scorers"], [-1, "role players"]];
   const usgTier = u => u == null ? null : USG.find(([lo]) => u >= lo)[1];
   const minTier = m => m >= 28 ? "starters" : m >= 20 ? "rotation players" : "bench players";
-  const POS = { G: "guards", F: "forwards", C: "centers" };
-  const posOf = r => r.pos ? POS[String(r.pos)[0]] || null : null;
+  // Five groups from NBA.com's label (Shawn, Dec 10): hybrids become wings and bigs.
+  const POS = { G: "guards", "G-F": "wings", "F-G": "wings", F: "forwards", "F-C": "bigs", "C-F": "bigs", C: "centers" };
+  const posOf = r => r.pos ? POS[String(r.pos).trim()] || null : null;
+  // A small wing or big group falls back to itself plus the player's first-listed position.
+  const POS_WIDER = { "G-F": ["wings", "guards"], "F-G": ["wings", "forwards"], "F-C": ["bigs", "forwards"], "C-F": ["bigs", "centers"] };
   const DEFINING = { usg: new Set(["usg", "usg_est"]), min: new Set(["mpg", "min"]), pos: new Set() };
   const hasPos = s => data[s] && data[s].rows.some(r => r.pos);
   /** The comparison group for one pick: { list, label, note, defining }. */
@@ -255,6 +258,10 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     let list = all.filter(x => of(x) === key), label = key;
     if (list.length < MIN_GROUP && vs === "usg" && key === "lead options") {
       list = all.filter(x => x.usg_est != null && x.usg_est >= 22); label = "players at 22%+ usage";
+    }
+    const wider = vs === "pos" && POS_WIDER[String(r.pos).trim()];
+    if (list.length < MIN_GROUP && wider) {
+      list = all.filter(x => wider.includes(posOf(x))); label = `${wider[0]} and ${wider[1]}`;
     }
     if (list.length < MIN_GROUP) return { ...every, note: `only ${list.length} ${key} that season: vs all regulars` };
     return { list, label, note: `vs ${list.length} ${label}`, defining: DEFINING[vs] };
