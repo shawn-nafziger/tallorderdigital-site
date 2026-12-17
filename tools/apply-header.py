@@ -73,7 +73,7 @@ def section_of(path):
         return ""
     top = rel.split("/", 1)[0] if "/" in rel else ""
     return {"nba": "nba", "takes": "nba", "weather": "weather", "stories": "stories", "politics": "stories",
-            "travel": "stories", "numbers": "stories", "culture": "stories", "nature": "stories", "economy": "stories", "about": "about", "subscribe": "subscribe", "search": "search", "saved": "saved"}.get(top, "")
+            "travel": "stories", "numbers": "stories", "culture": "stories", "nature": "stories", "economy": "stories", "geography": "stories", "about": "about", "subscribe": "subscribe", "search": "search", "saved": "saved"}.get(top, "")
 
 
 def menu(root, here):
