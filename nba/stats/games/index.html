@@ -169,6 +169,32 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
 <script src="../../../assets/theme.js"></script>
 <script src="../stats.js"></script>
 <script>
+/* Streaks: runs of games at or above a number (Dec 16, 2026).
+   One copy, used by the stats workbench's Game logs and streaks page (dashboards/stats/make_pages.py
+   inlines it) and by Player Profile's game log (dashboards/player_profile/build.py inlines it).
+
+   games:  one player's games in date order, each an object with the stat key and a team.
+   key:    the stat to test, e.g. "ast".
+   thr:    the number to reach (at or above counts).
+   across: false = a trade ends a run, so every run belongs to one team (the class 1 lab's
+           James Harden case); true = a run can carry across a trade.
+   Games he didn't play aren't in the list, so they don't break a run. A blank stat breaks it.
+   Returns every run as { n, start, end, team } (start and end are indexes into games). */
+function streakRuns(games, key, thr, across) {
+  const out = []; let cur = null;
+  games.forEach((x, i) => {
+    const ok = x[key] != null && x[key] >= thr;
+    if (ok && cur && (across || cur.team === x.team)) { cur.n++; cur.end = i; }
+    else if (ok) { cur = { n: 1, start: i, end: i, team: x.team }; out.push(cur); }
+    else cur = null;
+  });
+  return out;
+}
+
+/* The longest run (the earliest one when two tie), or null when he never reached the number. */
+function longestStreak(runs) {
+  return runs.reduce((a, b) => (b.n > (a ? a.n : 0) ? b : a), null);
+}
 {
   const $ = ST.$, q = ST.qs();
   const COLS = [{ k: "min", label: "Min" }, { k: "pts", label: "Pts", f: "int" }, { k: "reb", label: "Reb", f: "int" }, { k: "ast", label: "Ast", f: "int" },
@@ -193,17 +219,6 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     if (st.name && !names.includes(st.name)) st.name = "";
     render();
   }
-  /** Runs of games at or above thr for one player's games (in date order). */
-  function runs(g, k, thr, across) {
-    const out = []; let cur = null;
-    g.forEach((x, i) => {
-      const ok = x[k] != null && x[k] >= thr;
-      if (ok && cur && (across || cur.team === x.team)) { cur.n++; cur.end = i; }
-      else if (ok) { cur = { n: 1, start: i, end: i, team: x.team }; out.push(cur); }
-      else cur = null;
-    });
-    return out;
-  }
   function render() {
     ST.setQs({ season: st.season, name: st.name, team: st.team, stat: st.stat, thr: st.thr, across: st.across ? 1 : "" });
     $("#find").value = st.name; $("#stat").value = st.stat; $("#thr").value = st.thr; $("#across").checked = st.across;
@@ -218,8 +233,8 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     $("#team").innerHTML = `<option value="">${teams.length > 1 ? "All his teams" : ST.TEAMS[teams[0]] || teams[0]}</option>` +
       (teams.length > 1 ? teams.map(t => `<option value="${t}"${t === st.team ? " selected" : ""}>${ST.TEAMS[t] || t} only</option>`).join("") : "");
     if (st.team) g = g.filter(x => x.team === st.team);
-    const rs = runs(g, st.stat, st.thr, st.across);
-    const best = rs.reduce((a, b) => (b.n > (a ? a.n : 0) ? b : a), null);
+    const rs = streakRuns(g, st.stat, st.thr, st.across);   // shared with Player Profile (dashboards/shared/streaks.js)
+    const best = longestStreak(rs);
     const inBest = new Set(best ? g.slice(best.start, best.end + 1) : []);
     const hits = g.filter(x => x[st.stat] >= st.thr).length;
     $("#answer").textContent = best
@@ -242,7 +257,7 @@ html { scroll-padding-top: calc(var(--header-h) + 12px); }
     const by = {};
     games.forEach(x => (by[x.name] = by[x.name] || []).push(x));
     const all = [];
-    Object.entries(by).forEach(([n, g]) => runs(g, st.stat, st.thr, st.across).forEach(r => all.push({ name: n, team: r.team, n: r.n, from: g[r.start].date, to: g[r.end].date })));
+    Object.entries(by).forEach(([n, g]) => streakRuns(g, st.stat, st.thr, st.across).forEach(r => all.push({ name: n, team: r.team, n: r.n, from: g[r.start].date, to: g[r.end].date })));
     all.sort((a, b) => b.n - a.n || a.from.localeCompare(b.from));
     const seen = new Set(), top = all.filter(r => !seen.has(r.name) && seen.add(r.name)).slice(0, 20);   // each player's best run once
     const label = WORD[st.stat];
