@@ -1,6 +1,6 @@
 # How to build a showpiece
 
-Learned on "A year of daylight" (Nov 16, 2026) and extended by the aurora, moon, tornado and hurricane builds. **This file is the master copy** (moved here from the Tall Order Digital project on Nov 19, 2026, so every repo's sessions can read it); copies in Claude Projects are reference only.
+Learned on "A year of daylight" (Nov 16, 2026) and extended by the aurora, moon, tornado and hurricane builds. **This file is the master copy** (moved here from the Tall Order Digital project on Nov 19, 2026, so every repo's sessions can read it); no Claude Project keeps a copy (read it here or at its web address; see `docs/start-a-story.md`).
 
 A showpiece is one big interactive picture that rewards exploring, with a short story around it. It is visual first: search demand is a bonus, not the reason. Backlog and ranking: `docs/showpiece-backlog.md` (also the "Showpieces" tab of the Story Pipeline sheet).
 
