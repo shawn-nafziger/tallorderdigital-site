@@ -54,7 +54,7 @@ const HUBS = {
   "nba/": "NBA", "weather/": "Weather", "stories/": "Data stories", "nba/takes/": "Tall Takes",
 };
 // Pages that sit under "Data stories" rather than under a folder with its own topic page.
-const UNDER_STORIES = /^(politics|travel|numbers|culture|nature|economy)\//;
+const UNDER_STORIES = /^(politics|travel|numbers|culture|nature|economy|geography)\//;
 // Breadcrumb names for site pages that aren't topic pages.
 const NAMES = {
   "about/": "About", "subscribe/": "Get new stories by email", "explained/": "Stats, explained", "dashboards/": "Dashboards",

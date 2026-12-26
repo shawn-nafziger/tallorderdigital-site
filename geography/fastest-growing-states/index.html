@@ -1,0 +1,1414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem("tod-theme");document.documentElement.dataset.theme=t==="light"||t==="dark"?t:"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<script>try{if(!sessionStorage.getItem("tod-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("tod-intro");setTimeout(function(){if(!window.todIntroStarted)document.documentElement.classList.remove("tod-intro")},2000)}}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fastest-Growing States in the US: New 2026 Census Numbers · Tall Order Digital</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Idaho and the Carolinas grew fastest in the year to July 2026, while 17 states lost people and the U.S. barely grew. Texas added the most: about 188,000.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tall Order Digital">
+<meta property="og:title" content="Idaho and the Carolinas grew fastest in a year when 17 states shrank">
+<meta property="og:description" content="Idaho and the Carolinas grew fastest in the year to July 2026, while 17 states lost people and the U.S. barely grew. Texas added the most: about 188,000.">
+<link rel="canonical" href="https://tallorderdigital.com/geography/fastest-growing-states/">
+<meta property="og:url" content="https://tallorderdigital.com/geography/fastest-growing-states/">
+<meta property="og:image" content="https://tallorderdigital.com/geography/fastest-growing-states/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bars for every state's population growth in a year, with Idaho, South Carolina and North Carolina at the top and 17 states below zero.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../assets/brand/tod-app-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/brand/tod-app-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<!-- colors:start --><link rel="stylesheet" href="../../assets/colors.css"><!-- colors:end -->
+<!-- headline:start -->
+<link rel="stylesheet" href="../../assets/headline.css">
+<!-- headline:end -->
+<style>
+/* Layout: a single editorial column (~680px) with charts allowed to breathe to ~860px. Started from misc-analytics/analysis/state_vs_country/template.html. */
+:root {
+  --font-display: "Barlow Semi Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] { color-scheme: dark;
+  }
+body { background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+main { max-width: 860px; margin: 0 auto; padding-block: 48px 72px; display: grid; gap: 56px; }
+.col { max-width: 680px; }
+h1, h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; text-wrap: balance; margin: 0; line-height: .95; text-transform: none; }
+h1 { font-size: clamp(44px, 9vw, 88px); }
+h2 { font-size: clamp(26px, 4.6vw, 38px); }
+.kicker { font: 500 14px/1.2 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--ink-3); margin: 0 0 14px; }
+.dek { font-size: 21px; line-height: 1.45; color: var(--ink-2); margin: 20px 0 0; max-width: 34em; }
+p { margin: 0; }
+[hidden] { display: none !important; }
+section { display: grid; gap: 18px; }
+.prose { display: grid; gap: 14px; max-width: 680px; }
+.byline { font: 400 13px/1.4 var(--font-data); color: var(--ink-3); margin-top: 22px; }
+strong { font-weight: 600; color: var(--ink); }
+.amber { color: var(--amber); font-weight: 600; }
+a { color: inherit; text-underline-offset: 2px; }
+
+.figure { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 20px 20px 14px; display: grid; gap: 14px; min-width: 0; }
+.fig-title { font: 600 15px/1.35 var(--font-body); margin: 0; }
+.fig-sub { font-size: 13px; color: var(--ink-3); margin: 2px 0 0; }
+.chart { position: relative; width: 100%; min-width: 0; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { font-family: var(--font-data); font-size: 11px; fill: var(--ink-3); }
+.chart .lbl { fill: var(--ink-2); font-size: 12px; }
+.chart .lbl-strong { fill: var(--ink); font-weight: 500; font-size: 12px; }
+.source { font: 400 12px/1.5 var(--font-data); color: var(--ink-3); }
+.source .amber { font-weight: 500; }
+
+.term { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: help;
+  text-decoration: underline dotted var(--ink-3); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.term:hover, .term[aria-expanded="true"] { text-decoration-color: var(--amber); }
+.term:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; border-radius: 2px; }
+.term-pop { position: absolute; z-index: 5; max-width: min(300px, calc(100vw - 32px)); background: var(--ink); color: var(--bg);
+  font: 400 14px/1.5 var(--font-body); padding: 10px 12px; border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
+.term-pop a.more { display: block; margin-top: 8px; color: inherit; font: 500 12px/1.4 var(--font-data); text-decoration: underline; text-underline-offset: 2px; }
+.term-pop b { display: block; font: 600 14px/1.3 var(--font-body); letter-spacing: 0; text-transform: none; margin-bottom: 4px; opacity: .8; }
+
+.callout { border-left: 3px solid var(--amber); padding: 4px 0 4px 16px; font-size: 19px; line-height: 1.45; max-width: 640px; }
+details { border-top: 1px solid var(--rule); padding-top: 12px; }
+summary { cursor: pointer; font: 500 13px/1.4 var(--font-data); color: var(--ink-2); }
+.tablewrap { overflow-x: auto; margin-top: 10px; }
+table { border-collapse: collapse; font: 400 13px/1.4 var(--font-data); font-variant-numeric: tabular-nums; width: 100%; }
+th, td { text-align: right; padding: 5px 10px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--ink-3); font-weight: 500; }
+.method { display: grid; gap: 12px; font-size: 15px; color: var(--ink-2); max-width: 680px; }
+.method h3 { font: 600 15px/1.3 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--ink-3); margin: 0; }
+.method ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+
+/* Site chrome: shared with the rest of tallorderdigital.com */
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+.brand .mark { width: 42px; height: 42px; flex: none; }
+.mark .m-o { fill: #f99a2b; }
+.mark .m-2 { fill: var(--logo-2); }
+.mark .m-3 { fill: var(--logo-3); }
+.mark .m-4 { fill: var(--logo-4); }
+.wm { display: grid; line-height: 1; font-family: "Barlow Semi Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; }
+.wm-1 { color: var(--logo-ink); font-weight: 700; font-size: 23px; letter-spacing: .01em; white-space: nowrap; }
+.wm-2 { font-weight: 600; font-size: 8.4px; letter-spacing: .52em; color: var(--logo-sub); margin: 3px 0 0 2px; }
+body { margin: 0; }
+.site-bar, .site-foot { max-width: 860px; margin: 0 auto; }
+.site-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0 14px; border-bottom: 1px solid var(--rule); }
+.site-bar a { color: inherit; text-decoration: none; }
+.site-nav { display: flex; align-items: center; gap: 18px; font: 500 12px/1 var(--font-data); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+.site-bar a:hover { color: var(--amber); }
+.site-bar a:focus-visible, .site-foot a:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 2px; }
+.site-foot { border-top: 1px solid var(--rule); padding: 20px 0 40px; display: grid; gap: 6px; font: 400 12px/1.5 var(--font-data); color: var(--ink-3); }
+.site-foot a { color: var(--ink-2); }
+/* Light/dark button: same as tallorderdigital-site/assets/site.css */
+.theme-toggle { display: inline-grid; place-items: center; width: 44px; height: 44px; margin: -12px -12px -12px -6px; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; color: var(--ink-2); cursor: pointer; }
+.theme-toggle:hover { color: var(--amber); }
+.theme-toggle:focus-visible { outline: 2px solid var(--amber); outline-offset: -4px; }
+.theme-toggle svg { width: 20px; height: 20px; }
+.theme-toggle .i-sun { display: none; }
+.theme-toggle[data-showing="dark"] .i-sun { display: block; }
+.theme-toggle[data-showing="dark"] .i-moon { display: none; }
+@media (max-width: 420px) { .site-bar { flex-wrap: wrap; gap: 4px 8px; } .site-nav { gap: 12px; letter-spacing: .08em; margin-left: auto; } }
+/* site-header:start */
+/* Site header (sitewide, Nov 2, 2026): pinned to the top while you scroll.
+   On phones (680px and narrower) it slides away while you scroll down and comes back as soon as you scroll up
+   (assets/site-header.js). Menu (Nov 16, 2026; restyled Dec 11, 2026): Data stories ("Stories" on narrow phones), Weather,
+   NBA, a thin divider, About, Subscribe (a small teal button), the Saved bookmark (once something is saved), the search
+   icon and the light/dark button. Under 780px it becomes two rows (see below). The menu itself is written by tools/apply-header.py.
+   Master copy: tallorderdigital-site/assets/site-header.css. Self-contained pages (stories, dashboards)
+   carry an inline copy written by tools/apply-header.py; edit this file, then re-run that tool. */
+:root { --header-h: 76px; }
+html { scroll-padding-top: calc(var(--header-h) + 12px); }
+.site-bar { position: sticky; top: 0; z-index: 40; background: var(--bg);
+  box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); transition: transform .2s ease; }
+.site-bar.is-away { transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) { .site-bar { transition: none; } }
+.nav-search { display: inline-grid; place-items: center; width: 44px; height: 44px; margin: -12px -10px -12px -6px;
+  border-radius: 50%; color: var(--ink-2); }
+.nav-search svg { width: 20px; height: 20px; }
+.site-bar .nav-search:hover { color: var(--ink); }
+.site-nav .nav-search[aria-current="page"] { color: var(--ink); box-shadow: none; padding-bottom: 0; }
+.site-bar .nav-search:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+/* Saved (Nov 30, 2026): a bookmark linking to saved/, with how many stories and charts are saved in a small ink badge.
+   Hidden until the reader saves something (the line after it in the menu shows it before the page draws). */
+.site-nav .nav-saved { position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; margin: -12px -10px -12px -6px;
+  border-radius: 50%; color: var(--ink-2); }
+.site-nav .nav-saved[hidden] { display: none; }
+.nav-saved svg { width: 19px; height: 19px; }
+.nav-saved .n { position: absolute; top: 6px; right: 5px; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 8px;
+  background: var(--ink); color: var(--bg); font: 600 9.5px/15px var(--font-data, monospace); letter-spacing: 0; text-align: center; }
+.nav-saved .n:empty { display: none; }
+.site-bar .nav-saved:hover { color: var(--ink); }
+.site-nav .nav-saved[aria-current="page"] { color: var(--ink); box-shadow: none; padding-bottom: 0; }
+.site-nav .nav-saved[aria-current="page"] svg { fill: currentColor; }
+.site-bar .nav-saved:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+/* Menu style (redesign, Dec 11, 2026; docs/design-system-and-dataviz-playbook.md §6.7): sentence case in the body font,
+   no monospace capitals. The current section gets a 2px ink underline, never orange (orange is reserved for data);
+   hover darkens to ink. These rules override each page's own .site-nav base rules, so they're one step more specific. */
+.site-bar .site-nav { gap: 22px; font: 500 15px/1.2 var(--font-body, "IBM Plex Sans", "Segoe UI", system-ui, sans-serif);
+  letter-spacing: 0; text-transform: none; color: var(--ink); align-items: center; margin-left: auto; }
+.site-bar .site-nav a { color: var(--ink); }
+.site-bar .site-nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--ink-3); }
+.site-bar .site-nav a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); padding-bottom: 4px; text-decoration: none; }
+.site-bar .site-nav .nav-about { color: var(--ink-3); }
+.site-bar .nav-search:hover, .site-bar .nav-saved:hover, .site-bar .theme-toggle:hover { color: var(--ink); text-decoration: none; }
+.site-bar .nav-search:focus-visible, .site-bar .nav-saved:focus-visible { outline-color: var(--ink); }
+.site-bar { flex-wrap: wrap; row-gap: 4px; }
+/* Thin divider before About (Nov 9, 2026, kept in the redesign): topics on the left, then About, Subscribe and the tools. */
+.site-bar .site-nav .nav-about { position: relative; margin-left: 14px; }
+.site-bar .site-nav .nav-about::before { content: ""; position: absolute; left: -19px; top: 50%; width: 1px; height: 18px; margin-top: -9px;
+  background: var(--ink-3); opacity: .55; pointer-events: none; }
+/* Subscribe (Dec 11, 2026): a small teal button, the only filled item in the header, because the email list comes first.
+   Logo teal with paper text in light mode; dark teal with a sky outline in dark mode (tokens --sub-* in assets/colors.css). */
+.site-bar .site-nav .nav-sub { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; margin: -6px 0;
+  border: 0; border-radius: 2px; background: var(--sub-bg, #0a3746); color: var(--sub-fg, #f3f4ef);
+  box-shadow: inset 0 0 0 1.5px var(--sub-line, transparent); font-weight: 600; text-decoration: none; }
+.site-bar .site-nav .nav-sub:hover { background: var(--sub-hover, #134b5e); color: var(--sub-fg, #f3f4ef); text-decoration: none; }
+.site-bar .site-nav .nav-sub[aria-current="page"] { box-shadow: inset 0 0 0 1.5px var(--sub-line, transparent); padding-bottom: 0; }
+.site-bar .site-nav .nav-sub:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.site-bar .nav-sub svg { display: none; width: 18px; height: 18px; }
+/* "Data stories" shortens to "Stories" on narrow screens (its aria-label keeps the full name). */
+@media (max-width: 480px) { .nav-long { display: none; } }
+/* Under 780px the header is two rows (Dec 11, 2026): the logo with Saved, search and the light/dark button on the right;
+   then the topics on the left and Subscribe on the right. About sits after the topics (without the divider on phones)
+   until a footer link for it exists. The menu's own box is dropped (display: contents) so its links can sit on both rows. */
+@media (max-width: 779px) {
+  .site-bar { row-gap: 10px; column-gap: 4px; align-items: center; justify-content: flex-start; }
+  .site-bar .site-nav { display: contents; }
+  .site-bar .brand { order: 0; margin-right: auto; }
+  .site-bar .site-nav .nav-saved, .site-bar .site-nav .nav-search, .site-bar .theme-toggle { order: 1; margin: 0; }
+  .site-bar::after { content: ""; order: 2; flex-basis: 100%; height: 0; }
+  .site-bar .site-nav .nav-topic, .site-bar .site-nav .nav-about { order: 3; margin-right: 18px; font-size: 16px; display: inline-block; line-height: 44px; padding-bottom: 0; }
+  /* "stories" alone (with "Data " hidden) still starts with a capital. */
+  .site-bar .site-nav .nav-topic::first-letter { text-transform: uppercase; }
+  .site-bar .site-nav a[aria-current="page"].nav-topic { box-shadow: inset 0 -2px 0 var(--ink); padding-bottom: 0; }
+  .site-bar .site-nav .nav-about { margin-left: 14px; }
+  .site-bar .site-nav .nav-sub { order: 4; margin: 0 0 0 auto; min-height: 38px; padding: 0 12px; }
+  .site-bar .nav-sub svg { display: block; }
+}
+/* Phones: About stays after the topics (no divider) wherever it fits, since no footer links it yet; Subscribe drops its
+   envelope to make room. Below 385px About hides; it's still reachable from the footer's privacy link. */
+@media (max-width: 480px) {
+  .site-bar .site-nav .nav-topic, .site-bar .site-nav .nav-about { margin-right: 14px; }
+  .site-bar .site-nav .nav-about { margin-left: 0; }
+  .site-bar .site-nav .nav-about::before { display: none; }
+  .site-bar .nav-sub svg { display: none; }
+}
+@media (max-width: 384px) { .site-bar .site-nav .nav-about { display: none; } }
+@media (max-width: 400px) {
+  .site-bar .brand .mark { width: 34px; height: 34px; }
+  .site-bar .brand .wm-1 { font-size: 21px; }
+  .site-bar .site-nav .nav-topic, .site-bar .site-nav .nav-about { margin-right: 10px; font-size: 15px; }
+  .site-bar .site-nav .nav-sub { padding: 0 10px; }
+}
+@media (max-width: 360px) {
+  .site-bar .site-nav .nav-topic { margin-right: 10px; font-size: 15px; }
+  .site-bar .site-nav .nav-sub { padding: 0 9px; }
+  .site-bar .site-nav .nav-saved, .site-bar .site-nav .nav-search, .site-bar .theme-toggle { width: 38px; }
+  .site-bar .brand .mark { width: 32px; height: 32px; }
+  .site-bar .brand .wm-1 { font-size: 20px; }
+}
+/* Animated logo intro: hide the static logo until assets/site-header.js takes over (home: the hero; elsewhere: the header logo). */
+.tod-intro .hero-logo .mark rect, .tod-intro .hero-logo .wm,
+.tod-intro body:not(:has(.hero-logo)) .site-bar .brand .mark rect,
+.tod-intro body:not(:has(.hero-logo)) .site-bar .brand .wm { opacity: 0; }
+/* First-visit light/dark tip (Dec 1, 2026; script in assets/site-header.js). Paper on dark pages, ink on light ones. */
+.theme-tip { position: fixed; z-index: 60; max-width: 260px; background: #f3f4ef; color: #201914; border-radius: 10px;
+  padding: 10px 34px 10px 13px; font: 500 14px/1.35 "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .35); cursor: pointer; animation: tod-tip-in .25s ease-out both; }
+[data-theme="light"] .theme-tip { background: #201914; color: #f3f4ef; }
+.theme-tip::before { content: ""; position: absolute; top: -7px; right: var(--arrow, 14px); width: 14px; height: 14px;
+  background: inherit; transform: rotate(45deg); border-radius: 2px; }
+.theme-tip .x { position: absolute; top: 6px; right: 9px; font-size: 17px; line-height: 1; opacity: .6; }
+@keyframes tod-tip-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .theme-tip { animation: none; } }
+/* site-header:end */
+/* Fastest-growing states additions (started from misc-analytics/analysis/film_blockbusters/template.html) */
+.howto { font-size: 15px; line-height: 1.5; color: var(--ink-2); max-width: 680px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; display: grid; gap: 4px; }
+.howto b { font: 600 14px/1.4 var(--font-body); color: var(--ink-3); }
+figure { margin: 0; }
+.figure > * { min-width: 0; } /* lets the wide tables scroll inside the card instead of widening the page */
+.practice { max-width: 680px; margin: 0; padding: 12px 14px; border: 1.5px dashed var(--ink-3); border-radius: 6px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.btn { font: 600 14px/1 var(--font-body); padding: 12px 16px; min-height: 44px; border-radius: 999px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); cursor: pointer; }
+.btn:focus-visible, .field:focus-visible, .linkish:focus-visible, .row:focus-visible, .col-g:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.linkish { font: 500 13px/1.4 var(--font-data); color: var(--ink-2); background: none; border: 0; padding: 10px 0; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.field { font: 500 15px/1.2 var(--font-body); padding: 10px 12px; min-height: 44px; border-radius: 6px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); max-width: 100%; }
+.search-lbl { font: 500 14px/1.3 var(--font-body); color: var(--ink-3); }
+.bold-key { font-weight: 700; color: var(--ink); }
+.search-lbl b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.guess-row { display: grid; gap: 6px; max-width: 420px; }
+.guess-row input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--ink); }
+.result, .lookup { font-size: 16px; line-height: 1.5; margin: 0; }
+.unrevealed .hide-until { display: none; }
+.readout { font: 400 13px/1.45 var(--font-data); color: var(--ink-2); min-height: 1.45em; font-variant-numeric: tabular-nums; }
+.key { display: grid; gap: 2px; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: 0; }
+.sw.g { background: var(--ghost); }
+.sw.gd { background: var(--ghost); border-radius: 50%; }
+.sw.dotsw { border-radius: 50%; }
+.sw.ring { border-radius: 50%; border: 1.5px solid var(--ink); background: transparent; box-sizing: border-box; }
+.sw.tick { width: 2px; height: 12px; background: var(--ink); margin: 0 10px 0 4px; vertical-align: -1px; }
+.sw.line { height: 3px; width: 16px; border-radius: 2px; vertical-align: 3px; }
+.amber-bg { background: var(--amber); }
+.navy-bg { background: var(--navy); }
+.chart .grid { stroke: var(--rule); stroke-width: 1; }
+.chart .zero { stroke: var(--ink-3); stroke-width: 1; }
+.chart .small { font-size: 10.5px; fill: var(--ink-3); }
+.chart .lbl-strong { font: 600 12px/1 var(--font-data); fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.chart .bar { stroke: none; }
+.chart .amber-fill { fill: var(--amber); }
+.chart .navy-fill { fill: var(--navy); }
+.chart .ghost-fill { fill: var(--ghost); }
+.chart .total { stroke: var(--ink); stroke-width: 2; }
+.chart .total-halo { stroke: var(--surface); stroke-width: 5; } /* keeps the total line visible on the dark blue part */
+.chart .dot { fill: var(--ghost); }
+.chart .dot.me, .chart .amber-dot { fill: var(--amber); stroke: var(--surface); stroke-width: 1.5; }
+.chart .guess-ring { fill: none; stroke: var(--ink); stroke-width: 1.8; }
+.chart .then { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1.5; }
+.chart .stem { stroke: var(--ghost); stroke-width: 2.5; }
+.chart .link { stroke: var(--amber); stroke-width: 2; fill: none; }
+.chart .hit { fill: transparent; }
+.chart .neg-note { fill: var(--ink-2); }
+.chart .row, .chart .col-g { cursor: pointer; outline: none; }
+.chart .row.on .hit, .chart .row:hover .hit { fill: var(--chip, rgba(127,127,127,.12)); }
+td.s, th.s { text-align: left; }
+.tablewrap th { white-space: normal; vertical-align: bottom; min-width: 5.5em; }
+.tablewrap th:first-child { min-width: 0; }
+.tablewrap th, .tablewrap td { padding: 5px 8px; }
+table.full tr.on td { background: var(--chip, rgba(127,127,127,.12)); font-weight: 600; }
+/* subscribe:start */
+/* Email signup (Buttondown; restyled Dec 11, 2026, playbook §6.7). One block, same words everywhere: "Get new stories by
+   email. Be the first to see what's new. Unsubscribe anytime." It promises no schedule or contents. White card, 4px corners,
+   Barlow heading in sentence case, teal Subscribe button (the --sub-* colors, as in the header). Never orange. */
+.subscribe { background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 24px 28px; display: grid; gap: 10px; max-width: 680px; }
+.subscribe .kicker { margin: 0; }
+.subscribe h2 { font: 700 clamp(26px, 4vw, 32px)/1.05 "Barlow Semi Condensed", "Arial Narrow", sans-serif; text-transform: none; letter-spacing: 0; margin: 0; }
+.subscribe .sub-dek { color: var(--ink-2); max-width: 34em; margin: 0; }
+.sub-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.sub-form input[type="email"] { flex: 1 1 220px; min-width: 0; min-height: 48px; padding: 10px 14px; font: 400 16px/1.2 var(--font-body);
+  color: var(--ink); background: var(--bg); border: 1px solid var(--ink-3); border-radius: 2px; }
+.sub-form input[type="email"]::placeholder { color: var(--ink-3); }
+.sub-form button { min-height: 48px; padding: 10px 22px; font: 600 16px/1 var(--font-body); color: var(--sub-fg, #f3f4ef); background: var(--sub-bg, #0a3746);
+  box-shadow: inset 0 0 0 1.5px var(--sub-line, transparent); border: 0; border-radius: 2px; cursor: pointer; }
+.sub-form button:hover { background: var(--sub-hover, #134b5e); }
+.sub-form input:focus-visible, .sub-form button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.subscribe .sub-note { font: 400 12px/1.5 var(--font-data); color: var(--ink-3); margin: 0; }
+.subscribe .sub-note a { color: var(--ink-2); }
+.subscribe .sub-done { font-weight: 600; }
+.subscribe .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.subscribe.sub-end { margin-top: 8px; width: 100%; }
+.subscribe, .subscribe * { box-sizing: border-box; }
+/* subscribe:end */
+/* share:start */
+/* Share row at the end of each story, just above the subscribe card. Outlined ink button, so it ranks below
+   Subscribe (filled ink); orange only on hover and focus, as with the other buttons. */
+/* Story pages space <main>'s children 40-56px apart; the negative bottom margin keeps the row close to the card. */
+.share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; max-width: 640px; margin: 0 0 -28px; }
+.share-row.share-solo { margin: 0; }
+/* Stories whose sections carry their own side margins (the travel stories: sections with the class wrap and a 760px
+   column inside) leave the main element full width, so the tool wraps the share row and card in this matching column. */
+.story-end { box-sizing: border-box; max-width: 892px; margin: 0 auto; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.story-end .share-row { margin: 0 0 20px; } /* pages with no subscribe card below (the weird stat of the day) */
+.share-row .share-ask { margin: 0; color: var(--ink-2); }
+.share-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px; font: 600 15px/1 var(--font-body);
+  color: var(--ink); background: transparent; border: 1.5px solid var(--ink); border-radius: 2px; cursor: pointer; }
+.share-btn svg { width: 18px; height: 18px; flex: none; }
+.share-btn:hover { background: var(--chip); }
+.share-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.share-row .share-msg { flex-basis: 100%; margin: 0; font: 400 13px/1.5 var(--font-data); color: var(--ink-2); overflow-wrap: anywhere; }
+/* Small Share button under a story's intro: reads like the byline it sits under (mono, secondary ink, underlined),
+   with a share icon and a 32px-tall hit area. */
+.share-top { margin: 8px 0 0; }
+.intro .share-top { margin-top: -6px; } /* travel intros lay out in grids with a 14px gap of their own */
+.share-top .share-btn { min-height: 32px; padding: 4px 0; gap: 6px; border: 0; border-radius: 0; font: 400 13px/1.4 var(--font-data);
+  color: var(--ink-3); text-decoration: underline; text-underline-offset: 3px; }
+.share-top .share-btn svg { width: 15px; height: 15px; }
+.share-top .share-btn:hover { color: var(--ink); background: transparent; }
+.share-top .share-msg:not([hidden]) { display: block; margin-top: 2px; font: 400 12px/1.5 var(--font-data); color: var(--ink-2); overflow-wrap: anywhere; }
+/* share:end */
+/* saved:start */
+/* Save buttons (Nov 24, 2026; script assets/saved.js). Under the intro, "Save" sits beside "Share" and reads the same way
+   (mono, secondary ink, underlined). At the end, "Save this story" is an outlined button beside "Share this story".
+   Each chart gets a bookmark icon at its top right (Nov 30, 2026). The bookmark icon fills in once saved.
+   Ink, never orange, except on hover and focus as with the other buttons. */
+.save-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 0; border: 0; border-radius: 0;
+  background: transparent; cursor: pointer; font: 400 13px/1.4 var(--font-data); color: var(--ink-3);
+  text-decoration: underline; text-underline-offset: 3px; }
+.save-btn svg { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.save-btn[aria-pressed="true"] svg { fill: currentColor; }
+.save-btn[aria-pressed="true"] { color: var(--ink-2); }
+.save-btn:hover { color: var(--ink); }
+.save-btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.share-top .save-btn { margin-left: 20px; }
+.share-row .save-btn { gap: 8px; min-height: 44px; padding: 10px 18px; font: 600 15px/1 var(--font-body); color: var(--ink);
+  text-decoration: none; border: 1.5px solid var(--ink); border-radius: 6px; }
+.share-row .save-btn svg { width: 18px; height: 18px; }
+.share-row .save-btn:hover { border-color: var(--amber); color: var(--amber); }
+/* Chart bookmark (Nov 30, 2026): an icon at the top right of each chart, floated beside its title. Hollow until saved,
+   filled once saved; the confirmation shows in a note at the bottom of the screen (.save-toast). */
+.save-btn.save-chart-btn { float: right; position: relative; z-index: 1; display: inline-grid; place-items: center; width: 36px; height: 36px;
+  min-height: 0; margin: -6px -8px 4px 12px; padding: 0; border-radius: 50%; color: var(--ink-3); text-decoration: none; }
+.save-btn.save-chart-btn svg { width: 18px; height: 18px; }
+.save-btn.save-chart-btn.save-corner { position: absolute; float: none; top: 10px; right: 10px; margin: 0; }
+.save-btn.save-chart-btn:hover, .save-btn.save-chart-btn[aria-pressed="true"] { color: var(--ink); }
+.save-btn.save-chart-btn:focus-visible { outline-offset: -4px; }
+.save-toast { position: fixed; z-index: 60; left: 50%; bottom: 20px; max-width: calc(100vw - 32px); margin: 0; padding: 10px 16px;
+  border-radius: 8px; background: var(--ink); color: var(--bg); font: 400 13px/1.45 var(--font-data); box-shadow: 0 6px 24px rgba(0,0,0,.25);
+  transform: translate(-50%, 12px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+.save-toast.on { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+.save-toast a { color: var(--bg); text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .save-toast { transition: none; } }
+.save-msg:not([hidden]) { display: block; margin: 2px 0 0; font: 400 12px/1.5 var(--font-data); color: var(--ink-2); overflow-wrap: anywhere; }
+.share-row .save-msg { flex-basis: 100%; margin: 0; font-size: 13px; }
+.save-msg a { color: var(--ink); text-underline-offset: 3px; }
+/* saved:end */
+</style>
+<!-- seo:start -->
+<meta property="article:published_time" content="2026-12-18">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tallorderdigital.com/geography/fastest-growing-states/#article","headline":"Idaho and the Carolinas grew fastest in a year when 17 states shrank","description":"Idaho and the Carolinas grew fastest in the year to July 2026, while 17 states lost people and the U.S. barely grew. Texas added the most: about 188,000.","image":["https://tallorderdigital.com/geography/fastest-growing-states/share.png"],"datePublished":"2026-12-18","dateModified":"2026-12-18","author":{"@id":"https://tallorderdigital.com/#shawn-nafziger"},"publisher":{"@id":"https://tallorderdigital.com/#organization"},"copyrightHolder":{"@id":"https://tallorderdigital.com/#organization"},"isAccessibleForFree":true,"inLanguage":"en-US","mainEntityOfPage":{"@id":"https://tallorderdigital.com/geography/fastest-growing-states/#webpage"}},{"@type":"WebPage","@id":"https://tallorderdigital.com/geography/fastest-growing-states/#webpage","url":"https://tallorderdigital.com/geography/fastest-growing-states/","name":"Idaho and the Carolinas grew fastest in a year when 17 states shrank","description":"Idaho and the Carolinas grew fastest in the year to July 2026, while 17 states lost people and the U.S. barely grew. Texas added the most: about 188,000.","inLanguage":"en-US","isPartOf":{"@id":"https://tallorderdigital.com/#website"},"breadcrumb":{"@id":"https://tallorderdigital.com/geography/fastest-growing-states/#breadcrumb"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tallorderdigital.com/"},{"@type":"ListItem","position":2,"name":"Data stories","item":"https://tallorderdigital.com/stories/"},{"@type":"ListItem","position":3,"name":"Idaho and the Carolinas grew fastest in a year when 17 states shrank","item":"https://tallorderdigital.com/geography/fastest-growing-states/"}],"@id":"https://tallorderdigital.com/geography/fastest-growing-states/#breadcrumb"},{"@type":"Organization","@id":"https://tallorderdigital.com/#organization","name":"Tall Order Digital","legalName":"Tall Order Digital LLC","url":"https://tallorderdigital.com/","logo":{"@type":"ImageObject","url":"https://tallorderdigital.com/assets/brand/tod-app-icon-512.png","width":512,"height":512}},{"@type":"Person","@id":"https://tallorderdigital.com/#shawn-nafziger","name":"Shawn Nafziger"}]}
+</script>
+<!-- seo:end -->
+</head>
+<body>
+<header class="site-bar">
+  <a class="brand" href="../../" aria-label="Tall Order Digital, home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="6" width="18" height="88" rx="3" class="m-o"/><rect x="30" y="50" width="18" height="44" rx="3" class="m-2"/><rect x="54" y="60" width="18" height="34" rx="3" class="m-3"/><rect x="78" y="70" width="18" height="24" rx="3" class="m-4"/></svg><span class="wm"><span class="wm-1">Tall Order</span><span class="wm-2">Digital</span></span></a>
+  <nav class="site-nav" aria-label="Site"><a class="nav-topic" href="../../stories/" aria-label="Data stories" aria-current="page"><span class="nav-long">Data </span>stories</a><a class="nav-topic" href="../../weather/">Weather</a><a class="nav-topic" href="../../nba/">NBA</a><a class="nav-about" href="../../about/">About</a><a class="nav-sub" href="../../subscribe/"><span class="t">Subscribe</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg></a><a class="nav-saved" href="../../saved/" aria-label="Saved" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.6-6.5 4.6v-16a1 1 0 0 1 1-1z"/></svg><span class="n"></span></a><script>try{var s=JSON.parse(localStorage.getItem("tod-saved")||"[]"),a=document.currentScript.previousElementSibling;if(Array.isArray(s)&&s.length){a.hidden=false;a.querySelector(".n").textContent=s.length;a.setAttribute("aria-label","Saved ("+s.length+")")}}catch(e){}</script><a class="nav-search" href="../../search/" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a><button type="button" class="theme-toggle" aria-label="Switch theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button></nav>
+</header>
+
+<main>
+  <header class="col">
+    <p class="kicker">Geography · Data through July 1, 2026 · Published Dec 18, 2026</p>
+    <h1>Idaho and the Carolinas grew fastest in a year when 17 states shrank</h1>
+    <p class="dek">More people left the U.S. for other countries than arrived from them, so the country grew just 0.15%, its slowest year since the 2020 census. Texas still added the most people, about 188,000.</p>
+    <p class="byline">By Shawn Nafziger · U.S. Census Bureau estimates, July 1, 2025 to July 1, 2026</p>
+  <!-- share-top:start --><p class="share-top"><button type="button" class="share-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share</button><button type="button" class="save-btn" data-save="page" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.6-6.5 4.6v-16a1 1 0 0 1 1-1z"/></svg><span class="save-t">Save</span></button><span class="share-msg" role="status" hidden></span><span class="save-msg" role="status" hidden></span></p><!-- share-top:end -->
+  </header>
+  
+
+  <section aria-label="The short answer">
+    <div class="prose">
+      <p>Idaho's population grew 1.4% in the year to July 1, 2026, faster than any other state, according to new <button type="button" class="term" data-term="estimates">estimates</button> from the U.S. Census Bureau. South Carolina (1.1%) and North Carolina (0.9%) came next. In all three, most of the new residents came from other states.</p>
+      <p>Where people move matters even if you stay put. It shapes what homes cost, how full schools and roads get, and, after the 2030 census, how many seats each state gets in Congress.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-guess">
+    <div class="prose">
+      <h2 id="h-guess">Did your state grow?</h2>
+      <p>Before you look, pick your state and guess how much it grew or shrank in a year.</p>
+    </div>
+    <figure class="figure unrevealed" id="guess-your-state">
+      <div>
+        <p class="fig-title">Guess first: how much did your state grow in a year?</p>
+        <p class="fig-sub">Change from July 1, 2025 to July 1, 2026, as a share of the state's population</p>
+      </div>
+      <div class="guess-row">
+        <label class="search-lbl" for="guess-state">Your state</label>
+        <select class="field" id="guess-state"><option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="DC">District of Columbia</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="HI">Hawaii</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN" selected>Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option><option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="OH">Ohio</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option><option value="TN">Tennessee</option><option value="TX">Texas</option><option value="UT">Utah</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option><option value="WY">Wyoming</option></select>
+      </div>
+      <div class="guess-row">
+        <label class="search-lbl" for="guess-val">Your guess: <b id="guess-out">+0.5%</b></label>
+        <input type="range" id="guess-val" min="-1" max="2" step="0.1" value="0.5">
+      </div>
+      <div class="choices"><button type="button" class="btn" id="guess-go">Lock in my guess</button><button type="button" class="linkish" id="guess-skip">Just show me</button></div>
+      <p class="result" id="guess-result" aria-live="polite"></p>
+      <div class="chart hide-until" id="c1"></div>
+      <div class="key source hide-until">
+        <span><span class="sw amber-bg dotsw"></span>Orange dot: your state</span>
+        <span><span class="sw ring"></span>Ring: your guess</span>
+        <span><span class="sw gd"></span>Gray dots: the other states</span>
+      </div>
+      <p class="source">Every state's numbers are in the table at the end.<br>Source: U.S. Census Bureau, Vintage 2026 population estimates.</p>
+    </figure>
+  </section>
+
+  <section aria-labelledby="h-fastest">
+    <div class="prose">
+      <h2 id="h-fastest">Which states are growing fastest?</h2>
+      <p>Idaho, South Carolina and North Carolina, and in each, people moving from other states made up most of the growth. Moves from abroad, which had added people almost everywhere in recent years, turned negative in 26 states: more people left them for other countries than arrived.</p>
+    </div>
+    <figure class="figure" id="growth-by-state">
+      <div>
+        <p class="fig-title">Every state's growth in a year, and where it came from</p>
+        <p class="fig-sub">Change from July 1, 2025 to July 1, 2026, as a share of each state's population. Parts to the right of zero added people; parts to the left took people away.</p>
+      </div>
+      <div class="key source">
+        <span><span class="sw amber-bg"></span>Orange: <button type="button" class="term" data-term="domestic">people moving from other states</button></span>
+        <span><span class="sw navy-bg"></span>Blue: <button type="button" class="term" data-term="abroad">people moving from abroad</button></span>
+        <span><span class="sw g"></span>Gray: births minus deaths</span>
+        <span><span class="sw tick"></span>Thin line: the state's total change</span>
+      </div>
+      <div class="chart" id="c2"></div>
+      <p class="readout" id="r2" aria-live="polite">Tap a state to see its numbers.</p>
+      <details>
+        <summary>Show the numbers (top 10 and bottom 5)</summary>
+        <div class="tablewrap"><table><thead><tr><th>Rank</th><th class="s">State</th><th>Population, July 1, 2026</th><th>Change</th><th>%</th><th>Births − deaths</th><th>From other states</th><th>From abroad</th></tr></thead><tbody><tr><td>1</td><td class='s'>Idaho</td><td>2,057,203</td><td>+28,487</td><td>+1.40%</td><td>+7,557</td><td>+22,029</td><td>−1,071</td></tr><tr><td>2</td><td class='s'>South Carolina</td><td>5,636,904</td><td>+62,995</td><td>+1.13%</td><td>+190</td><td>+63,420</td><td>−751</td></tr><tr><td>3</td><td class='s'>North Carolina</td><td>11,290,301</td><td>+95,398</td><td>+0.85%</td><td>+18,102</td><td>+79,085</td><td>−1,747</td></tr><tr><td>4</td><td class='s'>Utah</td><td>3,565,806</td><td>+27,919</td><td>+0.79%</td><td>+25,508</td><td>+4,999</td><td>−2,733</td></tr><tr><td>5</td><td class='s'>Delaware</td><td>1,069,295</td><td>+7,030</td><td>+0.66%</td><td>−461</td><td>+7,229</td><td>+203</td></tr><tr><td>6</td><td class='s'>South Dakota</td><td>941,493</td><td>+5,648</td><td>+0.60%</td><td>+3,246</td><td>+1,731</td><td>+637</td></tr><tr><td>7</td><td class='s'>Texas</td><td>31,931,417</td><td>+188,429</td><td>+0.59%</td><td>+151,800</td><td>+63,990</td><td>−26,836</td></tr><tr><td>8</td><td class='s'>Tennessee</td><td>7,357,735</td><td>+37,305</td><td>+0.51%</td><td>+5,466</td><td>+35,807</td><td>−4,006</td></tr><tr><td>9</td><td class='s'>Montana</td><td>1,149,584</td><td>+5,325</td><td>+0.47%</td><td>+371</td><td>+5,383</td><td>−390</td></tr><tr><td>10</td><td class='s'>Minnesota</td><td>5,844,822</td><td>+22,624</td><td>+0.39%</td><td>+12,506</td><td>+9,694</td><td>+435</td></tr><tr><td colspan="8">…</td></tr><tr><td>46</td><td class='s'>New York</td><td>19,900,119</td><td>−47,690</td><td>−0.24%</td><td>+42,526</td><td>−110,288</td><td>+19,834</td></tr><tr><td>47</td><td class='s'>California</td><td>39,190,157</td><td>−128,853</td><td>−0.33%</td><td>+109,035</td><td>−178,820</td><td>−59,737</td></tr><tr><td>48</td><td class='s'>Alaska</td><td>734,384</td><td>−2,586</td><td>−0.35%</td><td>+3,350</td><td>−5,564</td><td>−371</td></tr><tr><td>49</td><td class='s'>New Mexico</td><td>2,113,038</td><td>−9,018</td><td>−0.42%</td><td>−1,116</td><td>−3,380</td><td>−4,502</td></tr><tr><td>50</td><td class='s'>Vermont</td><td>641,312</td><td>−2,900</td><td>−0.45%</td><td>−1,718</td><td>−762</td><td>−406</td></tr></tbody></table></div>
+        <p class="source"><a href="#every-state">Every state's numbers</a> are in the table at the end.</p>
+      </details>
+      <p class="source">Sorted by total change. Washington, D.C., isn't a state and isn't shown; its numbers are in the table at the end.<br>Source: U.S. Census Bureau, Vintage 2026 population estimates.</p>
+    </figure>
+    <div class="prose">
+      <p>These numbers show where people went, not why. Jobs, home prices, weather and taxes are the reasons people usually give, but this data can't sort them out.</p>
+      <p>17 states lost people, plus Washington, D.C. The Census Bureau says that's the most states since 1945. California lost the most, about 129,000: more people moved from it to other states than its births added, and more left it for other countries than arrived.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-people">
+    <div class="prose">
+      <h2 id="h-people">Which states added the most people?</h2>
+      <p>Texas, by far: about 188,000 more people in a year, about twice as many as North Carolina (about 95,000). Big states add the most people, while smaller states can grow faster for their size. Only 6 states are on both top-10 lists: Idaho, South Carolina, North Carolina, Utah, Texas and Tennessee.</p>
+    </div>
+    <figure class="figure" id="percent-or-people">
+      <div>
+        <p class="fig-title">The fastest-growing states aren't always the ones adding the most people</p>
+        <p class="fig-sub">Top 10 states by growth for their size (left) and by people added (right), July 2025 to July 2026</p>
+      </div>
+      <div class="key source">
+        <span><span class="sw line amber-bg"></span>Orange lines: states on both lists</span>
+      </div>
+      <div class="chart" id="c3"></div>
+      <details>
+        <summary>Show the numbers</summary>
+        <div class="tablewrap"><table><thead><tr><th>Place</th><th class="s">Fastest growth</th><th>Change</th><th class="s">Most people added</th><th>People</th></tr></thead><tbody><tr><td>1</td><td class='s'>Idaho</td><td>+1.40%</td><td class='s'>Texas</td><td>+188,429</td></tr><tr><td>2</td><td class='s'>South Carolina</td><td>+1.13%</td><td class='s'>North Carolina</td><td>+95,398</td></tr><tr><td>3</td><td class='s'>North Carolina</td><td>+0.85%</td><td class='s'>Florida</td><td>+78,530</td></tr><tr><td>4</td><td class='s'>Utah</td><td>+0.79%</td><td class='s'>South Carolina</td><td>+62,995</td></tr><tr><td>5</td><td class='s'>Delaware</td><td>+0.66%</td><td class='s'>Georgia</td><td>+41,117</td></tr><tr><td>6</td><td class='s'>South Dakota</td><td>+0.60%</td><td class='s'>Tennessee</td><td>+37,305</td></tr><tr><td>7</td><td class='s'>Texas</td><td>+0.59%</td><td class='s'>Washington</td><td>+28,529</td></tr><tr><td>8</td><td class='s'>Tennessee</td><td>+0.51%</td><td class='s'>Idaho</td><td>+28,487</td></tr><tr><td>9</td><td class='s'>Montana</td><td>+0.47%</td><td class='s'>Utah</td><td>+27,919</td></tr><tr><td>10</td><td class='s'>Minnesota</td><td>+0.39%</td><td class='s'>Arizona</td><td>+23,511</td></tr></tbody></table></div>
+      </details>
+      <p class="source">Source: U.S. Census Bureau, Vintage 2026 population estimates.</p>
+    </figure>
+  </section>
+
+  <section aria-labelledby="h-us">
+    <div class="prose">
+      <h2 id="h-us">Is the U.S. population still growing?</h2>
+      <p>Barely. The country added about 508,000 people in the year to July 2026 (0.15%), down from about 1.8 million the year before. For the first time in this decade, more people left the U.S. for other countries than arrived from them, about 28,000 more. The Census Bureau says that hasn't happened in decades. Births outnumbering deaths, by about 536,000, were the only reason the country grew at all.</p>
+    </div>
+    <figure class="figure" id="us-growth-by-year">
+      <div>
+        <p class="fig-title">U.S. growth fell to its lowest since the 2020 census</p>
+        <p class="fig-sub">People the U.S. added each year, July to July, and where they came from</p>
+      </div>
+      <div class="key source">
+        <span><span class="sw navy-bg"></span>Blue: people moving from abroad</span>
+        <span><span class="sw g"></span>Gray: births minus deaths</span>
+      </div>
+      <div class="chart" id="c4"></div>
+      <p class="readout" id="r4" aria-live="polite">Tap a year to see its numbers.</p>
+      <details>
+        <summary>Show the numbers</summary>
+        <div class="tablewrap"><table><thead><tr><th>Year (July to July)</th><th>Change</th><th>Births minus deaths</th><th>Moves from abroad</th><th>People, end of year</th></tr></thead><tbody><tr><td>2020–21</td><td>+522,046</td><td>+146,036</td><td>+376,010</td><td>332,099,860</td></tr><tr><td>2021–22</td><td>+1,896,130</td><td>+224,026</td><td>+1,672,104</td><td>333,995,990</td></tr><tr><td>2022–23</td><td>+2,758,671</td><td>+494,611</td><td>+2,264,060</td><td>336,754,661</td></tr><tr><td>2023–24</td><td>+3,249,351</td><td>+514,892</td><td>+2,734,459</td><td>340,004,012</td></tr><tr><td>2024–25</td><td>+1,782,878</td><td>+526,493</td><td>+1,256,385</td><td>341,786,890</td></tr><tr><td>2025–26</td><td>+507,881</td><td>+536,225</td><td>-28,344</td><td>342,294,771</td></tr></tbody></table></div>
+      </details>
+      <p class="source">Moves between states cancel out for the country as a whole, so they aren't part of this chart.<br>Source: U.S. Census Bureau, Vintage 2026 population estimates.</p>
+    </figure>
+  </section>
+
+  <section aria-labelledby="h-florida">
+    <div class="prose">
+      <h2 id="h-florida">Are people still moving to Florida?</h2>
+      <p>Yes, but far fewer than a few years ago. In the year to July 2022, about 311,000 more people moved to Florida from other states than left it for them. In the year to July 2026, that was about 64,000, up from about 29,000 the year before but about a fifth of its peak. With few arrivals from abroad, moves from other states now make up most of Florida's growth.</p>
+      <p>The Carolinas kept their pull. North Carolina gained about 79,000 people from other states, close to its 97,000 in the year to July 2022. For its size, South Carolina now gains more people from other states than any other state does.</p>
+    </div>
+    <figure class="figure" id="moves-between-states">
+      <div>
+        <p class="fig-title">Florida's pull from other states is about a fifth of what it was</p>
+        <p class="fig-sub">People moving in from other states minus people moving out, as a share of the state's population: the year to July 2022 against the year to July 2026. The 15 states whose pull changed the most, plus your state if you picked one above.</p>
+      </div>
+      <div class="key source">
+        <span><span class="sw ring"></span>Hollow circle: year to July 2022</span>
+        <span><span class="sw amber-bg dotsw"></span>Orange dot: year to July 2026</span>
+        <span><b class="bold-key">Bold</b>: Florida, this section's subject<span id="k5-you" hidden>, and your state, <span id="k5-name"></span>, added for comparison</span></span>
+      </div>
+      <div class="chart" id="c5"></div>
+      <p class="readout" id="r5" aria-live="polite">Tap a state to see its numbers.</p>
+      <details>
+        <summary>Show the numbers</summary>
+        <div class="tablewrap"><table><thead><tr><th>State</th><th>2021–22</th><th>2025–26</th><th>People, 2021–22</th><th>People, 2025–26</th></tr></thead><tbody><tr><td>South Carolina</td><td>+1.59%</td><td>+1.14%</td><td>+82,842</td><td>+63,420</td></tr><tr><td>Delaware</td><td>+1.24%</td><td>+0.68%</td><td>+12,449</td><td>+7,229</td></tr><tr><td>Tennessee</td><td>+1.17%</td><td>+0.49%</td><td>+81,505</td><td>+35,807</td></tr><tr><td>Montana</td><td>+1.40%</td><td>+0.47%</td><td>+15,445</td><td>+5,383</td></tr><tr><td>Maine</td><td>+1.05%</td><td>+0.36%</td><td>+14,417</td><td>+5,098</td></tr><tr><td>Arizona</td><td>+0.94%</td><td>+0.31%</td><td>+68,182</td><td>+23,439</td></tr><tr><td>Florida</td><td>+1.42%</td><td>+0.27%</td><td>+310,579</td><td>+63,565</td></tr><tr><td>Texas</td><td>+0.74%</td><td>+0.20%</td><td>+219,060</td><td>+63,990</td></tr><tr><td>South Dakota</td><td>+0.90%</td><td>+0.18%</td><td>+8,089</td><td>+1,731</td></tr><tr><td>Minnesota</td><td>−0.30%</td><td>+0.17%</td><td>−17,166</td><td>+9,694</td></tr><tr><td>Georgia</td><td>+0.66%</td><td>+0.12%</td><td>+71,835</td><td>+13,577</td></tr><tr><td>Louisiana</td><td>−1.05%</td><td>−0.26%</td><td>−48,820</td><td>−11,877</td></tr><tr><td>Illinois</td><td>−1.13%</td><td>−0.30%</td><td>−142,842</td><td>−37,602</td></tr><tr><td>Hawaii</td><td>−1.09%</td><td>−0.37%</td><td>−15,721</td><td>−5,320</td></tr><tr><td>New York</td><td>−1.43%</td><td>−0.55%</td><td>−284,140</td><td>−110,288</td></tr></tbody></table></div>
+      </details>
+      <p class="source">Source: U.S. Census Bureau, Vintage 2026 population estimates.</p>
+<!-- chart-howto:start --><p class="chart-howto" style="margin:14px 0 0;font:500 13px/1.4 var(--font-data, monospace)"><a href="../../explained/charts/dumbbell/" style="color:var(--ink-2, inherit);text-underline-offset:2px">How to read a dumbbell chart →</a></p><!-- chart-howto:end -->
+</figure>
+  </section>
+
+  <section aria-labelledby="h-yours">
+    <div class="prose">
+      <h2 id="h-yours">How did your state do?</h2>
+      <p>Indiana grew 0.2%, 20th of the 50 states. Pick any state to see its numbers.</p>
+    </div>
+    <figure class="figure" id="every-state">
+      <div>
+        <p class="fig-title">Find your state</p>
+        <p class="fig-sub">July 1, 2025 to July 1, 2026</p>
+      </div>
+      <div class="guess-row">
+        <label class="search-lbl" for="find-state">State</label>
+        <select class="field" id="find-state"><option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="DC">District of Columbia</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="HI">Hawaii</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN" selected>Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option><option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="OH">Ohio</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option><option value="TN">Tennessee</option><option value="TX">Texas</option><option value="UT">Utah</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option><option value="WY">Wyoming</option></select>
+      </div>
+      <p class="lookup" id="lookup" aria-live="polite">Indiana grew 0.2% (+15,783 people) in the year to July 1, 2026: 20th of the 50 states. That's +10,594 from births minus deaths, +7,017 from people moving from other states, −1,756 from people moving from abroad.</p>
+      <details open>
+        <summary>Every state's numbers</summary>
+        <div class="tablewrap"><table class="full"><thead><tr><th>Rank</th><th class="s">State</th><th>Population, July 1, 2026</th><th>Change</th><th>%</th><th>Births − deaths</th><th>From other states</th><th>From abroad</th></tr></thead><tbody><tr><td>1</td><td class='s'>Idaho</td><td>2,057,203</td><td>+28,487</td><td>+1.40%</td><td>+7,557</td><td>+22,029</td><td>−1,071</td></tr><tr><td>2</td><td class='s'>South Carolina</td><td>5,636,904</td><td>+62,995</td><td>+1.13%</td><td>+190</td><td>+63,420</td><td>−751</td></tr><tr><td>3</td><td class='s'>North Carolina</td><td>11,290,301</td><td>+95,398</td><td>+0.85%</td><td>+18,102</td><td>+79,085</td><td>−1,747</td></tr><tr><td>4</td><td class='s'>Utah</td><td>3,565,806</td><td>+27,919</td><td>+0.79%</td><td>+25,508</td><td>+4,999</td><td>−2,733</td></tr><tr><td>5</td><td class='s'>Delaware</td><td>1,069,295</td><td>+7,030</td><td>+0.66%</td><td>−461</td><td>+7,229</td><td>+203</td></tr><tr><td>6</td><td class='s'>South Dakota</td><td>941,493</td><td>+5,648</td><td>+0.60%</td><td>+3,246</td><td>+1,731</td><td>+637</td></tr><tr><td>7</td><td class='s'>Texas</td><td>31,931,417</td><td>+188,429</td><td>+0.59%</td><td>+151,800</td><td>+63,990</td><td>−26,836</td></tr><tr><td>8</td><td class='s'>Tennessee</td><td>7,357,735</td><td>+37,305</td><td>+0.51%</td><td>+5,466</td><td>+35,807</td><td>−4,006</td></tr><tr><td>9</td><td class='s'>Montana</td><td>1,149,584</td><td>+5,325</td><td>+0.47%</td><td>+371</td><td>+5,383</td><td>−390</td></tr><tr><td>10</td><td class='s'>Minnesota</td><td>5,844,822</td><td>+22,624</td><td>+0.39%</td><td>+12,506</td><td>+9,694</td><td>+435</td></tr><tr><td>11</td><td class='s'>Alabama</td><td>5,214,862</td><td>+19,891</td><td>+0.38%</td><td>−1,655</td><td>+22,037</td><td>−442</td></tr><tr><td>12</td><td class='s'>North Dakota</td><td>801,444</td><td>+2,965</td><td>+0.37%</td><td>+3,021</td><td>−838</td><td>+780</td></tr><tr><td>13</td><td class='s'>Georgia</td><td>11,355,196</td><td>+41,117</td><td>+0.36%</td><td>+27,237</td><td>+13,577</td><td>+131</td></tr><tr><td>14</td><td class='s'>Washington</td><td>8,023,225</td><td>+28,529</td><td>+0.36%</td><td>+18,777</td><td>+2,010</td><td>+7,562</td></tr><tr><td>15</td><td class='s'>Florida</td><td>23,663,798</td><td>+78,530</td><td>+0.33%</td><td>−3,825</td><td>+63,565</td><td>+19,914</td></tr><tr><td>16</td><td class='s'>Arkansas</td><td>3,124,088</td><td>+9,831</td><td>+0.32%</td><td>+101</td><td>+12,608</td><td>−2,897</td></tr><tr><td>17</td><td class='s'>Arizona</td><td>7,641,705</td><td>+23,511</td><td>+0.31%</td><td>+9,233</td><td>+23,439</td><td>−9,444</td></tr><tr><td>18</td><td class='s'>Oklahoma</td><td>4,133,747</td><td>+9,821</td><td>+0.24%</td><td>+4,355</td><td>+9,983</td><td>−4,521</td></tr><tr><td>19</td><td class='s'>New Hampshire</td><td>1,419,137</td><td>+3,304</td><td>+0.23%</td><td>−2,121</td><td>+4,643</td><td>+786</td></tr><tr><td>20</td><td class='s'>Indiana</td><td>6,992,737</td><td>+15,783</td><td>+0.23%</td><td>+10,594</td><td>+7,017</td><td>−1,756</td></tr><tr><td>21</td><td class='s'>Nevada</td><td>3,291,983</td><td>+6,094</td><td>+0.19%</td><td>+2,694</td><td>+7,664</td><td>−4,305</td></tr><tr><td>22</td><td class='s'>Missouri</td><td>6,278,680</td><td>+11,056</td><td>+0.18%</td><td>+2,146</td><td>+7,605</td><td>+1,294</td></tr><tr><td>23</td><td class='s'>Iowa</td><td>3,242,990</td><td>+5,137</td><td>+0.16%</td><td>+3,600</td><td>+455</td><td>+1,091</td></tr><tr><td>24</td><td class='s'>Wisconsin</td><td>5,977,333</td><td>+9,400</td><td>+0.16%</td><td>+2,214</td><td>+9,752</td><td>−2,549</td></tr><tr><td>25</td><td class='s'>Colorado</td><td>6,015,054</td><td>+8,694</td><td>+0.14%</td><td>+20,743</td><td>−8,209</td><td>−4,047</td></tr><tr><td>26</td><td class='s'>Virginia</td><td>8,889,959</td><td>+12,695</td><td>+0.14%</td><td>+13,448</td><td>−8,018</td><td>+7,382</td></tr><tr><td>27</td><td class='s'>Kentucky</td><td>4,614,998</td><td>+4,173</td><td>+0.09%</td><td>+535</td><td>+3,687</td><td>+17</td></tr><tr><td>28</td><td class='s'>Michigan</td><td>10,126,665</td><td>+8,309</td><td>+0.08%</td><td>−4,174</td><td>−919</td><td>+13,384</td></tr><tr><td>29</td><td class='s'>Kansas</td><td>2,979,590</td><td>+2,388</td><td>+0.08%</td><td>+5,913</td><td>−1,979</td><td>−1,550</td></tr><tr><td>30</td><td class='s'>Maine</td><td>1,414,313</td><td>+1,057</td><td>+0.07%</td><td>−4,383</td><td>+5,098</td><td>+406</td></tr><tr><td>31</td><td class='s'>Nebraska</td><td>2,018,881</td><td>+1,412</td><td>+0.07%</td><td>+6,356</td><td>−3,093</td><td>−1,834</td></tr><tr><td>32</td><td class='s'>Wyoming</td><td>589,138</td><td>+381</td><td>+0.06%</td><td>+457</td><td>+244</td><td>−321</td></tr><tr><td>33</td><td class='s'>Ohio</td><td>11,901,242</td><td>+6,869</td><td>+0.06%</td><td>+320</td><td>−309</td><td>+7,012</td></tr><tr><td>34</td><td class='s'>Pennsylvania</td><td>13,048,688</td><td>−3,153</td><td>−0.02%</td><td>−8,132</td><td>−161</td><td>+5,282</td></tr><tr><td>35</td><td class='s'>New Jersey</td><td>9,543,179</td><td>−4,532</td><td>−0.05%</td><td>+25,995</td><td>−38,461</td><td>+7,800</td></tr><tr><td>36</td><td class='s'>Oregon</td><td>4,266,309</td><td>−4,654</td><td>−0.11%</td><td>−2,914</td><td>+3,997</td><td>−5,726</td></tr><tr><td>37</td><td class='s'>Massachusetts</td><td>7,140,516</td><td>−8,556</td><td>−0.12%</td><td>+7,615</td><td>−34,452</td><td>+18,281</td></tr><tr><td>38</td><td class='s'>Rhode Island</td><td>1,116,098</td><td>−1,469</td><td>−0.13%</td><td>−304</td><td>−1,538</td><td>+378</td></tr><tr><td>39</td><td class='s'>Mississippi</td><td>2,948,251</td><td>−4,288</td><td>−0.15%</td><td>−2,652</td><td>−1,867</td><td>+210</td></tr><tr><td>40</td><td class='s'>Connecticut</td><td>3,686,500</td><td>−5,459</td><td>−0.15%</td><td>+2,289</td><td>−9,085</td><td>+1,313</td></tr><tr><td>41</td><td class='s'>West Virginia</td><td>1,762,869</td><td>−3,137</td><td>−0.18%</td><td>−7,202</td><td>+4,697</td><td>−578</td></tr><tr><td>42</td><td class='s'>Hawaii</td><td>1,429,505</td><td>−2,641</td><td>−0.18%</td><td>+1,765</td><td>−5,320</td><td>+947</td></tr><tr><td>43</td><td class='s'>Maryland</td><td>6,259,376</td><td>−12,909</td><td>−0.21%</td><td>+10,187</td><td>−24,895</td><td>+1,789</td></tr><tr><td>44</td><td class='s'>Louisiana</td><td>4,606,282</td><td>−9,614</td><td>−0.21%</td><td>+3,287</td><td>−11,877</td><td>−1,008</td></tr><tr><td>45</td><td class='s'>Illinois</td><td>12,662,091</td><td>−29,374</td><td>−0.23%</td><td>+11,785</td><td>−37,602</td><td>−3,741</td></tr><tr><td>46</td><td class='s'>New York</td><td>19,900,119</td><td>−47,690</td><td>−0.24%</td><td>+42,526</td><td>−110,288</td><td>+19,834</td></tr><tr><td>47</td><td class='s'>California</td><td>39,190,157</td><td>−128,853</td><td>−0.33%</td><td>+109,035</td><td>−178,820</td><td>−59,737</td></tr><tr><td>48</td><td class='s'>Alaska</td><td>734,384</td><td>−2,586</td><td>−0.35%</td><td>+3,350</td><td>−5,564</td><td>−371</td></tr><tr><td>49</td><td class='s'>New Mexico</td><td>2,113,038</td><td>−9,018</td><td>−0.42%</td><td>−1,116</td><td>−3,380</td><td>−4,502</td></tr><tr><td>50</td><td class='s'>Vermont</td><td>641,312</td><td>−2,900</td><td>−0.45%</td><td>−1,718</td><td>−762</td><td>−406</td></tr><tr><td>–</td><td class='s'>District of Columbia</td><td>690,772</td><td>−3,393</td><td>−0.49%</td><td>+2,558</td><td>−8,008</td><td>+2,057</td></tr></tbody></table></div>
+      </details>
+      <p class="source">Ranked by percent change. Washington, D.C., isn't a state, so it isn't ranked.<br>Source: U.S. Census Bureau, Vintage 2026 population estimates.</p>
+    </figure>
+  </section>
+
+  <section class="howto" aria-label="How to read these">
+    <b>How to read these</b>
+    <span>"A year" means July 1 to July 1, the dates the Census Bureau uses.</span>
+    <span>"Moves from other states" means people who moved in from another state minus people who moved out to one.</span>
+    <span>"Moves from abroad" means people who arrived from another country minus people who left for one.</span>
+    <span>Each percent is measured against the state's population at the start of the year.</span>
+  </section>
+
+  <section class="method" aria-labelledby="h-method">
+    <h3 id="h-method">Notes and sources</h3>
+    <ul>
+      <li>Source: U.S. Census Bureau, Vintage 2026 population estimates for the nation and states (file NST-EST2026-ALLDATA), public domain.</li>
+      <li>These are estimates, not a head count. The Census Bureau starts from the 2020 census and adds births and deaths from health records, and moves from tax returns, Medicare records and surveys.</li>
+      <li>Each year the Census Bureau revises its whole series back to 2020, so these numbers replace any it published before. Every comparison on this page comes from this one release.</li>
+      <li>Moves from abroad are the least certain part of the estimate. They count everyone who arrived, whatever their legal status.</li>
+      <li>A small leftover that the Census Bureau can't assign to any of the three parts (a few thousand people at most in any state) is in each state's total change but not in its parts.</li>
+      <li>Washington, D.C., is in the tables but not ranked among the 50 states.</li>
+    </ul>
+  </section>
+  <!-- share:start -->
+  <div class="share-row">
+    <p class="share-ask">Know someone who'd like this?</p>
+    <button type="button" class="share-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share this story</button>
+    <button type="button" class="save-btn" data-save="page" data-off="Save this story" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.6-6.5 4.6v-16a1 1 0 0 1 1-1z"/></svg><span class="save-t">Save this story</span></button>
+    <p class="share-msg" role="status" hidden></p>
+    <p class="save-msg" role="status" hidden></p>
+  </div>
+  <!-- share:end -->
+  <!-- subscribe:start -->
+  <section class="subscribe sub-end" id="subscribe" aria-labelledby="sub-h">
+    <h2 id="sub-h">Get new stories by email</h2>
+    <p class="sub-dek">Be the first to see what's new. Unsubscribe anytime.</p>
+    <form class="sub-form" action="https://buttondown.com/api/emails/embed-subscribe/tallorderdigital" method="post" target="_blank">
+      <label for="sub-email" class="sr-only">Email address</label>
+      <input id="sub-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+      <input type="hidden" name="embed" value="1">
+      <input type="hidden" name="metadata__signup-page" value="">
+      <button type="submit">Subscribe</button>
+    </form>
+    <p class="sub-done" role="status" hidden>Almost done: check your inbox for a confirmation email.</p>
+    <p class="sub-note">Sent with Buttondown. Your address is used only for this email (<a href="../../about/#privacy">privacy</a>).</p>
+  </section>
+  <!-- subscribe:end -->
+</main>
+
+<footer class="site-foot">
+  <p>Data: U.S. Census Bureau, Vintage 2026 population estimates (public domain).</p>
+  <p class="sub-foot"><a href="../../about/">About</a> · <a href="../../subscribe/">Get new stories by email</a></p>
+  <p>© 2026 Tall Order Digital LLC. Charts and text may be shared with credit and a link.</p>
+  <p>No cookies. Visits are counted anonymously (<a href="../../about/#privacy">privacy</a>).</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+const D = {"V":2026,"first":2022,"spanFirst":"2021–22","span":"2025–26","states":[{"name":"Alabama","ab":"AL","dc":false,"p1":5214862,"chg":19891,"pct":0.3829,"nat":-1655,"intl":-442,"dom":22037,"res":-49,"dom_first":27228,"nat_pct":-0.0319,"intl_pct":-0.0085,"dom_pct":0.4242,"domf_pct":0.539,"rank":11,"rank_people":12},{"name":"Alaska","ab":"AK","dc":false,"p1":734384,"chg":-2586,"pct":-0.3509,"nat":3350,"intl":-371,"dom":-5564,"res":-1,"dom_first":-5962,"nat_pct":0.4546,"intl_pct":-0.0503,"dom_pct":-0.755,"domf_pct":-0.8112,"rank":48,"rank_people":35},{"name":"Arizona","ab":"AZ","dc":false,"p1":7641705,"chg":23511,"pct":0.3086,"nat":9233,"intl":-9444,"dom":23439,"res":283,"dom_first":68182,"nat_pct":0.1212,"intl_pct":-0.124,"dom_pct":0.3077,"domf_pct":0.9372,"rank":17,"rank_people":10},{"name":"Arkansas","ab":"AR","dc":false,"p1":3124088,"chg":9831,"pct":0.3157,"nat":101,"intl":-2897,"dom":12608,"res":19,"dom_first":18402,"nat_pct":0.0032,"intl_pct":-0.093,"dom_pct":0.4048,"domf_pct":0.6078,"rank":16,"rank_people":16},{"name":"California","ab":"CA","dc":false,"p1":39190157,"chg":-128853,"pct":-0.3277,"nat":109035,"intl":-59737,"dom":-178820,"res":669,"dom_first":-337814,"nat_pct":0.2773,"intl_pct":-0.1519,"dom_pct":-0.4548,"domf_pct":-0.8629,"rank":47,"rank_people":50},{"name":"Colorado","ab":"CO","dc":false,"p1":6015054,"chg":8694,"pct":0.1447,"nat":20743,"intl":-4047,"dom":-8209,"res":207,"dom_first":5705,"nat_pct":0.3454,"intl_pct":-0.0674,"dom_pct":-0.1367,"domf_pct":0.0981,"rank":25,"rank_people":19},{"name":"Connecticut","ab":"CT","dc":false,"p1":3686500,"chg":-5459,"pct":-0.1479,"nat":2289,"intl":1313,"dom":-9085,"res":24,"dom_first":-11187,"nat_pct":0.062,"intl_pct":0.0356,"dom_pct":-0.2461,"domf_pct":-0.3101,"rank":40,"rank_people":43},{"name":"Delaware","ab":"DE","dc":false,"p1":1069295,"chg":7030,"pct":0.6618,"nat":-461,"intl":203,"dom":7229,"res":59,"dom_first":12449,"nat_pct":-0.0434,"intl_pct":0.0191,"dom_pct":0.6805,"domf_pct":1.2383,"rank":5,"rank_people":21},{"name":"District of Columbia","ab":"DC","dc":true,"p1":690772,"chg":-3393,"pct":-0.4888,"nat":2558,"intl":2057,"dom":-8008,"res":0,"dom_first":-4996,"nat_pct":0.3685,"intl_pct":0.2963,"dom_pct":-1.1536,"domf_pct":-0.7463},{"name":"Florida","ab":"FL","dc":false,"p1":23663798,"chg":78530,"pct":0.333,"nat":-3825,"intl":19914,"dom":63565,"res":-1124,"dom_first":310579,"nat_pct":-0.0162,"intl_pct":0.0844,"dom_pct":0.2695,"domf_pct":1.4221,"rank":15,"rank_people":3},{"name":"Georgia","ab":"GA","dc":false,"p1":11355196,"chg":41117,"pct":0.3634,"nat":27237,"intl":131,"dom":13577,"res":172,"dom_first":71835,"nat_pct":0.2407,"intl_pct":0.0012,"dom_pct":0.12,"domf_pct":0.6649,"rank":13,"rank_people":5},{"name":"Hawaii","ab":"HI","dc":false,"p1":1429505,"chg":-2641,"pct":-0.1844,"nat":1765,"intl":947,"dom":-5320,"res":-33,"dom_first":-15721,"nat_pct":0.1232,"intl_pct":0.0661,"dom_pct":-0.3715,"domf_pct":-1.0868,"rank":42,"rank_people":36},{"name":"Idaho","ab":"ID","dc":false,"p1":2057203,"chg":28487,"pct":1.4042,"nat":7557,"intl":-1071,"dom":22029,"res":-28,"dom_first":28191,"nat_pct":0.3725,"intl_pct":-0.0528,"dom_pct":1.0859,"domf_pct":1.48,"rank":1,"rank_people":8},{"name":"Illinois","ab":"IL","dc":false,"p1":12662091,"chg":-29374,"pct":-0.2314,"nat":11785,"intl":-3741,"dom":-37602,"res":184,"dom_first":-142842,"nat_pct":0.0929,"intl_pct":-0.0295,"dom_pct":-0.2963,"domf_pct":-1.126,"rank":45,"rank_people":48},{"name":"Indiana","ab":"IN","dc":false,"p1":6992737,"chg":15783,"pct":0.2262,"nat":10594,"intl":-1756,"dom":7017,"res":-72,"dom_first":3680,"nat_pct":0.1518,"intl_pct":-0.0252,"dom_pct":0.1006,"domf_pct":0.054,"rank":20,"rank_people":13},{"name":"Iowa","ab":"IA","dc":false,"p1":3242990,"chg":5137,"pct":0.1587,"nat":3600,"intl":1091,"dom":455,"res":-9,"dom_first":-6181,"nat_pct":0.1112,"intl_pct":0.0337,"dom_pct":0.0141,"domf_pct":-0.1932,"rank":23,"rank_people":26},{"name":"Kansas","ab":"KS","dc":false,"p1":2979590,"chg":2388,"pct":0.0802,"nat":5913,"intl":-1550,"dom":-1979,"res":4,"dom_first":-7279,"nat_pct":0.1986,"intl_pct":-0.0521,"dom_pct":-0.0665,"domf_pct":-0.2477,"rank":29,"rank_people":30},{"name":"Kentucky","ab":"KY","dc":false,"p1":4614998,"chg":4173,"pct":0.0905,"nat":535,"intl":17,"dom":3687,"res":-66,"dom_first":10256,"nat_pct":0.0116,"intl_pct":0.0004,"dom_pct":0.08,"domf_pct":0.2275,"rank":27,"rank_people":27},{"name":"Louisiana","ab":"LA","dc":false,"p1":4606282,"chg":-9614,"pct":-0.2083,"nat":3287,"intl":-1008,"dom":-11877,"res":-16,"dom_first":-48820,"nat_pct":0.0712,"intl_pct":-0.0218,"dom_pct":-0.2573,"domf_pct":-1.0546,"rank":44,"rank_people":46},{"name":"Maine","ab":"ME","dc":false,"p1":1414313,"chg":1057,"pct":0.0748,"nat":-4383,"intl":406,"dom":5098,"res":-64,"dom_first":14417,"nat_pct":-0.3101,"intl_pct":0.0287,"dom_pct":0.3607,"domf_pct":1.0452,"rank":30,"rank_people":32},{"name":"Maryland","ab":"MD","dc":false,"p1":6259376,"chg":-12909,"pct":-0.2058,"nat":10187,"intl":1789,"dom":-24895,"res":10,"dom_first":-46092,"nat_pct":0.1624,"intl_pct":0.0285,"dom_pct":-0.3969,"domf_pct":-0.7463,"rank":43,"rank_people":47},{"name":"Massachusetts","ab":"MA","dc":false,"p1":7140516,"chg":-8556,"pct":-0.1197,"nat":7615,"intl":18281,"dom":-34452,"res":0,"dom_first":-47043,"nat_pct":0.1065,"intl_pct":0.2557,"dom_pct":-0.4819,"domf_pct":-0.6723,"rank":37,"rank_people":44},{"name":"Michigan","ab":"MI","dc":false,"p1":10126665,"chg":8309,"pct":0.0821,"nat":-4174,"intl":13384,"dom":-919,"res":18,"dom_first":-9229,"nat_pct":-0.0413,"intl_pct":0.1323,"dom_pct":-0.0091,"domf_pct":-0.0919,"rank":28,"rank_people":20},{"name":"Minnesota","ab":"MN","dc":false,"p1":5844822,"chg":22624,"pct":0.3886,"nat":12506,"intl":435,"dom":9694,"res":-11,"dom_first":-17166,"nat_pct":0.2148,"intl_pct":0.0075,"dom_pct":0.1665,"domf_pct":-0.3004,"rank":10,"rank_people":11},{"name":"Mississippi","ab":"MS","dc":false,"p1":2948251,"chg":-4288,"pct":-0.1452,"nat":-2652,"intl":210,"dom":-1867,"res":21,"dom_first":-6503,"nat_pct":-0.0898,"intl_pct":0.0071,"dom_pct":-0.0632,"domf_pct":-0.2206,"rank":39,"rank_people":40},{"name":"Missouri","ab":"MO","dc":false,"p1":6278680,"chg":11056,"pct":0.1764,"nat":2146,"intl":1294,"dom":7605,"res":11,"dom_first":3780,"nat_pct":0.0342,"intl_pct":0.0206,"dom_pct":0.1213,"domf_pct":0.0612,"rank":22,"rank_people":15},{"name":"Montana","ab":"MT","dc":false,"p1":1149584,"chg":5325,"pct":0.4654,"nat":371,"intl":-390,"dom":5383,"res":-39,"dom_first":15445,"nat_pct":0.0324,"intl_pct":-0.0341,"dom_pct":0.4704,"domf_pct":1.3959,"rank":9,"rank_people":25},{"name":"Nebraska","ab":"NE","dc":false,"p1":2018881,"chg":1412,"pct":0.07,"nat":6356,"intl":-1834,"dom":-3093,"res":-17,"dom_first":-4558,"nat_pct":0.315,"intl_pct":-0.0909,"dom_pct":-0.1533,"domf_pct":-0.232,"rank":31,"rank_people":31},{"name":"Nevada","ab":"NV","dc":false,"p1":3291983,"chg":6094,"pct":0.1855,"nat":2694,"intl":-4305,"dom":7664,"res":41,"dom_first":20171,"nat_pct":0.082,"intl_pct":-0.131,"dom_pct":0.2332,"domf_pct":0.6406,"rank":21,"rank_people":23},{"name":"New Hampshire","ab":"NH","dc":false,"p1":1419137,"chg":3304,"pct":0.2334,"nat":-2121,"intl":786,"dom":4643,"res":-4,"dom_first":9897,"nat_pct":-0.1498,"intl_pct":0.0555,"dom_pct":0.3279,"domf_pct":0.7131,"rank":19,"rank_people":28},{"name":"New Jersey","ab":"NJ","dc":false,"p1":9543179,"chg":-4532,"pct":-0.0475,"nat":25995,"intl":7800,"dom":-38461,"res":134,"dom_first":-59591,"nat_pct":0.2723,"intl_pct":0.0817,"dom_pct":-0.4028,"domf_pct":-0.6431,"rank":35,"rank_people":41},{"name":"New Mexico","ab":"NM","dc":false,"p1":2113038,"chg":-9018,"pct":-0.425,"nat":-1116,"intl":-4502,"dom":-3380,"res":-20,"dom_first":-4762,"nat_pct":-0.0526,"intl_pct":-0.2122,"dom_pct":-0.1593,"domf_pct":-0.225,"rank":49,"rank_people":45},{"name":"New York","ab":"NY","dc":false,"p1":19900119,"chg":-47690,"pct":-0.2391,"nat":42526,"intl":19834,"dom":-110288,"res":238,"dom_first":-284140,"nat_pct":0.2132,"intl_pct":0.0994,"dom_pct":-0.5529,"domf_pct":-1.4325,"rank":46,"rank_people":49},{"name":"North Carolina","ab":"NC","dc":false,"p1":11290301,"chg":95398,"pct":0.8522,"nat":18102,"intl":-1747,"dom":79085,"res":-42,"dom_first":97198,"nat_pct":0.1617,"intl_pct":-0.0156,"dom_pct":0.7064,"domf_pct":0.9199,"rank":3,"rank_people":2},{"name":"North Dakota","ab":"ND","dc":false,"p1":801444,"chg":2965,"pct":0.3713,"nat":3021,"intl":780,"dom":-838,"res":2,"dom_first":-2802,"nat_pct":0.3783,"intl_pct":0.0977,"dom_pct":-0.1049,"domf_pct":-0.3602,"rank":12,"rank_people":29},{"name":"Ohio","ab":"OH","dc":false,"p1":11901242,"chg":6869,"pct":0.0577,"nat":320,"intl":7012,"dom":-309,"res":-154,"dom_first":-6876,"nat_pct":0.0027,"intl_pct":0.059,"dom_pct":-0.0026,"domf_pct":-0.0585,"rank":33,"rank_people":22},{"name":"Oklahoma","ab":"OK","dc":false,"p1":4133747,"chg":9821,"pct":0.2381,"nat":4355,"intl":-4521,"dom":9983,"res":4,"dom_first":25670,"nat_pct":0.1056,"intl_pct":-0.1096,"dom_pct":0.2421,"domf_pct":0.6429,"rank":18,"rank_people":17},{"name":"Oregon","ab":"OR","dc":false,"p1":4266309,"chg":-4654,"pct":-0.109,"nat":-2914,"intl":-5726,"dom":3997,"res":-11,"dom_first":-10391,"nat_pct":-0.0682,"intl_pct":-0.1341,"dom_pct":0.0936,"domf_pct":-0.2442,"rank":36,"rank_people":42},{"name":"Pennsylvania","ab":"PA","dc":false,"p1":13048688,"chg":-3153,"pct":-0.0242,"nat":-8132,"intl":5282,"dom":-161,"res":-142,"dom_first":-41357,"nat_pct":-0.0623,"intl_pct":0.0405,"dom_pct":-0.0012,"domf_pct":-0.3177,"rank":34,"rank_people":39},{"name":"Rhode Island","ab":"RI","dc":false,"p1":1116098,"chg":-1469,"pct":-0.1314,"nat":-304,"intl":378,"dom":-1538,"res":-5,"dom_first":-4025,"nat_pct":-0.0272,"intl_pct":0.0338,"dom_pct":-0.1376,"domf_pct":-0.3672,"rank":38,"rank_people":34},{"name":"South Carolina","ab":"SC","dc":false,"p1":5636904,"chg":62995,"pct":1.1302,"nat":190,"intl":-751,"dom":63420,"res":136,"dom_first":82842,"nat_pct":0.0034,"intl_pct":-0.0135,"dom_pct":1.1378,"domf_pct":1.5946,"rank":2,"rank_people":4},{"name":"South Dakota","ab":"SD","dc":false,"p1":941493,"chg":5648,"pct":0.6035,"nat":3246,"intl":637,"dom":1731,"res":34,"dom_first":8089,"nat_pct":0.3469,"intl_pct":0.0681,"dom_pct":0.185,"domf_pct":0.9024,"rank":6,"rank_people":24},{"name":"Tennessee","ab":"TN","dc":false,"p1":7357735,"chg":37305,"pct":0.5096,"nat":5466,"intl":-4006,"dom":35807,"res":38,"dom_first":81505,"nat_pct":0.0747,"intl_pct":-0.0547,"dom_pct":0.4891,"domf_pct":1.1698,"rank":8,"rank_people":6},{"name":"Texas","ab":"TX","dc":false,"p1":31931417,"chg":188429,"pct":0.5936,"nat":151800,"intl":-26836,"dom":63990,"res":-525,"dom_first":219060,"nat_pct":0.4782,"intl_pct":-0.0845,"dom_pct":0.2016,"domf_pct":0.7407,"rank":7,"rank_people":1},{"name":"Utah","ab":"UT","dc":false,"p1":3565806,"chg":27919,"pct":0.7891,"nat":25508,"intl":-2733,"dom":4999,"res":145,"dom_first":13128,"nat_pct":0.721,"intl_pct":-0.0772,"dom_pct":0.1413,"domf_pct":0.3931,"rank":4,"rank_people":9},{"name":"Vermont","ab":"VT","dc":false,"p1":641312,"chg":-2900,"pct":-0.4502,"nat":-1718,"intl":-406,"dom":-762,"res":-14,"dom_first":1011,"nat_pct":-0.2667,"intl_pct":-0.063,"dom_pct":-0.1183,"domf_pct":0.1562,"rank":50,"rank_people":37},{"name":"Virginia","ab":"VA","dc":false,"p1":8889959,"chg":12695,"pct":0.143,"nat":13448,"intl":7382,"dom":-8018,"res":-117,"dom_first":-29480,"nat_pct":0.1515,"intl_pct":0.0832,"dom_pct":-0.0903,"domf_pct":-0.3405,"rank":26,"rank_people":14},{"name":"Washington","ab":"WA","dc":false,"p1":8023225,"chg":28529,"pct":0.3568,"nat":18777,"intl":7562,"dom":2010,"res":180,"dom_first":-3701,"nat_pct":0.2349,"intl_pct":0.0946,"dom_pct":0.0251,"domf_pct":-0.0478,"rank":14,"rank_people":7},{"name":"West Virginia","ab":"WV","dc":false,"p1":1762869,"chg":-3137,"pct":-0.1776,"nat":-7202,"intl":-578,"dom":4697,"res":-54,"dom_first":137,"nat_pct":-0.4078,"intl_pct":-0.0327,"dom_pct":0.266,"domf_pct":0.0077,"rank":41,"rank_people":38},{"name":"Wisconsin","ab":"WI","dc":false,"p1":5977333,"chg":9400,"pct":0.1575,"nat":2214,"intl":-2549,"dom":9752,"res":-17,"dom_first":7286,"nat_pct":0.0371,"intl_pct":-0.0427,"dom_pct":0.1634,"domf_pct":0.1239,"rank":24,"rank_people":18},{"name":"Wyoming","ab":"WY","dc":false,"p1":589138,"chg":381,"pct":0.0647,"nat":457,"intl":-321,"dom":244,"res":1,"dom_first":2375,"nat_pct":0.0776,"intl_pct":-0.0545,"dom_pct":0.0414,"domf_pct":0.4097,"rank":32,"rank_people":33}],"us":[{"y":2021,"label":"2020–21","chg":522046,"nat":146036,"intl":376010,"res":0,"pop":332099860},{"y":2022,"label":"2021–22","chg":1896130,"nat":224026,"intl":1672104,"res":0,"pop":333995990},{"y":2023,"label":"2022–23","chg":2758671,"nat":494611,"intl":2264060,"res":0,"pop":336754661},{"y":2024,"label":"2023–24","chg":3249351,"nat":514892,"intl":2734459,"res":0,"pop":340004012},{"y":2025,"label":"2024–25","chg":1782878,"nat":526493,"intl":1256385,"res":0,"pop":341786890},{"y":2026,"label":"2025–26","chg":507881,"nat":536225,"intl":-28344,"res":0,"pop":342294771}],"moved":["SC","DE","TN","MT","ME","AZ","FL","TX","SD","MN","GA","LA","IL","HI","NY"],"top10p":["ID","SC","NC","UT","DE","SD","TX","TN","MT","MN"],"top10n":["TX","NC","FL","SC","GA","TN","WA","ID","UT","AZ"]};
+const ST = D.states.filter(s => !s.dc);
+const BY = Object.fromEntries(D.states.map(s => [s.ab, s]));
+const PAGE = "fastest-growing-states";
+
+/* ---------- words (the same rules as analyze.py) ---------- */
+const pct = x => Math.abs(x) < 0.05 ? "less than 0.1%" : Math.abs(x).toFixed(1) + "%";
+const sp = x => (x >= 0.005 ? "+" : x <= -0.005 ? "−" : "") + Math.abs(x).toFixed(2) + "%";
+const sp1 = x => (x >= 0.05 ? "+" : x <= -0.05 ? "−" : "") + Math.abs(x).toFixed(1) + "%";
+const num = n => (n >= 0 ? "+" : "−") + Math.abs(n).toLocaleString("en-US");
+const ordinal = n => n + ((n % 100 >= 10 && n % 100 <= 20) ? "th" : ({ 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th"));
+function sentence(s) {
+  const word = s.chg > 0 ? "grew" : "shrank";
+  const rank = s.dc ? "D.C. isn't a state, so it isn't ranked" : `${ordinal(s.rank)} of the 50 states`;
+  const bits = [["births minus deaths", s.nat], ["people moving from other states", s.dom], ["people moving from abroad", s.intl]]
+    .map(([l, v]) => `${v >= 0 ? "+" : "−"}${Math.abs(v).toLocaleString("en-US")} from ${l}`).join(", ");
+  return `${s.name} ${word} ${pct(s.pct)} (${num(s.chg)} people) in the year to July 1, ${D.V}: ${rank}. That's ${bits}.`;
+}
+
+/* ---------- small SVG helpers ---------- */
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent) { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; }
+function svgIn(id, w, h, label) {
+  const box = document.getElementById(id); box.innerHTML = "";
+  const s = el("svg", { viewBox: `0 0 ${w} ${h}`, width: w, height: h, role: "img", "aria-label": label }, box); return s;
+}
+const width = id => Math.max(280, document.getElementById(id).clientWidth || document.querySelector("main").clientWidth - 42);
+function txt(p, x, y, t, cls, anchor) { const n = el("text", { x, y, class: cls || "", "text-anchor": anchor || "start" }, p); n.textContent = t; return n; }
+function axisX(g, x, ticks, y0, y1, fmt) {
+  ticks.forEach(t => {
+    el("line", { x1: x(t), x2: x(t), y1: y0, y2: y1, class: t === 0 ? "zero" : "grid" }, g);
+    txt(g, x(t), y0 - 6, fmt(t), "small", "middle");
+  });
+}
+function niceTicks(lo, hi, n) { return d3.scaleLinear().domain([lo, hi]).ticks(n); }
+
+/* ---------- Chart 1: guess first ---------- */
+const gState = document.getElementById("guess-state"), gVal = document.getElementById("guess-val"), gOut = document.getElementById("guess-out");
+const fig1 = document.getElementById("guess-your-state");
+let guess = null, revealed = false;
+let readerState = null; /* the state the reader picked (guess or Find your state); Chart 5 adds it if it isn't already shown */
+function pickState(ab) { readerState = ab; draw5(); }
+gVal.addEventListener("input", () => { gOut.textContent = sp1(+gVal.value); });
+gState.addEventListener("change", () => { if (revealed) { revealGuess(false); } });
+function revealGuess(withGuess) {
+  if (withGuess) guess = +gVal.value;
+  revealed = true; fig1.classList.remove("unrevealed"); readerState = gState.value;
+  const s = BY[gState.value];
+  let msg = sentence(s);
+  if (guess !== null) {
+    const off = Math.abs(guess - s.pct);
+    msg = `You guessed ${sp1(guess)}. ` + (off <= 0.25 ? "Close! " : "") + msg;
+  }
+  document.getElementById("guess-result").textContent = msg;
+  draw1(); draw5();
+}
+document.getElementById("guess-go").addEventListener("click", () => {
+  revealGuess(true);
+  const s = BY[gState.value], off = Math.abs(guess - s.pct);
+  const b = off <= 0.25 ? "within-a-quarter-point" : off <= 0.5 ? "within-half-a-point" : off <= 1 ? "within-a-point" : "more-than-a-point";
+  if (window.goatcounter && window.goatcounter.count) { try { window.goatcounter.count({ path: `guess/${PAGE}/${b}`, title: `guess ${s.ab}`, event: true }); } catch (e) {} }
+});
+document.getElementById("guess-skip").addEventListener("click", () => revealGuess(false));
+function draw1() {
+  if (!revealed) return;
+  const W = width("c1"), H = 104, m = { l: 14, r: 14 };
+  const svg = svgIn("c1", W, H, "Every state's growth as a dot on one line, with your state and your guess marked");
+  const lo = Math.min(-1, d3.min(ST, s => s.pct)), hi = Math.max(2, d3.max(ST, s => s.pct));
+  const x = d3.scaleLinear().domain([lo, hi]).range([m.l, W - m.r]);
+  niceTicks(lo, hi, W < 500 ? 4 : 7).forEach(t => {
+    el("line", { x1: x(t), x2: x(t), y1: 32, y2: 84, class: t === 0 ? "zero" : "grid" }, svg);
+    txt(svg, x(t), 100, (t > 0 ? "+" : t < 0 ? "−" : "") + Math.abs(t) + "%", "small", "middle");
+  });
+  const me = BY[gState.value], cy = 58;
+  ST.filter(s => s !== me).forEach(s => el("circle", { cx: x(s.pct), cy, r: 4.5, class: "dot" }, svg));
+  if (guess !== null) el("circle", { cx: x(guess), cy, r: 9, class: "guess-ring" }, svg);
+  el("circle", { cx: x(me.pct), cy, r: 7, class: "dot me" }, svg);
+  const clamp = v => Math.max(44, Math.min(W - 44, v));
+  txt(svg, clamp(x(me.pct)), 20, `${me.name.length > 12 && W < 500 ? me.ab : me.name} ${sp1(me.pct)}`, "lbl-strong", "middle");
+  if (guess !== null) txt(svg, clamp(x(guess)), 82, "your guess", "small", "middle");
+}
+
+/* ---------- Chart 2: every state, split into its parts ---------- */
+const PARTS = [["dom_pct", "amber"], ["intl_pct", "navy"], ["nat_pct", "ghost"]];
+function draw2() {
+  const W = width("c2"), narrow = W < 520, rowH = 17, top = 26;
+  const labW = narrow ? 30 : 118, m = { l: labW + 8, r: 14 };
+  const rows = ST.slice().sort((a, b) => b.pct - a.pct);
+  const H = top + rows.length * rowH + 8;
+  const svg = svgIn("c2", W, H, "Bars for all 50 states, sorted by growth, each split into moves from other states, moves from abroad and births minus deaths");
+  const pos = s => PARTS.reduce((a, [k]) => a + Math.max(0, s[k]), 0), neg = s => PARTS.reduce((a, [k]) => a + Math.min(0, s[k]), 0);
+  const lo = Math.min(d3.min(rows, neg), d3.min(rows, s => s.pct)), hi = Math.max(d3.max(rows, pos), d3.max(rows, s => s.pct));
+  const x = d3.scaleLinear().domain([lo, hi]).nice().range([m.l, W - m.r]);
+  axisX(svg, x, x.ticks(narrow ? 4 : 6), top - 4, H - 4, t => (t > 0 ? "+" : t < 0 ? "−" : "") + Math.abs(t) + "%");
+  const r2 = document.getElementById("r2");
+  rows.forEach((s, i) => {
+    const y = top + i * rowH, g = el("g", { class: "row", tabindex: 0, role: "button", "aria-label": sentence(s) }, svg);
+    el("rect", { x: 0, y, width: W, height: rowH, class: "hit" }, g);
+    txt(g, labW, y + rowH / 2 + 4, narrow ? s.ab : s.name, s.ab === "IN" ? "lbl-strong" : "lbl", "end");
+    let p = 0, n = 0;
+    PARTS.forEach(([k, c]) => {
+      const v = s[k]; if (!v) return;
+      const a = v > 0 ? p : n + v, b = v > 0 ? p + v : n;
+      el("rect", { x: x(a), y: y + 3, width: Math.max(0.5, x(b) - x(a)), height: rowH - 6, class: "bar " + c + "-fill" }, g);
+      if (v > 0) p += v; else n += v;
+    });
+    el("line", { x1: x(s.pct), x2: x(s.pct), y1: y, y2: y + rowH, class: "total-halo" }, g);
+    el("line", { x1: x(s.pct), x2: x(s.pct), y1: y + 1, y2: y + rowH - 1, class: "total" }, g);
+    const show = () => { svg.querySelectorAll(".row.on").forEach(o => o.classList.remove("on")); g.classList.add("on"); r2.textContent = sentence(s); };
+    g.addEventListener("click", show); g.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") show(); }); g.addEventListener("focus", show);
+  });
+}
+
+/* ---------- Chart 3: percent or people ---------- */
+function draw3() {
+  const W = width("c3"), narrow = W < 520, rowH = 30, top = 28, H = top + 10 * rowH;
+  const svg = svgIn("c3", W, H, "Two top-10 lists side by side: fastest growth for their size and most people added, with lines joining states on both lists");
+  const L = D.top10p.map(a => BY[a]), R = D.top10n.map(a => BY[a]);
+  const xl = narrow ? W * 0.42 : W * 0.36, xr = narrow ? W * 0.58 : W * 0.64;
+  txt(svg, xl, 14, "Fastest growth", "lbl-strong", "end"); txt(svg, xr, 14, "Most people added", "lbl-strong", "start");
+  const yOf = i => top + i * rowH + rowH / 2;
+  L.forEach((s, i) => {
+    const j = R.indexOf(s);
+    if (j >= 0) el("line", { x1: xl + 6, y1: yOf(i), x2: xr - 6, y2: yOf(j), class: "link" }, svg);
+  });
+  L.forEach((s, i) => {
+    const on = R.includes(s);
+    txt(svg, xl, yOf(i) - 2, narrow ? s.ab : s.name, on ? "lbl-strong" : "lbl", "end");
+    txt(svg, xl, yOf(i) + 11, sp1(s.pct), "small", "end");
+  });
+  R.forEach((s, i) => {
+    const on = L.includes(s);
+    txt(svg, xr, yOf(i) - 2, narrow ? s.ab : s.name, on ? "lbl-strong" : "lbl", "start");
+    txt(svg, xr, yOf(i) + 11, num(Math.round(s.chg / 1000) * 1000).replace(/,000$/, ",000"), "small", "start");
+  });
+}
+
+/* ---------- Chart 4: the U.S., year by year ---------- */
+function draw4() {
+  const anyNeg = D.us.some(u => u.intl < 0 || u.nat < 0);
+  const W = width("c4"), H = anyNeg ? 276 : 260, m = { l: 52, r: 10, t: 24, b: anyNeg ? 46 : 30 };
+  const svg = svgIn("c4", W, H, "Stacked bars of U.S. population growth each year, split into births minus deaths and moves from abroad");
+  const yr = D.us, hi = d3.max(yr, u => Math.max(u.chg, Math.max(0, u.nat) + Math.max(0, u.intl))) * 1.08;
+  const lo = Math.min(0, d3.min(yr, u => Math.min(0, u.nat) + Math.min(0, u.intl))) * 1.3;
+  const y = d3.scaleLinear().domain([lo, hi]).range([H - m.b, m.t]);
+  const x = d3.scaleBand().domain(yr.map(u => u.label)).range([m.l, W - m.r]).padding(0.28);
+  y.ticks(4).forEach(t => { el("line", { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), class: t === 0 ? "zero" : "grid" }, svg); txt(svg, m.l - 6, y(t) + 4, t === 0 ? "0" : (t < 0 ? "−" : "") + Math.abs(t / 1e6) + "M", "small", "end"); });
+  const r4 = document.getElementById("r4");
+  yr.forEach(u => {
+    const g = el("g", { class: "col-g", tabindex: 0, role: "button" }, svg), bx = x(u.label), bw = x.bandwidth();
+    /* parts that add people stack up from zero; a part that takes people away hangs below zero */
+    let up = 0, down = 0;
+    [["nat", "ghost"], ["intl", "navy"]].forEach(([k, c]) => {
+      const v = u[k], a = v >= 0 ? up : down + v, b = v >= 0 ? up + v : down;
+      el("rect", { x: bx, y: y(b), width: bw, height: Math.max(1, y(a) - y(b)), class: "bar " + c + "-fill" }, g);
+      if (v >= 0) up += v; else down += v;
+    });
+    el("rect", { x: bx - 4, y: m.t, width: bw + 8, height: H - m.t - m.b, class: "hit" }, g);
+    txt(g, bx + bw / 2, y(Math.max(u.chg, Math.max(0, u.nat) + Math.max(0, u.intl))) - 6, (u.chg / 1e6).toFixed(u.chg < 1e6 ? 2 : 1) + "M", "lbl-strong", "middle");
+    txt(g, bx + bw / 2, H - 10, W < 460 ? "’" + u.label.slice(-2) : u.label, "small", "middle");
+    /* a part below zero is too small to see at this scale, so it gets its own label */
+    if (u.intl < 0) txt(g, W < 600 ? bx + bw : bx + bw / 2, y(0) + 15, `−${Math.round(-u.intl / 1000)},000 from abroad`, "small neg-note", W < 600 ? "end" : "middle");
+    const say = `${u.label}: the U.S. added ${u.chg.toLocaleString("en-US")} people: ${u.nat.toLocaleString("en-US")} more births than deaths, and ${u.intl >= 0 ? u.intl.toLocaleString("en-US") + " more people arrived from abroad than left" : Math.abs(u.intl).toLocaleString("en-US") + " more people left for other countries than arrived"}.`;
+    g.setAttribute("aria-label", say);
+    const show = () => { r4.textContent = say; };
+    g.addEventListener("click", show); g.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") show(); }); g.addEventListener("focus", show);
+  });
+}
+
+/* ---------- Chart 5: moves between states, then and now ---------- */
+function draw5() {
+  const W = width("c5"), narrow = W < 520, rowH = 24, top = 26, labW = narrow ? 30 : 118, m = { l: labW + 10, r: 16 };
+  const you = readerState && !D.moved.includes(readerState) ? BY[readerState] : null;
+  const rows = D.moved.map(a => BY[a]).concat(you ? [you] : []).sort((a, b) => b.dom_pct - a.dom_pct), H = top + rows.length * rowH + 6;
+  document.getElementById("k5-you").hidden = !you;
+  document.getElementById("k5-name").textContent = you ? you.name : "";
+  const svg = svgIn("c5", W, H, "Dumbbells for each state shown: net moves from other states as a share of population, the year to July 2022 against the latest year");
+  const lo = Math.min(0, d3.min(rows, s => Math.min(s.dom_pct, s.domf_pct))), hi = d3.max(rows, s => Math.max(s.dom_pct, s.domf_pct));
+  const x = d3.scaleLinear().domain([lo, hi]).nice().range([m.l, W - m.r]);
+  axisX(svg, x, x.ticks(narrow ? 4 : 6), top - 4, H - 4, t => (t > 0 ? "+" : t < 0 ? "−" : "") + Math.abs(t) + "%");
+  const r5 = document.getElementById("r5");
+  rows.forEach((s, i) => {
+    const cy = top + i * rowH + rowH / 2, g = el("g", { class: "row", tabindex: 0, role: "button" }, svg);
+    el("rect", { x: 0, y: cy - rowH / 2, width: W, height: rowH, class: "hit" }, g);
+    txt(g, labW, cy + 4, narrow ? s.ab : s.name, s.ab === "FL" || s === you ? "lbl-strong" : "lbl", "end");
+    el("line", { x1: x(s.domf_pct), x2: x(s.dom_pct), y1: cy, y2: cy, class: "stem" }, g);
+    el("circle", { cx: x(s.domf_pct), cy, r: 5, class: "then" }, g);
+    el("circle", { cx: x(s.dom_pct), cy, r: 5.5, class: "dot amber-dot" }, g);
+    const say = `${s.name}: ${sp(s.domf_pct)} (${num(s.dom_first)} people) in the year to July 2022; ${sp(s.dom_pct)} (${num(s.dom)}) in the year to July ${D.V}.`;
+    g.setAttribute("aria-label", say);
+    const show = () => { svg.querySelectorAll(".row.on").forEach(o => o.classList.remove("on")); g.classList.add("on"); r5.textContent = say; };
+    g.addEventListener("click", show); g.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") show(); }); g.addEventListener("focus", show);
+  });
+}
+
+/* ---------- Find your state ---------- */
+document.getElementById("find-state").addEventListener("change", e => {
+  const s = BY[e.target.value]; document.getElementById("lookup").textContent = sentence(s); pickState(s.ab);
+  document.querySelectorAll("table.full tr.on").forEach(r => r.classList.remove("on"));
+  const row = [...document.querySelectorAll("table.full tbody tr")].find(r => r.children[1] && r.children[1].textContent === s.name);
+  if (row) row.classList.add("on");
+});
+
+/* ---------- Glossary popovers (hover, tap, or keyboard focus) ---------- */
+const GLOSSARY = {
+  estimates: ["Census estimates", "Not a head count. Each year the Census Bureau starts from the 2020 census and adds births and deaths from health records and moves from tax returns, Medicare records and surveys. It revises the whole series every year.", null],
+  domestic: ["People moving from other states", "People who moved in from another U.S. state, minus people who moved out to one. A negative number means more people left for other states than arrived from them.", null],
+  abroad: ["People moving from abroad", "People who arrived from another country, minus people who left for one. It counts everyone, whatever their legal status, and it's the hardest part for the Census Bureau to estimate.", null],
+};
+const pop = document.createElement("div"); pop.className = "term-pop"; pop.id = "term-pop"; pop.setAttribute("role", "tooltip"); pop.hidden = true; document.body.appendChild(pop);
+let popFor = null;
+function openTerm(btn) {
+  const g = GLOSSARY[btn.dataset.term]; if (!g) return;
+  if (popFor && popFor !== btn) popFor.setAttribute("aria-expanded", "false");
+  pop.innerHTML = `<b>${g[0]}</b>${g[1]}` + (g[2] ? `<a class="more" href="${g[2]}">More on this →</a>` : ""); pop.hidden = false; popFor = btn;
+  btn.setAttribute("aria-expanded", "true"); btn.setAttribute("aria-describedby", "term-pop");
+  const r = btn.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
+  pop.style.left = Math.max(16, Math.min(window.scrollX + document.documentElement.clientWidth - pw - 16, window.scrollX + r.left + r.width / 2 - pw / 2)) + "px";
+  pop.style.top = (window.scrollY + (r.top - ph - 10 > 0 ? r.top - ph - 10 : r.bottom + 10)) + "px";
+}
+let closeTimer;
+const closeSoon = () => { clearTimeout(closeTimer); closeTimer = setTimeout(closeTerm, 300); };
+pop.addEventListener("pointerenter", () => clearTimeout(closeTimer));
+pop.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") closeSoon(); });
+pop.addEventListener("click", e => e.stopPropagation());
+function closeTerm() { clearTimeout(closeTimer); if (!popFor) return; popFor.setAttribute("aria-expanded", "false"); popFor.removeAttribute("aria-describedby"); popFor = null; pop.hidden = true; }
+document.querySelectorAll(".term").forEach(btn => {
+  btn.setAttribute("aria-expanded", "false"); let openedAt = 0;
+  const open = () => { if (popFor !== btn) { openTerm(btn); openedAt = Date.now(); } };
+  btn.addEventListener("click", e => { e.stopPropagation(); if (popFor === btn && Date.now() - openedAt > 400) closeTerm(); else open(); });
+  btn.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") open(); });
+  btn.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") closeSoon(); });
+  btn.addEventListener("focus", open);
+  btn.addEventListener("blur", () => setTimeout(() => { if (!pop.contains(document.activeElement)) closeTerm(); }, 0));
+});
+document.addEventListener("click", closeTerm);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeTerm(); });
+window.addEventListener("resize", closeTerm);
+
+/* ---------- Draw ---------- */
+function drawAll() { draw1(); draw2(); draw3(); draw4(); draw5(); }
+drawAll();
+let rt, lastW = 0;
+new ResizeObserver(() => { const w = document.querySelector("main").clientWidth; if (w === lastW) return; lastW = w; clearTimeout(rt); rt = setTimeout(drawAll, 150); }).observe(document.querySelector("main"));
+</script>
+
+<script>
+/* Light/dark toggle: copy of tallorderdigital-site/assets/theme.js (first visit follows the system; the choice is saved as tod-theme). */
+(function () {
+  var root = document.documentElement;
+  var media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function current() { var t = root.dataset.theme; if (t === "light" || t === "dark") return t; return media && media.matches ? "dark" : "light"; }
+  function sync() {
+    var theme = current(), next = theme === "dark" ? "light" : "dark";
+    document.querySelectorAll(".theme-toggle").forEach(function (btn) { btn.setAttribute("aria-label", "Switch to " + next + " mode"); btn.setAttribute("title", "Switch to " + next + " mode"); btn.dataset.showing = theme; });
+  }
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest && e.target.closest(".theme-toggle"); if (!btn) return;
+    var next = current() === "dark" ? "light" : "dark"; root.dataset.theme = next;
+    try { localStorage.setItem("tod-theme", next); } catch (err) {}
+    sync();
+    if (window.goatcounter && window.goatcounter.count) { try { window.goatcounter.count({ path: "theme/" + next, event: true }); } catch (err) {} }
+  });
+  if (media && media.addEventListener) media.addEventListener("change", sync);
+  sync();
+})();
+</script>
+<script>
+/* site-header:start */
+/* Site header (sitewide, Nov 2, 2026): keeps --header-h current (for anchor links) and, on phones,
+   slides the pinned header away while the reader scrolls down and brings it back on any scroll up.
+   Master copy: tallorderdigital-site/assets/site-header.js; self-contained pages carry an inline copy
+   written by tools/apply-header.py. */
+(function () {
+  var bar = document.querySelector(".site-bar");
+  if (!bar) return;
+  var root = document.documentElement;
+  var phone = window.matchMedia ? window.matchMedia("(max-width: 680px)") : { matches: false };
+  var last = window.scrollY, away = false;
+  function measure() { root.style.setProperty("--header-h", bar.offsetHeight + "px"); }
+  function set(v) { if (v !== away) { away = v; bar.classList.toggle("is-away", v); } }
+  window.addEventListener("scroll", function () {
+    var y = window.scrollY, d = y - last;
+    if (!phone.matches || y < bar.offsetHeight) { set(false); last = y; return; }
+    if (Math.abs(d) < 8) return;
+    set(d > 0);
+    last = y;
+  }, { passive: true });
+  // Keyboard users tabbing into the header always see it.
+  bar.addEventListener("focusin", function () { set(false); });
+  window.addEventListener("resize", measure);
+  if (phone.addEventListener) phone.addEventListener("change", function () { set(false); measure(); });
+  measure();
+})();
+
+/* Animated logo intro (Nov 9, 2026): sixteen mixed-up dots in the logo's colors swirl about two turns and stretch
+   into the four bars as they land (7 + 4 + 3 + 2 dots for the 88 / 44 / 34 / 24 bars); the orange bar settles with a
+   small bounce, then the wordmark wipes in. About 3.6 s. Plays once per visit, on whichever page the reader lands on
+   (sessionStorage "tod-intro"): the home page's hero logo, or the header logo anywhere else. Never with reduce motion.
+   The one-line script in <head> (written by tools/apply-header.py) adds class "tod-intro" to <html> so the static
+   logo doesn't flash first, and removes it after 2 s if this never runs. Colors come from the m-o / m-2 / m-3 / m-4
+   classes, so it follows light/dark mode. Decision: docs/brand-decisions.md, Animated logo. */
+(function () {
+  var root = document.documentElement;
+  if (!root.classList.contains("tod-intro")) return;
+  // The home page plays it on the big hero logo; every other page on the header logo.
+  var hero = document.querySelector(".hero-logo") || document.querySelector(".site-bar .brand");
+  var svg = hero && hero.querySelector(".mark");
+  if (!svg) { root.classList.remove("tod-intro"); return; }
+  window.todIntroStarted = true;
+  try { sessionStorage.setItem("tod-intro", "1"); } catch (e) {}
+
+  var NS = "http://www.w3.org/2000/svg";
+  var T = 3.6, SW = 1.75;
+  var BAR_X = [6, 30, 54, 78], BAR_W = 18, BASE = 94;
+  var BAR_H = [88, 44, 34, 24], COUNTS = [7, 4, 3, 2];
+  var CLS = ["m-o", "m-2", "m-3", "m-4"];
+  var C = { x: 51, y: 52 }, R0 = 6, R1 = 5.4;
+  var MIX = [0, 1, 0, 2, 3, 0, 2, 0, 0, 2, 0, 1, 1, 0, 3, 1];
+
+  function clamp(v) { return Math.max(0, Math.min(1, v)); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function ioc(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function outBack(t) { var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); }
+  function ang(p) { return Math.atan2(p.y - C.y, p.x - C.x); }
+
+  var grid = [], slots = [], dots = [];
+  for (var r = 0; r < 4; r++) for (var c = 0; c < 4; c++)
+    grid.push({ x: 15 + c * 24, y: 16 + r * 24, row: r, col: c, bar: MIX[r * 4 + c] });
+  BAR_H.forEach(function (h, b) {
+    var n = COUNTS[b], s = h / n;
+    for (var j = 0; j < n; j++) slots.push({ bar: b, s: s, x: BAR_X[b] + BAR_W / 2, y: BASE - s * (j + .5) });
+  });
+  [0, 1, 2, 3].forEach(function (b) {
+    var byAng = function (p, q) { return ang(p) - ang(q); };
+    var gs = grid.filter(function (g) { return g.bar === b; }).sort(byAng);
+    var ss = slots.filter(function (s) { return s.bar === b; }).sort(byAng);
+    gs.forEach(function (g, k) {
+      var s = ss[k], a0 = ang(g), d = ang(s) - a0;
+      while (d < 2.4 * Math.PI) d += 2 * Math.PI;
+      while (d >= 4.4 * Math.PI) d -= 2 * Math.PI;
+      dots.push({ g: g, s: s, a0: a0, d: d, pop: (g.row + g.col) * .045,
+                  r0: Math.hypot(g.x - C.x, g.y - C.y), r1: Math.hypot(s.x - C.x, s.y - C.y) });
+    });
+  });
+  dots.slice().sort(function (p, q) { return p.a0 - q.a0; }).forEach(function (d, k) { d.swirl = .85 + k * .012; });
+  var barEnd = [0, 1, 2, 3].map(function (b) {
+    return Math.max.apply(null, dots.filter(function (d) { return d.s.bar === b; }).map(function (d) { return d.swirl + SW; }));
+  });
+
+  var bars = CLS.map(function (cl) { return svg.querySelector("." + cl); });
+  var layer = document.createElementNS(NS, "g");
+  svg.appendChild(layer);
+  dots.forEach(function (d) {
+    d.el = document.createElementNS(NS, "rect");
+    d.el.setAttribute("class", CLS[d.s.bar]);
+    layer.appendChild(d.el);
+  });
+  var w1 = hero.querySelector(".wm-1"), w2 = hero.querySelector(".wm-2");
+
+  function render(t) {
+    dots.forEach(function (d) {
+      var a = clamp((t - d.pop) / .35);
+      var e = ioc(clamp((t - d.swirl) / SW));
+      var th = d.a0 + d.d * e;
+      var rad = lerp(d.r0, d.r1, e) * (1 - .45 * Math.sin(Math.PI * e));
+      var cx = C.x + rad * Math.cos(th), cy = C.y + rad * Math.sin(th);
+      var m = ioc(clamp((e - .62) / .38));
+      var rr = lerp(R0, R1, e) * (a < 1 ? outBack(a) : 1);
+      var w = Math.max(0, lerp(2 * rr, BAR_W, m)), h = Math.max(0, lerp(2 * rr, d.s.s + .6, m));
+      d.el.setAttribute("x", cx - w / 2); d.el.setAttribute("y", cy - h / 2);
+      d.el.setAttribute("width", w); d.el.setAttribute("height", h);
+      d.el.setAttribute("rx", Math.max(0, lerp(rr, 0, m)));
+      d.el.style.opacity = t >= barEnd[d.s.bar] ? 0 : clamp(a * 1.4);
+    });
+    bars.forEach(function (bar, b) {
+      if (!bar) return;
+      var h = BAR_H[b];
+      if (b === 0) { var p = clamp((t - 2.8) / .35); h *= 1 + .05 * Math.sin(Math.PI * p) * (1 - p * .3); }
+      bar.setAttribute("y", BASE - h); bar.setAttribute("height", h);
+      bar.style.opacity = t >= barEnd[b] ? 1 : 0;
+    });
+    var p1 = ioc(clamp((t - 2.72) / .55)), p2 = ioc(clamp((t - 2.97) / .6));
+    if (w1) { w1.style.opacity = p1; w1.style.transform = "translateX(" + (1 - p1) * -.25 + "em)"; w1.style.clipPath = "inset(-10% " + (1 - p1) * 100 + "% -10% 0)"; }
+    if (w2) { w2.style.opacity = p2; w2.style.letterSpacing = lerp(.95, .52, p2) + "em"; }
+  }
+
+  function finish() {
+    layer.remove();
+    bars.forEach(function (bar, b) { if (bar) { bar.style.opacity = ""; bar.setAttribute("y", BASE - BAR_H[b]); bar.setAttribute("height", BAR_H[b]); } });
+    [w1, w2].forEach(function (el) { if (el) el.removeAttribute("style"); });
+    root.classList.remove("tod-intro");
+  }
+
+  render(0);
+  root.classList.remove("tod-intro"); // inline styles from render() now control visibility
+  var start = null;
+  function frame(now) {
+    if (start === null) start = now;
+    var t = Math.min(T, (now - start) / 1000);
+    render(t);
+    if (t < T) requestAnimationFrame(frame); else finish();
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* First-visit light/dark tip (Dec 1, 2026). The site opens dark; once per browser, on the first page a reader
+   lands on, a small note under the sun/moon button points it out. Not shown to anyone who has already picked
+   light or dark (localStorage "tod-theme"), never shown again once seen ("tod-theme-tip"), and only on pages
+   where the button is visible. Goes away on a tap, on scroll or after 8 s. GoatCounter: theme-tip/shown and
+   theme-tip/switched (the reader pressed the button while the tip was up). */
+(function () {
+  try { if (localStorage.getItem("tod-theme") || localStorage.getItem("tod-theme-tip")) return; } catch (e) { return; }
+  function count(p) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: p, event: true }); } catch (e) {} }
+  function show() {
+    var btn = [].filter.call(document.querySelectorAll(".theme-toggle"), function (b) { return b.offsetParent; })[0];
+    if (!btn) return;
+    try { localStorage.setItem("tod-theme-tip", "1"); } catch (e) {}
+    var light = document.documentElement.dataset.theme === "light";
+    var tip = document.createElement("div");
+    tip.className = "theme-tip"; tip.setAttribute("role", "status");
+    tip.innerHTML = (light ? "Prefer dark mode? Tap the moon." : "Prefer light mode? Tap the sun.") + '<span class="x" aria-hidden="true">×</span>';
+    document.body.appendChild(tip);
+    function place() {
+      var r = btn.getBoundingClientRect(), w = tip.offsetWidth, left = Math.max(8, Math.min(window.innerWidth - w - 8, r.right - w + 6));
+      tip.style.left = left + "px"; tip.style.top = (r.bottom + 10) + "px";
+      tip.style.setProperty("--arrow", Math.max(10, left + w - (r.left + r.width / 2) - 7) + "px");
+    }
+    place(); count("theme-tip/shown");
+    var gone = false;
+    function hide() { if (gone) return; gone = true; tip.remove(); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", place); }
+    function onScroll() { if (window.scrollY > 40) hide(); }
+    tip.addEventListener("click", hide);
+    btn.addEventListener("click", function () { if (!gone) count("theme-tip/switched"); hide(); }, { once: true });
+    window.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("resize", place);
+    setTimeout(hide, 8000);
+  }
+  function later() { setTimeout(show, 900); }
+  if (document.readyState === "complete") later(); else window.addEventListener("load", later);
+})();
+/* site-header:end */
+</script>
+<!-- analytics:start -->
+<script>
+/* subscribe:start */
+/* Weekly-email signup: the form posts to Buttondown in a new tab (Buttondown shows its own
+   "check your inbox" page and may ask for a captcha). This script tags each signup with the page
+   it came from, counts it in GoatCounter as subscribe/<page>, and tells the reader what happens next. */
+(function () {
+  var parts = location.pathname.split("/").filter(Boolean);
+  var page = parts.length ? parts[parts.length - 1].replace(/\.html$/, "") : "home";
+  document.querySelectorAll("form.sub-form").forEach(function (form) {
+    var src = form.querySelector('input[name="metadata__signup-page"]');
+    if (src) src.value = page;
+    form.addEventListener("submit", function () {
+      var gc = window.goatcounter;
+      if (gc && gc.count) gc.count({ path: "subscribe/" + page, title: "subscribe/" + page, event: true });
+      var box = form.closest(".subscribe"), done = box && box.querySelector(".sub-done");
+      if (done) setTimeout(function () { done.hidden = false; form.reset(); }, 300);
+    });
+  });
+})();
+/* subscribe:end */
+</script>
+<script>
+/* share:start */
+/* Share button at the end of each story. Phones (and browsers with a share menu) open the device's share sheet;
+   others copy the link. The shared link is the page address plus ?ref=share, so visits from shares show up in
+   GoatCounter as their own referrer. A row marked data-keep-hash also keeps the address's #part (the weird stat of the
+   day uses it, so a share links to the night the reader is looking at). A finished share counts in GoatCounter as share/<page> (cancelling the share
+   sheet doesn't count). Uses the page's own address, not its canonical link, so a page whose canonical points to
+   another site still shares this one.
+   The small Share button under a story's intro (.share-top, added Nov 8, 2026) works the same way; the GoatCounter
+   title says which one was used: share/<page> (top, menu), (end, copy) and so on. */
+(function () {
+  var parts = location.pathname.split("/").filter(Boolean);
+  var page = parts.length ? parts[parts.length - 1].replace(/\.html$/, "") : "home";
+  var base = location.origin + location.pathname + "?ref=share";
+  var og = document.querySelector('meta[property="og:title"]');
+  var title = og ? og.getAttribute("content") : document.title;
+  document.querySelectorAll(".share-row, .share-top").forEach(function (row) {
+    var where = row.classList.contains("share-top") ? "top" : "end";
+    function count(how) {
+      var gc = window.goatcounter;
+      if (gc && gc.count) gc.count({ path: "share/" + page, title: "share/" + page + " (" + where + ", " + how + ")", event: true });
+    }
+    var btn = row.querySelector(".share-btn"), msg = row.querySelector(".share-msg"), url = base;
+    function say(text) { if (msg) { msg.textContent = text; msg.hidden = false; } }
+    function copy() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { say("Link copied. Paste it anywhere to share."); count("copy"); },
+          function () { say("Copy this link: " + url); });
+      } else {
+        say("Copy this link: " + url);
+      }
+    }
+    btn.addEventListener("click", function () {
+      url = base + (row.hasAttribute("data-keep-hash") ? location.hash : "");
+      if (navigator.share) {
+        navigator.share({ title: title, url: url }).then(function () { count("menu"); }, function (err) {
+          if (!err || err.name !== "AbortError") copy();
+        });
+      } else {
+        copy();
+      }
+    });
+  });
+})();
+/* share:end */
+</script>
+<script>
+/* saved:start */
+/* Saved stories and charts (Nov 24, 2026). A reader can save a whole page (the Save button next to Share under the
+   intro, and "Save this story" next to Share at the end) or one chart (a bookmark icon in the top right of each chart,
+   beside its title, added by this script; Nov 30, 2026, replacing a "Save chart" line under the title). A chart save
+   is confirmed in a small note at the bottom of the screen, and the Saved bookmark in the menu (tools/apply-header.py)
+   shows the new count. The list lives only in the reader's browser (localStorage "tod-saved"): no login, no
+   server, nothing sent anywhere. It's shown on saved/, which can also turn the list into a link to open on another
+   device. A save counts in GoatCounter as save/<page> or save/<page>/<chart> (title says top, end or chart); the
+   reader isn't identified.
+   Charts are found by markup, so new stories get the button with no setup: each <figure>, class="figure",
+   <section class="chart"> or element marked data-save-chart inside <main> that has a title (data-save-title,
+   aria-labelledby, .fig-title, figcaption, h2 or h3 inside it, or else the heading of the block just before it, as in
+   the interactive "prose, then figure" pages). A chart with no id gets one from its title ("chart-" + slug), so links to it stay stable while
+   the title does. data-no-save on an element leaves it out.
+   Master copy: tallorderdigital-site/assets/saved.js. Site pages link it; story pages carry an inline copy written by
+   tools/apply-subscribe.py (with the Save buttons themselves). Styles: "saved:start" / "saved:end" in assets/site.css. */
+(function () {
+  var KEY = "tod-saved", MAX = 300;
+  var NS = "http://www.w3.org/2000/svg";
+
+  // The site root: the logo links home ("../../", or the main site's address on Almanac pages).
+  var brand = document.querySelector(".site-bar .brand");
+  var root;
+  try { root = new URL(brand ? brand.getAttribute("href") : "/", location.href); } catch (e) { root = new URL("/", location.href); }
+  // This page's path from the site root, e.g. "nba/role-call-minutes-usage/".
+  function rel(u) {
+    var p = u.pathname.replace(/index\.html$/, "");
+    if (u.origin === root.origin && p.indexOf(root.pathname) === 0) return p.slice(root.pathname.length);
+    return p.replace(/^\//, "");
+  }
+  var here = rel(location);
+  var pageName = (here.split("/").filter(Boolean).pop() || "home");
+
+  function read() {
+    try {
+      var v = JSON.parse(localStorage.getItem(KEY) || "[]");
+      return Array.isArray(v) ? v.filter(function (x) { return x && typeof x.k === "string" && typeof x.p === "string"; }) : [];
+    } catch (e) { return []; }
+  }
+  function write(list) {
+    var ok;
+    try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, MAX))); ok = true; } catch (e) { ok = false; }
+    syncNav();
+    return ok;
+  }
+  // The Saved bookmark in the menu (tools/apply-header.py): shown once anything is saved, with the count.
+  function syncNav() {
+    var n = read().length;
+    document.querySelectorAll(".site-nav .nav-saved").forEach(function (a) {
+      a.hidden = !n;
+      var c = a.querySelector(".n"); if (c) c.textContent = n ? String(n) : "";
+      a.setAttribute("aria-label", n ? "Saved (" + n + ")" : "Saved");
+    });
+  }
+  function keyOf(p, c) { return p + (c ? "#" + c : ""); }
+  function has(k) { return read().some(function (x) { return x.k === k; }); }
+  function add(item) {
+    var list = read().filter(function (x) { return x.k !== item.k; });
+    list.unshift(item);
+    return write(list);
+  }
+  function remove(k) { return write(read().filter(function (x) { return x.k !== k; })); }
+  function count(path, title) {
+    var gc = window.goatcounter;
+    if (gc && gc.count) gc.count({ path: path, title: title || path, event: true });
+  }
+
+  var clean = function (s) { return (s || "").replace(/\s+/g, " ").trim(); };
+  function slug(s) {
+    return clean(s).toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48).replace(/-+$/, "") || "chart";
+  }
+  function metaOf(doc, sel) { var m = doc.querySelector(sel); return m ? clean(m.getAttribute("content")) : ""; }
+  // A page's title, picture and summary (from its link-preview tags).
+  function pageInfo(doc) {
+    var h1 = doc.querySelector("main h1, h1");
+    var t = metaOf(doc, 'meta[property="og:title"]').replace(/\s*·\s*Tall Order Digital$/, "") ||
+            (h1 ? clean(h1.textContent) : "") || clean(doc.title).replace(/\s*·\s*Tall Order Digital$/, "");
+    return { t: t, img: metaOf(doc, 'meta[property="og:image"]'), d: metaOf(doc, 'meta[name="description"]') };
+  }
+
+  // The charts on a page (this one, or one fetched for an imported list), in page order.
+  function findCharts(doc) {
+    var main = doc.querySelector("main") || doc.body;
+    if (!main) return [];
+    var out = [], ids = {};
+    main.querySelectorAll("figure, .figure, section.chart, [data-save-chart]").forEach(function (el) {
+      if (el.closest("[data-no-save], .subscribe, .share-row")) return;
+      for (var i = 0; i < out.length; i++) if (out[i].el.contains(el)) return; // a chart inside a chart counts once
+      var titleEl = null, title = el.getAttribute("data-save-title") || "";
+      var lab = el.getAttribute("aria-labelledby");
+      if (!title && lab && doc.getElementById(lab.split(" ")[0])) titleEl = doc.getElementById(lab.split(" ")[0]);
+      if (!title && !titleEl) titleEl = el.querySelector(".fig-title, figcaption, h2, h3");
+      if (!title && titleEl) title = titleEl.textContent;
+      if (!title) {
+        // No title of its own: the heading just before it ("<div class=prose><h2>…<\/h2><p>…<\/p><\/div>", then the figure).
+        var prev = el.previousElementSibling;
+        var h = prev && (prev.matches("h2, h3") ? prev : prev.querySelector("h2, h3"));
+        if (h && !prev.matches("figure, .figure, section.chart")) title = h.textContent;
+      }
+      title = clean(title);
+      if (!title) return;
+      var id = el.id || "chart-" + slug(title);
+      if (ids[id]) { var n = 2; while (ids[id + "-" + n]) n++; id = id + "-" + n; }
+      ids[id] = true;
+      var sub = el.querySelector(".fig-sub, .sub");
+      out.push({ el: el, id: id, title: title, titleEl: titleEl, sub: sub ? clean(sub.textContent).slice(0, 220) : "" });
+    });
+    return out;
+  }
+
+  function boxed(el) {
+    var cs = getComputedStyle(el), bg = cs.backgroundColor;
+    return (bg && bg !== "transparent" && !/rgba\(.*,\s*0\)$/.test(bg)) || parseFloat(cs.borderTopWidth) > 0 || cs.boxShadow !== "none";
+  }
+  function icon() {
+    var s = document.createElementNS(NS, "svg");
+    s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true");
+    var p = document.createElementNS(NS, "path");
+    p.setAttribute("d", "M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.6-6.5 4.6v-16a1 1 0 0 1 1-1z");
+    s.appendChild(p);
+    return s;
+  }
+  // "Saved. See your list" with a link to saved/. With no message line (chart icons), a note at the bottom of the screen.
+  var toast, toastTimer;
+  function say(msg, text, link) {
+    if (!msg) {
+      if (!toast) {
+        toast = document.createElement("p");
+        toast.className = "save-toast"; toast.setAttribute("role", "status");
+        document.body.appendChild(toast);
+      }
+      msg = toast;
+      clearTimeout(toastTimer);
+      toast.classList.add("on");
+      toastTimer = setTimeout(function () { toast.classList.remove("on"); }, 5000);
+    }
+    msg.textContent = text;
+    if (link) {
+      msg.appendChild(document.createTextNode(" "));
+      var a = document.createElement("a");
+      a.href = new URL("saved/", root).href;
+      a.textContent = "See your saved list";
+      msg.appendChild(a);
+    }
+    msg.hidden = false;
+  }
+
+  // Every Save button on the page, so they all show the same state (the top and end buttons save the same page).
+  var buttons = [];
+  function label(b, on) {
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    if (b.classList.contains("save-chart-btn")) b.title = on ? "Saved. Click to remove" : "Save chart";
+    var t = b.querySelector(".save-t");
+    if (t) t.textContent = on ? (b.getAttribute("data-on") || "Saved") : (b.getAttribute("data-off") || "Save");
+  }
+  function refresh() { buttons.forEach(function (b) { label(b.el, has(b.k)); }); syncNav(); }
+
+  function wire(btn, msg, makeItem, where) {
+    if (!btn.querySelector("svg")) btn.insertBefore(icon(), btn.firstChild);
+    var item = makeItem();
+    buttons.push({ el: btn, k: item.k });
+    label(btn, has(item.k));
+    btn.addEventListener("click", function () {
+      if (has(item.k)) {
+        remove(item.k);
+        say(msg, "Removed from your saved list.");
+      } else {
+        var it = makeItem();
+        it.at = Date.now();
+        if (add(it)) {
+          say(msg, it.c ? "Chart saved on this device." : "Saved on this device.", true);
+          count("save/" + pageName + (it.c ? "/" + it.c : ""), "save/" + pageName + (it.c ? "/" + it.c : "") + " (" + where + ")");
+        } else {
+          say(msg, "This browser isn't letting the site save anything (private browsing can do that).");
+        }
+      }
+      refresh();
+    });
+  }
+
+  function init() {
+    var info = pageInfo(document);
+    function pageItem() { return { k: keyOf(here, ""), p: here, c: "", t: info.t, s: "", d: info.d, img: info.img }; }
+
+    // 1. Whole-page buttons, written into the page by tools/apply-subscribe.py.
+    document.querySelectorAll("button.save-btn[data-save='page']").forEach(function (b) {
+      var box = b.closest(".share-top, .share-row");
+      wire(b, box && box.querySelector(".save-msg"), pageItem, b.closest(".share-top") ? "top" : "end");
+    });
+
+    // 2. A bookmark icon on each chart, beside its title. Only on pages that carry the page buttons (stories), so
+    //    site pages that load this file just for saved/ or the home link don't sprout chart buttons.
+    if (document.querySelector("button.save-btn[data-save='page']")) {
+      var hadHash = location.hash && !document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      findCharts(document).forEach(function (ch) {
+        if (!ch.el.id) ch.el.id = ch.id;
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "save-btn save-chart-btn";
+        b.setAttribute("aria-label", "Save chart: " + ch.title);
+        b.appendChild(icon());
+        // Charts drawn in a card (a background, border or shadow, narrower than the screen) get the icon in the card's top right corner, and their
+        // title keeps clear of it. Charts without a card (full-width sections) get it floated right just before the
+        // title, so the title's first line wraps beside it. Either way it sits outside the title, so scripts that
+        // rewrite a title's text don't remove it.
+        var t = ch.titleEl && ch.el.contains(ch.titleEl) ? ch.titleEl : null;
+        var d = t && getComputedStyle(t.parentNode).display;
+        var card = boxed(ch.el) && ch.el.getBoundingClientRect().width < document.documentElement.clientWidth - 40;  // full-width bands aren't cards
+        if (card || !t || /flex|grid/.test(d)) {
+          if (getComputedStyle(ch.el).position === "static") ch.el.style.position = "relative";
+          b.classList.add("save-corner");
+          ch.el.appendChild(b);
+          // Keep the title (or, with no title, the chart's first block) clear of the icon.
+          var top = t || ch.el.firstElementChild;
+          if (top && top !== b && top.getBoundingClientRect().top - ch.el.getBoundingClientRect().top < 64) top.style.paddingRight = "36px";
+        } else {
+          t.parentNode.insertBefore(b, t);
+        }
+        var msg = null;
+        wire(b, msg, function () {
+          return { k: keyOf(here, ch.id), p: here, c: ch.id, t: ch.title, s: info.t, d: ch.sub, img: info.img };
+        }, "chart");
+      });
+      // A link to a chart whose id was just given out: go to it now that it exists.
+      if (hadHash) {
+        var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (target) target.scrollIntoView();
+      }
+    }
+
+    // 3. Saving in another tab updates these buttons too.
+    window.addEventListener("storage", function (e) { if (e.key === KEY) refresh(); });
+  }
+
+  window.todSaved = { read: read, write: write, add: add, remove: remove, has: has, keyOf: keyOf, rel: rel, root: root,
+                      findCharts: findCharts, pageInfo: pageInfo, count: count };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+/* saved:end */
+</script>
+<!-- Analytics (both cookie-free): GoatCounter counts visits and reader actions; Cloudflare Web Analytics measures page speed. Same block on every page. -->
+<script data-goatcounter="https://tallorderdigital.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5d3a617ba3ea4ca68113ec25a9a48b1b"}'></script>
+<script>
+(function () {
+  // Reader actions sent to GoatCounter as events, at most once per page view each:
+  //   glossary/<page>/<term>  a glossary pop-up was opened
+  //   read-to-end/<page>      the reader scrolled down to the footer
+  // This story also sends guess/<page>/<choice> and search/<page> (see the story script above).
+  var parts = location.pathname.split("/").filter(Boolean);
+  var page = parts.length ? parts[parts.length - 1].replace(/\.html$/, "") : "home";
+  var sent = {};
+  function send(path, tries) {
+    if (sent[path] && tries === undefined) return;
+    sent[path] = true;
+    var gc = window.goatcounter;
+    if (gc && gc.count) { gc.count({ path: path, title: path, event: true }); return; }
+    if ((tries || 0) < 20) setTimeout(function () { send(path, (tries || 0) + 1); }, 500);
+  }
+  if ("MutationObserver" in window) {
+    new MutationObserver(function (ms) {
+      ms.forEach(function (m) {
+        var t = m.target;
+        if (t.getAttribute("aria-expanded") !== "true" || !t.getAttribute("data-term")) return;
+        setTimeout(function () {
+          if (t.getAttribute("aria-expanded") === "true") send("glossary/" + page + "/" + t.getAttribute("data-term"));
+        }, 600);
+      });
+    }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["aria-expanded"] });
+  }
+  window.addEventListener("load", function () {
+    var foot = document.querySelector("footer");
+    if (!foot || !("IntersectionObserver" in window) ||
+        document.documentElement.scrollHeight < 2 * window.innerHeight) return;
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (x) { return x.isIntersecting; })) { send("read-to-end/" + page); io.disconnect(); }
+    });
+    io.observe(foot);
+  });
+})();
+</script>
+<!-- analytics:end -->
+</body>
+</html>

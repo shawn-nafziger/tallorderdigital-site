@@ -947,6 +947,37 @@ function eggCard(D) {
   </div>`;
 }
 
+function growthCard(D) {
+  // Every state's growth in a year as a bar, fastest first; the three fastest in orange, the states that shrank below the line.
+  const S = D.states.filter((s) => !s.dc).sort((a, b) => b.pct - a.pct);
+  const W = 500, H = 330, L = 8, R = 8, T = 64, B = 290;
+  const hi = Math.max(...S.map((s) => s.pct)), lo = Math.min(...S.map((s) => s.pct));
+  const y = (v) => T + (hi - v) * (B - T) / (hi - lo), bw = (W - L - R) / S.length;
+  const bars = S.map((s, i) => { const a = y(Math.max(0, s.pct)), b = y(Math.min(0, s.pct));
+    return `<rect x="${(L + i * bw + 1).toFixed(1)}" y="${a.toFixed(1)}" width="${(bw - 2).toFixed(1)}" height="${Math.max(1.5, b - a).toFixed(1)}" fill="${i < 3 ? C.orange : C.sky}"/>`; }).join("");
+  const shrank = S.filter((s) => s.pct < 0).length, first = S.findIndex((s) => s.pct < 0);
+  const fmt = (v) => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(1) + "%";
+  return `${base}<style>
+    .wrap { position: absolute; inset: 56px 72px 56px; display: grid; grid-template-columns: 1fr ${W}px; grid-template-rows: 1fr auto; column-gap: 40px; }
+    .kicker { font: 500 20px "IBM Plex Mono"; color: ${C.orange}; margin-bottom: 18px; }
+    h1 { font: 700 60px/.98 "Barlow Semi Condensed"; }
+    .dek { font-size: 24px; line-height: 1.35; color: ${C.sub}; margin-top: 20px; }
+    .chart { align-self: center; }
+    .foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid ${C.rule}; padding-top: 24px; }
+  </style>
+  <div class="wrap">
+    <div><p class="kicker">Geography · Population, ${D.V}</p><h1>${D.headline}</h1>
+      <p class="dek">Every state's growth in a year, fastest first.</p></div>
+    <div class="chart"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${bars}
+      <line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="${C.sub}" stroke-width="2"/>
+      <text x="${L}" y="${T - 34}" font-family="IBM Plex Sans" font-weight="600" font-size="24" fill="${C.mist}">${S[0].name} ${fmt(S[0].pct)}</text>
+      <text x="${L}" y="${T - 10}" font-family="IBM Plex Mono" font-size="17" fill="${C.sub}">then ${S[1].name}, ${S[2].name}</text>
+      <text x="${W - R}" y="${B + 32}" text-anchor="end" font-family="IBM Plex Sans" font-weight="600" font-size="22" fill="${C.mist}">${shrank} states shrank</text>
+      <line x1="${(L + first * bw).toFixed(1)}" x2="${W - R}" y1="${B + 8}" y2="${B + 8}" stroke="${C.sub}" stroke-width="2"/></svg></div>
+    <div class="foot">${lockup(64)}<span class="url">tallorderdigital.com</span></div>
+  </div>`;
+}
+
 function billionCard() {
   // The story's opening guess, unanswered: a line from 0 to 1 billion with a question mark where readers tend to put a million.
   const W = 500, L = 24, R = 476, Y = 170;
@@ -1205,6 +1236,9 @@ function homeCard() {
   const eg = fs.readFileSync(path.join(ROOT, "economy/egg-prices-by-year/index.html"), "utf8");
   const EG = JSON.parse(eg.match(/const D = (\{.*?\});\n/s)[1]);
   const HP = JSON.parse(hp.match(/const D = (\{.*?\});\n/s)[1]);
+  const fg = fs.readFileSync(path.join(ROOT, "geography/fastest-growing-states/index.html"), "utf8");
+  const FG = JSON.parse(fg.match(/const D = (\{.*?\});\n/s)[1]);
+  FG.headline = fg.match(/<h1>(.*?)<\/h1>/)[1];
   const cards = [
     ["nba/early-season-mirage-net-rating/share.png", storyCard(D.curve5.avg)],
     ["nba/shot-diet-three-point-rate/share.png", shotDietCard(SD.curve.avg)],
@@ -1244,6 +1278,7 @@ function homeCard() {
     ["nature/houseplants-native-homes/share.png", houseplantsCard(HP)],
     ["numbers/how-much-is-a-billion/share.png", billionCard()],
     ["economy/egg-prices-by-year/share.png", eggCard(EG)],
+    ["geography/fastest-growing-states/share.png", growthCard(FG)],
     ["assets/share-home.png", homeCard()],
   ];
   // Only build the cards named on the command line, if any (e.g. node tools/share-cards.js nba/dashboards).
