@@ -2,7 +2,7 @@
 
 Adopted November 30, 2026. Owner: Shawn Nafziger.
 
-**Master copy: `docs/plain-language-standard.md` in the `tallorderdigital-site` repo.** Every repo that builds pages for tallorderdigital.com points here from its `CLAUDE.md`, and the Claude Projects keep a reference copy. If a copy disagrees with this file, this file wins. Change it by PR.
+**Master copy: `docs/plain-language-standard.md` in the `tallorderdigital-site` repo.** Every repo that builds pages for tallorderdigital.com points here from its `CLAUDE.md`, and no Claude Project keeps a copy: read it here or at its web address (`docs/start-a-story.md`). If a copy disagrees with this file, this file wins. Change it by PR.
 
 **Read this before writing or changing any words a reader will see:** a story, a showpiece, a dashboard, a data page, a chart, a share card or the weekly email. It applies to every thread and every repo that publishes to tallorderdigital.com, whoever does the writing, person or Claude.
 
